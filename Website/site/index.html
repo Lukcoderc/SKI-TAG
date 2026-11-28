@@ -30,7 +30,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 <link rel="stylesheet" href="assets/am-berg.css?v=10">
 <link rel="stylesheet" href="assets/app-start.css?v=6">
 <link rel="stylesheet" href="assets/start.css?v=2">
-<link rel="stylesheet" href="assets/schatten.css?v=9">
+<link rel="stylesheet" href="assets/schatten.css?v=10">
 <link rel="preload" href="assets/media/chip/07.webp?v=1" as="image">
 <noscript><style>.lade { display: none; }</style></noscript>
 </head>
@@ -196,7 +196,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
   <!-- 1c · Für deinen Skitag (seit Feedback 125 dunkel): Nachtblau mit feinen Höhenlinien und weichem Licht, oben
        oben die Überschrift (seit Runde 160 ohne Stichpunkte daneben), darunter drei große Fotos (Unsplash, freie Lizenz,
        Herkunft je Bild in assets/media/*.webp.json) mit Name und Satz darunter. -->
-  <section id="am-berg" class="sc-section am-berg am-berg--nacht" data-sc-act="flow" data-sc-drift="#ffffff" aria-labelledby="am-berg-titel">
+  <section id="am-berg" class="sc-section am-berg am-berg--nacht" data-sc-act="flow" data-sc-drift="#0b1736" aria-labelledby="am-berg-titel">
     <div class="sc-wrap">
       <div class="am-berg__kopf">
         <div>
@@ -216,7 +216,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
   </section>
 
   <!-- 4 · Gebaut für den Berg (seit Feedback 125 eine ruhige Fläche mit Kennzahlen und sechs Punkten) -->
-  <section id="gebaut" class="sc-section gebaut" data-sc-act="flow" data-sc-drift="#ffffff" aria-labelledby="gebaut-titel">
+  <section id="gebaut" class="sc-section gebaut" data-sc-act="flow" data-sc-drift="#f4f5f7" aria-labelledby="gebaut-titel">
     <div class="sc-wrap">
       <header class="kopfzeile" data-sc-in data-sc-stagger="80">
         <p class="augenbraue">Technik</p>
@@ -244,9 +244,9 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 
   <!-- Bildfenster zwischen Technik und App (Feedback 141): ein Skifahrer im Sprung, das Foto steht beim Scrollen still
        (Regeln in seite.css unter „Bildfenster“). Ohne Satz, die Überschrift darunter sagt schon „Vom Anfänger bis zum Profi“. -->
-  <div class="fenster-tafel"><div class="fenster fenster--ohne-text" style="--lage:50% 0%">
+  <div class="fenster fenster--ohne-text" style="--lage:50% 0%">
     <div class="fenster__bild" style="background:#cfd8e3 url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASogABUAPwFqq06rJiOiMAgBYCAJQBOmYwAeu3oBkwLJhM3FyJLmAAD+ud18kyOffRAC0xcxCm6hsIu0eH05XYQRAY/6PVg4kzFxaxDu8xbxbuDxxkJmv5us+mdYV/si8VsNdA/EG8wrVI5AZnxmYrNvtSWXs85STOPKnyGQ+bFYzkwkmv4s93scR4XNkOuuAAA=) center/cover"><img src="assets/media/fenster-sprung.webp?v=1" srcset="assets/media/fenster-sprung-m.webp?v=1 1400w, assets/media/fenster-sprung.webp?v=1 2400w" sizes="(max-aspect-ratio: 1/1) 170vh, 100vw" alt="Ein Skifahrer springt über eine Schneekante, dahinter Sonne und verschneite Berge." width="2400" height="1600" decoding="async"></div>
-  </div></div>
+  </div>
 
   <!-- 6 · Vom Anfänger bis zum Profi (seit Feedback 125): oben Überschrift und Link zur App, darunter eine Collage aus fünf
        Fotos (Unsplash, Herkunft in assets/media/collage-*.webp.json). Beim Darüberfahren zoomt ein Foto, zeigt seinen
@@ -345,10 +345,10 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
        darüber (clip-path statt background-attachment: fixed, Regeln in seite.css unter „Bildfenster“). Vor den Fragen
        seit Feedback 156 ein ruhiges Foto mit wenig Farbe (Skifahrer auf einem Grat). „Einmal drücken,“ ist orange und
        wird beim Hineinscrollen wie ein Knopf gedrückt (assets/start.js), danach erscheint der Rest Wort für Wort. -->
-  <div class="fenster-tafel"><div class="fenster fenster--druck" style="--lage:50% 62%">
+  <div class="fenster fenster--druck" style="--lage:50% 62%">
     <div class="fenster__bild" style="background:#cfd8e3 url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASogABUAPwForE8rJaQiMAgBYCAJZwDH5CHUgm5x/7qk96xaP7MrFZwAAP6LVWfh6IFoSY4Iwg8OFZ+yETWJ21xedQrBLcb31wxRR6xR2osQgdsbzrE9UqROeocXy/7rV+G1X8SGG18x0Fyx/RJXjSlQ/zoVTg1jWVP/wII3azeoWFSU5Xc2YzC8ZAAAAA==) center/cover"><img src="assets/media/fenster-grat.webp?v=1" srcset="assets/media/fenster-grat-m.webp?v=1 1200w, assets/media/fenster-grat.webp?v=1 2600w" sizes="(max-aspect-ratio: 1/1) 170vh, 100vw" alt="Ein paar Skifahrer stehen auf einem Grat vor verschneiten Gipfeln unter grauem Himmel." width="2600" height="1733" decoding="async"></div>
     <div class="sc-wrap fenster__innen"><p class="fenster__satz druck-satz"><span class="druck-satz__an"><span class="druck-satz__ring" aria-hidden="true"></span>Einmal drücken,</span> <span class="druck-satz__rest">und deine Freunde wissen Bescheid.</span></p></div>
-  </div></div>
+  </div>
 
   <!-- 8 · Gut zu wissen (Fragen); unten wächst das Gebirge in die Nacht des Schlusses -->
   <section id="fragen" class="sc-section fragen" data-sc-act="flow" data-sc-drift="#ffffff" aria-labelledby="fragen-titel">
@@ -622,7 +622,7 @@ ScrollCraft.mount(document.body);
 <script src="assets/vendor/gsap.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
-<script src="assets/am-berg.js?v=9" defer></script>
+<script src="assets/am-berg.js?v=10" defer></script>
 <script src="assets/app-start.js?v=6" defer></script>
 <script src="assets/start.js?v=2" defer></script>
 <script src="assets/seite.js?v=90" defer></script>

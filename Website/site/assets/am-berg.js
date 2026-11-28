@@ -36,10 +36,8 @@
 
   // 1 · Fläche: von der abgerundeten Karte zur vollen Breite
   gsap.fromTo(akt, { clipPath: handy ? "inset(0% 3% 0% 3% round 28px)" : "inset(0% 6% 0% 6% round 48px)" }, {
-    clipPath: handy ? "inset(0% 0% 0% 0% round 20px)" : "inset(0% 0% 0% 0% round 32px)", ease: "none",
-    scrollTrigger: { trigger: akt, start: "top bottom", end: "top 25%", scrub: 0.6 },
-    // Runde 165: fertig aufgezogen ohne clip-path, sonst schneidet er den Schatten der Tafel ab
-    onUpdate: function () { if (this.progress() > 0.995) akt.style.clipPath = "none"; }
+    clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
+    scrollTrigger: { trigger: akt, start: "top bottom", end: "top 25%", scrub: 0.6 }
   });
 
   // 2 · Auftritt

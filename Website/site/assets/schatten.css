@@ -27,22 +27,7 @@
   .app-zugaenge a:hover { transform: none; box-shadow: var(--schatten-unten); }
 }
 
-/* ---------- Tafeln (Runde 165, Luki: der Schatten der Seite fiel ins Bild und sah nicht gut aus): Fotos, Videos und
-   dunkle Flächen stehen nicht mehr randlos hinter der Seite, sondern als abgerundete Tafeln mit einem schmalen Rand
-   in der Seite (wie die Bildflächen auf granola.ai). So liegen sie vorne, und ihr Schatten fällt nach unten auf das
-   Weiß darunter, nie mehr in ein Bild hinein. ---------- */
-:root {
-  --tafel-rand: clamp(0.5rem, 1.1vw, 1rem);
-  --tafel-rundung: clamp(1.25rem, 2.2vw, 2rem);
-  --schatten-tafel: 0 34px 44px -24px hsl(var(--schatten-ton) / 0.62);
-}
-:is(.held--video, .app-kopf--foto, .am-berg--nacht, .fenster-tafel, .app-bruch, .app-abend, #innenleben) {
-  position: relative; z-index: 1; margin-inline: var(--tafel-rand); border-radius: var(--tafel-rundung); overflow: clip;
-  box-shadow: var(--schatten-tafel) !important;
-}
-.held--video, .app-kopf--foto { margin-top: var(--tafel-rand); }
-:is(.am-berg--nacht, .fenster-tafel, .app-bruch, .app-abend, #innenleben) { margin-block: var(--tafel-rand); }
-/* Die Bildfenster schneiden ihr stehendes Foto mit clip-path zu, das würde auch den Schatten abschneiden. Darum trägt
-   eine Hülle (.fenster-tafel) Rand und Schatten, das Fenster darin nur die Rundung. */
-.fenster-tafel { overflow: visible; }
-.fenster-tafel > .fenster { clip-path: inset(0 round var(--tafel-rundung)); border-radius: var(--tafel-rundung); }
+/* ---------- Kanten (Runde 166, Luki: die Ränder und Rundungen der Tafeln aus Runde 165 wieder weg): Fotos, Videos
+   und dunkle Bänder gehen wieder randlos bis zum Rand der Seite. Wie in Runde 165 gewünscht fällt kein Schatten der
+   Seite in ein Bild hinein, und die Bilder selbst haben keinen Schatten an ihren Kanten. ---------- */
+:is(.held--video, .am-berg--nacht, .fenster, .app-bruch, .app-abend, .app-kopf--foto, #innenleben) { box-shadow: none !important; }
