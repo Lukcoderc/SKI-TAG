@@ -141,3 +141,14 @@
   .am-berg__unter { font-size: 0.92rem; }
   .am-berg__kann li { font-size: 0.82rem; padding: 0.45rem 0; }
 }
+
+/* Runde 165 · Fehler beim Drüberfahren (Luki): der aufklappende Teil wuchs in einem Kasten mit „overflow: hidden“ und
+   schnitt dabei die letzte Zeile ab. Jetzt liegt der ganze Text immer fertig gesetzt im Foto; zu ist er um die Höhe des
+   zusätzlichen Teils nach unten aus dem Foto geschoben (--mehr-h misst am-berg.js), offen gleitet er ganz herein.
+   Es wird nichts mehr abgeschnitten, nur der Fotorand verdeckt den Teil, solange er unsichtbar ist. */
+.am-berg__karte .am-berg__mehr { grid-template-rows: 1fr !important; transition: none; }
+.am-berg__karte .am-berg__mehr > div { overflow: visible; }
+.am-berg__karte .am-berg__inhalt { transform: translateY(var(--mehr-h, 0px)); transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1); }
+.am-berg__karte:is(.ist-offen, :focus-visible) .am-berg__inhalt { transform: none; }
+@media (hover: hover) and (pointer: fine) { .am-berg__karte:hover .am-berg__inhalt { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .am-berg__karte .am-berg__inhalt { transition: none; } }

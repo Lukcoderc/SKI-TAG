@@ -5,6 +5,22 @@
       Aussagen zeichnen sich von links und der Text steigt darüber auf, die drei Fotokarten fliegen gekippt aus der Tiefe herein und das Foto darin zoomt auf.
    3. Danach bewegen sich die Karten beim Weiterscrollen unterschiedlich schnell (Tiefe).
    Bewegt werden nur transform, opacity und clip-path. Ohne GSAP oder bei „weniger Bewegung“ steht alles einfach da. */
+/* Runde 165: Höhe des aufklappenden Teils jeder Karte messen (--mehr-h), damit der Text ohne Abschneiden hereingleitet */
+(function () {
+  var karten = document.querySelectorAll(".am-berg__karte");
+  if (!karten.length) return;
+  var messen = function () {
+    for (var i = 0; i < karten.length; i++) {
+      var mehr = karten[i].querySelector(".am-berg__mehr"), inhalt = karten[i].querySelector(".am-berg__inhalt");
+      if (mehr && inhalt) inhalt.style.setProperty("--mehr-h", mehr.offsetHeight + "px");
+    }
+  };
+  messen();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(messen);
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(messen); for (var i = 0; i < karten.length; i++) ro.observe(karten[i]); }
+  else window.addEventListener("resize", messen);
+})();
+
 (function () {
   "use strict";
   var akt = document.getElementById("am-berg");
@@ -20,8 +36,10 @@
 
   // 1 · Fläche: von der abgerundeten Karte zur vollen Breite
   gsap.fromTo(akt, { clipPath: handy ? "inset(0% 3% 0% 3% round 28px)" : "inset(0% 6% 0% 6% round 48px)" }, {
-    clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
-    scrollTrigger: { trigger: akt, start: "top bottom", end: "top 25%", scrub: 0.6 }
+    clipPath: handy ? "inset(0% 0% 0% 0% round 20px)" : "inset(0% 0% 0% 0% round 32px)", ease: "none",
+    scrollTrigger: { trigger: akt, start: "top bottom", end: "top 25%", scrub: 0.6 },
+    // Runde 165: fertig aufgezogen ohne clip-path, sonst schneidet er den Schatten der Tafel ab
+    onUpdate: function () { if (this.progress() > 0.995) akt.style.clipPath = "none"; }
   });
 
   // 2 · Auftritt

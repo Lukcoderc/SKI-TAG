@@ -27,10 +27,10 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 <link rel="stylesheet" href="assets/chip-film.css?v=29">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/schrift-inter.css?v=1">
-<link rel="stylesheet" href="assets/am-berg.css?v=9">
+<link rel="stylesheet" href="assets/am-berg.css?v=10">
 <link rel="stylesheet" href="assets/app-start.css?v=6">
 <link rel="stylesheet" href="assets/start.css?v=2">
-<link rel="stylesheet" href="assets/schatten.css?v=7">
+<link rel="stylesheet" href="assets/schatten.css?v=9">
 <link rel="preload" href="assets/media/chip/07.webp?v=1" as="image">
 <noscript><style>.lade { display: none; }</style></noscript>
 </head>
@@ -196,7 +196,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
   <!-- 1c · Für deinen Skitag (seit Feedback 125 dunkel): Nachtblau mit feinen Höhenlinien und weichem Licht, oben
        oben die Überschrift (seit Runde 160 ohne Stichpunkte daneben), darunter drei große Fotos (Unsplash, freie Lizenz,
        Herkunft je Bild in assets/media/*.webp.json) mit Name und Satz darunter. -->
-  <section id="am-berg" class="sc-section am-berg am-berg--nacht" data-sc-act="flow" data-sc-drift="#0b1736" aria-labelledby="am-berg-titel">
+  <section id="am-berg" class="sc-section am-berg am-berg--nacht" data-sc-act="flow" data-sc-drift="#ffffff" aria-labelledby="am-berg-titel">
     <div class="sc-wrap">
       <div class="am-berg__kopf">
         <div>
@@ -208,15 +208,15 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
            steigen ein Satz und drei Zeilen dazu ins Bild, was SkiTag dort kann (Inhalt von der App- und Chip-Seite).
            Beim Darüberfahren bleibt die Karte stehen, das Foto rückt ein Stück nach innen und zoomt langsam (am-berg.css). -->
       <ul class="am-berg__karten">
-        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-familie.webp?v=1" alt="Eine Mutter hält ihr kleines Kind an der Hand, beide auf Ski in der Sonne." width="1400" height="927" decoding="async" style="object-position: 18% 50%"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>01</small><b>Familien</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Eltern sehen, wo ihre Kinder sind.</p><ul class="am-berg__kann"><li><b>Alle auf einer Karte</b>, mit Alarm bei zu viel Abstand.</li><li><b>Drei Sekunden halten</b> schickt den Notruf mit Standort an die Bergbahn.</li><li>Dein Kind braucht <b>kein Handy</b>, nur den Chip in der Jacke.</li></ul></div></div></div></div></li>
-        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-skischule.webp?v=1" alt="Ein Skilehrer kniet bei einer Gruppe Kinder im Schnee." width="1161" height="1400" decoding="async"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>02</small><b>Skischulen</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Skilehrer sehen ihre ganze Gruppe.</p><ul class="am-berg__kann"><li><b>Alle Schüler auf einen Blick</b>, vor dem Lift einmal durchzählen.</li><li>Bleibt ein Kind zurück, <b>meldet sich die App sofort</b>.</li><li><b>Anpiepsen</b>: der Chip des Kindes vibriert und piepst.</li></ul></div></div></div></div></li>
-        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-freunde.webp?v=1" alt="Vier Freunde fahren im dichten Schneefall nebeneinander die Piste hinunter." width="933" height="1400" decoding="async"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>03</small><b>Freunde</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Ein kurzer Druck ruft die ganze Gruppe.</p><ul class="am-berg__kann"><li><b>Kurz drücken</b>: deine Gruppe spürt es und sieht, wo du bist.</li><li>Auch allein, abseits deiner Gruppe, holt der Knopf Hilfe, <b>ohne Handynetz</b>.</li><li>Am Abend die <b>Tagesübersicht</b> mit deiner Spur auf der Karte.</li></ul></div></div></div></div></li>
+        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-familien.webp?v=1" alt="Sessellift von unten, zwei Leute sitzen im Sessel über der Piste, blauer Himmel." width="1200" height="1600" decoding="async" style="object-position: 50% 40%"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>01</small><b>Familien</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Eltern sehen, wo ihre Kinder sind.</p><ul class="am-berg__kann"><li><b>Alle auf einer Karte</b>, mit Alarm bei zu viel Abstand.</li><li><b>Drei Sekunden halten</b> schickt den Notruf mit Standort an die Bergbahn.</li><li>Dein Kind braucht <b>kein Handy</b>, nur den Chip in der Jacke.</li></ul></div></div></div></div></li>
+        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-skischulen.webp?v=1" alt="Sessellift mit einer Gruppe im Sessel über einer breiten, sonnigen Piste." width="960" height="1200" decoding="async"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>02</small><b>Skischulen</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Skilehrer sehen ihre ganze Gruppe.</p><ul class="am-berg__kann"><li><b>Alle Schüler auf einen Blick</b>, vor dem Lift einmal durchzählen.</li><li>Bleibt ein Kind zurück, <b>meldet sich die App sofort</b>.</li><li><b>Anpiepsen</b>: der Chip des Kindes vibriert und piepst.</li></ul></div></div></div></div></li>
+        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-freunde.webp?v=1" alt="Ein Sessel des Lifts im Gegenlicht der Sonne über verschneitem Wald." width="1200" height="1600" decoding="async" style="object-position: 70% 50%"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>03</small><b>Freunde</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Ein kurzer Druck ruft die ganze Gruppe.</p><ul class="am-berg__kann"><li><b>Kurz drücken</b>: deine Gruppe spürt es und sieht, wo du bist.</li><li>Auch allein, abseits deiner Gruppe, holt der Knopf Hilfe, <b>ohne Handynetz</b>.</li><li>Am Abend die <b>Tagesübersicht</b> mit deiner Spur auf der Karte.</li></ul></div></div></div></div></li>
       </ul>
     </div>
   </section>
 
   <!-- 4 · Gebaut für den Berg (seit Feedback 125 eine ruhige Fläche mit Kennzahlen und sechs Punkten) -->
-  <section id="gebaut" class="sc-section gebaut" data-sc-act="flow" data-sc-drift="#f4f5f7" aria-labelledby="gebaut-titel">
+  <section id="gebaut" class="sc-section gebaut" data-sc-act="flow" data-sc-drift="#ffffff" aria-labelledby="gebaut-titel">
     <div class="sc-wrap">
       <header class="kopfzeile" data-sc-in data-sc-stagger="80">
         <p class="augenbraue">Technik</p>
@@ -244,9 +244,9 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 
   <!-- Bildfenster zwischen Technik und App (Feedback 141): ein Skifahrer im Sprung, das Foto steht beim Scrollen still
        (Regeln in seite.css unter „Bildfenster“). Ohne Satz, die Überschrift darunter sagt schon „Vom Anfänger bis zum Profi“. -->
-  <div class="fenster fenster--ohne-text" style="--lage:50% 0%">
+  <div class="fenster-tafel"><div class="fenster fenster--ohne-text" style="--lage:50% 0%">
     <div class="fenster__bild" style="background:#cfd8e3 url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASogABUAPwFqq06rJiOiMAgBYCAJQBOmYwAeu3oBkwLJhM3FyJLmAAD+ud18kyOffRAC0xcxCm6hsIu0eH05XYQRAY/6PVg4kzFxaxDu8xbxbuDxxkJmv5us+mdYV/si8VsNdA/EG8wrVI5AZnxmYrNvtSWXs85STOPKnyGQ+bFYzkwkmv4s93scR4XNkOuuAAA=) center/cover"><img src="assets/media/fenster-sprung.webp?v=1" srcset="assets/media/fenster-sprung-m.webp?v=1 1400w, assets/media/fenster-sprung.webp?v=1 2400w" sizes="(max-aspect-ratio: 1/1) 170vh, 100vw" alt="Ein Skifahrer springt über eine Schneekante, dahinter Sonne und verschneite Berge." width="2400" height="1600" decoding="async"></div>
-  </div>
+  </div></div>
 
   <!-- 6 · Vom Anfänger bis zum Profi (seit Feedback 125): oben Überschrift und Link zur App, darunter eine Collage aus fünf
        Fotos (Unsplash, Herkunft in assets/media/collage-*.webp.json). Beim Darüberfahren zoomt ein Foto, zeigt seinen
@@ -345,10 +345,10 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
        darüber (clip-path statt background-attachment: fixed, Regeln in seite.css unter „Bildfenster“). Vor den Fragen
        seit Feedback 156 ein ruhiges Foto mit wenig Farbe (Skifahrer auf einem Grat). „Einmal drücken,“ ist orange und
        wird beim Hineinscrollen wie ein Knopf gedrückt (assets/start.js), danach erscheint der Rest Wort für Wort. -->
-  <div class="fenster fenster--druck" style="--lage:50% 62%">
+  <div class="fenster-tafel"><div class="fenster fenster--druck" style="--lage:50% 62%">
     <div class="fenster__bild" style="background:#cfd8e3 url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASogABUAPwForE8rJaQiMAgBYCAJZwDH5CHUgm5x/7qk96xaP7MrFZwAAP6LVWfh6IFoSY4Iwg8OFZ+yETWJ21xedQrBLcb31wxRR6xR2osQgdsbzrE9UqROeocXy/7rV+G1X8SGG18x0Fyx/RJXjSlQ/zoVTg1jWVP/wII3azeoWFSU5Xc2YzC8ZAAAAA==) center/cover"><img src="assets/media/fenster-grat.webp?v=1" srcset="assets/media/fenster-grat-m.webp?v=1 1200w, assets/media/fenster-grat.webp?v=1 2600w" sizes="(max-aspect-ratio: 1/1) 170vh, 100vw" alt="Ein paar Skifahrer stehen auf einem Grat vor verschneiten Gipfeln unter grauem Himmel." width="2600" height="1733" decoding="async"></div>
     <div class="sc-wrap fenster__innen"><p class="fenster__satz druck-satz"><span class="druck-satz__an"><span class="druck-satz__ring" aria-hidden="true"></span>Einmal drücken,</span> <span class="druck-satz__rest">und deine Freunde wissen Bescheid.</span></p></div>
-  </div>
+  </div></div>
 
   <!-- 8 · Gut zu wissen (Fragen); unten wächst das Gebirge in die Nacht des Schlusses -->
   <section id="fragen" class="sc-section fragen" data-sc-act="flow" data-sc-drift="#ffffff" aria-labelledby="fragen-titel">
@@ -622,7 +622,7 @@ ScrollCraft.mount(document.body);
 <script src="assets/vendor/gsap.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
-<script src="assets/am-berg.js?v=7" defer></script>
+<script src="assets/am-berg.js?v=9" defer></script>
 <script src="assets/app-start.js?v=6" defer></script>
 <script src="assets/start.js?v=2" defer></script>
 <script src="assets/seite.js?v=90" defer></script>

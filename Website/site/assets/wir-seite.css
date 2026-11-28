@@ -189,3 +189,10 @@ section#kontakt { scroll-margin-top: 4.5rem; }
   .wir-idee .wir-ziel__text { grid-template-columns: none; }
 }
 @media (max-width: 760px) { .wir-idee__bild { aspect-ratio: 4 / 3; max-height: 26rem; object-position: 50% 64%; } }
+
+/* Runde 165 · „Unsere Idee.“ ist ein eigener Abschnitt mit eigenem, leicht kühlem Weiß (wie Schnee im Schatten) und
+   harter Kante zum Weiß darüber, wie die Farbflächen auf granola.ai. Das Bild hat dieselbe Form und denselben Schatten
+   wie die Teamfotos (gleiche Rundung, Schatten nur nach unten). */
+.wir-idee { --idee-grund: #eef2f8; background: var(--idee-grund); padding-block: clamp(3.5rem, 8vw, 7rem); border-top: 0; }
+.wir-idee .wir-idee__bild { aspect-ratio: 4 / 5; border-radius: clamp(1.1rem, 2vw, 1.75rem); box-shadow: var(--schatten-unten); }
+@media (max-width: 760px) { .wir-idee .wir-idee__bild { aspect-ratio: 4 / 5; max-height: none; object-position: 50% 50%; } }

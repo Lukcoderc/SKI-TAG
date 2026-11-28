@@ -29,7 +29,9 @@
       var q = zahlen("data-quelle" + handy, [0.5, 1.04]), fr = zahlen("data-frei" + handy, [0.5, 0.45, W < 600 ? 0.46 : 0.3, 0.38]);
       var a = W < 600 ? 11 : 14, cx = W * q[0], cy = H * q[1];
       welle = W < 600 ? 66 : 100; rMax = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy)) * 1.02; punkte = [];
-      if (akt.getAttribute("data-form") === "flocken") { flockenBauen(a, cx, cy, fr); return; }
+      var form = akt.getAttribute("data-form");
+      if (form === "flocken") { flockenBauen(a, cx, cy, fr); return; }
+      if (FORMEN[form]) { formBauen(FORMEN[form], a, cx, cy, fr); return; }
       for (var y = a / 2; y < H; y += a) for (var x = a / 2; x < W; x += a) {
         var d = Math.hypot(x - cx, y - cy);
         var band = Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * d / welle), 4);
@@ -76,6 +78,57 @@
         var x = ix * a + a / 2, y = iy * a + a / 2, frei = true;
         for (var k = 0; k < flocken.length && frei; k++) if (Math.hypot(x - flocken[k].x, y - flocken[k].y) < flocken[k].r) frei = false;
         if (frei) punkte.push({ x: x, y: y, d: Math.hypot(x - cx, y - cy), a: 0.035, b: 0, g: 1, o: false });
+      }
+    };
+
+    // Runde 165 (Luki: Flocken kitschig, aber wieder ein Muster aus den Punkten): weitere Formen auf demselben Raster.
+    // Jede Form gibt für einen Rasterpunkt (Anteile u, v der Fläche) eine Stärke w von 0 bis 1 und wahlweise eine Größe g.
+    var FORMEN = {
+      // Höhenlinien wie auf einer Bergkarte: ein paar weiche Hügel, Punkte nur auf den Linien gleicher Höhe
+      hoehen: function (u, v, x, y) {
+        var h = 1.0 * Math.exp(-(Math.pow((u - 0.12) / 0.22, 2) + Math.pow((v - 0.95) / 0.38, 2)))
+              + 0.9 * Math.exp(-(Math.pow((u - 0.9) / 0.2, 2) + Math.pow((v - 0.25) / 0.35, 2)))
+              + 0.6 * Math.exp(-(Math.pow((u - 0.72) / 0.18, 2) + Math.pow((v - 1.05) / 0.3, 2)))
+              + 0.45 * Math.exp(-(Math.pow((u - 0.25) / 0.16, 2) + Math.pow((v - 0.05) / 0.25, 2)));
+        var f = h * 9, r = Math.abs(f - Math.round(f));
+        return { w: r < 0.11 ? 1 - r / 0.11 * 0.4 : 0, g: 1 };
+      },
+      // Halbton wie im Druck: unten links und oben rechts große Punkte, zur Mitte hin immer kleiner
+      halbton: function (u, v) {
+        var t = Math.max(Math.max(0, 1 - Math.hypot(u - 0, v - 1.05) / 0.75), Math.max(0, 1 - Math.hypot(u - 1, v + 0.05) / 0.7));
+        return { w: t > 0.02 ? 0.35 + 0.5 * t : 0, g: 0.35 + 1.55 * t };
+      },
+      // Bergkette aus Punkten unten (spitze Gipfel), oben am Kamm hell wie Schnee, nach unten dichter
+      berg: function (u, v) {
+        var P = [[0.06, 0.4, 0.15], [0.22, 0.3, 0.12], [0.37, 0.38, 0.14], [0.6, 0.3, 0.12], [0.79, 0.52, 0.17], [0.96, 0.36, 0.13]], hoch = 0;
+        for (var i = 0; i < P.length; i++) hoch = Math.max(hoch, P[i][1] * Math.max(0, 1 - Math.abs(u - P[i][0]) / P[i][2]));
+        var unter = v - (0.98 - hoch);
+        if (unter < 0) return { w: 0, g: 1, o: false };
+        return { w: Math.min(1, 0.3 + unter * 2.4), g: 0.7 + Math.min(0.8, unter * 2.5), o: false };
+      },
+      // Spuren im Schnee: drei Schwünge wie Carving-Linien von oben nach unten, je zwei Kanten
+      spuren: function (u, v) {
+        var best = 0;
+        for (var k = 0; k < 3; k++) {
+          var mitte = [0.13, 0.86, 0.6][k], amp = [0.07, 0.06, 0.05][k], fr2 = [2.2, 2.6, 3][k], ph = [0, 1.7, 3.1][k];
+          if (k === 2 && v < 0.78) continue;
+          var xs = mitte + amp * Math.sin(v * Math.PI * fr2 + ph);
+          for (var kante = -1; kante <= 1; kante += 2) {
+            var dd = Math.abs(u - (xs + kante * 0.011));
+            if (dd < 0.006) best = Math.max(best, 1 - dd / 0.006 * 0.3);
+          }
+        }
+        return { w: best, g: 1 };
+      }
+    };
+    var formBauen = function (fn, a, cx, cy, fr) {
+      for (var y = a / 2; y < H; y += a) for (var x = a / 2; x < W; x += a) {
+        var r = fn(x / W, y / H, x, y);
+        var e = Math.hypot((x - W * fr[0]) / (W * fr[2]), (y - H * fr[1]) / (H * fr[3]));
+        var frei = 0.1 + 0.9 * glatt(0.8, 1.25, e);
+        var w = r.w * frei, d = Math.hypot(x - cx, y - cy);
+        if (w > 0.04) punkte.push({ x: x, y: y, d: d, a: 0.08 + 0.72 * w, b: w, g: r.g, o: r.o !== undefined ? r.o : w > 0.8 && zufall(Math.round(x), Math.round(y), 5) < 0.03 });
+        else if (zufall(Math.round(x), Math.round(y), 9) > 0.55) punkte.push({ x: x, y: y, d: d, a: 0.03, b: 0, g: 1, o: false });
       }
     };
 
