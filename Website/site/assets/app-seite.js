@@ -118,15 +118,15 @@
     });
   });
 
-  // Der Login-Film oben (Lukis Wunsch nach Runde 160) spielt als einziger von selbst: sobald das Handy zu sehen ist,
-  // in Schleife, und er hält an, wenn es aus dem Bild ist. Kein Knopf auf dem Handy. Bei „weniger Bewegung“ bleibt das Standbild.
+  // Der Login-Film oben (Lukis Wunsch nach Runde 160) spielt als einziger von selbst, sobald das Handy zu sehen ist,
+  // und er hält an, wenn es aus dem Bild ist. Kein Knopf auf dem Handy. Bei „weniger Bewegung“ bleibt das Standbild.
   alle(document, "[data-selbstfilm] .app-film").forEach(function (film) {
     var v = film.querySelector(".app-film__clip"); if (!v) return;
     film.classList.add("app-film--selbst");
     if (ohneBewegungApp || !("IntersectionObserver" in window)) return;
     /* Runde 167 (Luki): langsamer, damit man mitlesen kann, am Ende kurz stehen, dann von vorn. Sobald im Film
        eingeloggt ist (ab etwa 4,8 s), wechselt der Text daneben auf die Wahl der Ansicht. */
-    var TEMPO_LOGIN = 0.72, EINGELOGGT = 5.0, PAUSE_ENDE = 3200;
+    var TEMPO_LOGIN = 0.72, EINGELOGGT = 5.0;
     var wechsel = film.closest("section").querySelector("[data-login-wechsel]");
     var teile = wechsel ? alle(wechsel, ".app-wechsel__teil") : [];
     var drin = false, warte = 0;
@@ -136,10 +136,11 @@
     };
     var los = function () { v.preload = "auto"; v.defaultPlaybackRate = TEMPO_LOGIN; v.playbackRate = TEMPO_LOGIN; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     v.addEventListener("timeupdate", textSetzen);
-    v.addEventListener("ended", function () {
-      clearTimeout(warte);
-      warte = setTimeout(function () { if (!drin) return; try { v.currentTime = 0; } catch (e) {} textSetzen(); los(); }, PAUSE_ENDE);
-    });
+    /* Runde 170 (Luki): der Film endet auf der Wahl „Wie fahren Sie heute?“ und bleibt dort stehen, keine Schleife mehr.
+       Erst wenn man das Handy aus dem Bild scrollt und wiederkommt, beginnt er von vorn. */
+    v.addEventListener("ended", function () { clearTimeout(warte); textSetzen(); });
+    var nochmal = film.closest("section").querySelector("[data-login-nochmal]");
+    if (nochmal) nochmal.addEventListener("click", function () { clearTimeout(warte); try { v.currentTime = 0; } catch (e) {} textSetzen(); los(); });
     new IntersectionObserver(function (e) {
       e.forEach(function (x) {
         drin = x.isIntersecting;

@@ -123,7 +123,7 @@
   if (held) {
     document.documentElement.classList.add("js-wir3");
     var titel = eins(".wir3-titel", held), rahmen = eins(".wir3-held__rahmen", held), bild = eins(".wir3-held__rahmen img", held);
-    var karte = eins(".wir3-held__karte", held), rest = alle(".wir3-held__text > .auge, .wir3-held__lead, .wir3-held__mehr, .wir3-held__knoepfe, .wir3-teile > *", held);
+    var rest = alle(".wir3-held__text > .auge, .wir3-held__lead, .wir3-held__knoepfe", held);
     var tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.1 });
     var zeilen = window.SplitText ? SplitText.create(titel, { type: "words", mask: "words" }) : null;
     if (zeilen) tl.from(zeilen.words, { yPercent: 115, duration: 1.3, stagger: 0.09, onComplete: function () { zeilen.revert(); } }, 0.05);
@@ -131,10 +131,8 @@
     tl.fromTo(rahmen, { clipPath: "inset(100% 0% 0% 0% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 40px)", duration: 1.5, ease: "power4.inOut", clearProps: "clipPath" }, 0.1);
     tl.from(bild, { scale: 1.35, duration: 2.2, clearProps: "transform" }, 0.1);
     tl.call(function () { held.classList.add("wir3-los"); }, null, 0.2);
-    tl.from(karte, { x: -40, opacity: 0, duration: 1.1, clearProps: "opacity" }, 1.1);
     var bildFig = eins(".wir3-held__bild", held);
     gsap.to(bildFig, { y: -50, ease: "none", scrollTrigger: { trigger: held, start: "top top", end: "bottom top", scrub: true } });
-    gsap.to(karte, { y: -50, ease: "none", scrollTrigger: { trigger: held, start: "top top", end: "bottom top", scrub: true } });
   }
 
   var liste = eins(".wir2__leute[data-oeffnen]");

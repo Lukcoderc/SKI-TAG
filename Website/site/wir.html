@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
 <link rel="stylesheet" href="assets/v2.css?v=13">
-<link rel="stylesheet" href="assets/wir-seite.css?v=20">
+<link rel="stylesheet" href="assets/wir-seite.css?v=21">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -93,27 +93,15 @@
         <p class="auge">Eine Idee. Ein Ziel.</p>
         <h1 id="wir-titel" class="wir3-titel">Das sind <span class="wir3-blau">wir.</span></h1>
         <p class="lead wir3-held__lead">Drei HTL-Schüler, ein Ziel: Wer am Berg stürzt, soll Hilfe rufen können, auch ohne Handy und Handynetz. Dafür haben wir SkiTag als <b>Junior Company</b> gegründet, und jeder baut seinen Teil selbst.</p>
-        <p class="wir3-held__mehr"><b>Maximilian</b> baut den Chip, <b>Tobias</b> führt das Unternehmen und <b>Lukas</b> kümmert sich um Funknetz und Software. Noch ist SkiTag ein Prototyp, den wir Stück für Stück zu einem echten Produkt machen.</p>
         <div class="wir3-held__knoepfe">
           <a class="k-voll" href="#kontakt">Schreib uns <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="k-rand" href="#team">Lern uns kennen</a>
         </div>
-        <!-- Runde 168 (Luki): statt der Zahlenreihe (gab es schon auf der Startseite) die drei Teile, die wir bauen, als Wege -->
-        <nav class="wir3-teile" aria-label="Was wir bauen">
-          <p class="wir3-teile__titel">Was wir bauen</p>
-          <a href="chip.html"><b>Der Chip</b><span>Ein Knopf für den Notruf</span></a>
-          <a href="app.html"><b>Die App</b><span>Deine Gruppe und dein Tag</span></a>
-          <a href="skitag.html"><b>Am Skitag</b><span>Vom Mieten bis zur Rückgabe</span></a>
-        </nav>
       </div>
       <figure class="wir3-held__bild">
         <div class="wir3-held__rahmen">
           <img src="assets/media/wir-held.webp?v=1" srcset="assets/media/wir-held-m.webp?v=1 800w, assets/media/wir-held.webp?v=1 1200w" sizes="(min-width: 861px) 34rem, 92vw" alt="Eine Liftstütze vor blauem Himmel, darunter verschneite Tannen und eine leere Piste." width="1200" height="1600" fetchpriority="high" decoding="async">
         </div>
-        <figcaption class="wir3-held__karte">
-          <svg class="wir3-held__chip" viewBox="0 0 240 132" aria-hidden="true"><use href="#chip-tag"/></svg>
-          <span><b>Bei der nächsten Abfahrt</b>mit SkiTag gesichert.</span>
-        </figcaption>
       </figure>
     </div>
   </section>
@@ -169,8 +157,8 @@
     </div>
   </section>
 
-  <!-- Unsere Idee: wieder Weiß, tritt nach vorn (Schatten nach oben auf das Grau), dieses Mal das Foto links.
-       Inhalt nur aus PRODUCT.md und der Chip-Seite, als Idee beschrieben. -->
+  <!-- Unsere Idee: Weiß (Runde 170, Luki: kein Hintergrund, kurzer Text), tritt nach vorn (Schatten nach oben auf das Grau),
+       das Foto links. Inhalt nur aus PRODUCT.md und der Chip-Seite, als Idee beschrieben. -->
   <section id="idee" class="wir3-idee" aria-labelledby="idee-titel">
     <div class="w wir3-idee__raster">
       <!-- Unsplash 6QSEQRcyS74, Kristian Sarmiento, Unsplash-Lizenz -->
@@ -178,13 +166,7 @@
       <div class="wir3-idee__text">
         <h2 id="idee-titel" class="wir3-idee__titel">Unsere Idee.</h2>
         <p class="wir3-idee__unter">Hilfe, auch wenn <span class="wir3-blau">das Handy nicht kann.</span></p>
-        <p>Bei einem Unfall am Berg hat das Handy oft kein Netz, ist leer oder steckt unerreichbar in der Jacke. Genau dann muss Hilfe trotzdem schnell wissen, wo du bist.</p>
-        <p>Darum bauen wir einen kleinen Chip zum Ausleihen mit nur einem Knopf. Drei Sekunden halten schickt den Notruf mit deinem Standort über ein eigenes Funknetz an den Liftstationen, und ein Mitarbeiter der Bergbahn fährt zu dir.</p>
-        <ul class="wir3-punkte">
-          <li><b>Ein Knopf.</b> Drei Sekunden halten, fertig.</li>
-          <li><b>Eigenes Funknetz.</b> Empfänger an den Liftstationen.</li>
-          <li><b>Kein Handy nötig.</b> Ohne SIM-Karte und ohne Handynetz.</li>
-        </ul>
+        <p>Nach einem Sturz hat das Handy oft kein Netz oder steckt unerreichbar in der Jacke. Darum bauen wir einen Chip mit einem Knopf, der deinen Standort direkt an die Bergbahn schickt.</p>
         <a class="k-text wir3-idee__mehr" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
@@ -306,6 +288,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=11" defer></script>
+<script src="assets/wir-seite.js?v=12" defer></script>
 </body>
 </html>

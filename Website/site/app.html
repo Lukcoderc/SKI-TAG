@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/app-seite.css?v=40">
+<link rel="stylesheet" href="assets/app-seite.css?v=41">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
 <link rel="stylesheet" href="assets/v2-alt.css?v=3">
@@ -130,7 +130,6 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
           </div>
           <div class="app-wechsel__teil">
             <h2 class="sc-display app-titel">Wähle deine Ansicht.<br><span class="leise">Ganz wie du fährst.</span></h2>
-            <p class="app-absatz">Gleich nach dem Einloggen fragt die App, wie du heute fährst: <b>Solo-Fahrt</b> für dich allein, <b>Familie &amp; Gruppe</b>, wenn ihr zusammen unterwegs seid, oder <b>Alles im Blick</b> mit Tag, Route und Gruppe gleichzeitig. Wechseln kannst du <b>jederzeit</b>.</p>
           </div>
         </div>
         <ul class="app-zugaenge">
@@ -149,11 +148,13 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
               <div class="iphone__statuszeile"><span>9:41</span><span class="iphone__symbole"><i class="sym-netz"></i><i class="sym-wlan"></i><i class="sym-akku"></i></span></div>
               <!-- Feedback 156: Aufnahmen aus der echten App, je Teil ein Film; app-seite.js spielt den passenden -->
               <div class="app-film" data-film>
-                <video class="app-film__clip" data-clip="0" muted playsinline preload="none" poster="assets/media/app-film/login.webp?v=2" width="600" height="1298"><source src="assets/media/app-film/login.webm?v=2" type="video/webm"><source src="assets/media/app-film/login.mp4?v=2" type="video/mp4"></video>
+                <video class="app-film__clip" data-clip="0" muted playsinline preload="none" poster="assets/media/app-film/login.webp?v=2" width="600" height="1298"><source src="assets/media/app-film/login.webm?v=3" type="video/webm"><source src="assets/media/app-film/login.mp4?v=3" type="video/mp4"></video>
               </div>
             </div>
           </div>
         </figure>
+        <!-- Runde 170 (Luki): der Film bleibt auf der Wahl der Ansicht stehen; dieser Knopf spielt das Einloggen noch einmal -->
+        <p class="app-los-zeile app-login-nochmal"><button type="button" class="app-los" data-login-nochmal><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.8.8 0 0 0 1.2.7l7.6-4.8a.8.8 0 0 0 0-1.4L6.2 2.5A.8.8 0 0 0 5 3.2z"/></svg><span class="app-los__text">Einloggen nochmal ansehen</span></button></p>
       </div>
     </div>
   </section>
@@ -409,7 +410,7 @@ ScrollCraft.mount(document.body);
 <script src="assets/auftritte.js?v=14" defer></script>
 <script src="assets/sprung-anfang.js?v=23" defer></script>
 <script src="assets/kopfleiste.js?v=2" defer></script>
-<script src="assets/app-seite.js?v=13" defer></script>
+<script src="assets/app-seite.js?v=15" defer></script>
 <script src="assets/app-auftritt.js?v=2" defer></script>
 <script src="assets/v2.js?v=2" defer></script>
 </body>
