@@ -36,6 +36,8 @@
     var fig = document.querySelector(".station");
     if (!fig) return null;
     var front = fig.querySelector(".station__front"), startEl = fig.querySelector(".station__start");
+    // Runde 169: das Bild liegt in .station__innen, das breiter ist als die sichtbare Tür (Lager und Seitenwand abgeschnitten)
+    var innen = fig.querySelector(".station__innen") || fig;
     var zahlen = function (n) { return (fig.getAttribute(n) || "").trim().split(/\s+/).map(Number); };
     var ecken = zahlen("data-front"), chipR = zahlen("data-chip");
     // Rahmen des Chips in Bild K der Drehfolge (assets/media/chip/09.webp, Anteile), daraus die Startstelle des Fliegers
@@ -58,7 +60,7 @@
       return "matrix3d(" + [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].map(function (v) { return +v.toFixed(8); }).join(",") + ")";
     };
     var legen = function () {
-      var w = fig.clientWidth, h = fig.clientHeight;
+      var w = innen.clientWidth, h = innen.clientHeight;
       if (!w || ecken.length !== 8) return;
       var z = ecken.map(function (v, i) { return v * (i % 2 ? h : w); });
       front.style.transform = matrix([0, 0, 1392, 0, 1392, 3248, 0, 3248], z);
@@ -87,7 +89,7 @@
     var schritte = [].slice.call(fig.querySelectorAll(".station__schritt"));
     var knoepfe = [fig.querySelector('[data-tipp="0"]'), fig.querySelector('[data-tipp="1"]')];
     var c = lw.getContext("2d"), NT = 24, ORD = "assets/media/automat/", VT = "?v=3", bilder = [], leerBild = null;
-    var dpr = Math.min(devicePixelRatio || 1, 2), bw = Math.min(800, Math.ceil(fig.clientWidth * dpr)), bh = Math.round(bw * 1000 / 800);
+    var dpr = Math.min(devicePixelRatio || 1, 2), bw = Math.min(800, Math.ceil(innen.clientWidth * dpr)), bh = Math.round(bw * 1000 / 800);
     lw.width = bw; lw.height = bh;
     var holen = function (src) {
       var alsBild = function () { return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); };
@@ -151,6 +153,8 @@
   var ORDNER = "assets/media/chip/", V = "?v=1", N = 30, RUHE = 16, DA = 0.86;
   // Runde 167: der Chip liegt im Fach; der Flieger zeigt durchgehend das Ruhebild und richtet sich aus der Lage auf
   var KS = RUHE;
+  // Runde 169: im Flug dreht sich der Chip leicht zu dir (Bild 11 zu Bild 16), statt schräg zu kippen
+  var DREH0 = 11;
   var url = function (i) { return ORDNER + (i < 10 ? "0" : "") + i + ".webp" + V; };
   var inOut = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   var mix = function (a, b, t) { return a + (b - a) * t; };
@@ -229,7 +233,7 @@
     var gestartet = ys > 0.5;
     var stationLaeuft = station ? station.tick(jetzt, gestartet) : false;
     var draussen = !station || (station.fertig() && gestartet);   // Chip liegt im Fach und es wird gescrollt: ab hier fliegt er
-    if (station) station.leer(draussen);
+    if (station) station.leer(draussen && ys > 0.035 * DA * m.ende);
     var fl = klemme((ys - m.aus) / (DA * m.ende - m.aus));   // bei 86 % sitzt der Chip genau auf dem Ziel
     var g = inOut(fl), t = (jetzt - zeit0) / 1000;
     /* Runde 167 (Luki: „nicht so komisch nach KI“): ein ruhiger Weg ohne Ausholen, ohne Überschwingen in der Größe und
@@ -237,16 +241,19 @@
        (gedreht und nach hinten gekippt), im ersten Teil des Wegs richtet er sich auf und wächst gleichmäßig auf seine
        Größe unten. */
     var yv = Math.min(fs, 1) * m.ende;
+    /* Runde 169 (Luki: „wird immer schlimmer, das muss professionell aussehen“): kein schräges Kippen mehr. Der Chip
+       hebt sich aus dem Fach (blendet über dem liegenden Chip auf und steigt ein Stück), dreht sich im Flug ruhig zu dir
+       und wird gleichmäßig so groß wie unten. Der Weg ist ein weicher Bogen. */
+    var auf = weich(klemme(fl / 0.07));
     var x = mix(m.ax, m.zx, g);
-    var yy = mix(m.ay, m.zy, mix(fl, g, 0.4)) - yv;
-    var s = mix(m.as, m.zs, g);
-    var lieg = 1 - weich(klemme(fl / 0.45));
-    soll = RUHE;
-    malen(soll);
-    var k = s / GROSS, hg = GROSS / 2;
-    flieger.style.transform = "translate3d(" + (x - s / 2).toFixed(2) + "px," + (yy - s / 2).toFixed(2) + "px,0) scale(" + k.toFixed(4) + ") translate(" + hg + "px," + hg + "px) perspective(" + (GROSS * 3) + "px) rotateX(" + (64 * lieg).toFixed(2) + "deg) rotateZ(" + (-81 * lieg).toFixed(2) + "deg) translate(" + (-hg) + "px," + (-hg) + "px)";
-    // Schatten: Deckkraft als Variable, der Schatten ist ein eigenes Element unter der Leinwand
-    flieger.style.setProperty("--schatten", (weich(klemme(fl / 0.15)) * (1 - g) * 0.5).toFixed(2));
+    var yy = mix(m.ay, m.zy, mix(fl, g, 0.4)) - yv - 18 * auf * (1 - g);
+    var s = mix(m.as * mix(0.82, 1, auf), m.zs, g);
+    soll = mix(DREH0, RUHE, weich(klemme(fl / 0.8)));
+    malen(Math.round(soll));
+    var k = s / GROSS;
+    flieger.style.transform = "translate3d(" + (x - s / 2).toFixed(2) + "px," + (yy - s / 2).toFixed(2) + "px,0) scale(" + k.toFixed(4) + ")";
+    flieger.style.opacity = auf.toFixed(3);
+    flieger.style.setProperty("--schatten", (auf * (1 - g) * 0.45).toFixed(2));
     // erst tauschen, wenn der Flug wirklich am Ziel ist (nicht, solange er noch nachläuft)
     var da = fs >= DA && f >= DA && gemalt >= 0;
     if (da !== angekommen) { angekommen = da; akt.style.setProperty("--kn-da", da ? "1" : "0"); }

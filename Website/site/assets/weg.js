@@ -37,13 +37,16 @@
   var T = 17.3, TAKT = 1.55;
   var TEMPO = 1.25;   // Feedback 131: alles einen Ticken langsamer (der Ablauf dauert 25 % länger, die Schritte bleiben im Verhältnis)
   var RUF = 1.2 + 5 * TAKT, BB = 1.2 + 6 * TAKT;   // Handy: Anruf bei der Rettung („Ort erklären“), danach fährt ein Mitarbeiter los
-  // Runde 167: Foto mit echter Liftstation. A mit SkiTag links, B mit dem Handy rechts, beide etwa gleich weit von der
-  // Station (SX, SY) mit Empfänger und Rettung (RX, RY gleich daneben)
-  var AX = 250, AY = 300, BX = 720, BY = 330, SX = 470, SY = 468, RX = 506, RY = 486;
+  // Runde 169: Foto mit zwei Pisten, die unten an der Liftstation (SX, SY) mit Empfänger zusammenlaufen; die Rettung
+  // (RX, RY) sitzt gleich daneben. A mit SkiTag liegt auf der linken Piste, B mit dem Handy auf der rechten.
+  var AX = 236, AY = 318, BX = 872, BY = 252, SX = 668, SY = 426, RX = 712, RY = 446;
   var ANK_A = 7.2;   // Ankunft des Helfers mit SkiTag
   /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
      bis er die Person findet (Punkte im Foto, weich verbunden) */
-  var SUCHE = [[SX, SY], [620, 450], [860, 436], [650, 410], [870, 384], [660, 358], [BX + 18, BY + 10]];
+  var SUCHE = [[SX, SY], [760, 412], [830, 360], [935, 336], [805, 308], [850, 276], [BX + 18, BY + 10]];
+  /* Weg mit SkiTag: von der Station am Fuß der Pisten entlang unter den Bäumen durch und dann die linke Piste hinauf
+     (durch die Lücke zwischen den Baumgruppen), direkt zum genauen Standort */
+  var WEG_A = [[SX, SY], [600, 446], [470, 456], [330, 452], [246, 420], [238, 372], [AX + 14, AY + 14]];
   var weichLinie = function (pk) {   // Catmull-Rom durch alle Punkte als kubische Bögen
     var d = "M" + pk[0][0] + " " + pk[0][1];
     for (var i = 0; i < pk.length - 1; i++) {
@@ -87,7 +90,7 @@
   };
   e.anrufALinien = e.anrufA.querySelectorAll("path");
   /* Runde 167: Wege der Helfer aus den Punkten oben, nicht mehr mit dem Lift */
-  var wegA = "M" + SX + " " + SY + " C " + (SX - 50) + " " + (SY - 48) + " " + (AX + 70) + " " + (AY + 50) + " " + (AX + 18) + " " + (AY + 10);
+  var wegA = weichLinie(WEG_A);
   var wegB = weichLinie(SUCHE);
   e.pfadA.setAttribute("d", wegA); e.spurA.setAttribute("d", wegA);
   e.pfadB.setAttribute("d", wegB); e.spurB.setAttribute("d", wegB);
@@ -258,10 +261,10 @@
 
   /* Ausschnitt und Größe je nach Breite; der Funk beginnt an der Brust der (größeren) Figur */
   var rahmen = function () {
-    // am Handy nur der Ausschnitt um Station und Pisten (Feedback 124: Foto)
-    svg.setAttribute("viewBox", schmal.matches ? "180 0 860 640" : "0 0 1200 640");
+    // am Handy nur der Ausschnitt um Station und beide Pisten (Feedback 124: Foto; Runde 169: neues Foto)
+    svg.setAttribute("viewBox", schmal.matches ? "150 70 840 560" : "0 0 1200 640");
     G = schmal.matches ? 1.4 : 1;
-    e.funk.setAttribute("d", "M" + AX + " " + AY + " C " + (AX + 40) + " " + (AY + 60) + " " + (SX - 110) + " " + (SY - 40) + " " + SX + " " + SY);
+    e.funk.setAttribute("d", "M" + AX + " " + AY + " C " + (AX + 40) + " " + (AY + 60) + " " + (SX - 110) + " " + (SY - 40) + " " + SX + " " + SY);   // Funk geht durch die Luft, nicht über die Piste
     LF = e.funk.getTotalLength();
     for (var i = 0; i < e.wellen.length; i++) { e.wellen[i].setAttribute("cx", AX); e.wellen[i].setAttribute("cy", AY); }
     // Anruf vom Handy der Person zur Rettung an der Liftstation

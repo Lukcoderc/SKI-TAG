@@ -169,6 +169,14 @@
       // unteren Teil des offenen Stapels (im Bild etwa x 0,415, y 0,62) mit, so wächst er vor allem nach oben in den freien Platz
       var o2 = weich(klemme(b.e / 0.7)), gr = 1 + ZOOM_PC * o2, mx0 = bx + 0.415 * bw, my0 = by + 0.62 * bh;
       bw *= gr; bh = bw / SEITE; bx = mx0 - 0.415 * bw; by = my0 - 0.62 * bh;
+      // Runde 169 (Luki: „Modell weiter nach oben, damit man alles auf einem Bildschirm sieht“): der offene Stapel reicht im
+      // Bild von etwa y 0,10 (Knopf) bis 0,915 (unterste Schraube). Er muss ganz in die Fläche passen: wenn nötig kleiner, und so weit
+      // nach oben, dass unten die Schrauben frei bleiben.
+      var S0 = 0.095, S1 = 0.915, rand = 12, platz = H - 2 * rand;
+      var kh = Math.min(bh, platz / (S1 - S0)), kw = kh * SEITE, kmx = bx + 0.415 * bw;
+      var kby = by + (bh - kh) * 0.5;
+      kby = Math.min(kby, H - rand - S1 * kh); kby = Math.max(kby, rand - S0 * kh);
+      bw = mix(bw, kw, o2); bx = mix(bx, kmx - 0.415 * kw, o2); by = mix(by, kby, o2); bh = bw / SEITE;
     }
     // Schriften und Texte wachsen in CSS mit (--offen, 0 zu bis 1 offen)
     var offen = weich(klemme(b.e / 0.7)).toFixed(3);

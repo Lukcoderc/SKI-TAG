@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=45">
+<link rel="stylesheet" href="assets/chip-seite.css?v=46">
 <link rel="stylesheet" href="assets/chip-film.css?v=30">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
@@ -127,8 +127,12 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
            perspektivisch genau auf der Tür, data-front: die vier Ecken der Tür im Bild, aus lage.json), darunter Rückgabe und
            Lesefeld, darunter das Ausgabefach, in das der Chip von hinten fällt (24 Bilder). Beim Laden läuft alles von selbst:
            Chip ausleihen, Anzahl, bezahlen, Code für die App, dann kommt der Chip. Beim ersten Scrollen übernimmt der fliegende
-           Chip (assets/chip-flug.js). Der Automat ist ein Entwurf (noch nicht gebaut); wie er bezahlt, ist offen. -->
+           Chip (assets/chip-flug.js). Der Automat ist ein Entwurf (noch nicht gebaut); wie er bezahlt, ist offen.
+           Runde 169 (Luki: „schöner, professionell“): nur noch die Tür der Säule als abgerundetes Gerät mit Schatten
+           (.station__innen schiebt das Bild so, dass links das Lager und rechts die Seitenwand wegfallen); der Chip
+           kommt ohne schräges Kippen aus dem Fach, er hebt sich heraus, dreht sich leicht zu dir und fliegt hinunter. -->
       <figure class="chip-anfang__bild station" aria-hidden="true" data-front="-0.61994 -0.53403 0.81724 -0.57444 0.81724 2.25466 -0.61994 2.16328" data-chip="0.45861 0.79895 0.60892 0.86635">
+        <div class="station__innen">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/media/automat/23.webp?v=3">
           <img class="station__bild" src="assets/media/automat/00.webp?v=3" alt="" width="800" height="1000" decoding="async" fetchpriority="high">
@@ -165,6 +169,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
           <span class="station__druck station__ausgabe">Hier entnehmen</span>
         </div>
         <div class="station__start chip-flug-start"></div>
+        </div>
       </figure>
     </div>
   </section>
@@ -340,58 +345,59 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
       <header class="kopfzeile">
         <p class="augenbraue">Der Weg zur Hilfe</p>
         <h2 id="weg-titel" class="sc-display riesig" data-eigener-auftritt>Zwei Stürze.<br><span class="leise">Zwei Wege zur Hilfe.</span></h2>
-        <p class="sc-lede weg__lede">Gleiche Piste, gleicher Moment. Einer holt Hilfe mit SkiTag, der andere mit dem Handy. Schau, bei wem die Hilfe zuerst ist.</p>
+        <p class="sc-lede weg__lede">Zwei Pisten, gleicher Moment. Einer holt Hilfe mit SkiTag, der andere mit dem Handy. Schau, bei wem die Hilfe zuerst ist.</p>
       </header>
 
       <div class="berg" data-sc-in>
         <svg class="berg__bild" viewBox="0 0 1200 640" role="img" aria-labelledby="berg-alt">
-          <title id="berg-alt">Foto eines Skigebiets von oben mit einer Liftstation, an der auch die Pistenrettung sitzt. Zwei Leute stürzen gleich weit von der Station entfernt. Links hält jemand den Knopf am SkiTag, der genaue Standort geht per Funk zur Liftstation und ein Mitarbeiter fährt direkt zu ihm. Rechts muss jemand erst das Handy herausholen, entsperren, Netz suchen, die Nummer wählen und den Ort erklären. Weil der Ort nur ungefähr bekannt ist, fährt der Mitarbeiter die Gegend in Schlangenlinien ab, bis er die Person findet, und kommt deutlich später an.</title>
-          <!-- Runde 167: helles Foto mit echter Liftstation (Unsplash ezk-N7ukzNI, ser_vus_, Unsplash-Lizenz), darauf nur Kartenpunkte.
+          <title id="berg-alt">Foto eines Skigebiets von oben: zwei Pisten laufen durch den Wald hinunter zu einer Liftstation, an der auch die Pistenrettung sitzt. Auf jeder Piste stürzt jemand. Auf der linken Piste hält jemand den Knopf am SkiTag, der genaue Standort geht per Funk zur Liftstation und ein Mitarbeiter fährt die Piste hinauf direkt zu ihm. Auf der rechten Piste muss jemand erst das Handy herausholen, entsperren, Netz suchen, die Nummer wählen und den Ort erklären. Weil der Ort nur ungefähr bekannt ist, fährt der Mitarbeiter die Gegend in Schlangenlinien ab, bis er die Person findet, und kommt deutlich später an.</title>
+          <!-- Runde 169: Foto mit zwei Pisten, die unten an der Liftstation zusammenlaufen (Unsplash I57ZJYj2xEE, Julien Goettelmann,
+               Unsplash-Lizenz), darauf nur Kartenpunkte. Alle Wege laufen über offenen Schnee, nicht durch Bäume oder Häuser.
                Die Rettung sitzt an der Liftstation. Mit SkiTag fährt der Mitarbeiter direkt hin, mit dem Handy sucht er in Schlangenlinien.
                Die Wege setzt weg.js. -->
           <defs>
-            <path id="berg-pfad-a" d="M470 468 C 420 420 320 360 268 310" fill="none"/>
-            <path id="berg-pfad-b" d="M470 468 L 738 340" fill="none"/>
+            <path id="berg-pfad-a" d="M668 426 C 645 446 520 452 470 455 C 400 458 300 452 244 420 C 238 400 238 370 250 332" fill="none"/>
+            <path id="berg-pfad-b" d="M668 426 C 720 420 800 382 830 360 C 870 334 935 336 935 336 C 880 318 805 308 805 308 C 830 292 850 276 850 276 C 870 266 890 262 890 262" fill="none"/>
           </defs>
-          <image class="berg__foto" href="assets/media/berg-station.webp?v=1" x="0" y="0" width="1200" height="640" preserveAspectRatio="xMidYMid slice"/>
+          <image class="berg__foto" href="assets/media/berg-pisten.webp?v=1" x="0" y="0" width="1200" height="640" preserveAspectRatio="xMidYMid slice"/>
           <rect class="berg__schleier" width="1200" height="640" fill="#0e1d40" opacity=".04"/>
 
           <!-- Liftstation: hier hängt der Empfänger, und hier sitzt auch die Rettung (Runde 167) -->
           <g class="berg__station">
-            <circle id="berg-antenne-licht" cx="470" cy="468" r="6" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
-            <circle cx="470" cy="468" r="9" fill="#fff"/>
-            <circle id="berg-antenne-spitze" cx="470" cy="468" r="5" fill="#95a2b9"/>
-            <text class="berg__name" x="452" y="474" text-anchor="end">Liftstation</text>
+            <circle id="berg-antenne-licht" cx="668" cy="426" r="6" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
+            <circle cx="668" cy="426" r="9" fill="#fff"/>
+            <circle id="berg-antenne-spitze" cx="668" cy="426" r="5" fill="#95a2b9"/>
+            <text class="berg__name" x="650" y="432" text-anchor="end">Liftstation</text>
           </g>
 
-          <ellipse id="berg-suche" cx="755" cy="372" rx="158" ry="88" fill="#fff" fill-opacity=".12" stroke="#0e1d40" stroke-opacity=".55" stroke-width="2" stroke-dasharray="7 8" style="opacity:0"/>
-          <text id="berg-suche-name" class="berg__name berg__name--klein" x="755" y="482" text-anchor="middle" style="opacity:0">Handystandort nur ungefähr</text>
+          <ellipse id="berg-suche" cx="868" cy="292" rx="116" ry="66" fill="#fff" fill-opacity=".12" stroke="#0e1d40" stroke-opacity=".55" stroke-width="2" stroke-dasharray="7 8" style="opacity:0"/>
+          <text id="berg-suche-name" class="berg__name berg__name--klein" x="868" y="382" text-anchor="middle" style="opacity:0">Handystandort nur ungefähr</text>
           <!-- Spuren der Helfer: wachsen mit, entlang der Piste -->
-          <path id="berg-spur-a" class="berg__spur" d="M470 468 C 420 420 320 360 268 310" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
-          <path id="berg-spur-b" class="berg__spur" d="M470 468 L 738 340" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
+          <path id="berg-spur-a" class="berg__spur" d="M668 426 C 645 446 520 452 470 455 C 400 458 300 452 244 420 C 238 400 238 370 250 332" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
+          <path id="berg-spur-b" class="berg__spur" d="M668 426 C 720 420 800 382 830 360 C 870 334 935 336 935 336 C 880 318 805 308 805 308 C 830 292 850 276 850 276 C 870 266 890 262 890 262" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
           <!-- Handy: Anruf bei der Rettung an der Liftstation (Pfad setzt weg.js) -->
-          <g id="berg-anruf-a" fill="none" stroke-linecap="round" stroke-dasharray="0 12" style="opacity:0"><path d="M772 225 Q 700 400 506 486" stroke="#0e1d40" stroke-opacity=".45" stroke-width="9"/><path d="M772 225 Q 700 400 506 486" stroke="#fff" stroke-width="5.5"/></g>
-          <g id="berg-rettung" transform="translate(506 486)">
+          <g id="berg-anruf-a" fill="none" stroke-linecap="round" stroke-dasharray="0 12" style="opacity:0"><path d="M884 227 Q 864 456 712 446" stroke="#0e1d40" stroke-opacity=".45" stroke-width="9"/><path d="M884 227 Q 864 456 712 446" stroke="#fff" stroke-width="5.5"/></g>
+          <g id="berg-rettung" transform="translate(712 446)">
             <circle id="berg-rettung-ring" r="14" fill="none" stroke="#e0313c" stroke-width="2.5" style="opacity:0"/>
             <circle r="14" fill="#fff" stroke="#e0313c" stroke-width="1.5"/>
             <path d="M-3 -8 H3 V-3 H8 V3 H3 V8 H-3 V3 H-8 V-3 H-3 Z" fill="#e0313c"/>
             <text class="berg__name berg__name--klein" x="20" y="5">Rettung</text>
           </g>
-          <path id="berg-funk" d="M250 300 C 290 360 360 428 470 468" fill="none" stroke="#ff5a1c" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
+          <path id="berg-funk" d="M236 318 C 276 378 558 386 668 426" fill="none" stroke="#ff5a1c" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
           <circle id="berg-funk-punkt" r="6" fill="#ff5a1c" stroke="#fff" stroke-width="2" style="opacity:0"/>
-          <ellipse id="berg-ring-a" cx="250" cy="300" rx="20" ry="9" fill="none" stroke="#ff5a1c" stroke-width="2.5" style="opacity:0"/>
-          <g class="berg__wellen"><circle class="berg__welle" cx="250" cy="300" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/><circle class="berg__welle" cx="250" cy="300" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/><circle class="berg__welle" cx="250" cy="300" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/></g>
+          <ellipse id="berg-ring-a" cx="236" cy="318" rx="20" ry="9" fill="none" stroke="#ff5a1c" stroke-width="2.5" style="opacity:0"/>
+          <g class="berg__wellen"><circle class="berg__welle" cx="236" cy="318" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/><circle class="berg__welle" cx="236" cy="318" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/><circle class="berg__welle" cx="236" cy="318" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/></g>
           <!-- Sturz: ein Ring im Schnee, wo die Person liegen bleibt -->
           <g id="berg-puff-a" style="opacity:0"><circle r="16" fill="none" stroke="#fff" stroke-width="2.5"/></g>
           <g id="berg-puff-b" style="opacity:0"><circle r="16" fill="none" stroke="#fff" stroke-width="2.5"/></g>
 
           <!-- Die beiden Gestürzten als Punkte: links mit SkiTag (Chip orange in der Mitte), rechts mit dem Handy -->
-          <g id="berg-person-a" transform="translate(250 300)">
+          <g id="berg-person-a" transform="translate(236 318)">
             <circle r="13" fill="#0e1d40" stroke="#fff" stroke-width="3"/>
             <circle r="4.5" fill="#ff5a1c"/>
             <text class="berg__name berg__name--klein" y="34" text-anchor="middle">Mit SkiTag</text>
           </g>
-          <g id="berg-person-b" transform="translate(720 330)">
+          <g id="berg-person-b" transform="translate(872 252)">
             <circle r="13" fill="#5d6679" stroke="#fff" stroke-width="3"/>
             <circle r="4.5" fill="#fff"/>
             <g id="berg-arm-unten"></g>
@@ -399,32 +405,32 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
             <text class="berg__name berg__name--klein" y="34" text-anchor="middle">Mit Handy</text>
           </g>
           <!-- Mitarbeiter: grüner Punkt mit Kreuz, startet an der Liftstation (Runde 167: kein Liftfahren mehr) -->
-          <g id="berg-helfer-a" class="berg__helfer" transform="translate(268 310)">
+          <g id="berg-helfer-a" class="berg__helfer" transform="translate(250 332)">
             <circle class="berg__alarm" r="10" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
             <g class="berg__dreh"><circle r="10.5" fill="#1c8f63" stroke="#fff" stroke-width="2.5"/><path d="M0 -5.5 V5.5 M-5.5 0 H5.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
           </g>
-          <g id="berg-helfer-b" class="berg__helfer" transform="translate(738 340)">
+          <g id="berg-helfer-b" class="berg__helfer" transform="translate(890 262)">
             <circle class="berg__alarm" r="10" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
             <g class="berg__dreh"><circle r="10.5" fill="#1c8f63" stroke="#fff" stroke-width="2.5"/><path d="M0 -5.5 V5.5 M-5.5 0 H5.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
           </g>
           <g id="berg-frage-b" style="opacity:0"><circle r="13" fill="#fff"/><text class="berg__frage" y="6" text-anchor="middle">?</text></g>
 
-          <g id="berg-chipruf" transform="translate(250 245)" style="opacity:0">
+          <g id="berg-chipruf" transform="translate(236 263)" style="opacity:0">
             <circle r="25" fill="#fff"/>
             <circle id="berg-chipruf-ring" r="25" fill="none" stroke="#ff5a1c" stroke-width="4" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90)"/>
             <rect x="-11" y="-7.5" width="22" height="15" rx="5" fill="#ff5a1c"/><circle r="4" fill="#fff"/>
           </g>
-          <g id="berg-pin-a" transform="translate(250 266)" style="opacity:0">
+          <g id="berg-pin-a" transform="translate(236 284)" style="opacity:0">
             <path d="M0 0 C -12 -14 -16 -22 -16 -30 A16 16 0 0 1 16 -30 C 16 -22 12 -14 0 0 Z" fill="#ff5a1c" stroke="#fff" stroke-width="2.5"/>
             <circle cy="-30" r="6" fill="#fff"/>
           </g>
           <!-- Feedback 139: die Blase steht links neben der Person (Zipfel nach rechts), oben lag sie halb hinter der Karte „Mit dem Handy“ -->
-          <g id="berg-blase-b" transform="translate(650 310)" style="opacity:0">
+          <g id="berg-blase-b" transform="translate(802 232)" style="opacity:0">
             <path d="M-34 -28 H34 A12 12 0 0 1 46 -16 V-8 L56 0 L46 8 V16 A12 12 0 0 1 34 28 H-34 A12 12 0 0 1 -46 16 V-16 A12 12 0 0 1 -34 -28 Z" fill="#fff"/>
             <g fill="none" stroke="#0e1d40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 4)"><g class="berg__blase-zeichen" data-k="0" transform="translate(-18 -23) scale(1.5)"><path d="M7.5 20.5V10a1.5 1.5 0 0 1 3 0V5.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V13l1.3-1.6a1.5 1.5 0 0 1 2.3 1.9l-3.6 7.2z"/><path d="M6.5 20.5h11"/></g><g class="berg__blase-zeichen" data-k="1" transform="translate(-18 -23) scale(1.5)"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g><g class="berg__blase-zeichen" data-k="2" transform="translate(-18 -23) scale(1.5)"><rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/></g><g class="berg__blase-zeichen" data-k="3" transform="translate(-18 -23) scale(1.5)"><path d="M4 19v-2.5M8.5 19v-5"/><path class="berg__blinkt" d="M13 19v-8M17.5 19V8" stroke-dasharray="1.5 2.6"/><path d="M15 3.5l5 5M20 3.5l-5 5" stroke="#e5450d"/></g><g class="berg__blase-zeichen" data-k="4" transform="translate(-18 -23) scale(1.5)"><path d="M7 5.5h.01M12 5.5h.01M17 5.5h.01M7 10h.01M12 10h.01M17 10h.01M7 14.5h.01M12 14.5h.01M17 14.5h.01M12 19h.01" stroke-width="3.2"/></g><g class="berg__blase-zeichen" data-k="5" transform="translate(-18 -23) scale(1.5)"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z"/><path d="M10.2 9a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1M12 13.6v.1"/></g></g>
           </g>
-          <g id="berg-da-a" class="berg__da" transform="translate(250 258)"><circle r="18" fill="#2fbf6a" stroke="#fff" stroke-width="3"/><path d="M-7.5 0.5 L-2.5 5.5 L7.5 -5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g id="berg-da-b" class="berg__da" transform="translate(720 288)"><circle r="18" fill="#2fbf6a" stroke="#fff" stroke-width="3"/><path d="M-7.5 0.5 L-2.5 5.5 L7.5 -5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g id="berg-da-a" class="berg__da" transform="translate(236 276)"><circle r="18" fill="#2fbf6a" stroke="#fff" stroke-width="3"/><path d="M-7.5 0.5 L-2.5 5.5 L7.5 -5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g id="berg-da-b" class="berg__da" transform="translate(872 210)"><circle r="18" fill="#2fbf6a" stroke="#fff" stroke-width="3"/><path d="M-7.5 0.5 L-2.5 5.5 L7.5 -5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
         </svg>
         <div class="berg__karten" aria-hidden="true">
           <div class="berg__karte berg__karte--chip ist-fertig">
@@ -494,7 +500,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
   <div class="fuss__innen">
     <div class="fuss__marke">
       <b><svg class="logo-zeichen" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>SkiTag</b>
-      <span>SkiTag Junior Company · ein Schulprojekt im Programm von Junior Achievement Austria, kein eingetragenes Unternehmen</span><span class="fuss__kontakt">Tobias, Maximilian und Lukas<a href="mailto:skitag.team@gmail.com">skitag.team@gmail.com</a></span>
+      <span>SkiTag Junior Company im Programm von Junior Achievement Austria, kein eingetragenes Unternehmen</span><span class="fuss__kontakt">Tobias, Maximilian und Lukas<a href="mailto:skitag.team@gmail.com">skitag.team@gmail.com</a></span>
     </div>
     <nav aria-label="Seite">
       <b>Seite</b>
@@ -514,7 +520,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
     <p class="fuss__wort-zeile"><span style="--i:0">S</span><span style="--i:1">K</span><span style="--i:2">I</span><span style="--i:3">T</span><span style="--i:4">A</span><span style="--i:5">G</span></p>
   </div>
   <div class="fuss__leiste">
-    <span>© 2026 SkiTag Junior Company · Schulprojekt</span>
+    <span>© 2026 SkiTag Junior Company</span>
   </div>
 </footer>
 
@@ -547,10 +553,10 @@ ScrollCraft.mount(document.body);
 <script src="assets/auftritte.js?v=14" defer></script>
 <script src="assets/sprung-anfang.js?v=23" defer></script>
 <script src="assets/kopfleiste.js?v=2" defer></script>
-<script src="assets/weg.js?v=23" defer></script>
+<script src="assets/weg.js?v=24" defer></script>
 <script src="assets/chip-film.js?v=12" defer></script>
-<script src="assets/innen-film.js?v=22" defer></script>
-<script src="assets/chip-flug.js?v=14" defer></script>
+<script src="assets/innen-film.js?v=23" defer></script>
+<script src="assets/chip-flug.js?v=15" defer></script>
 <script src="assets/chip-masz.js?v=1" defer></script>
 <script src="assets/v2.js?v=2" defer></script>
 </body>
