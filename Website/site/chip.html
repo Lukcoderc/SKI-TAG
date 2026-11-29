@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=46">
+<link rel="stylesheet" href="assets/chip-seite.css?v=47">
 <link rel="stylesheet" href="assets/chip-film.css?v=30">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
@@ -130,8 +130,10 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
            Chip (assets/chip-flug.js). Der Automat ist ein Entwurf (noch nicht gebaut); wie er bezahlt, ist offen.
            Runde 169 (Luki: „schöner, professionell“): nur noch die Tür der Säule als abgerundetes Gerät mit Schatten
            (.station__innen schiebt das Bild so, dass links das Lager und rechts die Seitenwand wegfallen); der Chip
-           kommt ohne schräges Kippen aus dem Fach, er hebt sich heraus, dreht sich leicht zu dir und fliegt hinunter. -->
-      <figure class="chip-anfang__bild station" aria-hidden="true" data-front="-0.61994 -0.53403 0.81724 -0.57444 0.81724 2.25466 -0.61994 2.16328" data-chip="0.45861 0.79895 0.60892 0.86635">
+           kommt ohne schräges Kippen aus dem Fach, er hebt sich heraus, dreht sich leicht zu dir und fliegt hinunter.
+           Runde 170 (Luki: „sieht komplett gleich aus“): echte 3D-Bilder aus derselben Blender-Szene. Der Chip dreht sich im
+           Fach, richtet sich zu dir auf und schwebt vor dem Automaten (.station__heber); beim Scrollen fliegt er von dort. -->
+      <figure class="chip-anfang__bild station" aria-hidden="true" data-front="-0.61994 -0.53403 0.81724 -0.57444 0.81724 2.25466 -0.61994 2.16328" data-chip="0.41877 0.51229 0.6408 0.76809">
         <div class="station__innen">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/media/automat/23.webp?v=3">
@@ -168,6 +170,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
           <span class="station__druck station__aufkleber">Notruf-Chip<small>Hier ausleihen, abends zurückgeben</small></span>
           <span class="station__druck station__ausgabe">Hier entnehmen</span>
         </div>
+        <canvas class="station__heber" width="800" height="1000"></canvas>
         <div class="station__start chip-flug-start"></div>
         </div>
       </figure>
@@ -556,7 +559,7 @@ ScrollCraft.mount(document.body);
 <script src="assets/weg.js?v=24" defer></script>
 <script src="assets/chip-film.js?v=12" defer></script>
 <script src="assets/innen-film.js?v=23" defer></script>
-<script src="assets/chip-flug.js?v=15" defer></script>
+<script src="assets/chip-flug.js?v=16" defer></script>
 <script src="assets/chip-masz.js?v=1" defer></script>
 <script src="assets/v2.js?v=2" defer></script>
 </body>
