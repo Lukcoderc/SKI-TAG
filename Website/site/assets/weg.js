@@ -1,7 +1,8 @@
 /* SkiTag · Der Weg zur Hilfe (Feedback 99/100), nur auf chip.html.
    Eine Bergszene (seit Feedback 124 ein echtes Foto mit Kartenpunkten): links stürzt jemand mit SkiTag, rechts jemand mit dem Handy. Beide Abläufe laufen im
-   gleichen Takt (etwa 1,6 s je Schritt) auf einer Zeitleiste. Beim Handy ruft die Rettung danach erst die Bergbahn
-   an (Feedback 101); zeichne(t) setzt für jeden Zeitpunkt alle Stellungen.
+   gleichen Takt (etwa 1,6 s je Schritt) auf einer Zeitleiste. Runde 167: die Rettung sitzt an der Liftstation. Mit SkiTag
+   kennt sie den genauen Standort und fährt direkt hin; mit dem Handy ist der Ort ungenau, der Mitarbeiter sucht die
+   Gegend in Schlangenlinien ab. zeichne(t) setzt für jeden Zeitpunkt alle Stellungen.
    Das Markup zeigt ohne dieses Skript das Endbild. Gespielt wird mit dem Knopf „Ablauf starten“ mitten im Bild
    (Feedback 131); „Nochmal ansehen“ spielt sie erneut. Bei „weniger Bewegung“ bleibt es beim Endbild.
    Gezeigt werden Schritte, keine echten Zeiten: der Takt ist für beide Seiten gleich.
@@ -35,11 +36,22 @@
 
   var T = 17.3, TAKT = 1.55;
   var TEMPO = 1.25;   // Feedback 131: alles einen Ticken langsamer (der Ablauf dauert 25 % länger, die Schritte bleiben im Verhältnis)
-  var RUF = 1.2 + 5 * TAKT, BB = 1.2 + 6 * TAKT;   // Handy: Anruf bei der Rettung („Ort erklären“), danach ruft die Rettung die Bergbahn an
-  var RX = 960, RY = 562;                            // Stelle der Rettung unten im Tal beim Ort, rechts neben der Liftstation (Feedback 140; vorher im Himmel)
-  // Feedback 131: Skigebiet von oben mit zwei getrennten Pisten. A mit SkiTag auf der Hauptpiste links, B mit dem Handy auf der
-  // Piste rechts hinter dem Wald, wie die Karten darüber (Koordinaten im Foto); die Talstation mit dem Empfänger liegt unten (SX, SY)
-  var AX = 520, AY = 330, BX = 760, BY = 250, SX = 636, SY = 600;   // Runde 164: neues Foto mit Sessellift
+  var RUF = 1.2 + 5 * TAKT, BB = 1.2 + 6 * TAKT;   // Handy: Anruf bei der Rettung („Ort erklären“), danach fährt ein Mitarbeiter los
+  // Runde 167: Foto mit echter Liftstation. A mit SkiTag links, B mit dem Handy rechts, beide etwa gleich weit von der
+  // Station (SX, SY) mit Empfänger und Rettung (RX, RY gleich daneben)
+  var AX = 250, AY = 300, BX = 720, BY = 330, SX = 470, SY = 468, RX = 506, RY = 486;
+  var ANK_A = 7.2;   // Ankunft des Helfers mit SkiTag
+  /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
+     bis er die Person findet (Punkte im Foto, weich verbunden) */
+  var SUCHE = [[SX, SY], [620, 450], [860, 436], [650, 410], [870, 384], [660, 358], [BX + 18, BY + 10]];
+  var weichLinie = function (pk) {   // Catmull-Rom durch alle Punkte als kubische Bögen
+    var d = "M" + pk[0][0] + " " + pk[0][1];
+    for (var i = 0; i < pk.length - 1; i++) {
+      var p0 = pk[Math.max(0, i - 1)], p1 = pk[i], p2 = pk[i + 1], p3 = pk[Math.min(pk.length - 1, i + 2)];
+      d += " C " + fix(p1[0] + (p2[0] - p0[0]) / 6) + " " + fix(p1[1] + (p2[1] - p0[1]) / 6) + " " + fix(p2[0] - (p3[0] - p1[0]) / 6) + " " + fix(p2[1] - (p3[1] - p1[1]) / 6) + " " + p2[0] + " " + p2[1];
+    }
+    return d;
+  };
   var ramp = function (t, a, b) { return t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a); };
   var weich = function (x) { return x * x * (3 - 2 * x); };
   var federn = function (x) {   // springt leicht über 1 hinaus und setzt sich
@@ -66,31 +78,29 @@
     antLicht: $("#berg-antenne-licht"), antSpitze: $("#berg-antenne-spitze"),
     pinA: $("#berg-pin-a"), ringA: $("#berg-ring-a"),
     helferA: $("#berg-helfer-a"), helferB: $("#berg-helfer-b"), frageB: $("#berg-frage-b"),
-    pfadA: $("#berg-pfad-a"), pfadB: $("#berg-pfad-b"), suche: $("#berg-suche"),
+    pfadA: $("#berg-pfad-a"), pfadB: $("#berg-pfad-b"), suche: $("#berg-suche"), sucheName: $("#berg-suche-name"),
     blase: $("#berg-blase-b"), blasenZeichen: berg.querySelectorAll(".berg__blase-zeichen"),
     daA: $("#berg-da-a"), daB: $("#berg-da-b"),
-    rettung: $("#berg-rettung"), rettungRing: $("#berg-rettung-ring"), stationRing: $("#berg-station-ring"),
-    anrufA: $("#berg-anruf-a"), anrufB: $("#berg-anruf-b"),
-    spurA: $("#berg-spur-a"), spurB: $("#berg-spur-b"), seil: $("#berg-seil"),
+    rettung: $("#berg-rettung"), rettungRing: $("#berg-rettung-ring"),
+    anrufA: $("#berg-anruf-a"),
+    spurA: $("#berg-spur-a"), spurB: $("#berg-spur-b"),
   };
-  e.anrufALinien = e.anrufA.querySelectorAll("path"); e.anrufBLinien = e.anrufB.querySelectorAll("path");
+  e.anrufALinien = e.anrufA.querySelectorAll("path");
+  /* Runde 167: Wege der Helfer aus den Punkten oben, nicht mehr mit dem Lift */
+  var wegA = "M" + SX + " " + SY + " C " + (SX - 50) + " " + (SY - 48) + " " + (AX + 70) + " " + (AY + 50) + " " + (AX + 18) + " " + (AY + 10);
+  var wegB = weichLinie(SUCHE);
+  e.pfadA.setAttribute("d", wegA); e.spurA.setAttribute("d", wegA);
+  e.pfadB.setAttribute("d", wegB); e.spurB.setAttribute("d", wegB);
   var LA = e.pfadA.getTotalLength(), LB = e.pfadB.getTotalLength(), LF = e.funk.getTotalLength();
-  /* Feedback 151: der Helfer fährt erst mit dem Lift rauf (gerades Stück bis zur Bergstation), dann auf Ski hinunter.
-     anteil = Teil der Zeit im Lift; der Lift gleichmäßig, die Abfahrt weich. */
-  var LIFT = Math.hypot(636 - 603, 600 - 30);   // Liftlinie im Foto (Runde 164)
-  var liftDannSki = function (h, L, anteil) {
-    var fL = LIFT / L;
-    return h <= anteil ? fL * gleiten(h / anteil) : fL + (1 - fL) * fahren((h - anteil) / (1 - anteil));
-  };
   var funkPunkt = function (p) { return e.funk.getPointAtLength(p * LF); };
   var zuletzt = T;
 
   /* Karten: Schritt je Zeitpunkt */
   var karten = berg.querySelectorAll(".berg__karte");
   var KARTE = [
-    { el: karten[0], schritte: [[0, "Gestürzt"], [1.2, "Knopf halten"], [3.1, "Standort geht raus"], [4.35, "Mitarbeiter fährt los"], [5.0, "Mit dem Lift rauf"], [6.25, "Fährt zu dir ab"], [7.6, "Hilfe ist da"]], eigene: [1.2] },
+    { el: karten[0], schritte: [[0, "Gestürzt"], [1.2, "Knopf halten"], [3.1, "Genauer Standort"], [4.35, "Mitarbeiter fährt los"], [5.2, "Fährt direkt zu dir"], [ANK_A, "Hilfe ist da"]], eigene: [1.2] },
     { el: karten[1], schritte: [[0, "Gestürzt"], [1.2, "Handschuhe aus"], [1.2 + TAKT, "Handy finden"], [1.2 + 2 * TAKT, "Entsperren"], [1.2 + 3 * TAKT, "Netz suchen"],
-      [1.2 + 4 * TAKT, "Nummer wählen"], [RUF, "Ort erklären"], [BB, "Rettung ruft Bergbahn an"], [12.0, "Hilfe sucht dich"], [16.1, "Hilfe ist da"]],
+      [1.2 + 4 * TAKT, "Nummer wählen"], [RUF, "Ort erklären"], [BB, "Mitarbeiter fährt los"], [11.6, "Sucht nach dir"], [16.1, "Hilfe ist da"]],
       eigene: [1.2, 1.2 + TAKT, 1.2 + 2 * TAKT, 1.2 + 3 * TAKT, 1.2 + 4 * TAKT, 1.2 + 5 * TAKT] },
   ];
   var dauer = berg.querySelector(".berg__dauer");   // Durchschnittsdauer beim Handy, erst wenn die Hilfe da ist
@@ -177,17 +187,16 @@
     var al = ramp(t, 4.05, 4.85);
     e.antLicht.setAttribute("r", fix(6 + al * 26)); deck(e.antLicht, al > 0 && al < 1 ? (1 - al) : 0);
     e.antSpitze.setAttribute("fill", t >= 4.05 && t < 9 ? "#ff5a1c" : "#95a2b9");
-    var pin = federn(ramp(t, 4.2, 4.7)), pinWeg = ramp(t, 7.5, 7.8);
+    var pin = federn(ramp(t, 4.2, 4.7)), pinWeg = ramp(t, ANK_A - 0.1, ANK_A + 0.2);
     deck(e.pinA, ramp(t, 4.2, 4.32) * (1 - pinWeg)); stelle(e.pinA, AX, AY - (16 + 34 * (1 - pin)) * G, G);
-    var ringAn = t >= 4.5 && t < 7.6, rp = Math.max(0, ((t - 4.5) / 1.3) % 1);
+    var ringAn = t >= 4.5 && t < ANK_A, rp = Math.max(0, ((t - 4.5) / 1.3) % 1);
     e.ringA.setAttribute("rx", fix((16 + rp * 42) * G)); e.ringA.setAttribute("ry", fix((16 + rp * 42) * 0.45 * G));
     deck(e.ringA, ringAn ? (1 - rp) * 0.8 : 0);
     alarm(e.helferA, t, 4.35);
-    helferSetzen(e.helferA, e.pfadA, LA, liftDannSki(ramp(t, 4.9, 7.6), LA, 0.5), -14, e.spurA, 1);
-    deck(e.seil, 0.75 * ramp(t, 4.4, 4.8) * (1 - ramp(t, 16.6, 17.2)));   // hält links neben der Person
+    helferSetzen(e.helferA, e.pfadA, LA, fahren(ramp(t, 4.8, ANK_A)), -14, e.spurA, 1);   // direkt zum genauen Standort
     deck(e.helferA, ramp(t, 4.3, 4.55));   // erscheint an der Station, wenn der Alarm ankommt
-    var da = federn(ramp(t, 7.6, 8.0));
-    deck(e.daA, ramp(t, 7.6, 7.72)); stelle(e.daA, AX, AY - 42 * G, Math.max(0.01, da) * G);
+    var da = federn(ramp(t, ANK_A, ANK_A + 0.4));
+    deck(e.daA, ramp(t, ANK_A, ANK_A + 0.12)); stelle(e.daA, AX, AY - 42 * G, Math.max(0.01, da) * G);
 
     /* ---- Handy ---- */
     var k = Math.floor((t - 1.2) / TAKT), blaseAn = t >= 1.2 && t < 1.2 + 6 * TAKT;
@@ -199,21 +208,19 @@
     for (var j = 0; j < e.blasenZeichen.length; j++) e.blasenZeichen[j].style.display = j === k ? "" : "none";
     var hoch = t >= 1.2 + TAKT;
     e.armHoch.style.opacity = hoch ? 1 : 0; e.armUnten.style.opacity = hoch ? 0 : 1;
-    /* Beim „Ort erklären“ telefoniert die Person mit der Rettung; danach ruft die Rettung erst die Bergbahn an */
-    var rb = federn(ramp(t, RUF, RUF + 0.4));
-    deck(e.rettung, ramp(t, RUF, RUF + 0.12)); stelle(e.rettung, RX, RY, Math.max(0.01, rb) * G);
+    /* Beim „Ort erklären“ telefoniert die Person mit der Rettung an der Liftstation; die kennt den Ort nur ungefähr
+       (gestrichelte Fläche), der Mitarbeiter fährt sie in Schlangenlinien ab, bis er die Person findet */
+    stelle(e.rettung, RX, RY, G);
     deck(e.anrufA, ramp(t, RUF, RUF + 0.25) * (1 - ramp(t, BB, BB + 0.4))); laufen(e.anrufALinien, t);
-    puls(e.rettungRing, t, BB, 24, 46, 0.9);
-    deck(e.anrufB, ramp(t, BB + 0.1, BB + 0.35) * (1 - ramp(t, BB + 1.3, BB + 1.7))); laufen(e.anrufBLinien, t);
-    puls(e.stationRing, t, BB + 0.7, 30, 64, 0.9);
-    var sucheAn = ramp(t, 11.9, 12.4) * (1 - ramp(t, 16.1, 16.7));
-    deck(e.suche, sucheAn); e.suche.setAttribute("stroke-dashoffset", fix(-t * 14));
-    alarm(e.helferB, t, 11.8);
-    var hb = ramp(t, 12.1, 16.1), pb = liftDannSki(hb, LB, 0.35);
+    puls(e.rettungRing, t, BB - 0.6, 14, 34, 0.9);
+    var sucheAn = ramp(t, BB, BB + 0.5) * (1 - ramp(t, 16.1, 16.7));
+    deck(e.suche, sucheAn); deck(e.sucheName, sucheAn); e.suche.setAttribute("stroke-dashoffset", fix(-t * 14));
+    alarm(e.helferB, t, BB + 0.1);
+    var hb = ramp(t, BB + 0.4, 16.1), pb = gleiten(hb);
     helferSetzen(e.helferB, e.pfadB, LB, pb, 14, e.spurB, 1);
-    deck(e.helferB, ramp(t, 11.75, 12.0));
+    deck(e.helferB, ramp(t, BB, BB + 0.25));
     var hpos = e.pfadB.getPointAtLength(pb * LB);
-    deck(e.frageB, t >= 12.4 && t < 15.9 ? Math.min(1, ramp(t, 12.4, 12.6)) * (1 - ramp(t, 15.7, 15.9)) : 0);
+    deck(e.frageB, t >= 11.4 && t < 15.9 ? Math.min(1, ramp(t, 11.4, 11.6)) * (1 - ramp(t, 15.7, 15.9)) : 0);
     stelle(e.frageB, hpos.x + (G - 1) * 14 * hb, hpos.y - 30 * G + Math.sin(t * 5) * 3, G);
     var db = federn(ramp(t, 16.1, 16.5));
     deck(e.daB, ramp(t, 16.1, 16.22)); stelle(e.daB, BX, BY - 42 * G, Math.max(0.01, db) * G);
@@ -252,17 +259,14 @@
   /* Ausschnitt und Größe je nach Breite; der Funk beginnt an der Brust der (größeren) Figur */
   var rahmen = function () {
     // am Handy nur der Ausschnitt um Station und Pisten (Feedback 124: Foto)
-    svg.setAttribute("viewBox", schmal.matches ? "330 0 860 640" : "0 0 1200 640");
+    svg.setAttribute("viewBox", schmal.matches ? "180 0 860 640" : "0 0 1200 640");
     G = schmal.matches ? 1.4 : 1;
     e.funk.setAttribute("d", "M" + AX + " " + AY + " C " + (AX + 40) + " " + (AY + 60) + " " + (SX - 110) + " " + (SY - 40) + " " + SX + " " + SY);
     LF = e.funk.getTotalLength();
     for (var i = 0; i < e.wellen.length; i++) { e.wellen[i].setAttribute("cx", AX); e.wellen[i].setAttribute("cy", AY); }
-    // Rettung im Himmel; Anruf vom Handy der Person zur Rettung und von der Rettung zur Liftstation
-    // im Tal beim Ort (Feedback 140), am PC und am Handy gleich; am Handy etwas höher, damit der Name darunter nicht abgeschnitten wird
-    RX = 960; RY = G > 1 ? 552 : 562;
+    // Anruf vom Handy der Person zur Rettung an der Liftstation
     var hx = BX + 12 * G, hy = BY - 25 * G;
-    linien(e.anrufALinien, "M" + fix(hx) + " " + fix(hy) + " Q " + fix(hx + 70) + " " + fix((hy + RY) / 2) + " " + RX + " " + RY);
-    linien(e.anrufBLinien, "M" + RX + " " + RY + " Q " + fix((RX + SX) / 2 + 60) + " " + fix((RY + SY) / 2 - 60) + " " + SX + " " + SY);
+    linien(e.anrufALinien, "M" + fix(hx) + " " + fix(hy) + " Q " + fix(hx - 20) + " " + fix(RY + 10) + " " + RX + " " + RY);
     zeichne(zuletzt);
   };
   if (schmal.addEventListener) schmal.addEventListener("change", rahmen); else if (schmal.addListener) schmal.addListener(rahmen);

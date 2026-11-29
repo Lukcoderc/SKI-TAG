@@ -182,7 +182,7 @@
       "Wer": wer ? beschriftung(wer) : "keine Angabe",
       "Am wichtigsten": wichtig.length ? wichtig.join(", ") : "keine Angabe",
       "Nachricht": sauber(nachricht.value, MAX_TEXT),
-      "Vorname": sauber(karte.querySelector("input[name=vorname]").value, 40) || "keine Angabe",
+      "Name": sauber(karte.querySelector("input[name=vorname]").value, 40) || "keine Angabe",
       "_honey": karte.querySelector("input[name=_honey]").value
     };
   };

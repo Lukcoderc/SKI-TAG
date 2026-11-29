@@ -311,3 +311,10 @@
 .nr__marke { fill: rgba(255, 255, 255, 0.62); stroke: none; font: 600 8.5px/1 var(--sc-font-text); letter-spacing: 0.02em; }
 @media (max-width: 860px) { .nr__svg { margin-top: 0.5rem; width: min(16rem, 86%); } }
 @media (prefers-reduced-motion: reduce) { .nr__weg, .nr__haken { transition: none; } #der-chip[data-zustand="lauf"] .nr__du-welle, #der-chip[data-zustand="lauf"] .nr__helfer-hub { animation: none; } }
+
+/* Runde 167 · Notruf in „Probiere den „Tag“ aus“: statt der Figur nur ein Punkt für den Mitarbeiter (Luki: zwei Punkte,
+   du und der Mitarbeiter). Der Name steht über seinem Punkt, „Du“ unter deinem, damit sich am Ende nichts überdeckt. */
+.nr__helfer-punkt { fill: #fff; stroke: none; }
+.nr__helfer-name { fill: rgba(255, 255, 255, 0.85); stroke: none; font: 600 6.8px/1 var(--sc-font-text); letter-spacing: 0.02em; }
+.nr__helfer-hub { opacity: 1; }
+#der-chip[data-zustand="lauf"] .nr__helfer-hub { animation: none; }

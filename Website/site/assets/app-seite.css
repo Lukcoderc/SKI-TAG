@@ -615,3 +615,23 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 /* Runde 165 · Tagesübersicht mit denselben feinen Höhenlinien im Hintergrund wie „Für deinen Skitag.“ auf der Startseite */
 .app-abend::before { display: block; height: auto; content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.09; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600' fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M-50 420c120-60 210-150 340-140s170 110 300 90 160-120 260-110'/%3E%3Cpath d='M-50 470c130-50 230-140 350-128s170 108 300 88 170-110 260-100'/%3E%3Cpath d='M-50 520c140-40 250-120 360-112s170 100 300 84 180-96 260-88'/%3E%3Cpath d='M-50 360c110-70 190-170 330-160s170 120 300 100 150-130 270-120'/%3E%3Cpath d='M-50 300c100-80 180-190 320-180s170 130 300 112 140-140 280-130'/%3E%3Cpath d='M-50 240c90-90 170-210 310-200s170 140 300 124 130-150 290-140'/%3E%3Cpath d='M-50 180c80-100 160-230 300-220s170 150 300 136 120-160 300-150'/%3E%3Cpath d='M380 160c30-40 90-50 120-20s-10 80-60 80-90-20-60-60z'/%3E%3Cpath d='M360 150c40-60 130-74 170-30s-14 110-90 110-120-30-80-80z'/%3E%3C/svg%3E") center / 900px 600px repeat; }
+
+/* ---------- Runde 167 (Luki) ---------- */
+/* Kopf füllt den ganzen Bildschirm: ganz oben sieht man nichts vom Text darunter */
+.app-kopf--foto { min-height: 100vh; min-height: 100svh; }
+/* Einloggen: zwei Texte übereinander, der Film schaltet nach dem Login auf „Wähle deine Ansicht“ */
+.app-wechsel { display: grid; }
+.app-wechsel__teil { grid-area: 1 / 1; transition: opacity 600ms ease, transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+.js-app .app-wechsel__teil:not(.ist-an) { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.js-app .app-wechsel__teil:not(.ist-an) * { visibility: hidden; transition: visibility 0s 600ms; }
+@media (max-width: 600px) { .app-wechsel { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .app-wechsel__teil { transition: none; } }
+/* Tagesübersicht: zwei Filme, sichtbar ist der gewählte (der Knopf „Tagesfilm ansehen“ wählt den zweiten) */
+[data-einzelfilm] .app-film__clip { opacity: 0; z-index: 1; }
+[data-einzelfilm] .app-film__clip.ist-dran { opacity: 1; z-index: 2; }
+/* Zwischen Skischule und „Bereit für deinen Skitag?“: grauer Strich, darunter ein Schatten, als läge der Teil dahinter */
+.app-kontakt-abschnitt { position: relative; border-top: 1px solid #d3d9e3; }
+.app-kontakt-abschnitt::before { content: ""; position: absolute; inset: 0 0 auto; height: 2.4rem; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 29, 64, 0.1), rgba(14, 29, 64, 0)); }
+/* „Bereit für deinen Skitag?“: helles Foto, das Gesicht der Skifahrerin bleibt im Ausschnitt */
+.app-kontakt--foto .app-kontakt__foto { object-position: 62% 36%; }

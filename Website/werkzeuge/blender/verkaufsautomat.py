@@ -1,9 +1,9 @@
 # SkiTag-Ausleihautomat (Runde 160, Nahaufnahme seit Runde 161): ein frei stehender Automat wie ein Snackautomat,
 # 700 x 1700 x 640 mm. Links hinter einer Glasscheibe Fächer mit Spiralen voller SkiTag-Chips; rechts die breite
-# Bediensäule: oben der Bildschirm, darunter Kartenleser und Rückgabeschlitz, darunter das offene Ausgabefach.
+# Bediensäule: oben der Bildschirm, darunter der Kartenleser, darunter das offene Ausgabefach (Runde 167: ohne Rückgabeschlitz).
 # Die Kamera ist nah dran und zeigt nur die Bediensäule (Lukis Wunsch: man sieht, wie man am Bildschirm bestellt und
-# unten der Chip herauskommt). Der Chip fällt von hinten oben ins Fach und steht am Ende genau so wie Bild K der
-# Chip-Drehfolge (assets/media/chip), damit der fliegende Chip auf der Seite ohne Sprung übernehmen kann.
+# unten der Chip herauskommt). Der Chip fällt von hinten oben ins Fach und liegt am Ende flach auf dem schrägen Boden
+# des Fachs (Runde 167, Lukis Wunsch; vorher stand er aufrecht wie Bild K der Chip-Drehfolge).
 # Bildschirm und Aufdrucke legt die Seite als HTML perspektivisch auf die Tür (lage.json: die vier Ecken der Tür im Bild).
 #
 # python verkaufsautomat.py -- <ordner mit szene.py> <chip.glb> <ausgabe> [breite] [proben] [bilder] [nur]
@@ -26,6 +26,11 @@ GIER = -0.72 + 0.04 * K
 os.makedirs(aus, exist_ok=True)
 
 Z.aufbauen(glb, (BREITE, HOEHE), PROBEN)
+if os.environ.get('GERAET'):                       # Runde 167: z. B. GERAET=OPTIX rendert auf der Grafikkarte (RTX 4070 Super: etwa 5 s je Bild)
+    _cp = bpy.context.preferences.addons['cycles'].preferences
+    _cp.compute_device_type = os.environ['GERAET']; _cp.get_devices()
+    for _d in _cp.devices: _d.use = _d.type != 'CPU'
+    bpy.context.scene.cycles.device = 'GPU'
 Z.ruhelage(); Z.oeffnen(0)
 Z.pose(0.08, -GIER, 0.0)
 sc = Z.S['sc']; dreh = Z.S['dreh']; ROT = dreh.matrix_world.to_3x3().copy()
@@ -242,11 +247,7 @@ schneiden(tuer, rundplatte('bs_loch', BS[0] - 3, BS[1] + 3, BS[2] - 3, BS[3] + 3
 rundplatte('bs_glas', BS[0] - 2, BS[1] + 2, BS[2] - 2, BS[3] + 2, YT + 0.4, YT + 4, 8, 0.5, SCHIRM, 8, 2)
 LX, LZ, LR = 282.0, 1030.0, 24.0
 rundplatte('leser', LX - LR, LX + LR, LZ - LR, LZ + LR, YT - 3, YT + 1, LR, 1.4, LESER, 16, 3)
-SX, SZ = 150.0, 1030.0
-schneiden(tuer, rundplatte('rs_loch', SX - 46, SX + 46, SZ - 5, SZ + 5, YT - 6, YK + 6, 4.9, 0, TUER))
-rundplatte('rs_innen', SX - 47, SX + 47, SZ - 7, SZ + 7, YK + 4, YK + 6, 4, 0, SCHLITZ)
-rundplatte('rs_kragen', SX - 58, SX + 58, SZ - 16, SZ + 16, YT - 3, YT + 1, 15, 1.2, LEISTE, 10, 3)
-schneiden(bpy.data.objects['rs_kragen'], rundplatte('rs_kl', SX - 46, SX + 46, SZ - 5, SZ + 5, YT - 8, YT + 4, 4.9, 0, LEISTE))
+# Runde 167 (Luki): kein Rückgabeschlitz mehr
 
 # Ausgabefach: offen, innen dunkel, Gummimatte, verdecktes Lichtband oben
 FT = 190.0
@@ -257,6 +258,13 @@ schneiden(fw, rundplatte('fa_wl', FA[0] + 1, FA[1] - 1, FA[2] + 1, FA[3] - 1, YT
 schneiden(fw, quader('fa_schlitz', (FA[0] + FA[1]) / 2 - 48, (FA[0] + FA[1]) / 2 + 48, YK + FT - 112, YK + FT - 16, FA[3] - 12, FA[3] + 30, FACH))
 quader('fa_hinten', FA[0] - 4, FA[1] + 4, YK + FT - 6, YK + FT - 2, FA[2] - 4, FA[3] + 4, FACH, 0, 2, innen_sam)
 quader('fa_matte', FA[0] + 8, FA[1] - 8, YT + 8, YK + FT - 8, FA[2] - 1, FA[2] + 3, GUMMI, 0.8, 2, innen_sam)
+# Runde 167: der Boden des Fachs (Gummimatte) steigt nach hinten an wie bei einem Snackautomaten, darum sieht man den
+# liegenden Chip von vorne von oben und nicht nur seine Kante
+NEIG = math.radians(float(os.environ.get('NEIG', '22')))
+DREH_X = Matrix.Rotation(NEIG, 4, 'X')
+DREHPUNKT = Vector((0, YT + 8, FA[2] + 3))
+_m = bpy.data.objects['fa_matte']
+_m.data.transform(Matrix.Translation(DREHPUNKT) @ DREH_X @ Matrix.Translation(-DREHPUNKT)); _m.data.update()
 quader('fa_led', FA[0] + 20, FA[1] - 20, YT + 12, YT + 15, FA[3] - 2.5, FA[3] - 0.5, FACHLED, 0, 2, innen_sam)
 fl = bpy.data.lights.new('fa_licht', 'AREA'); fl.shape = 'RECTANGLE'; fl.size = FA[1] - FA[0] - 40; fl.size_y = 6; fl.energy = 0
 fl.color = (1.0, 0.93, 0.85)
@@ -277,7 +285,10 @@ boden = bpy.data.objects.new('boden', me); geraet_sam.objects.link(boden); boden
 boden.is_shadow_catcher = True; me.materials.append(mat('boden', '#ffffff', 0.9))
 
 # Automat so stellen, dass der Platz des Chips im Ausgabefach im Ursprung liegt
-SITZ = Vector(((FA[0] + FA[1]) / 2, YT + 70, FA[2] + 3 + Z.S['groesse'].x / 2 + 0.5))
+# Runde 167: der Chip liegt flach auf der schrägen Matte, 70 mm hinter ihrer Vorderkante, quer zur Front, leicht verdreht
+LIEG_AB = 70.0
+LIEG_N = DREH_X.to_3x3() @ Vector((0, 0, 1))
+SITZ = Vector(((FA[0] + FA[1]) / 2, YT + 8 + LIEG_AB * math.cos(NEIG), FA[2] + 3 + LIEG_AB * math.sin(NEIG))) + LIEG_N * (Z.S['groesse'].z / 2 + 0.5)
 RZ = Matrix.Rotation(PSI, 3, 'Z')
 geraet.rotation_euler = (0, 0, PSI); geraet.location = -(RZ @ SITZ)
 bpy.context.view_layer.update()
@@ -317,20 +328,21 @@ KANTE_Y = YK + 26                                                 # Vorderkante 
 LANDUNG = SITZ
 Q_REGAL = (M3 @ Z.GRUND).to_quaternion()
 Q_ENDE = ROT.to_quaternion()
-START = SITZ + Vector((0, 80, FA[3] - FA[2] + 40))                # versteckt über der Decke des Fachs, hinten
+START = Vector((SITZ.x, YK + FT - 64, FA[3] + 60))                  # versteckt über der Decke des Fachs, hinten über dem Schlitz
 def stand(t):
-    """t 0..1: bis 0.12 Ruhe (Chip noch versteckt), bis 0.5 fällt er von hinten oben ins Fach und dreht sich dabei
-    in seine Endlage, dann zwei kleine Sprünge, Ruhe ab 0.8. Gibt (Ort im Automat, Drehung, Spirale 0..1)"""
-    kipp = Q_ENDE_LOKAL @ Quaternion((1, 0, 0), 0.55)
+    """t 0..1: bis 0.12 Ruhe (Chip noch versteckt), bis 0.5 fällt er durch den Schlitz hinten oben ins Fach, kippt dabei
+    aus der Schräglage flach auf die Matte, dann ein kleiner Hüpfer, Ruhe ab 0.75. Gibt (Ort im Automat, Drehung, Spirale 0..1)"""
+    kipp = Q_ENDE_LOKAL @ Quaternion((1, 0, 0), -0.9)
     if t < 0.12: return START, kipp, 0.0
     if t < 0.5:
         s = (t - 0.12) / 0.38; s2 = s * s
         p = Vector((START.x, START.y + (SITZ.y - START.y) * glatt(s), START.z + (SITZ.z - START.z) * s2))
         return p, kipp.slerp(Q_ENDE_LOKAL, glatt(s)), 0.0
-    s = min(1.0, (t - 0.5) / 0.3)
-    hoch = 10.0 * abs(math.sin(s * math.pi * 2.0)) * math.exp(-4.2 * s)
-    return SITZ + Vector((0, 0, hoch)), Q_ENDE_LOKAL, 0.0
-Q_ENDE_LOKAL = (M3.inverted() @ ROT).to_quaternion()
+    s = min(1.0, (t - 0.5) / 0.25)
+    hoch = 6.0 * abs(math.sin(s * math.pi * 1.0)) * math.exp(-3.0 * s)
+    return SITZ + LIEG_N * hoch, Q_ENDE_LOKAL, 0.0
+YAW = math.radians(float(os.environ.get('YAW', '-9')))
+Q_ENDE_LOKAL = (DREH_X.to_3x3() @ Matrix.Rotation(YAW, 3, 'Z')).to_quaternion()   # flach auf der Matte, im Automat-Raum
 Q_REGAL = Z.GRUND.to_quaternion()                    # im Automat-Raum
 
 def setzen(t):

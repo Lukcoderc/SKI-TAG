@@ -55,6 +55,14 @@
   }
   setze('store');
   if (ruhig) return;
+  // Runde 167: alle Bildschirme des Handys schon vor dem Abschnitt laden und fertig entpacken, damit beim ersten
+  // Umblenden nichts hakt (vorher luden sie erst „lazy“ und wurden beim ersten Zeigen entpackt)
+  var bilder = Array.prototype.slice.call(buehne.querySelectorAll('.ast img'));
+  new IntersectionObserver(function (e, io) {
+    if (!e[0].isIntersecting) return;
+    io.disconnect();
+    bilder.forEach(function (b) { b.loading = 'eager'; if (b.decode) b.decode().catch(function () {}); });
+  }, { rootMargin: '200% 0px' }).observe(buehne);
   new IntersectionObserver(function (e) {
     var war = sichtbar; sichtbar = e[0].isIntersecting;
     if (sichtbar && !war) { t0 = performance.now(); getippt = {}; phase = ''; ast.dataset.phase = ''; void ast.offsetWidth; setze('store'); raf = requestAnimationFrame(bild); }

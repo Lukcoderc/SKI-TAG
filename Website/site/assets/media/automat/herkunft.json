@@ -1,5 +1,5 @@
 {
- "quelle": "Website/werkzeuge/blender/verkaufsautomat.py (Runde 161, Nahaufnahme)",
+ "quelle": "Website/werkzeuge/blender/verkaufsautomat.py (Runde 167: ohne Rückgabeschlitz, Chip liegt flach auf schrägem Fachboden)",
  "groesse": [
   800,
   1000
@@ -24,9 +24,21 @@
   ]
  ],
  "chip_ende": [
-  0.48465,
-  0.77747,
-  0.58335,
-  0.89185
+  0.45861,
+  0.79895,
+  0.60892,
+  0.86635
+ ],
+ "chip_start": [
+  0.48905,
+  0.52269,
+  0.63363,
+  0.58354
+ ],
+ "bereich": [
+  0.17337,
+  0.58033,
+  0.85024,
+  1
  ]
 }

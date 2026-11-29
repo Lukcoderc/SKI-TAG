@@ -27,8 +27,8 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 <link rel="stylesheet" href="assets/chip-film.css?v=29">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/schrift-inter.css?v=1">
-<link rel="stylesheet" href="assets/am-berg.css?v=10">
-<link rel="stylesheet" href="assets/app-start.css?v=6">
+<link rel="stylesheet" href="assets/am-berg.css?v=13">
+<link rel="stylesheet" href="assets/app-start.css?v=8">
 <link rel="stylesheet" href="assets/start.css?v=2">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 <link rel="preload" href="assets/media/chip/07.webp?v=1" as="image">
@@ -194,8 +194,8 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
   </section>
 
   <!-- 1c · Für deinen Skitag (seit Feedback 125 dunkel): Nachtblau mit feinen Höhenlinien und weichem Licht, oben
-       oben die Überschrift (seit Runde 160 ohne Stichpunkte daneben), darunter drei große Fotos (Unsplash, freie Lizenz,
-       Herkunft je Bild in assets/media/*.webp.json) mit Name und Satz darunter. -->
+       oben die Überschrift (seit Runde 160 ohne Stichpunkte daneben), darunter vier große Fotos (seit Runde 165/167 eigene
+       Fotos des Teams, Herkunft je Bild in assets/media/*.webp.json), seit Runde 167 mit „Alleine“ als vierter Karte. -->
   <section id="am-berg" class="sc-section am-berg am-berg--nacht" data-sc-act="flow" data-sc-drift="#0b1736" aria-labelledby="am-berg-titel">
     <div class="sc-wrap">
       <div class="am-berg__kopf">
@@ -210,7 +210,8 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
       <ul class="am-berg__karten">
         <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-familien.webp?v=1" alt="Sessellift von unten, zwei Leute sitzen im Sessel über der Piste, blauer Himmel." width="1200" height="1600" decoding="async" style="object-position: 50% 40%"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>01</small><b>Familien</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Eltern sehen, wo ihre Kinder sind.</p><ul class="am-berg__kann"><li><b>Alle auf einer Karte</b>, mit Alarm bei zu viel Abstand.</li><li><b>Drei Sekunden halten</b> schickt den Notruf mit Standort an die Bergbahn.</li><li>Dein Kind braucht <b>kein Handy</b>, nur den Chip in der Jacke.</li></ul></div></div></div></div></li>
         <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-skischulen.webp?v=1" alt="Sessellift mit einer Gruppe im Sessel über einer breiten, sonnigen Piste." width="960" height="1200" decoding="async"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>02</small><b>Skischulen</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Skilehrer sehen ihre ganze Gruppe.</p><ul class="am-berg__kann"><li><b>Alle Schüler auf einen Blick</b>, vor dem Lift einmal durchzählen.</li><li>Bleibt ein Kind zurück, <b>meldet sich die App sofort</b>.</li><li><b>Anpiepsen</b>: der Chip des Kindes vibriert und piepst.</li></ul></div></div></div></div></li>
-        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-freunde.webp?v=1" alt="Ein Sessel des Lifts im Gegenlicht der Sonne über verschneitem Wald." width="1200" height="1600" decoding="async" style="object-position: 70% 50%"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>03</small><b>Freunde</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Ein kurzer Druck ruft die ganze Gruppe.</p><ul class="am-berg__kann"><li><b>Kurz drücken</b>: deine Gruppe spürt es und sieht, wo du bist.</li><li>Auch allein, abseits deiner Gruppe, holt der Knopf Hilfe, <b>ohne Handynetz</b>.</li><li>Am Abend die <b>Tagesübersicht</b> mit deiner Spur auf der Karte.</li></ul></div></div></div></div></li>
+        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-freunde.webp?v=1" alt="Ein Sessel des Lifts im Gegenlicht der Sonne über verschneitem Wald." width="1200" height="1600" decoding="async" style="object-position: 70% 50%"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>03</small><b>Freunde</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Ein kurzer Druck ruft die ganze Gruppe.</p><ul class="am-berg__kann"><li><b>Kurz drücken</b>: deine Gruppe spürt es und sieht, wo du bist.</li><li>Auf der Karte siehst du, <b>wo deine Freunde gerade sind</b>.</li><li>Am Abend die <b>Tagesübersicht</b> mit deiner Spur auf der Karte.</li></ul></div></div></div></div></li>
+        <li class="am-berg__karte" tabindex="0"><div class="am-berg__foto"><img src="assets/media/skitag-eigen-alleine.webp?v=1" alt="Ein leerer Sessel des Lifts im Nebel über verschneitem Wald." width="1200" height="1600" decoding="async" style="object-position: 50% 30%"><div class="am-berg__inhalt"><div class="am-berg__kopfzeile"><small>04</small><b>Alleine</b></div><div class="am-berg__mehr"><div><p class="am-berg__unter">Auch allein bist du nie ohne Hilfe.</p><ul class="am-berg__kann"><li><b>Drei Sekunden halten</b> schickt den Notruf an die Bergbahn.</li><li>Die Bergbahn sieht <b>genau, wo du bist</b>.</li><li>Geht <b>ohne Handy und ohne Handynetz</b>.</li></ul></div></div></div></div></li>
       </ul>
     </div>
   </section>
@@ -229,23 +230,23 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
         <dl class="spec__zahlen">
           <div><dt><span data-hoch="3">3</span><small>s</small></dt><dd><b>Halten, dann geht der Notruf raus.</b></dd></div>
           <div><dt><span data-hoch="-20">−20</span><small>°C</small></dt><dd><b>Funkt auch bei Kälte.</b></dd></div>
-          <div><dt><span data-hoch="8">8</span><small>h</small></dt><dd><b>Hält den ganzen Skitag.</b></dd></div>
+          <div><dt><span data-hoch="11">11</span><small>h</small></dt><dd><b>Hält den ganzen Skitag.</b></dd></div>
         </dl>
         <ul class="spec__raster">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v4.5A7.5 7.5 0 0 1 12.5 21H12a7 7 0 0 1-6-3.4L4.3 14a1.5 1.5 0 0 1 2.6-1.5L8 14"/></svg><h3>Auch mit Handschuhen</h3><p>Großer Knopf, wasserdicht.</p></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="3"/><path d="M3.5 9v6M20.5 9v6"/></svg><h3>Spürbar in der Jacke</h3><p>Der Chip vibriert.</p></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg><h3>Weiß, wo du bist</h3><p>GPS schickt deinen Standort mit.</p></li>
-          <!-- Feedback 151: statt „Kabellos laden“ (laden tut nur die Bergbahn) das Mieten vor Ort betonen -->
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 10.5h7"/><rect x="9" y="14" width="6" height="4" rx="1"/></svg><h3>Direkt vor Ort</h3><p>Hol dir deinen Chip am Automaten direkt vorm Lift.</p></li>
+          <!-- Runde 167 (Luki): statt „Direkt vor Ort“ zeigen, dass man ohne eigene Daten losstartet -->
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="m15.5 15.5 5 5m0-5-5 5"/></svg><h3>Ohne Anmeldung</h3><p>Kein Konto, keine E-Mail. Mieten und losfahren.</p></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Bildfenster zwischen Technik und App (Feedback 141): ein Skifahrer im Sprung, das Foto steht beim Scrollen still
+  <!-- Bildfenster zwischen Technik und App (Feedback 141, seit Runde 167 ein eigenes Foto: Lift durch den Wald), das Foto steht beim Scrollen still
        (Regeln in seite.css unter „Bildfenster“). Ohne Satz, die Überschrift darunter sagt schon „Vom Anfänger bis zum Profi“. -->
-  <div class="fenster fenster--ohne-text" style="--lage:50% 0%">
-    <div class="fenster__bild" style="background:#cfd8e3 url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASogABUAPwFqq06rJiOiMAgBYCAJQBOmYwAeu3oBkwLJhM3FyJLmAAD+ud18kyOffRAC0xcxCm6hsIu0eH05XYQRAY/6PVg4kzFxaxDu8xbxbuDxxkJmv5us+mdYV/si8VsNdA/EG8wrVI5AZnxmYrNvtSWXs85STOPKnyGQ+bFYzkwkmv4s93scR4XNkOuuAAA=) center/cover"><img src="assets/media/fenster-sprung.webp?v=1" srcset="assets/media/fenster-sprung-m.webp?v=1 1400w, assets/media/fenster-sprung.webp?v=1 2400w" sizes="(max-aspect-ratio: 1/1) 170vh, 100vw" alt="Ein Skifahrer springt über eine Schneekante, dahinter Sonne und verschneite Berge." width="2400" height="1600" decoding="async"></div>
+  <div class="fenster fenster--ohne-text" style="--lage:50% 45%">
+    <div class="fenster__bild" style="background:#c9d6e6 url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAAAQBgCdASogABgAPu1mqk2ppaQiMAgBMB2JZwDIXYzGu5Kd7fMe3iMdp89RJ1gB/9o+EPSX3C9WKgAA/lTslBs9TnFRIEgh72K6p3ftNm7Xgej7gsFdFyHhTJUJLtM8MnmRGD6e7az1czS9JtesYfncRCbE+u2tD2eScLfmOMkVKB7sSNzrED34UskSHgz7RhUHetEWNYMw/zfDbtb4kuStn2P7oOYbHYPUdwlRNYqNPHOkPAEDSeMrs5DO5CUYBPsbT36bTwxOd9bcfld0ighU3xFWRry/QI3bfgxVDjTK2GCDh7gvwAAA) center/cover"><img src="assets/media/fenster-wald.webp?v=1" srcset="assets/media/fenster-wald-m.webp?v=1 1200w, assets/media/fenster-wald.webp?v=1 1600w" sizes="(max-aspect-ratio: 1/1) 170vh, 100vw" alt="Ein Sessellift führt durch verschneiten Wald nach oben, die Sonne scheint durch Wolken." width="1600" height="1200" decoding="async"></div>
   </div>
 
   <!-- 6 · Vom Anfänger bis zum Profi (seit Feedback 125): oben Überschrift und Link zur App, darunter eine Collage aus fünf
@@ -485,7 +486,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
           <h3 class="fq__kopf"><button class="fq__frage" type="button" aria-expanded="false" aria-controls="fq-6"><span class="fq__nr">06</span><span class="fq__text">Hält der Akku einen ganzen Tag?</span><i class="fq__plus" aria-hidden="true"></i></button></h3>
           <div class="fq__auf" id="fq-6">
             <div class="fq__innen">
-              <div class="fq__antwort"><p>Ja. Der Akku hält acht Stunden, am Abend sind noch mindestens 30 % übrig.</p></div>
+              <div class="fq__antwort"><p>Ja. Der Akku hält elf Stunden. Nach acht Stunden auf der Piste sind noch etwa 30 % übrig.</p></div>
               <div class="fq__bild" aria-hidden="true">
               <svg viewBox="0 0 320 220">
                 <rect x="70" y="70" width="168" height="80" rx="18" fill="#fff" stroke="#0e1d40" stroke-width="4"/>
@@ -623,12 +624,12 @@ ScrollCraft.mount(document.body);
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/am-berg.js?v=10" defer></script>
-<script src="assets/app-start.js?v=6" defer></script>
+<script src="assets/app-start.js?v=7" defer></script>
 <script src="assets/start.js?v=2" defer></script>
 <script src="assets/seite.js?v=90" defer></script>
 <script src="assets/gsap-effekte.js?v=7" defer></script>
 <script src="assets/chip-film.js?v=12" defer></script>
-<script src="assets/sprung-anfang.js?v=21" defer></script>
+<script src="assets/sprung-anfang.js?v=23" defer></script>
 <script src="assets/kopfleiste.js?v=2" defer></script>
 </body>
 </html>

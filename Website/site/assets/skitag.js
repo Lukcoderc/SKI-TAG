@@ -378,8 +378,10 @@
   if (!kopf || !window.gsap || !window.SplitText || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(SplitText);
   var h1 = kopf.querySelector("h1");
-  var zeilen = SplitText.create(h1, { type: "lines", mask: "lines" }).lines;
+  // Runde 167 (Luki): die Masken schnitten das g ab; jetzt mit Luft nach unten und nach dem Auftritt wieder weg
+  var teil = SplitText.create(h1, { type: "lines", mask: "lines", linesClass: "tk-zeile" }), zeilen = teil.lines;
   var tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 });
+  tl.call(function () { teil.revert(); }, null, 1.6);
   tl.from(zeilen, { yPercent: 110, duration: 1.1, stagger: 0.09 }, 0)
     .from(kopf.querySelector(".kopfzeile__text"), { y: 20, opacity: 0, duration: 0.9 }, 0.45)
     .from(kopf.querySelectorAll(".tag-kopf__stationen li"), { y: 18, opacity: 0, scale: 0.94, duration: 0.8, stagger: 0.1 }, 0.6)

@@ -129,7 +129,7 @@
   /* Die drei Porträts (Feedback 137) werden wie Karten ausgeteilt: von unten, leicht gedreht, nacheinander; in jeder
      Fläche steigt danach der Anfangsbuchstabe auf, Name und Rolle folgen. */
   var leute = alle(".wir2__person");
-  if (leute.length) {
+  if (leute.length && !eins(".wir2__leute[data-oeffnen]")) {   // Runde 167: auf „Das sind wir“ öffnet wir-seite.js die Flächen
     // während des Austeilens keine CSS-Übergänge (das Anheben beim Darüberfahren würde sonst gegen GSAP arbeiten)
     var liste = eins(".wir2__leute");
     liste.classList.add("wird-ausgeteilt");

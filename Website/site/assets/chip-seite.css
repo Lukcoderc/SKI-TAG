@@ -590,3 +590,18 @@
 /* Runde 165 · Die graue Statusbox unter „Probiere den Tag aus“ ist weg (Luki: „komische Box“). Der Text bleibt nur für
    Bildschirmleser (aria-live), sichtbar erzählt die Szene am Chip, was passiert. Der Knopf „Nochmal“ bleibt sichtbar. */
 #der-chip .knopf-akt__status { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; background: none; }
+
+/* Runde 167 · Luki: der Rand von „Nochmal ansehen“ dunkelblau und besser sichtbar (nur der Rand, sonst bleibt alles) */
+.knopf-hell.weg__nochmal, .knopf-hell.weg__nochmal:hover { border: 2px solid #0e1d40; }
+
+/* Runde 167 · Luki: in „Was im Chip steckt“ soll beim Öffnen alles größer werden, auch die Texte. innen-film.js setzt
+   --offen (0 zu, 1 offen); der Stapel wächst dort mit, hier die Namen, die Zeilen darunter, die Überschrift und der Satz. */
+#innenleben { --offen: 0; }
+@media (min-width: 900px) {
+  .chip3d-seite #innenleben .innen__marken li { font-size: calc(clamp(1.05rem, 0.9rem + 0.5vw, 1.4rem) * (1 + 0.3 * var(--offen))); max-width: 13em; }
+  .chip3d-seite #innenleben .innen__marken li span { font-size: 0.66em; color: rgba(255, 255, 255, 0.72); }
+  #innenleben .innen__text h2 { font-size: calc(clamp(2.2rem, 1.4rem + 2.8vw, 4rem) * (1 + 0.22 * var(--offen))); }
+  #innenleben .innen__lede { max-width: calc(24rem * (1 + 0.3 * var(--offen))); font-size: calc(var(--sc-t-lede, 1.25rem) * (1 + 0.2 * var(--offen))); }
+  #innenleben .innen__tafel-name { font-size: clamp(2.8rem, 1.8rem + 3vw, 4.8rem); }
+  #innenleben .innen__tafel-text { font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.75rem); max-width: 34rem; }
+}

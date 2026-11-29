@@ -146,6 +146,7 @@
   };
 
   var daten = null, letzteLage = "", letzteBox = "", basis = null;
+  var ZOOM_PC = 0.14, letztesOffen = "";
   var zeichnen = function () {
     if (!daten) return;
     malen();
@@ -163,6 +164,15 @@
       var o = weich(klemme(b.e / 0.7));
       bw = mix(w0, w1, o); bh = bw / SEITE; bx = mix(x0, x1, o); by = mix(y0, y1, o);
     }
+    if (innerWidth >= 900) {
+      // Runde 167 (Luki: „alles größer, wenn sich der Chip aufmacht“): am PC wächst der Stapel beim Öffnen um die
+      // unteren Teil des offenen Stapels (im Bild etwa x 0,415, y 0,62) mit, so wächst er vor allem nach oben in den freien Platz
+      var o2 = weich(klemme(b.e / 0.7)), gr = 1 + ZOOM_PC * o2, mx0 = bx + 0.415 * bw, my0 = by + 0.62 * bh;
+      bw *= gr; bh = bw / SEITE; bx = mx0 - 0.415 * bw; by = my0 - 0.62 * bh;
+    }
+    // Schriften und Texte wachsen in CSS mit (--offen, 0 zu bis 1 offen)
+    var offen = weich(klemme(b.e / 0.7)).toFixed(3);
+    if (offen !== letztesOffen) { letztesOffen = offen; akt.style.setProperty("--offen", offen); }
     // das Bild ist auf den Chip zugeschnitten: an seinen Platz im ganzen Bild setzen
     var z = daten.ausschnitt || [0, 0, 1, 1], lage = [bx + z[0] * bw, by + z[1] * bh, (z[2] - z[0]) * bw, (z[3] - z[1]) * bh].map(Math.round).join(",");
     // Feedback 153 („ruckelt am Handy“): Lage und Größe nur noch über transform. Vorher änderten sich beim Öffnen am

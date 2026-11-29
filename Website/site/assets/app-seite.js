@@ -74,19 +74,43 @@
   // Einzelne Filme (Überblick, Tagesübersicht): Knopf im Text und Tipp aufs Handy
   alle(document, "[data-einzelfilm]").forEach(function (el) {
     var film = el.querySelector(".app-film"); if (!film) return;
-    var los = function () { spielen(film.querySelector(".app-film__clip")); };
-    alle(el, "[data-film-los]").forEach(function (b) { b.addEventListener("click", los); });
+    // Runde 167: der Knopf kann einen anderen Film wählen (data-film-los="1": der Tagesfilm in der Tagesübersicht)
+    var clips = alle(film, ".app-film__clip");
+    alle(el, "[data-film-los]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = parseInt(b.getAttribute("data-film-los"), 10) || 0, v = clips[i] || clips[0];
+        clips.forEach(function (c) { c.classList.toggle("ist-dran", c === v); if (c !== v && !c.paused) c.pause(); });
+        spielen(v);
+      });
+    });
   });
 
   // Der Login-Film oben (Lukis Wunsch nach Runde 160) spielt als einziger von selbst: sobald das Handy zu sehen ist,
   // in Schleife, und er hält an, wenn es aus dem Bild ist. Kein Knopf auf dem Handy. Bei „weniger Bewegung“ bleibt das Standbild.
   alle(document, "[data-selbstfilm] .app-film").forEach(function (film) {
     var v = film.querySelector(".app-film__clip"); if (!v) return;
-    film.classList.add("app-film--selbst"); v.loop = true;
+    film.classList.add("app-film--selbst");
     if (ohneBewegungApp || !("IntersectionObserver" in window)) return;
+    /* Runde 167 (Luki): langsamer, damit man mitlesen kann, am Ende kurz stehen, dann von vorn. Sobald im Film
+       eingeloggt ist (ab etwa 4,8 s), wechselt der Text daneben auf die Wahl der Ansicht. */
+    var TEMPO_LOGIN = 0.72, EINGELOGGT = 4.8, PAUSE_ENDE = 2600;
+    var wechsel = film.closest("section").querySelector("[data-login-wechsel]");
+    var teile = wechsel ? alle(wechsel, ".app-wechsel__teil") : [];
+    var drin = false, warte = 0;
+    var textSetzen = function () {
+      var an = v.currentTime >= EINGELOGGT;
+      teile.forEach(function (t, i) { t.classList.toggle("ist-an", an ? i === 1 : i === 0); });
+    };
+    var los = function () { v.preload = "auto"; v.defaultPlaybackRate = TEMPO_LOGIN; v.playbackRate = TEMPO_LOGIN; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    v.addEventListener("timeupdate", textSetzen);
+    v.addEventListener("ended", function () {
+      clearTimeout(warte);
+      warte = setTimeout(function () { if (!drin) return; try { v.currentTime = 0; } catch (e) {} textSetzen(); los(); }, PAUSE_ENDE);
+    });
     new IntersectionObserver(function (e) {
       e.forEach(function (x) {
-        if (x.isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (!v.paused) v.pause();
+        drin = x.isIntersecting;
+        if (drin) { if (v.ended) { try { v.currentTime = 0; } catch (e) {} } los(); } else { clearTimeout(warte); if (!v.paused) v.pause(); }
       });
     }, { threshold: 0.35 }).observe(film);
   });
@@ -119,8 +143,9 @@
       }, { threshold: 0.4 }).observe(film);
     });
     alle(document, "[data-einzelfilm] .app-film").forEach(function (film) {
-      var v = film.querySelector(".app-film__clip"); if (!v) return;
-      new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting && v.paused) spielen(v); }); }, { threshold: 0.4 }).observe(film);
+      if (!film.querySelector(".app-film__clip")) return;
+      // nur der erste Film spielt von selbst; ist schon ein anderer gewählt (Tagesfilm), bleibt der stehen
+      new IntersectionObserver(function (e) { e.forEach(function (x) { var v = film.querySelector(".app-film__clip.ist-dran"); if (x.isIntersecting && v && v.paused && v.getAttribute("data-clip") === "0") spielen(v); }); }, { threshold: 0.4 }).observe(film);
     });
   }
 
@@ -205,7 +230,7 @@
     alle(document, ".app-blick__bild").forEach(function (el) { login.observe(el); });
     // Runde 160: der Login-Film im Überblick spielt nur noch auf Knopfdruck
     alle(document, "[data-einzelfilm] .app-film").forEach(function (el) {
-      new IntersectionObserver(function (e) { e.forEach(function (x) { if (!x.isIntersecting) { var v = x.target.querySelector(".app-film__clip"); if (v && !v.paused) v.pause(); } }); }).observe(el);
+      new IntersectionObserver(function (e) { e.forEach(function (x) { if (!x.isIntersecting) { alle(x.target, ".app-film__clip").forEach(function (v) { if (!v.paused) v.pause(); }); } }); }).observe(el);
     });
   }
   szenen.forEach(setzen);

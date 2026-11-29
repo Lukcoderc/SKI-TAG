@@ -307,3 +307,8 @@ html.tagwelt-dunkel .tag__fahrer-kopf { fill: #fff; }
 .rolle__band { display: flex; flex-direction: column; will-change: transform; }
 .rolle__band > span { display: block; height: 1.1em; line-height: 1.1em; text-align: center; }
 .rolle__doppelpunkt { display: inline-block; height: 1.1em; line-height: 1.1em; padding: 0 0.02em; translate: 0 -0.04em; }
+
+/* Runde 167 (Luki): beim Auftritt der Überschrift Luft unter jeder Zeile, damit das g nicht abgeschnitten wird;
+   die Striche zwischen den drei Stationen sind weg */
+.tk-zeile-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.tag-kopf__stationen li + li::before { content: none; display: none; }
