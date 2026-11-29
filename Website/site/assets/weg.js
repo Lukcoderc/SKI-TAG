@@ -40,7 +40,10 @@
   // Runde 169: Foto mit zwei Pisten, die unten an der Liftstation (SX, SY) mit Empfänger zusammenlaufen; die Rettung
   // (RX, RY) sitzt gleich daneben. A mit SkiTag liegt auf der linken Piste, B mit dem Handy auf der rechten.
   var AX = 236, AY = 318, BX = 872, BY = 252, SX = 668, SY = 426, RX = 712, RY = 446;
-  var ANK_A = 7.2;   // Ankunft des Helfers mit SkiTag
+  /* Runde 170: „Genauer Standort wird an die Bergbahn gesendet“ bleibt so lange stehen, dass man es lesen kann. Der Funk
+     braucht dafür etwas länger (SV), alles danach mit SkiTag kommt um V später */
+  var SV = 0.5, V = 1.6;
+  var ANK_A = 7.2 + V;   // Ankunft des Helfers mit SkiTag
   /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
      bis er die Person findet (Punkte im Foto, weich verbunden) */
   var SUCHE = [[SX, SY], [760, 412], [830, 360], [935, 336], [805, 308], [850, 276], [BX + 18, BY + 10]];
@@ -101,7 +104,7 @@
   /* Karten: Schritt je Zeitpunkt */
   var karten = berg.querySelectorAll(".berg__karte");
   var KARTE = [
-    { el: karten[0], schritte: [[0, "Gestürzt"], [1.2, "Knopf halten"], [3.1, "Genauer Standort"], [4.35, "Mitarbeiter fährt los"], [5.2, "Fährt direkt zu dir"], [ANK_A, "Hilfe ist da"]], eigene: [1.2] },
+    { el: karten[0], schritte: [[0, "Gestürzt"], [1.2, "Knopf halten"], [3.1, "Genauer Standort wird an die Bergbahn gesendet"], [4.35 + V, "Mitarbeiter fährt los"], [5.2 + V, "Fährt direkt zu dir"], [ANK_A, "Hilfe ist da"]], eigene: [1.2] },
     { el: karten[1], schritte: [[0, "Gestürzt"], [1.2, "Handschuhe aus"], [1.2 + TAKT, "Handy finden"], [1.2 + 2 * TAKT, "Entsperren"], [1.2 + 3 * TAKT, "Netz suchen"],
       [1.2 + 4 * TAKT, "Nummer wählen"], [RUF, "Ort erklären"], [BB, "Mitarbeiter fährt los"], [11.6, "Sucht nach dir"], [16.1, "Hilfe ist da"]],
       eigene: [1.2, 1.2 + TAKT, 1.2 + 2 * TAKT, 1.2 + 3 * TAKT, 1.2 + 4 * TAKT, 1.2 + 5 * TAKT] },
@@ -176,32 +179,32 @@
     deck(e.puffB, pf > 0 && pf < 1 ? (1 - pf) * 0.95 : 0); stelle(e.puffB, BX, BY, (0.6 + pf * 1.2) * G);
 
     /* ---- SkiTag ---- */
-    var auf = federn(ramp(t, 1.0, 1.45)), weg = ramp(t, 4.3, 4.7);
+    var auf = federn(ramp(t, 1.0, 1.45)), weg = ramp(t, 4.3 + V, 4.7 + V);
     deck(e.chipruf, ramp(t, 1.0, 1.15) * (1 - weg)); stelle(e.chipruf, AX, AY - 55 * G, Math.max(0.01, auf * (1 - 0.3 * weg)) * G);
     e.chiprufRing.setAttribute("stroke-dashoffset", fix(1 - ramp(t, 1.45, 2.95)));
-    var wellenAn = t >= 3.0 && t <= 4.9;
+    var wellenAn = t >= 3.0 && t <= 4.9 + V;
     for (var i = 0; i < e.wellen.length; i++) {
       var ph = Math.max(0, ((t - 3.0) * 1.25 + i / 3) % 1);
       e.wellen[i].setAttribute("r", fix(12 * G + ph * 64));
-      deck(e.wellen[i], wellenAn ? (1 - ph) * 0.85 * (1 - ramp(t, 4.5, 4.9)) : 0);
+      deck(e.wellen[i], wellenAn ? (1 - ph) * 0.85 * (1 - ramp(t, 4.5 + V, 4.9 + V)) : 0);
     }
-    var fp = gleiten(ramp(t, 3.1, 4.1));
+    var fp = gleiten(ramp(t, 3.1, 4.1 + SV));
     e.funk.setAttribute("stroke-dashoffset", fix(1 - fp));
-    deck(e.funk, t >= 3.1 ? 0.75 * (1 - ramp(t, 5.4, 6.4)) : 0);
+    deck(e.funk, t >= 3.1 ? 0.75 * (1 - ramp(t, 5.4 + V, 6.4 + V)) : 0);
     var pk = funkPunkt(fp);
     e.funkPunkt.setAttribute("cx", fix(pk.x)); e.funkPunkt.setAttribute("cy", fix(pk.y));
-    deck(e.funkPunkt, t >= 3.1 && t < 4.2 ? 1 : 0);
-    var al = ramp(t, 4.05, 4.85);
+    deck(e.funkPunkt, t >= 3.1 && t < 4.2 + SV ? 1 : 0);
+    var al = ramp(t, 4.05 + SV, 4.85 + SV);
     e.antLicht.setAttribute("r", fix(6 + al * 26)); deck(e.antLicht, al > 0 && al < 1 ? (1 - al) : 0);
-    e.antSpitze.setAttribute("fill", t >= 4.05 && t < 9 ? "#ff5a1c" : "#95a2b9");
-    var pin = federn(ramp(t, 4.2, 4.7)), pinWeg = ramp(t, ANK_A - 0.1, ANK_A + 0.2);
-    deck(e.pinA, ramp(t, 4.2, 4.32) * (1 - pinWeg)); stelle(e.pinA, AX, AY - (16 + 34 * (1 - pin)) * G, G);
-    var ringAn = t >= 4.5 && t < ANK_A, rp = Math.max(0, ((t - 4.5) / 1.3) % 1);
+    e.antSpitze.setAttribute("fill", t >= 4.05 + SV && t < 9 + V ? "#ff5a1c" : "#95a2b9");
+    var pin = federn(ramp(t, 4.2 + SV, 4.7 + SV)), pinWeg = ramp(t, ANK_A - 0.1, ANK_A + 0.2);
+    deck(e.pinA, ramp(t, 4.2 + SV, 4.32 + SV) * (1 - pinWeg)); stelle(e.pinA, AX, AY - (16 + 34 * (1 - pin)) * G, G);
+    var ringAn = t >= 4.5 + SV && t < ANK_A, rp = Math.max(0, ((t - 4.5 - SV) / 1.3) % 1);
     e.ringA.setAttribute("rx", fix((16 + rp * 42) * G)); e.ringA.setAttribute("ry", fix((16 + rp * 42) * 0.45 * G));
     deck(e.ringA, ringAn ? (1 - rp) * 0.8 : 0);
-    alarm(e.helferA, t, 4.35);
-    helferSetzen(e.helferA, e.pfadA, LA, fahren(ramp(t, 4.8, ANK_A)), -14, e.spurA, 1);   // außen herum direkt zum genauen Standort
-    deck(e.helferA, ramp(t, 4.3, 4.55));   // erscheint an der Station, wenn der Alarm ankommt
+    alarm(e.helferA, t, 4.35 + V);
+    helferSetzen(e.helferA, e.pfadA, LA, fahren(ramp(t, 4.8 + V, ANK_A)), -14, e.spurA, 1);   // außen herum direkt zum genauen Standort
+    deck(e.helferA, ramp(t, 4.3 + V, 4.55 + V));   // erscheint an der Station, wenn der Alarm ankommt
     var da = federn(ramp(t, ANK_A, ANK_A + 0.4));
     deck(e.daA, ramp(t, ANK_A, ANK_A + 0.12)); stelle(e.daA, AX, AY - 42 * G, Math.max(0.01, da) * G);
 
