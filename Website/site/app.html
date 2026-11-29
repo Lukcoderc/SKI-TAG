@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/app-seite.css?v=38">
+<link rel="stylesheet" href="assets/app-seite.css?v=40">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
 <link rel="stylesheet" href="assets/v2-alt.css?v=3">
@@ -129,7 +129,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
             <p class="app-absatz">Beim Mieten bekommst du einen <b>Code auf den Mietbeleg</b>. Vorname und Code eingeben, fertig: <b>keine Registrierung, kein Passwort</b>, gültig bis Mitternacht. Den Notruf schickt der Chip auch ohne Handy.</p>
           </div>
           <div class="app-wechsel__teil">
-            <p class="sc-display app-titel" role="heading" aria-level="2">Wähle deine Ansicht.<br><span class="leise">Passend zu deinem Tag.</span></p>
+            <h2 class="sc-display app-titel">Wähle deine Ansicht.<br><span class="leise">Ganz wie du fährst.</span></h2>
             <p class="app-absatz">Gleich nach dem Einloggen fragt die App, wie du heute fährst: <b>Solo-Fahrt</b> für dich allein, <b>Familie &amp; Gruppe</b>, wenn ihr zusammen unterwegs seid, oder <b>Alles im Blick</b> mit Tag, Route und Gruppe gleichzeitig. Wechseln kannst du <b>jederzeit</b>.</p>
           </div>
         </div>
@@ -149,7 +149,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
               <div class="iphone__statuszeile"><span>9:41</span><span class="iphone__symbole"><i class="sym-netz"></i><i class="sym-wlan"></i><i class="sym-akku"></i></span></div>
               <!-- Feedback 156: Aufnahmen aus der echten App, je Teil ein Film; app-seite.js spielt den passenden -->
               <div class="app-film" data-film>
-                <video class="app-film__clip" data-clip="0" muted playsinline preload="none" poster="assets/media/app-film/login.webp?v=1" width="600" height="1298"><source src="assets/media/app-film/login.webm?v=1" type="video/webm"><source src="assets/media/app-film/login.mp4?v=1" type="video/mp4"></video>
+                <video class="app-film__clip" data-clip="0" muted playsinline preload="none" poster="assets/media/app-film/login.webp?v=2" width="600" height="1298"><source src="assets/media/app-film/login.webm?v=2" type="video/webm"><source src="assets/media/app-film/login.mp4?v=2" type="video/mp4"></video>
               </div>
             </div>
           </div>
@@ -205,7 +205,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 
   <!-- Fotostreifen zwischen den Handys (Runde 160): niedrig, ruhig (keine Bewegung beim Scrollen) und gleich mit der Seite geladen.
        Regeln am Ende von app-seite.css. -->
-  <figure class="app-bruch" style="--lage:64% 80%;--lage-h:66% 74%" aria-hidden="true"><div class="app-bruch__fenster" style="background:#cfe0f2 url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBQCdASogABgAPu1mqk2ppaQiMAgBMB2JagCdLz24AB4Bn0bApdqnveo1kNCnsMcAAP6ywD+TmACdFFBPmc4pQpA81xUe5uGllO1SlSZhJ4RBrNyHcdiiFSUuH7dUIUFJs9kodQcns9mkkjpeXLtm1UJ0Eizl3as67VrUkD53yncAAAA=) center/cover"><img src="assets/media/app-foto-allein-weit.webp?v=1" srcset="assets/media/app-foto-allein-weit-m.webp?v=1 1400w, assets/media/app-foto-allein-weit.webp?v=1 2600w" sizes="100vw" alt="" width="2600" height="1983" decoding="async"></div></figure>
+  <figure class="app-bruch" style="--lage:46% 74%;--lage-h:46% 80%" aria-hidden="true"><div class="app-bruch__fenster" style="background:#e6e9ee url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwBACdASogABUAPt1YpU2opSOiN/qoARAbiWkAAFu1aDSKjBvtFzHxxXZYxSgAAP7za+zjevTekL3iQOjubsFV8TWi4LZi9BmeHkWB+3Nd+h5fHardGU0NxXuA7EoQN5Mv9NYo42zuQOSqZF1xh4Gz6vVd44AA) center/cover"><img src="assets/media/app-foto-allein-nebel.webp?v=1" srcset="assets/media/app-foto-allein-nebel-m.webp?v=1 1400w, assets/media/app-foto-allein-nebel.webp?v=1 2600w" sizes="100vw" alt="" width="2600" height="1722" decoding="async"></div></figure>
 
   <!-- 2 · Allein unterwegs -->
   <section id="allein" class="szene" data-unter="Allein" data-klick="99999" data-sc-act="pin" data-sc-span="3.2" data-marken="0.3333 0.6667" data-szene aria-labelledby="allein-titel">
@@ -256,7 +256,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
               <div class="app-film" data-film>
                 <video class="app-film__clip" data-clip="0" muted playsinline preload="none" poster="assets/media/app-film/allein-ende.webp?v=1" width="600" height="1298"><source src="assets/media/app-film/allein-ende.webm?v=1" type="video/webm"><source src="assets/media/app-film/allein-ende.mp4?v=1" type="video/mp4"></video>
                 <!-- Runde 167: der Tagesfilm selbst, spielt über den Knopf „Tagesfilm ansehen“ -->
-                <video class="app-film__clip" data-clip="1" muted playsinline preload="none" poster="assets/media/app-film/tagesfilm.webp?v=1" width="600" height="1298"><source src="assets/media/app-film/tagesfilm.webm?v=1" type="video/webm"><source src="assets/media/app-film/tagesfilm.mp4?v=1" type="video/mp4"></video>
+                <video class="app-film__clip" data-clip="1" muted playsinline preload="none" poster="assets/media/app-film/tagesfilm.webp?v=2" width="600" height="1298"><source src="assets/media/app-film/tagesfilm.webm?v=2" type="video/webm"><source src="assets/media/app-film/tagesfilm.mp4?v=2" type="video/mp4"></video>
               </div>
             </div>
           </div>
@@ -266,7 +266,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
         <h2 id="tag-titel" class="sc-display app-titel">Die Tagesübersicht.<br><span class="leise">Dein ganzer Tag auf einer Karte.</span></h2>
         <p class="app-absatz">Am Abend tippst du <b>„Tag beenden“</b>. Deine Strecke zeichnet sich nach, die Zahlen zählen hoch, und dann siehst du <b>die ganze Spur des Tages auf der Karte</b>: Höhenmeter, Pisten-Kilometer, Abfahrten, Liftfahrten und den höchsten Punkt.</p>
         <p class="app-absatz">Daraus macht die App deinen <b>Tagesfilm</b>: ein kurzes Video von deinem Tag, das du <b>herunterladen und mit Freunden teilen</b> kannst.</p>
-        <p class="app-los-zeile"><button type="button" class="app-los" data-film-los="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.8.8 0 0 0 1.2.7l7.6-4.8a.8.8 0 0 0 0-1.4L6.2 2.5A.8.8 0 0 0 5 3.2z"/></svg><span>Tagesfilm ansehen</span></button></p>
+        <p class="app-los-zeile"><button type="button" class="app-los" data-film-los="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.8.8 0 0 0 1.2.7l7.6-4.8a.8.8 0 0 0 0-1.4L6.2 2.5A.8.8 0 0 0 5 3.2z"/></svg><span class="app-los__text">Tagesfilm ansehen</span><i class="app-los__balken" aria-hidden="true"><i></i></i></button></p>
       </div>
     </div>
   </section>
@@ -409,7 +409,7 @@ ScrollCraft.mount(document.body);
 <script src="assets/auftritte.js?v=14" defer></script>
 <script src="assets/sprung-anfang.js?v=23" defer></script>
 <script src="assets/kopfleiste.js?v=2" defer></script>
-<script src="assets/app-seite.js?v=12" defer></script>
+<script src="assets/app-seite.js?v=13" defer></script>
 <script src="assets/app-auftritt.js?v=2" defer></script>
 <script src="assets/v2.js?v=2" defer></script>
 </body>

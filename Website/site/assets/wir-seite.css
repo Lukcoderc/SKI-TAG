@@ -321,3 +321,31 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 /* Auftritt des Kopfs (wir-seite.js setzt .wir3-los): die blaue Fläche schiebt sich hinter das Foto */
 .js-wir3 .wir3-held__bild::before { opacity: 0; transform: translate(-8%, 8%) scale(0.92); transition: opacity 900ms ease 500ms, transform 1400ms cubic-bezier(0.16, 1, 0.3, 1) 500ms; }
 .js-wir3 .wir3-held.wir3-los .wir3-held__bild::before { opacity: 1; transform: none; }
+
+/* Runde 168 (Luki) · Kopf: ein zweiter Absatz, wer was baut; statt der Zahlenreihe die drei Teile als Wege */
+.wir3-held__mehr { margin: 1rem 0 0; max-width: 34rem; font-size: 1rem; line-height: 1.6; color: var(--v-text); }
+.wir3-held__mehr b { color: var(--v-tinte); }
+.wir3-teile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; max-width: 36rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.wir3-teile__titel { grid-column: 1 / -1; margin: 0 0 0.2rem; font-size: 0.8rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--v-leise); }
+.wir3-teile a { position: relative; display: grid; gap: 0.2rem; padding: 0.85rem 0.95rem 0.9rem; border-radius: 14px; background: #fff; border: 1px solid var(--v-linie);
+  border-top: 3px solid var(--v-blau); text-decoration: none; box-shadow: var(--schatten-unten); transition: border-color 200ms ease, background-color 200ms ease; }
+.wir3-teile b { font-size: 0.98rem; color: var(--v-tinte); }
+.wir3-teile span { font-size: 0.82rem; line-height: 1.35; color: var(--v-leise); }
+@media (hover: hover) and (pointer: fine) { .wir3-teile a:hover { background: var(--v-blau-hell); } .wir3-teile a:hover b { color: var(--v-blau); } }
+.wir3-teile a:focus-visible { outline: 2px solid var(--v-blau); outline-offset: 3px; }
+@media (max-width: 480px) { .wir3-teile { grid-template-columns: 1fr; } }
+.wir3-held__karte b { margin-bottom: 0.1rem; }
+
+/* Team: nur Kennzeile und Überschrift, kein Hinweistext mehr */
+.wir3-team__kopf { display: block; }
+
+/* Unsere Idee: „Unsere Idee.“ als große fette Überschrift, der Satz darunter; im Hintergrund dasselbe Foto stark
+   verschwommen und blau getönt, damit die Fläche Tiefe bekommt und der Text gut lesbar bleibt */
+.wir3-idee { overflow: clip; isolation: isolate; }
+.wir3-idee::before { content: ""; position: absolute; inset: -12%; z-index: -2; background: url("media/wir-idee-m.webp?v=1") 30% 50% / cover no-repeat;
+  filter: blur(70px) saturate(1.3) hue-rotate(-8deg); opacity: 0.75; transform: scale(1.1); }
+.wir3-idee::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, rgba(42, 74, 143, 0.38) 0%, rgba(110, 145, 210, 0.22) 38%, rgba(246, 248, 252, 0.86) 62%, rgba(255, 255, 255, 0.92) 100%); }
+@media (max-width: 860px) { .wir3-idee::after { background: linear-gradient(180deg, rgba(42, 74, 143, 0.34) 0%, rgba(110, 145, 210, 0.2) 35%, rgba(246, 248, 252, 0.88) 55%, rgba(255, 255, 255, 0.94) 100%); } }
+.wir3-idee__titel { margin: 0; font: 800 clamp(3rem, 1.4rem + 5vw, 6rem)/0.94 var(--sc-font-display); letter-spacing: -0.055em; color: var(--v-tinte); }
+.wir3-idee__unter { margin: 0.9rem 0 0 !important; font: 650 clamp(1.35rem, 1rem + 1.2vw, 2rem)/1.15 var(--sc-font-display) !important; letter-spacing: -0.03em; color: var(--v-tinte) !important; }

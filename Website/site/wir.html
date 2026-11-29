@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
 <link rel="stylesheet" href="assets/v2.css?v=13">
-<link rel="stylesheet" href="assets/wir-seite.css?v=19">
+<link rel="stylesheet" href="assets/wir-seite.css?v=20">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -90,18 +90,21 @@
   <section id="wir" class="wir3-held" aria-labelledby="wir-titel">
     <div class="w wir3-held__raster">
       <div class="wir3-held__text">
-        <p class="auge wir3-held__auge"><span class="wir3-punkt" aria-hidden="true"></span>Junior Company · Schulprojekt</p>
+        <p class="auge">Junior Company · Schulprojekt</p>
         <h1 id="wir-titel" class="wir3-titel">Das sind <span class="wir3-blau">wir.</span></h1>
         <p class="lead wir3-held__lead">Drei HTL-Schüler, ein Ziel: Wer am Berg stürzt, soll Hilfe rufen können, auch ohne Handy und Handynetz. Dafür führen wir SkiTag ein Schuljahr lang als <b>Junior Company</b>, und jeder baut seinen Teil selbst.</p>
+        <p class="wir3-held__mehr"><b>Maximilian</b> baut den Chip, <b>Tobias</b> führt das Unternehmen und <b>Lukas</b> kümmert sich um Funknetz und Software. Noch ist SkiTag ein Prototyp, den wir Stück für Stück zu einem echten Produkt machen.</p>
         <div class="wir3-held__knoepfe">
           <a class="k-voll" href="#kontakt">Schreib uns <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="k-rand" href="#team">Lern uns kennen</a>
         </div>
-        <dl class="wir3-zahlen">
-          <div><dt>3</dt><dd>Schüler aus der HTL</dd></div>
-          <div><dt>1</dt><dd>Schuljahr als Junior Company</dd></div>
-          <div><dt>1</dt><dd>Knopf für den Notruf</dd></div>
-        </dl>
+        <!-- Runde 168 (Luki): statt der Zahlenreihe (gab es schon auf der Startseite) die drei Teile, die wir bauen, als Wege -->
+        <nav class="wir3-teile" aria-label="Was wir bauen">
+          <p class="wir3-teile__titel">Was wir bauen</p>
+          <a href="chip.html"><b>Der Chip</b><span>Ein Knopf für den Notruf</span></a>
+          <a href="app.html"><b>Die App</b><span>Deine Gruppe und dein Tag</span></a>
+          <a href="skitag.html"><b>Am Skitag</b><span>Vom Mieten bis zur Rückgabe</span></a>
+        </nav>
       </div>
       <figure class="wir3-held__bild">
         <div class="wir3-held__rahmen">
@@ -109,7 +112,7 @@
         </div>
         <figcaption class="wir3-held__karte">
           <svg class="wir3-held__chip" viewBox="0 0 240 132" aria-hidden="true"><use href="#chip-tag"/></svg>
-          <span><b>Selbst fotografiert.</b> Hier am Lift soll SkiTag einmal helfen.</span>
+          <span><b>Bei der nächsten Abfahrt</b>mit SkiTag gesichert.</span>
         </figcaption>
       </figure>
     </div>
@@ -120,9 +123,8 @@
   <section id="team" class="wir3-team" aria-labelledby="team-titel">
     <div class="w">
       <div class="wir3-team__kopf">
-        <div><p class="auge">Das Team</p>
-        <h2 id="team-titel" class="titel-2">Drei Schüler. <span class="wir3-blau">Drei Aufgaben.</span></h2></div>
-        <p class="lead">Fahr über ein Foto (am Handy: tippen), dann siehst du, wie du die Person direkt erreichst. Persönlich bitte nur bei wirklich wichtigen Anfragen, alles andere geht an unsere Team-Adresse.</p>
+        <p class="auge">Das Team</p>
+        <h2 id="team-titel" class="titel-2">Die Köpfe <span class="wir3-blau">hinter SkiTag.</span></h2>
       </div>
       <ul class="wir2__leute" aria-label="Das Team" data-oeffnen>
         <li class="wir2__person">
@@ -174,8 +176,8 @@
       <!-- Unsplash 6QSEQRcyS74, Kristian Sarmiento, Unsplash-Lizenz -->
       <img class="wir3-idee__bild" src="assets/media/wir-idee-m.webp?v=1" srcset="assets/media/wir-idee-m.webp?v=1 720w, assets/media/wir-idee.webp?v=1 1200w" sizes="(min-width: 861px) 30rem, 92vw" alt="Ein Skifahrer allein auf einer breiten Piste, dahinter verschneite Berge" width="1200" height="1500" loading="lazy" decoding="async">
       <div class="wir3-idee__text">
-        <p class="auge">Unsere Idee</p>
-        <h2 id="idee-titel" class="titel-2">Hilfe, auch wenn <span class="wir3-blau">das Handy nicht kann.</span></h2>
+        <h2 id="idee-titel" class="wir3-idee__titel">Unsere Idee.</h2>
+        <p class="wir3-idee__unter">Hilfe, auch wenn <span class="wir3-blau">das Handy nicht kann.</span></p>
         <p>Bei einem Unfall am Berg hat das Handy oft kein Netz, ist leer oder steckt unerreichbar in der Jacke. Genau dann muss Hilfe trotzdem schnell wissen, wo du bist.</p>
         <p>Darum bauen wir einen kleinen Chip zum Ausleihen mit nur einem Knopf. Drei Sekunden halten schickt den Notruf mit deinem Standort über ein eigenes Funknetz an den Liftstationen, und ein Mitarbeiter der Bergbahn fährt zu dir.</p>
         <ul class="wir3-punkte">
@@ -304,6 +306,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=10" defer></script>
+<script src="assets/wir-seite.js?v=11" defer></script>
 </body>
 </html>

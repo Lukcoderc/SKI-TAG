@@ -71,6 +71,38 @@
   });
   alle(document, ".app-film").forEach(function (f) { var c = f.querySelector(".app-film__clip"); if (c) c.classList.add("ist-dran"); });
 
+  /* Runde 168 (Luki): beim Tippen auf „Tagesfilm ansehen“ zieht sich der Knopf auf die Breite des Textes, unten im Knopf
+     läuft eine graue Linie, die sich mit dem Film orange füllt. Ist der Film aus (in der Aufnahme wird am Ende
+     „Schließen“ getippt, das Handy zeigt wieder die Schluss-Ansicht), wird der Knopf wieder wie vorher. */
+  var balken = function (b, v) {
+    var text = b.querySelector(".app-los__text"); if (!b.querySelector(".app-los__balken")) return;
+    var grund = text ? text.textContent : "";
+    var spalte = b.closest(".app-blick__text"), absatz = spalte && spalte.querySelector(".app-absatz");
+    if (v._balkenEnde) v.removeEventListener("ended", v._balkenEnde);
+    var vorher = b.getBoundingClientRect().width;
+    b.style.width = vorher + "px"; void b.offsetWidth;
+    b.classList.add("laeuft"); b.style.setProperty("--fort", 0);
+    if (text) text.textContent = "Tagesfilm läuft";
+    b.style.width = Math.max(vorher, absatz ? absatz.getBoundingClientRect().width : vorher) + "px";
+    var tick = function () {
+      if (!b.classList.contains("laeuft")) return;
+      if (v.duration) b.style.setProperty("--fort", Math.min(1, v.currentTime / v.duration).toFixed(4));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    v._balkenEnde = function () {
+      v.removeEventListener("ended", v._balkenEnde); v._balkenEnde = null;
+      b.style.setProperty("--fort", 1);
+      setTimeout(function () {
+        b.classList.remove("laeuft"); if (text) text.textContent = grund;
+        var jetzt = b.style.width; b.style.width = ""; var natur = b.getBoundingClientRect().width;
+        b.style.width = jetzt; void b.offsetWidth; b.style.width = natur + "px";
+        setTimeout(function () { b.style.width = ""; b.style.removeProperty("--fort"); }, 800);
+      }, 700);
+    };
+    v.addEventListener("ended", v._balkenEnde);
+  };
+
   // Einzelne Filme (Überblick, Tagesübersicht): Knopf im Text und Tipp aufs Handy
   alle(document, "[data-einzelfilm]").forEach(function (el) {
     var film = el.querySelector(".app-film"); if (!film) return;
@@ -81,6 +113,7 @@
         var i = parseInt(b.getAttribute("data-film-los"), 10) || 0, v = clips[i] || clips[0];
         clips.forEach(function (c) { c.classList.toggle("ist-dran", c === v); if (c !== v && !c.paused) c.pause(); });
         spielen(v);
+        balken(b, v);
       });
     });
   });
@@ -93,7 +126,7 @@
     if (ohneBewegungApp || !("IntersectionObserver" in window)) return;
     /* Runde 167 (Luki): langsamer, damit man mitlesen kann, am Ende kurz stehen, dann von vorn. Sobald im Film
        eingeloggt ist (ab etwa 4,8 s), wechselt der Text daneben auf die Wahl der Ansicht. */
-    var TEMPO_LOGIN = 0.72, EINGELOGGT = 4.8, PAUSE_ENDE = 2600;
+    var TEMPO_LOGIN = 0.72, EINGELOGGT = 5.0, PAUSE_ENDE = 3200;
     var wechsel = film.closest("section").querySelector("[data-login-wechsel]");
     var teile = wechsel ? alle(wechsel, ".app-wechsel__teil") : [];
     var drin = false, warte = 0;

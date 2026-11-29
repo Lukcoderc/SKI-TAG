@@ -123,7 +123,7 @@
   if (held) {
     document.documentElement.classList.add("js-wir3");
     var titel = eins(".wir3-titel", held), rahmen = eins(".wir3-held__rahmen", held), bild = eins(".wir3-held__rahmen img", held);
-    var karte = eins(".wir3-held__karte", held), rest = alle(".wir3-held__auge, .wir3-held__lead, .wir3-held__knoepfe, .wir3-zahlen > div", held);
+    var karte = eins(".wir3-held__karte", held), rest = alle(".wir3-held__text > .auge, .wir3-held__lead, .wir3-held__mehr, .wir3-held__knoepfe, .wir3-teile > *", held);
     var tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.1 });
     var zeilen = window.SplitText ? SplitText.create(titel, { type: "words", mask: "words" }) : null;
     if (zeilen) tl.from(zeilen.words, { yPercent: 115, duration: 1.3, stagger: 0.09, onComplete: function () { zeilen.revert(); } }, 0.05);
