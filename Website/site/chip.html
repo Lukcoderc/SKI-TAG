@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=48">
+<link rel="stylesheet" href="assets/chip-seite.css?v=49">
 <link rel="stylesheet" href="assets/chip-film.css?v=30">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
@@ -353,13 +353,13 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 
       <div class="berg" data-sc-in>
         <svg class="berg__bild" viewBox="0 0 1200 640" role="img" aria-labelledby="berg-alt">
-          <title id="berg-alt">Foto eines Skigebiets von oben: zwei Pisten laufen durch den Wald hinunter zu einer Liftstation, an der auch die Pistenrettung sitzt. Auf jeder Piste stürzt jemand. Auf der linken Piste hält jemand den Knopf am SkiTag, der genaue Standort geht per Funk zur Liftstation und ein Mitarbeiter fährt die Piste hinauf direkt zu ihm. Auf der rechten Piste muss jemand erst das Handy herausholen, entsperren, Netz suchen, die Nummer wählen und den Ort erklären. Weil der Ort nur ungefähr bekannt ist, fährt der Mitarbeiter die Gegend in Schlangenlinien ab, bis er die Person findet, und kommt deutlich später an.</title>
+          <title id="berg-alt">Foto eines Skigebiets von oben: zwei Pisten laufen durch den Wald hinunter zu einer Liftstation, an der auch die Pistenrettung sitzt. Auf jeder Piste stürzt jemand. Auf der linken Piste hält jemand den Knopf am SkiTag, der genaue Standort geht per Funk zur Liftstation und ein Mitarbeiter fährt mit dem Schneemobil außen um die Bäume herum direkt zu ihm. Auf der rechten Piste muss jemand erst das Handy herausholen, entsperren, Netz suchen, die Nummer wählen und den Ort erklären. Weil der Ort nur ungefähr bekannt ist, fährt der Mitarbeiter mit dem Schneemobil die Gegend in Schlangenlinien ab, bis er die Person findet, und kommt deutlich später an.</title>
           <!-- Runde 169: Foto mit zwei Pisten, die unten an der Liftstation zusammenlaufen (Unsplash I57ZJYj2xEE, Julien Goettelmann,
                Unsplash-Lizenz), darauf nur Kartenpunkte. Alle Wege laufen über offenen Schnee, nicht durch Bäume oder Häuser.
                Die Rettung sitzt an der Liftstation. Mit SkiTag fährt der Mitarbeiter direkt hin, mit dem Handy sucht er in Schlangenlinien.
                Die Wege setzt weg.js. -->
           <defs>
-            <path id="berg-pfad-a" d="M668 426 C 645 446 520 452 470 455 C 400 458 300 452 244 420 C 238 400 238 370 250 332" fill="none"/>
+            <path id="berg-pfad-a" d="M668 426 C 658.33 429.33 625.33 442 610 446 C 594.67 450 595.83 448.5 576 450 C 556.17 451.5 520.83 454 491 455 C 461.17 456 428.5 457.83 397 456 C 365.5 454.17 332 449.67 302 444 C 272 438.33 239 428.67 217 422 C 195 415.33 180.83 411.33 170 404 C 159.17 396.67 154 386.67 152 378 C 150 369.33 152.67 359.33 158 352 C 163.33 344.67 173.67 338.67 184 334 C 194.33 329.33 214 325.67 220 324" fill="none"/>
             <path id="berg-pfad-b" d="M668 426 C 720 420 800 382 830 360 C 870 334 935 336 935 336 C 880 318 805 308 805 308 C 830 292 850 276 850 276 C 870 266 890 262 890 262" fill="none"/>
           </defs>
           <image class="berg__foto" href="assets/media/berg-pisten.webp?v=1" x="0" y="0" width="1200" height="640" preserveAspectRatio="xMidYMid slice"/>
@@ -376,7 +376,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
           <ellipse id="berg-suche" cx="868" cy="292" rx="116" ry="66" fill="#fff" fill-opacity=".12" stroke="#0e1d40" stroke-opacity=".55" stroke-width="2" stroke-dasharray="7 8" style="opacity:0"/>
           <text id="berg-suche-name" class="berg__name berg__name--klein" x="868" y="382" text-anchor="middle" style="opacity:0">Handystandort nur ungefähr</text>
           <!-- Spuren der Helfer: wachsen mit, entlang der Piste -->
-          <path id="berg-spur-a" class="berg__spur" d="M668 426 C 645 446 520 452 470 455 C 400 458 300 452 244 420 C 238 400 238 370 250 332" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
+          <path id="berg-spur-a" class="berg__spur" d="M668 426 C 658.33 429.33 625.33 442 610 446 C 594.67 450 595.83 448.5 576 450 C 556.17 451.5 520.83 454 491 455 C 461.17 456 428.5 457.83 397 456 C 365.5 454.17 332 449.67 302 444 C 272 438.33 239 428.67 217 422 C 195 415.33 180.83 411.33 170 404 C 159.17 396.67 154 386.67 152 378 C 150 369.33 152.67 359.33 158 352 C 163.33 344.67 173.67 338.67 184 334 C 194.33 329.33 214 325.67 220 324" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
           <path id="berg-spur-b" class="berg__spur" d="M668 426 C 720 420 800 382 830 360 C 870 334 935 336 935 336 C 880 318 805 308 805 308 C 830 292 850 276 850 276 C 870 266 890 262 890 262" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="opacity:0"/>
           <!-- Handy: Anruf bei der Rettung an der Liftstation (Pfad setzt weg.js) -->
           <g id="berg-anruf-a" fill="none" stroke-linecap="round" stroke-dasharray="0 12" style="opacity:0"><path d="M884 227 Q 864 456 712 446" stroke="#0e1d40" stroke-opacity=".45" stroke-width="9"/><path d="M884 227 Q 864 456 712 446" stroke="#fff" stroke-width="5.5"/></g>
@@ -407,14 +407,14 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
             <g id="berg-arm-hoch"><rect x="7" y="-25" width="10" height="15" rx="2.5" fill="#0e1d40" stroke="#fff" stroke-width="1.6"/><rect class="berg__schirm" x="9" y="-22.5" width="6" height="8.5" rx="1" fill="#9fd0ff"/></g>
             <text class="berg__name berg__name--klein" y="34" text-anchor="middle">Mit Handy</text>
           </g>
-          <!-- Mitarbeiter: grüner Punkt mit Kreuz, startet an der Liftstation (Runde 167: kein Liftfahren mehr) -->
-          <g id="berg-helfer-a" class="berg__helfer" transform="translate(250 332)">
-            <circle class="berg__alarm" r="10" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
-            <g class="berg__dreh"><circle r="10.5" fill="#1c8f63" stroke="#fff" stroke-width="2.5"/><path d="M0 -5.5 V5.5 M-5.5 0 H5.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
+          <!-- Mitarbeiter auf dem Schneemobil (Runde 170, Lukis Wunsch; vorher grüner Punkt mit Kreuz), startet an der Liftstation -->
+          <g id="berg-helfer-a" class="berg__helfer" transform="translate(220 324)">
+            <circle class="berg__alarm" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
+            <g class="berg__dreh"><circle r="12.5" fill="#1c8f63" stroke="#fff" stroke-width="2.5"/><g class="berg__mobil"><rect x="-8.4" y="2.5" width="8.2" height="3.3" rx="1.65" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M1.4 5.6 H5.6 Q8.2 5.6 8.6 3.2 M3.6 2.4 V5.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8.4 2.3 V0.2 Q-8.4 -0.6 -7.6 -0.6 H-3.8 L-1.8 -3.2 H1.2 L3 -5.6 L4.2 -5.2 L3.2 -2.6 L6.4 0.6 Q7.2 1.4 6.6 2.3 Z" fill="#fff"/><path d="M-2.6 -0.8 L-1.6 -4.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="-1.2" cy="-6.4" r="1.7" fill="#fff"/></g></g>
           </g>
           <g id="berg-helfer-b" class="berg__helfer" transform="translate(890 262)">
-            <circle class="berg__alarm" r="10" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
-            <g class="berg__dreh"><circle r="10.5" fill="#1c8f63" stroke="#fff" stroke-width="2.5"/><path d="M0 -5.5 V5.5 M-5.5 0 H5.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
+            <circle class="berg__alarm" r="12" fill="none" stroke="#ff5a1c" stroke-width="3" style="opacity:0"/>
+            <g class="berg__dreh"><circle r="12.5" fill="#1c8f63" stroke="#fff" stroke-width="2.5"/><g class="berg__mobil"><rect x="-8.4" y="2.5" width="8.2" height="3.3" rx="1.65" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M1.4 5.6 H5.6 Q8.2 5.6 8.6 3.2 M3.6 2.4 V5.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8.4 2.3 V0.2 Q-8.4 -0.6 -7.6 -0.6 H-3.8 L-1.8 -3.2 H1.2 L3 -5.6 L4.2 -5.2 L3.2 -2.6 L6.4 0.6 Q7.2 1.4 6.6 2.3 Z" fill="#fff"/><path d="M-2.6 -0.8 L-1.6 -4.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="-1.2" cy="-6.4" r="1.7" fill="#fff"/></g></g>
           </g>
           <g id="berg-frage-b" style="opacity:0"><circle r="13" fill="#fff"/><text class="berg__frage" y="6" text-anchor="middle">?</text></g>
 
@@ -556,7 +556,7 @@ ScrollCraft.mount(document.body);
 <script src="assets/auftritte.js?v=14" defer></script>
 <script src="assets/sprung-anfang.js?v=23" defer></script>
 <script src="assets/kopfleiste.js?v=2" defer></script>
-<script src="assets/weg.js?v=24" defer></script>
+<script src="assets/weg.js?v=26" defer></script>
 <script src="assets/chip-film.js?v=12" defer></script>
 <script src="assets/innen-film.js?v=23" defer></script>
 <script src="assets/chip-flug.js?v=17" defer></script>

@@ -637,3 +637,8 @@
 .station--spielt .station__heber { display: block; }
 .station--raus .station__heber { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .station__heber { display: none !important; } }
+
+/* Runde 170: die Mitarbeiter fahren Schneemobil; das Zeichen schaut in Fahrtrichtung (weg.js setzt .nach-links) */
+.berg__mobil { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.berg__helfer.nach-links .berg__mobil { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { .berg__mobil { transition: none; } }

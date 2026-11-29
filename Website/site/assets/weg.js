@@ -44,9 +44,9 @@
   /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
      bis er die Person findet (Punkte im Foto, weich verbunden) */
   var SUCHE = [[SX, SY], [760, 412], [830, 360], [935, 336], [805, 308], [850, 276], [BX + 18, BY + 10]];
-  /* Weg mit SkiTag: von der Station am Fuß der Pisten entlang unter den Bäumen durch und dann die linke Piste hinauf
-     (durch die Lücke zwischen den Baumgruppen), direkt zum genauen Standort */
-  var WEG_A = [[SX, SY], [600, 446], [470, 456], [330, 452], [246, 420], [238, 372], [AX + 14, AY + 14]];
+  /* Weg mit SkiTag (Runde 170, nach Lukis Skizze): mit dem Schneemobil von der Station am Fuß der Pisten entlang,
+     außen links um die kleine Baumgruppe herum und von links direkt zum genauen Standort */
+  var WEG_A = [[SX, SY], [610, 446], [576, 450], [491, 455], [397, 456], [302, 444], [217, 422], [170, 404], [152, 378], [158, 352], [184, 334], [AX - 16, AY + 6]];
   var weichLinie = function (pk) {   // Catmull-Rom durch alle Punkte als kubische Bögen
     var d = "M" + pk[0][0] + " " + pk[0][1];
     for (var i = 0; i < pk.length - 1; i++) {
@@ -145,6 +145,10 @@
     var a = pfad.getPointAtLength(p * L);
     // größere Punkte am Handy: der Helfer bleibt am Ende etwas weiter weg, damit er die Person nicht verdeckt
     el.setAttribute("transform", "translate(" + fix(a.x + (G - 1) * abstand * p) + " " + fix(a.y) + ")" + (G !== 1 ? " scale(" + G + ")" : ""));
+    // Runde 170: das Schneemobil schaut in Fahrtrichtung (nach links gespiegelt, solange es nach links fährt)
+    var b = pfad.getPointAtLength(Math.min(L, p * L + 4)), c0 = pfad.getPointAtLength(Math.max(0, p * L - 4));
+    var links = b.x - c0.x < -0.5;
+    if (links !== el._links) { el._links = links; el.classList.toggle("nach-links", links); }
     if (spur) { spur.setAttribute("stroke-dashoffset", fix(1 - p)); deck(spur, p > 0 ? 0.9 * sichtbar : 0); }
   };
   var puls = function (ring, t, a, r0, r1, staerke) {   // zwei kurze Ringe, die sich ausbreiten
@@ -196,7 +200,7 @@
     e.ringA.setAttribute("rx", fix((16 + rp * 42) * G)); e.ringA.setAttribute("ry", fix((16 + rp * 42) * 0.45 * G));
     deck(e.ringA, ringAn ? (1 - rp) * 0.8 : 0);
     alarm(e.helferA, t, 4.35);
-    helferSetzen(e.helferA, e.pfadA, LA, fahren(ramp(t, 4.8, ANK_A)), -14, e.spurA, 1);   // direkt zum genauen Standort
+    helferSetzen(e.helferA, e.pfadA, LA, fahren(ramp(t, 4.8, ANK_A)), -14, e.spurA, 1);   // außen herum direkt zum genauen Standort
     deck(e.helferA, ramp(t, 4.3, 4.55));   // erscheint an der Station, wenn der Alarm ankommt
     var da = federn(ramp(t, ANK_A, ANK_A + 0.4));
     deck(e.daA, ramp(t, ANK_A, ANK_A + 0.12)); stelle(e.daA, AX, AY - 42 * G, Math.max(0.01, da) * G);
@@ -262,7 +266,7 @@
   /* Ausschnitt und Größe je nach Breite; der Funk beginnt an der Brust der (größeren) Figur */
   var rahmen = function () {
     // am Handy nur der Ausschnitt um Station und beide Pisten (Feedback 124: Foto; Runde 169: neues Foto)
-    svg.setAttribute("viewBox", schmal.matches ? "150 70 840 560" : "0 0 1200 640");
+    svg.setAttribute("viewBox", schmal.matches ? "126 70 840 560" : "0 0 1200 640");
     G = schmal.matches ? 1.4 : 1;
     e.funk.setAttribute("d", "M" + AX + " " + AY + " C " + (AX + 40) + " " + (AY + 60) + " " + (SX - 110) + " " + (SY - 40) + " " + SX + " " + SY);   // Funk geht durch die Luft, nicht über die Piste
     LF = e.funk.getTotalLength();
