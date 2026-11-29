@@ -666,3 +666,5 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 .app-login-nochmal { margin: var(--sc-6) 0 0; }
 @media (max-width: 600px) { #ueberblick .app-login-nochmal { margin-top: 1.4rem; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .app-login-nochmal { display: none; } }
+/* Runde 170 (Luki): am Handy steht die Erklärung der Ansichten schon im Handybild daneben, darum dort ausgeblendet */
+@media (max-width: 600px) { .app-absatz--ansichten { display: none; } }

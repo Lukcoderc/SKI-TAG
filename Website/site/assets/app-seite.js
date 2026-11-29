@@ -137,14 +137,15 @@
     var los = function () { v.preload = "auto"; v.defaultPlaybackRate = TEMPO_LOGIN; v.playbackRate = TEMPO_LOGIN; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     v.addEventListener("timeupdate", textSetzen);
     /* Runde 170 (Luki): der Film endet auf der Wahl „Wie fahren Sie heute?“ und bleibt dort stehen, keine Schleife mehr.
-       Erst wenn man das Handy aus dem Bild scrollt und wiederkommt, beginnt er von vorn. */
+       Von vorn beginnt er nur über den Knopf „Einloggen nochmal ansehen“. */
     v.addEventListener("ended", function () { clearTimeout(warte); textSetzen(); });
     var nochmal = film.closest("section").querySelector("[data-login-nochmal]");
     if (nochmal) nochmal.addEventListener("click", function () { clearTimeout(warte); try { v.currentTime = 0; } catch (e) {} textSetzen(); los(); });
     new IntersectionObserver(function (e) {
       e.forEach(function (x) {
         drin = x.isIntersecting;
-        if (drin) { if (v.ended) { try { v.currentTime = 0; } catch (e) {} } los(); } else { clearTimeout(warte); if (!v.paused) v.pause(); }
+        // Runde 170 (Luki): nur einmal; ist der Film durch, bleibt er auf der Wahl, von vorn nur über den Knopf
+        if (drin) { if (!v.ended) los(); } else { clearTimeout(warte); if (!v.paused) v.pause(); }
       });
     }, { threshold: 0.35 }).observe(film);
   });
