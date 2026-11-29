@@ -438,6 +438,11 @@ elif NUR in ('heben', 'hebenprobe'):
         if STUDIO:
             for nm in ('softbox', 'streifen'): bpy.data.objects[nm].location = KB[nm] + p
         bpy.context.view_layer.update()
+    # für flug.py: Blickrichtung der Kamera auf den Chip am Ende und der Abstand (dort geht der Flug weiter)
+    blick = (E - cam.location); BLICK = {'blick': [round(v, 6) for v in blick.normalized()], 'abstand': round(blick.length, 2),
+                                         'linse': round(cam.data.lens, 3), 'sensor': cam.data.sensor_height}
+    if os.environ.get('HNUR') == 'lage':
+        json.dump(BLICK, open(f'{aus}/blick.json', 'w'), indent=1); print('BLICK', BLICK); sys.exit(0)
     pfade = []
     reihe = [int(k) for k in os.environ.get('HI', str(HB - 1)).split(',')] if NUR == 'hebenprobe' else range(HB)
     for i in reihe:

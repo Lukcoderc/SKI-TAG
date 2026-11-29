@@ -333,7 +333,7 @@
 .chipflug-an .chip-flug-start::after { display: none; }
 .chip-flieger { position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; will-change: transform; transform-origin: 0 0; }
 .chip-flieger canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
-.chip-flieger::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 9%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(11, 20, 39, 0.5), rgba(11, 20, 39, 0)); opacity: var(--schatten, 0); }
+.chip-flieger::after { display: none; content: ""; position: absolute; left: 30%; right: 30%; bottom: 9%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(11, 20, 39, 0.5), rgba(11, 20, 39, 0)); opacity: var(--schatten, 0); }
 @media (max-width: 860px) { .chip-flug-start { width: min(72%, 18rem); justify-self: center; margin: -0.5rem 0 -1rem; }
   .chip-flug-start::after { left: 24%; right: 24%; bottom: 6%; height: 10%; } }
 
@@ -631,12 +631,9 @@
 }
 @media (max-width: 600px) { .chip-anfang__bild.station { width: min(56vw, 14rem); } }
 
-/* Runde 170: der Chip hebt sich aus dem Fach und schwebt aufrecht vor dem Automaten (assets/chip-flug.js, Bilder in
-   assets/media/automat/heben/). Die Leinwand liegt über dem Bildschirm; solange niemand scrollt, schwebt der Chip ganz
-   ruhig auf und ab. Beim Scrollen übernimmt der Flieger. */
+/* Runde 170: beim Scrollen hebt sich der Chip aus dem Fach (assets/chip-flug.js, Bilder in assets/media/automat/heben/).
+   Die Leinwand liegt über dem Bildschirm; danach übernimmt der Flieger. Ganz oben liegt der Chip im Fach. */
 .station__heber { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
 .station--spielt .station__heber { display: block; }
 .station--raus .station__heber { visibility: hidden; }
-.station--schwebt .station__heber { animation: station-schweben 4.8s ease-in-out infinite; }
-@keyframes station-schweben { 0%, 100% { transform: none; } 50% { transform: translateY(-0.9%); } }
 @media (prefers-reduced-motion: reduce) { .station__heber { display: none !important; } }
