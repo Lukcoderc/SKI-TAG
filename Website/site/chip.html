@@ -25,14 +25,12 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=49">
+<link rel="stylesheet" href="assets/chip-seite.css?v=51">
 <link rel="stylesheet" href="assets/chip-film.css?v=30">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
 <link rel="stylesheet" href="assets/v2-alt.css?v=3">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
-<script>/* Chip-Flug (assets/chip-flug.js): Klasse vor dem ersten Bild, damit der Chip unten erst beim Ankommen erscheint */
-(function () { if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(min-width: 861px)").matches) document.documentElement.classList.add("chipflug"); })();</script>
 </head>
 <body>
 
@@ -80,7 +78,7 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 
 <!-- Kopfleiste wie bei Granola: oben unsichtbar, beim Scrollen eine weiße Pille (kopfleiste.js).
      Auf der Seite eines Kapitels fahren rechts neben seinem Namen die Unterkapitel aus. -->
-<header class="oben">
+<header class="oben oben--foto">
   <nav class="oben__pille" aria-label="Hauptmenü">
     <a class="oben__marke" href="index.html" aria-label="SkiTag, zur Startseite">
       <svg class="logo-zeichen" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>
@@ -104,11 +102,13 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
 <main id="oben">
   <!-- Seite „Der Chip“ (Feedback 91): Einstieg, Knopf, Innenleben (Explosionsansicht), Der Weg zur Hilfe.
        Jeder Abschnitt mit id und data-unter erscheint als Unterkapitel in der Kopfleiste (kopfleiste.js). -->
-  <section class="sc-section seite-anfang chip-anfang" aria-labelledby="seite-titel">
-    <!-- Feedback 141: der Einstieg war zu leer. Links Überschrift, ein kurzer Satz und drei Merkmale mit Zeichen, rechts klein
-         das Produktbild (liegender Chip), das beim Laden sanft hineinkommt. Kein großes Bild, damit „Probiere den Tag aus“
-         darunter schon anklingt. -->
-    <div class="sc-wrap chip-anfang__raster">
+  <section class="sc-section seite-anfang chip-kopf" aria-labelledby="seite-titel">
+    <!-- Runde 170 (Luki: „die ganze Animation mit dem Automaten weg, oben wie bei Die App ein schönes Bild und rechts eine
+         Jackentasche, wo der SkiTag drinnen ist“): Bergfoto über die ganze Breite (Unsplash, Herkunft in
+         assets/media/chip-held.webp.json), dunkler Verlauf von links, Schrift hell darauf. Rechts eine Nahaufnahme: der Chip
+         steckt in der Brusttasche einer Skijacke (Blender, Website/werkzeuge/blender/jackentasche.py). -->
+    <div class="chip-kopf__bild" aria-hidden="true"><img src="assets/media/chip-held.webp?v=1" srcset="assets/media/chip-held-m.webp?v=1 1400w, assets/media/chip-held.webp?v=1 2400w" sizes="(max-aspect-ratio: 1/1) 160vh, 100vw" alt="" width="2400" height="1600" decoding="async" fetchpriority="high"></div>
+    <div class="sc-wrap chip-kopf__raster">
       <header class="kopfzeile" data-sc-in data-sc-stagger="80">
         <p class="augenbraue">Der Chip</p>
         <h1 id="seite-titel" class="sc-display riesig">Klein in der Jacke.<br><span class="leise">Groß, wenn es zählt.</span></h1>
@@ -119,60 +119,8 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><circle cx="12" cy="10.5" r="1.5"/><path d="M8.5 7a5 5 0 0 1 7 0M5.8 4.3a8.8 8.8 0 0 1 12.4 0"/></svg>Eigener Funk</li>
         </ul>
       </header>
-      <!-- Runde nach Feedback 151: statt der Ladestation schwebt hier der fertige Chip (dasselbe Renderbild wie in
-           „Probiere den Tag aus“) und fliegt beim Scrollen hinunter an seinen Platz dort (assets/chip-flug.js). Bei weniger
-           Bewegung bleibt dieses Bild einfach stehen. -->
-      <!-- Runde 160: der Chip kommt aus einem richtigen Automaten (3D-Szene aus Blender, Website/werkzeuge/blender/verkaufsautomat.py).
-           Runde 161 (Lukis Wunsch): Nahaufnahme der Bediensäule. Oben der Bildschirm, auf dem die Bestellung abläuft (HTML,
-           perspektivisch genau auf der Tür, data-front: die vier Ecken der Tür im Bild, aus lage.json), darunter Rückgabe und
-           Lesefeld, darunter das Ausgabefach, in das der Chip von hinten fällt (24 Bilder). Beim Laden läuft alles von selbst:
-           Chip ausleihen, Anzahl, bezahlen, Code für die App, dann kommt der Chip. Beim ersten Scrollen übernimmt der fliegende
-           Chip (assets/chip-flug.js). Der Automat ist ein Entwurf (noch nicht gebaut); wie er bezahlt, ist offen.
-           Runde 169 (Luki: „schöner, professionell“): nur noch die Tür der Säule als abgerundetes Gerät mit Schatten
-           (.station__innen schiebt das Bild so, dass links das Lager und rechts die Seitenwand wegfallen); der Chip
-           kommt ohne schräges Kippen aus dem Fach, er hebt sich heraus, dreht sich leicht zu dir und fliegt hinunter.
-           Runde 170 (Luki: „sieht komplett gleich aus“): echte 3D-Bilder aus derselben Blender-Szene. Der Chip dreht sich im
-           Fach, richtet sich zu dir auf und schwebt vor dem Automaten (.station__heber); beim Scrollen fliegt er von dort. -->
-      <figure class="chip-anfang__bild station" aria-hidden="true" data-front="-0.61994 -0.53403 0.81724 -0.57444 0.81724 2.25466 -0.61994 2.16328" data-chip="0.41877 0.51229 0.6408 0.76809">
-        <div class="station__innen">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/media/automat/23.webp?v=3">
-          <img class="station__bild" src="assets/media/automat/23.webp?v=3" alt="" width="800" height="1000" decoding="async" fetchpriority="high">
-        </picture>
-        <canvas class="station__film" width="800" height="1000"></canvas>
-        <div class="station__front">
-          <span class="station__druck station__marke"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>SkiTag</span>
-          <div class="station__schirm">
-            <div class="station__kopf"><b><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>Ausleihe</b><span>08:10</span></div>
-            <div class="station__schritt" data-schritt="0">
-              <h4>Guten Morgen.</h4>
-              <p>Dein Notruf-Chip für heute. Er gilt bis Mitternacht.</p>
-              <span class="station__knopf" data-tipp="0">Chip ausleihen</span>
-            </div>
-            <div class="station__schritt" data-schritt="1">
-              <h4>Wie viele Chips?</h4>
-              <p>Einen für jede Person.</p>
-              <div class="station__zeile"><span class="station__zahl"><span>−</span><b>1</b><span>+</span></span><span class="station__knopf" data-tipp="1">Weiter</span></div>
-            </div>
-            <div class="station__schritt" data-schritt="2">
-              <h4>Bezahlen.</h4>
-              <p>Halte deine Karte oder dein Handy an das Lesefeld darunter.</p>
-              <div class="station__bezahlt"><i></i><span class="warte">Warte auf deine Karte</span><span class="fertig">Bezahlt</span></div>
-            </div>
-            <div class="station__schritt" data-schritt="3">
-              <h4>Dein Chip kommt.</h4>
-              <p>Nimm ihn unten aus dem Fach.</p>
-              <div class="station__code"><small>Dein Code für die App</small><b>K7M2X9</b></div>
-            </div>
-          </div>
-          <span class="station__leser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7"/><path d="M11.5 6a9 9 0 0 1 0 12"/><path d="M15 3.5a13 13 0 0 1 0 17"/></svg></span>
-          <span class="station__druck station__lesehinweis">Karte oder Handy</span>
-          <span class="station__druck station__aufkleber">Notruf-Chip<small>Hier ausleihen, abends zurückgeben</small></span>
-          <span class="station__druck station__ausgabe">Hier entnehmen</span>
-        </div>
-        <canvas class="station__heber" width="800" height="1000"></canvas>
-        <div class="station__start chip-flug-start"></div>
-        </div>
+      <figure class="chip-tasche">
+        <img src="assets/media/chip-tasche.webp?v=1" srcset="assets/media/chip-tasche-m.webp?v=1 640w, assets/media/chip-tasche.webp?v=1 1000w" sizes="(max-width: 860px) 70vw, 27rem" alt="Der SkiTag steckt in der Brusttasche einer Skijacke und schaut zur Hälfte heraus." width="1000" height="1250" decoding="async" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -559,7 +507,6 @@ ScrollCraft.mount(document.body);
 <script src="assets/weg.js?v=27" defer></script>
 <script src="assets/chip-film.js?v=12" defer></script>
 <script src="assets/innen-film.js?v=23" defer></script>
-<script src="assets/chip-flug.js?v=17" defer></script>
 <script src="assets/chip-masz.js?v=1" defer></script>
 <script src="assets/v2.js?v=2" defer></script>
 </body>
