@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=51">
+<link rel="stylesheet" href="assets/chip-seite.css?v=54">
 <link rel="stylesheet" href="assets/chip-film.css?v=30">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
@@ -104,10 +104,10 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
        Jeder Abschnitt mit id und data-unter erscheint als Unterkapitel in der Kopfleiste (kopfleiste.js). -->
   <section class="sc-section seite-anfang chip-kopf" aria-labelledby="seite-titel">
     <!-- Runde 170 (Luki: „die ganze Animation mit dem Automaten weg, oben wie bei Die App ein schönes Bild und rechts eine
-         Jackentasche, wo der SkiTag drinnen ist“): Bergfoto über die ganze Breite (Unsplash, Herkunft in
-         assets/media/chip-held.webp.json), dunkler Verlauf von links, Schrift hell darauf. Rechts eine Nahaufnahme: der Chip
-         steckt in der Brusttasche einer Skijacke (Blender, Website/werkzeuge/blender/jackentasche.py). -->
-    <div class="chip-kopf__bild" aria-hidden="true"><img src="assets/media/chip-held.webp?v=1" srcset="assets/media/chip-held-m.webp?v=1 1400w, assets/media/chip-held.webp?v=1 2400w" sizes="(max-aspect-ratio: 1/1) 160vh, 100vw" alt="" width="2400" height="1600" decoding="async" fetchpriority="high"></div>
+         Jackentasche, wo der SkiTag drinnen ist“; danach: „das muss man mehr als Jacke erkennen“): ein echtes Foto, rechts ein
+         Skifahrer, in seiner Brusttasche steckt der Chip (gerendert und eingesetzt mit Website/werkzeuge/blender/
+         chip_im_foto.py und chip_einsetzen.py, Herkunft in assets/media/chip-held.webp.json). Links die Schrift hell auf dem Himmel. -->
+    <div class="chip-kopf__bild" role="img" aria-label="Ein Skifahrer vor verschneiten Bergen, in der Brusttasche seiner Jacke steckt der SkiTag."><img src="assets/media/chip-held.webp?v=3" srcset="assets/media/chip-held-m.webp?v=3 1600w, assets/media/chip-held.webp?v=3 2800w" sizes="(max-width: 860px) 300vw, 100vw" alt="" width="2800" height="1407" decoding="async" fetchpriority="high"></div>
     <div class="sc-wrap chip-kopf__raster">
       <header class="kopfzeile" data-sc-in data-sc-stagger="80">
         <p class="augenbraue">Der Chip</p>
@@ -119,9 +119,6 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><circle cx="12" cy="10.5" r="1.5"/><path d="M8.5 7a5 5 0 0 1 7 0M5.8 4.3a8.8 8.8 0 0 1 12.4 0"/></svg>Eigener Funk</li>
         </ul>
       </header>
-      <figure class="chip-tasche">
-        <img src="assets/media/chip-tasche.webp?v=1" srcset="assets/media/chip-tasche-m.webp?v=1 640w, assets/media/chip-tasche.webp?v=1 1000w" sizes="(max-width: 860px) 70vw, 27rem" alt="Der SkiTag steckt in der Brusttasche einer Skijacke und schaut zur Hälfte heraus." width="1000" height="1250" decoding="async" fetchpriority="high">
-      </figure>
     </div>
   </section>
 

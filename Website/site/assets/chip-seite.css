@@ -444,51 +444,44 @@
 .berg__helfer.nach-links .berg__mobil { transform: scaleX(-1); }
 @media (prefers-reduced-motion: reduce) { .berg__mobil { transition: none; } }
 
-/* Runde 170 · Einstieg wie bei „Die App“ (Luki): Bergfoto über die ganze Breite statt des Automaten, dunkler Verlauf von
-   links, Schrift hell darauf. Rechts eine Nahaufnahme als Karte: der Chip steckt in der Brusttasche einer Skijacke
-   (Renderbild aus Website/werkzeuge/blender/jackentasche.py). */
-.chip-kopf { position: relative; isolation: isolate; overflow: clip; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end;
-  padding-top: 8.5rem !important; padding-bottom: clamp(3rem, 8vh, 5.5rem) !important; background: #0b1226; color: #fff; }
+/* Runde 170 · Einstieg wie bei „Die App“ (Luki): ein echtes Foto über die ganze Breite statt des Automaten. Rechts ein
+   Skifahrer, in seiner Brusttasche steckt der Chip (eingesetzt mit Website/werkzeuge/blender/chip_einsetzen.py). Links ist
+   das Foto gespiegelt verlängert, damit die Schrift auf Himmel und Bergen steht und nicht auf der Person. */
+.chip-kopf { position: relative; isolation: isolate; overflow: clip; min-height: min(100svh, 60rem); display: flex; align-items: flex-end;
+  padding-top: 8.5rem !important; padding-bottom: clamp(3rem, 9vh, 6rem) !important; background: #0b1226; color: #fff; }
 .chip-kopf > .sc-wrap { width: 100%; }
-.chip-kopf__bild { position: absolute; inset: 0; z-index: -2; }
-.chip-kopf__bild img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 35%; }
+.chip-kopf__bild { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.chip-kopf__bild img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 22% 62%; }
 .chip-kopf::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(8, 14, 32, 0.74) 0%, rgba(8, 14, 32, 0.42) 42%, rgba(8, 14, 32, 0.05) 72%),
-              linear-gradient(0deg, rgba(8, 14, 32, 0.72) 0%, rgba(8, 14, 32, 0.2) 45%, rgba(8, 14, 32, 0) 65%); }
-.chip-kopf__raster { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: clamp(2rem, 5vw, 5rem); }
+  background: linear-gradient(90deg, rgba(8, 14, 32, 0.55) 0%, rgba(8, 14, 32, 0.28) 38%, rgba(8, 14, 32, 0) 58%),
+              linear-gradient(0deg, rgba(8, 14, 32, 0.55) 0%, rgba(8, 14, 32, 0) 45%); }
+.chip-kopf__raster { display: block; }
+.chip-kopf .kopfzeile { max-width: min(46rem, 60%); }
 /* !important: die Farben der allgemeinen Überschriften (v2.css, später geladen) sollen hier nicht greifen */
 .chip-kopf .augenbraue { color: #ffb08a !important; }
 .chip-kopf h1 { color: #fff !important; text-shadow: 0 2px 24px rgba(4, 8, 20, 0.45); }
 .v2 main .chip-kopf h1.sc-display { font-size: clamp(2.5rem, 0.9rem + 3.9vw, 4.6rem); }
-.chip-kopf h1 .leise { color: rgba(255, 255, 255, 0.78) !important; }
+.chip-kopf h1 .leise { color: rgba(255, 255, 255, 0.8) !important; }
 .chip-kopf .kopfzeile__text { color: rgba(255, 255, 255, 0.94) !important; max-width: 34rem; text-shadow: 0 1px 14px rgba(4, 8, 20, 0.5); }
-.chip-kopf .chip-anfang__fakten li { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2);
+.chip-kopf .chip-anfang__fakten li { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22);
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
 .chip-kopf .chip-anfang__fakten svg { stroke: #ffb08a; }
-/* die Karte mit der Jackentasche: ein Foto im Foto, mit hellem Haarrand und tiefem, weichem Schatten auf dem Berg */
-.chip-tasche { position: relative; margin: 0; width: clamp(19rem, 27vw, 27rem); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden;
-  background: #101b3a; box-shadow: 0 50px 90px -40px rgba(2, 6, 18, 0.85), 0 18px 40px -24px rgba(2, 6, 18, 0.6); }
-.chip-tasche img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.chip-tasche::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
 @media (prefers-reduced-motion: no-preference) {
-  .chip-kopf__bild img { animation: app-kopf-zoom 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .chip-tasche { animation: chip-tasche-rein 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
-  .chip-tasche img { animation: chip-tasche-zoom 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+  .chip-kopf__bild img { animation: app-kopf-zoom 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 78% 70%; }
 }
 @keyframes app-kopf-zoom { from { transform: scale(1.08); } to { transform: none; } }
-@keyframes chip-tasche-rein { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
-@keyframes chip-tasche-zoom { from { transform: scale(1.14); } to { transform: none; } }
+@media (min-width: 861px) and (max-width: 1200px) { .chip-kopf__bild img { object-position: 58% 62%; } }
+/* Tablet und Handy: oben das Foto mit dem Skifahrer und der Tasche, darunter die Schrift auf Nachtblau */
 @media (max-width: 860px) {
-  .chip-kopf { min-height: 0; padding-top: 6.5rem !important; padding-bottom: 3rem !important; }
-  .chip-kopf__bild img { object-position: 46% 30%; }
-  .chip-kopf::before { background: linear-gradient(0deg, rgba(8, 14, 32, 0.88) 0%, rgba(8, 14, 32, 0.55) 45%, rgba(8, 14, 32, 0.25) 100%); }
-  .chip-kopf__raster { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .chip-tasche { order: -1; justify-self: center; width: min(68vw, 20rem); border-radius: 22px; }
+  .chip-kopf { display: block; min-height: 0; padding-top: 0 !important; padding-bottom: 2.75rem !important; }
+  .chip-kopf__bild { position: relative; inset: auto; z-index: 0; height: min(64svh, 40rem); }
+  .chip-kopf__bild img { object-position: 71% 50%; }
+  .chip-kopf__bild::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; pointer-events: none;
+    background: linear-gradient(0deg, #0b1226 0%, rgba(11, 18, 38, 0) 100%); }
+  .chip-kopf::before { display: none; }
+  .chip-kopf .kopfzeile { max-width: none; margin-top: -1.25rem; position: relative; }
 }
-@media (max-width: 600px) {
-  .chip-tasche { width: min(62vw, 15rem); border-radius: 20px; }
-}
+
 /* Kopfleiste über dem dunklen Himmel: Marke und Links hell, bis die Leiste beim Scrollen ihre weiße Pille bekommt */
 .oben--foto:not(.ist-unten):not(.ist-menue) .oben__marke { color: #fff; }
 .oben--foto:not(.ist-unten):not(.ist-menue) .oben__seiten > li > a:not([aria-current="page"]) { color: rgba(255, 255, 255, 0.86); }
