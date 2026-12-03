@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=54">
+<link rel="stylesheet" href="assets/chip-seite.css?v=55">
 <link rel="stylesheet" href="assets/chip-film.css?v=30">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
@@ -103,11 +103,18 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
   <!-- Seite „Der Chip“ (Feedback 91): Einstieg, Knopf, Innenleben (Explosionsansicht), Der Weg zur Hilfe.
        Jeder Abschnitt mit id und data-unter erscheint als Unterkapitel in der Kopfleiste (kopfleiste.js). -->
   <section class="sc-section seite-anfang chip-kopf" aria-labelledby="seite-titel">
-    <!-- Runde 170 (Luki: „die ganze Animation mit dem Automaten weg, oben wie bei Die App ein schönes Bild und rechts eine
-         Jackentasche, wo der SkiTag drinnen ist“; danach: „das muss man mehr als Jacke erkennen“): ein echtes Foto, rechts ein
-         Skifahrer, in seiner Brusttasche steckt der Chip (gerendert und eingesetzt mit Website/werkzeuge/blender/
-         chip_im_foto.py und chip_einsetzen.py, Herkunft in assets/media/chip-held.webp.json). Links die Schrift hell auf dem Himmel. -->
-    <div class="chip-kopf__bild" role="img" aria-label="Ein Skifahrer vor verschneiten Bergen, in der Brusttasche seiner Jacke steckt der SkiTag."><img src="assets/media/chip-held.webp?v=3" srcset="assets/media/chip-held-m.webp?v=3 1600w, assets/media/chip-held.webp?v=3 2800w" sizes="(max-width: 860px) 300vw, 100vw" alt="" width="2800" height="1407" decoding="async" fetchpriority="high"></div>
+    <!-- Runde 170 (Luki: „Hol dir Inspiration, wie eine gute Winterjacke aussieht, und mach daraus ein 3D-Modell mit dem Chip in
+         der Tasche … die Jacke mit dem Chip will ich rechts haben und ein Hintergrundbild, das dazupasst“, dann „in eine ganz
+         normale Jackentasche“): hinten ein Bergfoto (Unsplash, Alessio Soggetti), rechts die gerenderte Daunenjacke, der Chip
+         steckt in der offenen Hüfttasche (Website/werkzeuge/blender/jacke/jacke.py). Jacke: 3D-Modell „Puffer Jacket“ von
+         oluwaphemi, CC BY 4.0, Nachweis im Impressum. Der Kreis zeigt die Tasche aus der Nähe. -->
+    <div class="chip-kopf__bild" aria-hidden="true"><img src="assets/media/chip-berg.webp?v=1" srcset="assets/media/chip-berg-m.webp?v=1 1400w, assets/media/chip-berg.webp?v=1 2400w" sizes="100vw" alt="" width="2400" height="1602" decoding="async" fetchpriority="high"></div>
+    <figure class="chip-jacke" role="img" aria-label="Eine dunkelblaue Daunenjacke, in ihrer seitlichen Tasche mit Reißverschluss steckt der SkiTag. Ein Kreis zeigt die Tasche aus der Nähe.">
+      <img class="chip-jacke__jacke" src="assets/media/chip-jacke.webp?v=1" srcset="assets/media/chip-jacke-m.webp?v=1 581w, assets/media/chip-jacke.webp?v=1 968w" sizes="(max-width: 860px) 80vw, 40vw" alt="" width="968" height="1200" decoding="async" fetchpriority="high">
+      <span class="chip-jacke__ring"></span>
+      <span class="chip-jacke__strich"></span>
+      <span class="chip-jacke__nah"><img src="assets/media/chip-tasche-nah.webp?v=2" alt="" width="560" height="560" decoding="async"></span>
+    </figure>
     <div class="sc-wrap chip-kopf__raster">
       <header class="kopfzeile" data-sc-in data-sc-stagger="80">
         <p class="augenbraue">Der Chip</p>
