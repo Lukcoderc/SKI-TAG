@@ -3,32 +3,92 @@
   "chip": "C:/Users/lukas/Documents/skitag-render/chip.glb",
   "massstab": 1.0,
   "farben": [
-    {"muster": "Nylon", "farbe": "#1e2638", "glanz": 0.35, "knitter": 0.3},
-    {"muster": "Rib", "farbe": "#1a2030"},
-    {"muster": "Fabric324196", "farbe": "#161b28"},
-    {"muster": "Material155", "farbe": "#22262e", "rau": 0.35}
+    {
+      "muster": "Nylon",
+      "farbe": "#1e2638",
+      "stoff": true
+    },
+    {
+      "muster": "Rib",
+      "farbe": "#1a2030"
+    },
+    {
+      "muster": "Fabric324196",
+      "farbe": "#161b28"
+    },
+    {
+      "muster": "Material155",
+      "farbe": "#22262e",
+      "rau": 0.35
+    }
   ],
   "bandfarbe": "#151c33",
   "zipfarbe": "#121419",
-  "nahtfarbe": "#25305a",
-  "tasche": {"x": 0.115, "z": 1.197, "winkel": 10, "laenge": 0.16, "neigung": -12, "kipp": 5, "heraus": 0.58, "woelbung": 0.04, "luft": 0.0035},
+  "nahtfarbe": "#1d2438",
+  "tasche": {
+    "x": 0.115,
+    "z": 1.197,
+    "winkel": 10,
+    "laenge": 0.16,
+    "neigung": -12,
+    "kipp": 5,
+    "heraus": 0.58,
+    "woelbung": 0.04,
+    "luft": 0.0035
+  },
   "dreh": 20,
   "licht": 0.075,
-  "aufheller": 0.3, "welt": 0.08,
+  "aufheller": 0.3,
+  "welt": 0.08,
   "look": "AgX - Medium High Contrast",
   "abstand": 3.0,
   "brennweite": 85,
   "kamera_hoehe": 0.1,
   "held": {
-    "tasche": {"x": -0.115, "neigung": 10},
+    "tasche": {
+      "x": -0.115,
+      "neigung": 10
+    },
     "dreh": -22,
     "brennweite": 85,
     "breite": 0.46,
     "erhoehung": 8,
-    "links": 0.55, "oben": 0.55,
-    "blende": 3.2, "glatt": 2, "kern": [0.045, 0.15, 0.10, 0.975, 1.40],
-    "licht": 0.075, "kante": 1.8, "aufheller": 0.45, "welt": 0.1
+    "links": 0.55,
+    "oben": 0.55,
+    "blende": 3.2,
+    "glatt": 2,
+    "kern": [
+      0.045,
+      0.15,
+      0.1,
+      0.975,
+      1.4
+    ],
+    "licht": 0.085,
+    "kante": 1.8,
+    "aufheller": 0.45,
+    "welt": 0.1,
+    "hdri": "courtyard.exr",
+    "hdri_kraft": 0.25,
+    "hdri_dreh": 0,
+    "schwelle": 0.005
+  },
+  "breit": {
+    "aufloesung": [
+      5120,
+      2880
+    ],
+    "breite": 0.48,
+    "links": 0.7,
+    "oben": 0.55,
+    "dreh": -34,
+    "ausblenden": [
+      "Object_50",
+      "Object_54",
+      "Object_52",
+      "Object_56"
+    ],
+    "kante_l": 0.3,
+    "blende": 4.0
   }
 }
-
-
