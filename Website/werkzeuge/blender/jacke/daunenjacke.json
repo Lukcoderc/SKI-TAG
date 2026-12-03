@@ -1,0 +1,24 @@
+{
+  "glb": "C:/Users/lukas/Documents/SKI-TAG/_jacke/glb/7d95660645834760a0a638775e5fe4a7.glb",
+  "chip": "C:/Users/lukas/Documents/skitag-render/chip.glb",
+  "massstab": 1.0,
+  "farben": [
+    {"muster": "Nylon", "farbe": "#1e2638", "glanz": 0.35, "knitter": 0.3},
+    {"muster": "Rib", "farbe": "#1a2030"},
+    {"muster": "Fabric324196", "farbe": "#161b28"},
+    {"muster": "Material155", "farbe": "#22262e", "rau": 0.35}
+  ],
+  "bandfarbe": "#151c33",
+  "zipfarbe": "#121419",
+  "nahtfarbe": "#25305a",
+  "tasche": {"x": 0.115, "z": 1.10, "winkel": 10, "laenge": 0.16, "neigung": -12, "kipp": 5, "heraus": 0.58, "woelbung": 0.04, "luft": 0.0035},
+  "dreh": 20,
+  "licht": 0.075,
+  "aufheller": 0.3, "welt": 0.08,
+  "look": "AgX - Medium High Contrast",
+  "abstand": 3.0,
+  "brennweite": 85,
+  "kamera_hoehe": 0.1
+}
+
+

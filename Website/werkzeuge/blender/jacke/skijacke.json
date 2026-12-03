@@ -1,0 +1,28 @@
+{
+  "glb": "C:/Users/lukas/Documents/SKI-TAG/_jacke/glb/ef229d8dabf34bc9819f26a60f293589.glb",
+  "chip": "C:/Users/lukas/Documents/skitag-render/chip.glb",
+  "massstab": 0.0205,
+  "nur_ueber": 33,
+  "ausblenden": ["Object_59", "Object_69", "Object_71", "Object_32", "Object_33", "Object_34"],
+  "ausblenden_mat": ["Material72888", "Material1838867", "Material1838882", "Material1840362", "Material1840377"],
+  "farben": [
+    {"muster": "Corduroy", "farbe": "#2a2e35", "glanz": 0.2, "knitter": 0.15},
+    {"muster": "Denim", "farbe": "#2a2e35"},
+    {"muster": "Knit_Cotton", "farbe": "#202328"},
+    {"muster": "Material7", "farbe": "#141518", "rau": 0.4},
+    {"muster": "Material1", "farbe": "#141518", "rau": 0.4},
+    {"muster": "Material3", "farbe": "#141518", "rau": 0.4}
+  ],
+  "tasche": {"x": 0.12, "z": 0.95, "winkel": 10, "laenge": 0.16, "neigung": -12, "kipp": 5, "heraus": 0.58, "woelbung": 0.04, "luft": 0.0035},
+  "dreh": 20,
+  "licht": 0.075,
+  "aufheller": 0.3, "welt": 0.08,
+  "look": "AgX - Medium High Contrast",
+  "abstand": 4.4,
+  "brennweite": 85,
+  "kamera_hoehe": 0.1
+}
+
+
+
+
