@@ -1,7 +1,10 @@
 # SkiTag-Chip in der seitlichen Tasche einer Winterjacke, als Produktfoto mit unsichtbarer Puppe (Ghost Mannequin).
 #
 # blender -b --python jacke.py -- <einstellung.json> <modus> <ausgabe.png> [proben]
-#   modus: ansicht (nur Jacke, schnell), ganz (Jacke von vorn), nah (Nahaufnahme der Tasche)
+#   modus: ansicht (nur Jacke, schnell), ganz (Jacke von vorn), nah (Nahaufnahme der Tasche),
+#          held (Produktfoto für den Einstieg der Chip-Seite: nah an der Tasche, 3/4-Ansicht, links die Seitenkante der
+#          Jacke vor durchsichtigem Grund, geringe Schärfentiefe, kein Boden; Einstellungen im Block 'held')
+#   [proben] [prozent]: Proben je Pixel, Auflösung in Prozent (für Vorschauen)
 #
 # Die Jacke ist ein frei lizenziertes Modell von Sketchfab (siehe herkunft.json), der Chip ist chip.glb aus der
 # Website-Werkstatt (in Millimetern, szene.py setzt seine Materialien). Beide GLB-Dateien liegen nicht im Repo.
@@ -16,6 +19,8 @@ import numpy as np
 argv = sys.argv[sys.argv.index('--') + 1:]
 E = json.load(open(argv[0], encoding='utf-8'))
 MODUS, AUS = argv[1], argv[2]
+H = E.get('held', {}) if MODUS == 'held' else {}
+if H.get('tasche'): E['tasche'] = dict(E['tasche'], **H['tasche'])   # z. B. Tasche auf der anderen Seite des Hauptreißverschlusses
 PROBEN = int(argv[3]) if len(argv) > 3 else (256 if MODUS != 'ansicht' else 48)
 PROZENT = int(argv[4]) if len(argv) > 4 else 100
 HIER = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else os.path.dirname(argv[0])
@@ -139,7 +144,7 @@ for m in jmats:
             if n.type == 'NORMAL_MAP': n.inputs['Strength'].default_value = E['normal']
 
 # ---------------------------------------------------------------- Kamera und Drehung der Jacke
-DREH = math.radians(E.get('dreh', 20))
+DREH = math.radians(H.get('dreh', E.get('dreh', 20)))
 halter.rotation_euler = (0, 0, -DREH)          # Vorderseite schaut etwas nach links (vom Betrachter aus)
 bpy.context.view_layer.update()
 
@@ -407,18 +412,41 @@ if MODUS != 'ansicht' or T.get('in_ansicht'):
         ob = bpy.data.objects.new('naht%d' % i, mm_); sc.collection.objects.link(ob); ob.data.materials.append(nmat); ob.parent = halter
     # Schieber am inneren Ende
     ende = min((me.vertices[i].co for i in kante_unten), key=lambda p: tu(p)[0] * (1 if T['x'] > 0 else -1))
-    bpy.ops.mesh.primitive_cube_add(size=1)
-    sch = bpy.context.active_object; sch.name = 'schieber'
-    sch.scale = (0.009, 0.004, 0.013) if False else (0.0, 0.0, 0.0)
-    sch.matrix_world = Matrix.Translation(ende + n * 0.0025) @ Matrix((t, -n, u)).transposed().to_4x4() @ Matrix.Diagonal((0.010, 0.004, 0.012, 1))
-    sch.data.materials.append(zmat); sch.parent = halter; sch.matrix_parent_inverse = Matrix.Identity(4)
-    bv = sch.modifiers.new('b', 'BEVEL'); bv.width = 0.0012; bv.segments = 3
-    # Anhänger (Zuglasche) hängt nach unten
-    bpy.ops.mesh.primitive_cube_add(size=1)
-    la = bpy.context.active_object; la.name = 'lasche'
-    la.matrix_world = Matrix.Translation(ende + n * 0.0028 - u * 0.014) @ Matrix((t, -n, u)).transposed().to_4x4() @ Matrix.Diagonal((0.0065, 0.0016, 0.019, 1))
-    la.data.materials.append(zmat); la.parent = halter; la.matrix_parent_inverse = Matrix.Identity(4)
-    bv = la.modifiers.new('b', 'BEVEL'); bv.width = 0.0008; bv.segments = 3
+    # Teile in echten Maßen bauen (Fase in Metern, nicht über eine Skalierung verzerrt)
+    def teil(name, bmx, ort, achsen, fase, stufen):
+        mm_ = bpy.data.meshes.new(name); bmx.to_mesh(mm_); bmx.free(); mm_.shade_smooth()
+        ob = bpy.data.objects.new(name, mm_); sc.collection.objects.link(ob)
+        ob.matrix_world = Matrix.Translation(ort) @ achsen.to_4x4()
+        ob.data.materials.append(zmat); ob.parent = halter; ob.matrix_parent_inverse = Matrix.Identity(4)
+        bv = ob.modifiers.new('b', 'BEVEL'); bv.width = fase; bv.segments = stufen; bv.limit_method = 'ANGLE'
+        ob.modifiers.new('w', 'WEIGHTED_NORMAL').keep_sharp = False
+        return ob
+    innen = -1 if T['x'] > 0 else 1                  # Richtung von der Öffnung weg (in t)
+    # Schieber: flacher Körper, zur Öffnung hin schmaler (lokal: x entlang t, y quer = u, z = Höhe über dem Stoff)
+    bs = bmesh.new(); bmesh.ops.create_cube(bs, size=1.0)
+    for v in bs.verts:
+        x, y, z = v.co
+        schmal = 0.72 if x * innen < 0 else 1.0     # Spitze zeigt in den Schlitz
+        v.co = Vector((x * 0.012, y * 0.0075 * schmal, (z + 0.5) * 0.0042 * (0.8 if z > 0 and x * innen < 0 else 1.0)))
+    teil('schieber', bs, ende + n * 0.0004, Matrix((t, u, n)).transposed(), 0.0011, 4)
+    # Zuglasche: Stadionform, unten etwas breiter, hängt vom Schieber nach unten und liegt leicht schräg auf dem Stoff
+    bl = bmesh.new(); ring = []
+    for i in range(48):
+        a_ = 2 * math.pi * i / 48; x, y = math.cos(a_), math.sin(a_)
+        hw = 0.0029 if y > 0 else 0.0036
+        ring.append((x * hw, (y * hw) + (0.0 if y > 0 else -0.016)))
+    for hz in (0.0, 0.0017):
+        vs_ = [bl.verts.new((x, y, hz)) for (x, y) in ring]
+        if hz == 0.0: unten_ = vs_
+        else: oben_ = vs_
+    bl.faces.new(unten_[::-1]); bl.faces.new(oben_)
+    for i in range(48):
+        j = (i + 1) % 48; bl.faces.new((unten_[i], unten_[j], oben_[j], oben_[i]))
+    kipp_l = math.radians(10)
+    ul = (u * math.cos(kipp_l) - n * math.sin(kipp_l)).normalized(); nl = t.cross(ul).normalized()
+    if nl.dot(n) < 0: nl = -nl
+    xl = ul.cross(nl).normalized()
+    la = teil('lasche', bl, ende + n * 0.0032 - u * 0.0012, Matrix((xl, ul, nl)).transposed(), 0.0006, 3)
     # Innenseite der Tasche: dunkler Beutel hinter der Öffnung
     beutel = bpy.data.objects.new('beutel', beutel_me); sc.collection.objects.link(beutel); beutel_me.shade_smooth()
     bm_ = bpy.data.materials.new('beutel'); bm_.use_nodes = True
@@ -435,6 +463,22 @@ else:
     chip.hide_render = True
 
 halter.rotation_euler = (0, 0, -DREH); bpy.context.view_layer.update()
+# Innenleben wie bei der unsichtbaren Puppe: dunkler Kern im Rumpf, damit kleine Spalten (Bund, Achsel) nicht durchsichtig sind
+if H.get('kern'):
+    k_ = H['kern']   # [Mitte y, Halbachse x, Halbachse y, z unten, z oben] in Jackenkoordinaten
+    bk = bmesh.new()
+    r_ = bmesh.ops.create_cone(bk, cap_ends=True, segments=64, radius1=1.0, radius2=1.0, depth=1.0)
+    for v in bk.verts: v.co = Vector((v.co.x * k_[1], k_[0] + v.co.y * k_[2], k_[3] + (v.co.z + 0.5) * (k_[4] - k_[3])))
+    km = bpy.data.meshes.new('kern'); bk.to_mesh(km); bk.free()
+    ko_ = bpy.data.objects.new('kern', km); sc.collection.objects.link(ko_); ko_.parent = halter
+    mk = bpy.data.materials.new('kern'); mk.use_nodes = True
+    mk.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = lin('#0c0f16')
+    mk.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.9
+    km.materials.append(mk)
+# Nahaufnahme in hoher Auflösung: die übrigen Teile ebenfalls glätten, sonst sieht man Facetten an Ärmel und Steppung
+for o in netze:
+    if H.get('glatt') and o is not globals().get('aussen'):   # die Vorderseite mit der Tasche ist schon unterteilt
+        m_ = o.modifiers.new('glatt', 'SUBSURF'); m_.levels = 0; m_.render_levels = H['glatt']
 for o in bpy.data.objects:
     if any(o.name.startswith(p) for p in E.get('debug_aus', [])): o.hide_render = True
     if E.get('debug_nur') and o.type == 'MESH' and o.name.startswith('Object_') and o.name not in E['debug_nur']: o.hide_render = True
@@ -446,16 +490,28 @@ def licht(name, ort, ziel, kraft, b, h, farbe=(1, 1, 1)):
     o.location = ort; o.rotation_euler = (Vector(ziel) - Vector(ort)).to_track_quat('-Z', 'Y').to_euler(); return o
 mitte = Vector(((jmn[0] + jmx[0]) / 2, (jmn[1] + jmx[1]) / 2, (jmn[2] + jmx[2]) / 2))
 L_ = E.get('licht', 1.0)
-licht('haupt', mitte + Vector((-1.9, -2.0, 1.7)), mitte, 1500 * L_, 1.6, 1.6, (1.0, 0.985, 0.96))
-licht('kante', mitte + Vector((1.7, 1.6, 1.1)), mitte, 1100 * L_, 0.5, 1.6, (0.92, 0.96, 1.0))
-licht('kante2', mitte + Vector((-1.6, 1.8, 0.6)), mitte, 380 * L_, 0.5, 1.4, (0.95, 0.97, 1.0))
-licht('aufheller', mitte + Vector((1.8, -2.2, 0.1)), mitte, E.get('aufheller', 0.5) * 420 * L_, 2.0, 2.0)
-licht('boden', mitte + Vector((0.0, -1.4, -1.4)), mitte, 120 * L_, 2.0, 1.0)
+if MODUS == 'held':
+    # Produktfoto draußen: weiches, leicht kühles Tageslicht von links oben, zwei Kantenlichter von hinten (Steppung und
+    # linke Silhouette lesen sich), bläulicher Aufheller von rechts vorn, Welt als schwacher Himmel
+    HL = H.get('licht', 1.0)
+    licht('haupt', mitte + Vector((-1.7, -1.9, 1.6)), mitte, 1500 * HL, 1.8, 1.8, (0.97, 0.985, 1.0))
+    licht('kante_links', mitte + Vector((-1.5, 1.7, 0.9)), mitte, 1300 * HL * H.get('kante', 1.0), 0.5, 1.8, (0.9, 0.95, 1.0))
+    licht('kante_rechts', mitte + Vector((1.6, 1.5, 1.2)), mitte, 700 * HL * H.get('kante', 1.0), 0.5, 1.8, (0.92, 0.96, 1.0))
+    licht('aufheller', mitte + Vector((1.9, -2.0, 0.2)), mitte, 420 * HL * H.get('aufheller', 0.5), 2.2, 2.2, (0.78, 0.86, 1.0))
+    licht('streif', mitte + Vector((-0.4, -1.2, 2.2)), mitte, 260 * HL, 2.4, 0.6, (0.97, 0.98, 1.0))
+else:
+  licht('haupt', mitte + Vector((-1.9, -2.0, 1.7)), mitte, 1500 * L_, 1.6, 1.6, (1.0, 0.985, 0.96))
+  licht('kante', mitte + Vector((1.7, 1.6, 1.1)), mitte, 1100 * L_, 0.5, 1.6, (0.92, 0.96, 1.0))
+  licht('kante2', mitte + Vector((-1.6, 1.8, 0.6)), mitte, 380 * L_, 0.5, 1.4, (0.95, 0.97, 1.0))
+  licht('aufheller', mitte + Vector((1.8, -2.2, 0.1)), mitte, E.get('aufheller', 0.5) * 420 * L_, 2.0, 2.0)
+  licht('boden', mitte + Vector((0.0, -1.4, -1.4)), mitte, 120 * L_, 2.0, 1.0)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.82, 0.85, 0.9, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = E.get('welt', 0.12)
+w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.74, 0.82, 0.95, 1) if H else (0.82, 0.85, 0.9, 1)
+w.node_tree.nodes['Background'].inputs['Strength'].default_value = H.get('welt', E.get('welt', 0.12))
 
-bpy.ops.mesh.primitive_plane_add(size=8, location=(mitte.x, mitte.y, jmn[2] - E.get('boden_abstand', 0.012)))
-boden = bpy.context.active_object; boden.name = 'boden'; boden.is_shadow_catcher = True
+if MODUS != 'held':
+    bpy.ops.mesh.primitive_plane_add(size=8, location=(mitte.x, mitte.y, jmn[2] - E.get('boden_abstand', 0.012)))
+    boden = bpy.context.active_object; boden.name = 'boden'; boden.is_shadow_catcher = True
 
 cam = bpy.data.cameras.new('k'); ko = bpy.data.objects.new('kamera', cam); sc.collection.objects.link(ko); sc.camera = ko
 cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 24
@@ -468,6 +524,25 @@ if MODUS == 'nah':
     ko.rotation_euler = (ziel - ko.location).to_track_quat('-Z', 'Y').to_euler()
     cam.dof.use_dof = True; cam.dof.focus_distance = (ziel - ko.location).length; cam.dof.aperture_fstop = E.get('nah_blende', 5.6)
     sc.render.resolution_x, sc.render.resolution_y = 1600, 2000
+elif MODUS == 'held':
+    # Ziel ist die Chipmitte; Kamera waagrecht von vorn (die Jacke ist um 'dreh' gedreht), etwas über der Tasche.
+    # Bildbreite auf Höhe des Chips = 'breite' m; der Chip landet per Shift bei ('links', 'oben') im Bild.
+    ziel = chip.matrix_world.translation.copy()
+    cam.lens = H.get('brennweite', 85)
+    rx, ry = H.get('aufloesung', [2400, 3000])
+    sc.render.resolution_x, sc.render.resolution_y = rx, ry
+    hoehe_bild = H.get('breite', 0.36) * ry / rx
+    d = hoehe_bild * cam.lens / cam.sensor_height
+    seit = math.radians(H.get('seitlich', 0.0))
+    ko.location = ziel + Vector((d * math.sin(seit), -d * math.cos(seit), d * math.tan(math.radians(H.get('erhoehung', 8)))))
+    ko.rotation_euler = (ziel - ko.location).to_track_quat('-Z', 'Y').to_euler()
+    gross = max(rx, ry)
+    cam.shift_x = -(H.get('links', 0.55) - 0.5) * rx / gross
+    cam.shift_y = (H.get('oben', 0.55) - 0.5) * ry / gross
+    cam.dof.use_dof = True
+    cam.dof.focus_distance = (ziel - ko.location).length + H.get('fokus_vor', 0.0)
+    cam.dof.aperture_fstop = H.get('blende', 3.2); cam.dof.aperture_blades = 7; cam.dof.aperture_rotation = 0.3
+    print('HELD Abstand', round(d, 3), 'Bildbreite', H.get('breite', 0.36))
 else:
     cam.lens = E.get('brennweite', 85)
     ziel = Vector((mitte.x, mitte.y, mitte.z + E.get('kamera_ziel_z', 0.0)))
@@ -490,6 +565,9 @@ except Exception as e:
 sc.cycles.samples = PROBEN; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.01
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPTIX' if sc.cycles.device == 'GPU' else 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 10
+if MODUS == 'held':
+    sc.cycles.adaptive_threshold = 0.004
+    sc.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; sc.cycles.denoising_prefilter = 'ACCURATE'
 sc.render.film_transparent = True
 sc.render.resolution_percentage = PROZENT
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.image_settings.color_depth = '8'
@@ -499,3 +577,10 @@ sc.render.filepath = AUS
 if E.get('blend'): bpy.ops.wm.save_as_mainfile(filepath=E['blend'])
 bpy.ops.render.render(write_still=True)
 print('FERTIG', AUS)
+if MODUS == 'held':
+    # Lage des Chips im Bild (für das Einpassen auf der Website)
+    from bpy_extras.object_utils import world_to_camera_view
+    rx = sc.render.resolution_x * PROZENT // 100; ry = sc.render.resolution_y * PROZENT // 100
+    qs = [world_to_camera_view(sc, ko, o.matrix_world @ Vector(c)) for o in cm if not o.hide_render for c in o.bound_box]
+    xs = [q.x * rx for q in qs]; ys = [(1 - q.y) * ry for q in qs]
+    print('CHIP_PX', round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys)), 'Bild', rx, ry)
