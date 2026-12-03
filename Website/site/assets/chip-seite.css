@@ -318,24 +318,11 @@
   .innen__tipp { display: none; }
 }
 
-/* Chip-Flug (assets/chip-flug.js): der Chip unten erscheint erst beim Ankommen, das Foto ist bis dahin scharf */
-.chipflug #der-chip .knopf__chip { opacity: var(--kn-da, 0); }
 #der-chip .knopf__foto { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 #der-chip .knopf__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; transform: scale(1.12); }   /* unscharf schon in der Datei (held-poster-unscharf.webp, 480 px), kein Weichzeichner beim Malen */
 /* Unscharf werden beim Ankommen: kein wachsender Weichzeichner (der musste jedes Bild neu gemalt werden und ruckelte),
    sondern ein scharfes Foto über dem unscharfen, das ausblendet (nur Deckkraft, macht die Grafikkarte) */
 #der-chip .knopf__foto .knopf__foto-scharf { position: absolute; inset: 0; filter: saturate(1.1); opacity: 0; }
-.chipflug #der-chip .knopf__foto-scharf { opacity: calc(1 - var(--unscharf, 0)); will-change: opacity; }
-
-.chip-flug-start { width: min(100%, 27rem); }   /* größer (Feedback 153) */
-.chip-flug-start img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-.chipflug-an .chip-flug-start img { visibility: hidden; animation: none; }
-.chipflug-an .chip-flug-start::after { display: none; }
-.chip-flieger { position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; will-change: transform; transform-origin: 0 0; }
-.chip-flieger canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
-.chip-flieger::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 9%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(11, 20, 39, 0.5), rgba(11, 20, 39, 0)); opacity: var(--schatten, 0); }
-@media (max-width: 860px) { .chip-flug-start { width: min(72%, 18rem); justify-self: center; margin: -0.5rem 0 -1rem; }
-  .chip-flug-start::after { left: 24%; right: 24%; bottom: 6%; height: 10%; } }
 
 /* Größe (Feedback 153): der Chip maßstabsgetreu neben einer Bankkarte. In der Fläche ist alles in Millimetern gesetzt:
    --mm ist ein 180stel ihrer Breite, die Fläche ist 180 × 88 mm groß. Ablauf in assets/chip-masz.js. */
@@ -433,160 +420,6 @@
   .chip3d-seite .innen__marken li span { display: block; }
 }
 
-/* Feedback 159: die SkiTag-Ausleihstation, ein Wandgerät in echten Maßen (340 × 520 × 130 mm), freigestellt im Studiolicht
-   (Bildfolge aus Blender, assets/media/station/00 bis 15.webp, 960 × 1200, Werkzeug: Website/werkzeuge/blender/automat.py).
-   Bildschirm, Aufdrucke und Lesefeld liegen als HTML auf der Frontplatte (.station__front, 680 × 1040 px = 2 px je mm).
-   chip-flug.js legt sie mit einer perspektivischen Matrix genau auf die Front im Bild (Ecken aus lage.json in data-front).
-   Beim Laden läuft der Ablauf von selbst in etwa fünf Sekunden durch, am Ende fällt der Chip ins Ausgabefach; beim ersten
-   Scrollen übernimmt der fliegende Chip (.station__start). */
-.chip-anfang__bild.station { isolation: auto; width: min(100%, 30rem); aspect-ratio: 4 / 5; }
-.station::after { display: none; }
-.station picture { display: contents; }
-.station__bild, .station__film { position: absolute; inset: 0; width: 100%; height: 100%; }
-.chip-anfang__bild.station img { animation: none; height: 100%; }
-.station__film { display: none; }
-.station--film .station__film { display: block; }
-.station__start { position: absolute; aspect-ratio: 1; margin: 0; pointer-events: none; }
-
-/* Frontplatte: Maße in px der Platte (2 px je mm), Ursprung oben links an der Kante des Gehäuses */
-.station__front { position: absolute; left: 0; top: 0; width: 680px; height: 1040px; transform-origin: 0 0; pointer-events: none;
-  visibility: hidden; color: #fff; font-family: var(--sc-font-text); -webkit-font-smoothing: antialiased; }
-.station--bereit .station__front { visibility: visible; }
-.station__druck { position: absolute; color: rgba(255, 255, 255, 0.9); }
-.station__marke { left: 98px; top: 76px; display: flex; align-items: center; gap: 12px; font: 650 34px/1 var(--sc-font-display); letter-spacing: -0.02em; }
-.station__marke svg { width: 36px; height: 36px; }
-.station__marke small { margin-left: 10px; padding-left: 14px; border-left: 2px solid rgba(255, 255, 255, 0.28); font: 600 19px/1 var(--sc-font-text);
-  letter-spacing: 0; color: rgba(255, 255, 255, 0.62); }
-.station__rueckgabe { left: 418px; top: 654px; width: 140px; text-align: center; font: 600 17px/1 var(--sc-font-text); color: rgba(255, 255, 255, 0.6); }
-.station__ausgabe { left: 240px; top: 714px; width: 200px; text-align: center; font: 600 17px/1 var(--sc-font-text); color: rgba(255, 255, 255, 0.6); }
-.station__leser { position: absolute; left: 126px; top: 562px; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; }
-.station__leser svg { width: 50px; height: 50px; fill: none; stroke: rgba(255, 255, 255, 0.78); stroke-width: 1.8; stroke-linecap: round;
-  transition: stroke 0.3s; }
-.station__leser::before, .station__leser::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--orange, #ff5a1c);
-  opacity: 0; }
-.station--zahlt .station__leser svg { stroke: #fff; }
-.station--zahlt .station__leser::before { animation: station-welle 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
-.station--zahlt .station__leser::after { animation: station-welle 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) 0.6s infinite; }
-@keyframes station-welle { 0% { opacity: 0.95; transform: scale(0.92); } 100% { opacity: 0; transform: scale(1.5); } }
-
-/* Bildschirm: 244 × 156 mm sichtbare Fläche im Deckglas, hell wie ein echtes Display */
-.station__schirm { position: absolute; left: 96px; top: 180px; width: 488px; height: 312px; overflow: hidden; border-radius: 10px;
-  background: #f5f7fb; color: #0e1d40; opacity: 0; transition: opacity 0.5s ease; }
-.station--an .station__schirm { opacity: 1; }
-.station__schirm::after { content: ""; position: absolute; inset: 0; pointer-events: none;   /* Deckglas: schräge, ganz leise Spiegelung */
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 34%), linear-gradient(0deg, rgba(14, 29, 64, 0.05), rgba(14, 29, 64, 0) 40%); }
-.station__kopf { position: absolute; left: 30px; right: 30px; top: 22px; display: flex; justify-content: space-between; align-items: center;
-  font: 600 18px/1 var(--sc-font-text); color: #5d6880; }
-.station__kopf b { display: inline-flex; align-items: center; gap: 8px; color: #0e1d40; font-weight: 700; }
-.station__kopf svg { width: 20px; height: 20px; color: #0e1d40; }
-.station__schritt { position: absolute; left: 30px; right: 30px; top: 64px; bottom: 26px; display: flex; flex-direction: column;
-  opacity: 0; transform: translateX(28px); transition: opacity 0.32s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.station__schritt.ist-da { opacity: 1; transform: none; }
-.station__schritt.war-da { transform: translateX(-28px); }
-.station:not(.station--spielt) .station__schritt[data-schritt="3"] { opacity: 1; transform: none; }
-.station__schritt h4 { margin: 0; font: 700 40px/1.04 var(--sc-font-display); letter-spacing: -0.03em; color: #0e1d40; }
-.station__schritt p { margin: 10px 0 0; font: 400 21px/1.3 var(--sc-font-text); color: #4a5570; max-width: 24em; }
-.station__knopf { position: relative; overflow: hidden; margin-top: auto; align-self: stretch; display: flex; align-items: center; justify-content: center;
-  height: 66px; border-radius: 14px; background: #0e1d40; color: #fff; font: 650 25px/1 var(--sc-font-display); letter-spacing: -0.01em;
-  transition: transform 0.15s ease, background-color 0.15s ease; }
-.station__knopf.tippt { transform: scale(0.97); background: #1b3266; }
-.station__knopf::after { content: ""; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35); opacity: 0; }
-.station__knopf.tippt::after { animation: station-tipp 0.55s ease-out; }
-@keyframes station-tipp { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(7); } }
-.station__zeile { margin-top: auto; display: flex; gap: 14px; }
-.station__zeile .station__knopf { flex: 1; margin: 0; }
-.station__zahl { display: flex; align-items: center; gap: 18px; font: 700 40px/1 var(--sc-font-display); }
-.station__zahl span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 2px solid #d3d9e4; color: #5d6880;
-  font-size: 30px; font-weight: 500; }
-.station__zahl b { min-width: 30px; text-align: center; }
-.station__bezahlt { margin-top: auto; display: flex; align-items: center; gap: 16px; height: 66px; font: 650 23px/1 var(--sc-font-text); color: #5d6880; }
-.station__bezahlt i { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #d3d9e4;
-  transition: background-color 0.3s, border-color 0.3s; }
-.station__bezahlt i::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid transparent; border-top-color: #0e1d40;
-  animation: station-dreh 0.9s linear infinite; }
-.station__bezahlt i::after { content: ""; position: absolute; left: 14px; top: 7px; width: 10px; height: 20px; border: solid #fff; border-width: 0 4px 4px 0;
-  transform: rotate(45deg) scale(0); transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
-@keyframes station-dreh { to { transform: rotate(360deg); } }
-.station__bezahlt .fertig { display: none; color: #0e1d40; }
-.station--bezahlt .station__bezahlt i { background: #1f9d5c; border-color: #1f9d5c; }
-.station--bezahlt .station__bezahlt i::before { display: none; }
-.station--bezahlt .station__bezahlt i::after { transform: rotate(45deg) scale(1); }
-.station--bezahlt .station__bezahlt .warte { display: none; }
-.station--bezahlt .station__bezahlt .fertig { display: inline; }
-.station__code { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-radius: 14px;
-  background: #e8ecf3; }
-.station__code small { font: 600 18px/1.2 var(--sc-font-text); color: #5d6880; }
-.station__code b { font: 700 36px/1 var(--sc-font-display); letter-spacing: 0.08em; color: #0e1d40; }
-@media (max-width: 860px) {
-  .chip-anfang__bild.station { width: min(100%, 26rem); justify-self: center; margin-bottom: 0.5rem; }
-}
-@media (max-width: 600px) {   /* am Handy etwas kleiner, damit die Überschrift noch im ersten Bild anfängt */
-  .chip-anfang__bild.station { width: min(74vw, 18rem); }
-}
-
-/* Runde 160 · richtiger Automat statt Wandgerät (Bildfolge assets/media/automat/00 bis 23, 730 × 1200, Werkzeug
-   Website/werkzeuge/blender/verkaufsautomat.py). Die Tür ist als HTML-Fläche 1392 × 3248 px groß (2 px je mm, 696 × 1624 mm);
-   Bildschirm hochkant rechts oben, darunter Lesefeld und Rückgabe, links unten das Ausgabefach. */
-.chip-anfang__bild.station { aspect-ratio: 73 / 120; width: min(100%, 26rem); }
-.station__front { width: 1392px; height: 3248px; }
-.station__marke { left: 72px; top: 62px; gap: 20px; font: 650 68px/1 var(--sc-font-display); letter-spacing: -0.03em; color: #fff; }
-.station__marke svg { width: 70px; height: 70px; }
-.station__schirm { left: 1024px; top: 520px; width: 320px; height: 520px; border-radius: 8px; }
-.station__kopf { left: 22px; right: 22px; top: 18px; font-size: 16px; }
-.station__kopf svg { width: 18px; height: 18px; }
-.station__schritt { left: 22px; right: 22px; top: 60px; bottom: 22px; }
-.station__schritt h4 { font-size: 34px; }
-.station__schritt p { margin-top: 10px; font-size: 19px; line-height: 1.32; }
-.station__knopf { height: 62px; border-radius: 12px; font-size: 22px; }
-.station__zeile { flex-direction: column; gap: 14px; }
-.station__zahl { justify-content: center; font-size: 36px; }
-.station__bezahlt { flex-direction: column; align-items: flex-start; height: auto; gap: 12px; font-size: 21px; }
-.station__code { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
-.station__code small { font-size: 16px; }
-.station__code b { font-size: 38px; }
-.station__leser { left: 1092px; top: 1224px; width: 184px; height: 184px; }
-.station__leser svg { width: 64px; height: 64px; }
-.station__lesehinweis { left: 1034px; top: 1436px; width: 300px; text-align: center; font: 600 26px/1 var(--sc-font-text); color: rgba(255, 255, 255, 0.55); }
-.station__rueckgabe { left: 1034px; top: 1720px; width: 300px; font-size: 26px; }
-.station__aufkleber { left: 124px; top: 2372px; display: grid; gap: 14px; font: 650 76px/1 var(--sc-font-display); letter-spacing: -0.03em; color: #fff; }
-.station__aufkleber small { font: 500 30px/1.2 var(--sc-font-text); letter-spacing: 0; color: rgba(255, 255, 255, 0.62); }
-.station__ausgabe { left: 124px; top: 2570px; width: 776px; text-align: center; font-size: 26px; color: rgba(255, 255, 255, 0.6); }
-@media (max-width: 860px) { .chip-anfang__bild.station { width: min(100%, 20rem); } }
-@media (max-width: 600px) { .chip-anfang__bild.station { width: min(62vw, 15rem); } }
-.station__zeile { gap: 10px; }
-.station__zahl { font-size: 30px; gap: 14px; }
-.station__zahl span { width: 46px; height: 46px; }
-.station__zeile .station__knopf { flex: none; height: 56px; }
-
-/* Runde 161 · Nahaufnahme der Bediensäule (Lukis Wunsch: näher dran, man sieht nur das Bestellen am Bildschirm und wie
-   unten der Chip herauskommt). Bildfolge 800 × 1000, Bildschirm 240 × 240 mm = 480 × 480 px auf der Tür, darunter Rückgabe
-   und Lesefeld, darunter das Ausgabefach. Alles, was nicht in der Nahaufnahme liegt, ist aus. */
-.chip-anfang__bild.station { aspect-ratio: 4 / 5; width: min(100%, 31rem); }
-.station__marke, .station__aufkleber { display: none; }
-.station__schirm { left: 864px; top: 756px; width: 480px; height: 480px; border-radius: 10px; }
-.station__kopf { left: 30px; right: 30px; top: 24px; font-size: 22px; }
-.station__kopf svg { width: 24px; height: 24px; }
-.station__schritt { left: 30px; right: 30px; top: 80px; bottom: 30px; }
-.station__schritt h4 { font-size: 52px; }
-.station__schritt p { margin-top: 12px; font-size: 28px; line-height: 1.3; }
-.station__knopf { height: 84px; border-radius: 16px; font-size: 30px; }
-.station__zeile { flex-direction: row; align-items: center; gap: 16px; margin-top: auto; }
-.station__zeile .station__knopf { flex: 1; height: 84px; }
-.station__zahl { font-size: 44px; gap: 18px; }
-.station__zahl span { width: 64px; height: 64px; }
-.station__bezahlt { flex-direction: row; align-items: center; gap: 16px; font-size: 28px; margin-top: auto; }
-.station__code { margin-top: auto; gap: 8px; padding: 18px 22px; }
-.station__code small { font-size: 22px; }
-.station__code b { font-size: 56px; }
-.station__leser { left: 1212px; top: 1288px; width: 96px; height: 96px; }
-.station__leser svg { width: 40px; height: 40px; }
-.station__lesehinweis { left: 1140px; top: 1400px; width: 240px; font-size: 22px; }
-.station__rueckgabe { left: 880px; top: 1386px; width: 232px; text-align: center; font-size: 22px; }
-.station__ausgabe { left: 864px; top: 1740px; width: 480px; font-size: 24px; }
-@media (max-width: 860px) { .chip-anfang__bild.station { width: min(100%, 26rem); } }
-@media (max-width: 600px) { .chip-anfang__bild.station { width: min(88vw, 22rem); } }
-
 /* Runde 165 · Die graue Statusbox unter „Probiere den Tag aus“ ist weg (Luki: „komische Box“). Der Text bleibt nur für
    Bildschirmleser (aria-live), sichtbar erzählt die Szene am Chip, was passiert. Der Knopf „Nochmal“ bleibt sichtbar. */
 #der-chip .knopf-akt__status { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; background: none; }
@@ -604,4 +437,54 @@
   #innenleben .innen__lede { max-width: calc(24rem * (1 + 0.3 * var(--offen))); font-size: calc(var(--sc-t-lede, 1.25rem) * (1 + 0.2 * var(--offen))); }
   #innenleben .innen__tafel-name { font-size: clamp(2.8rem, 1.8rem + 3vw, 4.8rem); }
   #innenleben .innen__tafel-text { font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.75rem); max-width: 34rem; }
+}
+
+/* Runde 170: die Mitarbeiter fahren Schneemobil; das Zeichen schaut in Fahrtrichtung (weg.js setzt .nach-links) */
+.berg__mobil { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.berg__helfer.nach-links .berg__mobil { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { .berg__mobil { transition: none; } }
+
+/* Runde 170 · Einstieg wie bei „Die App“ (Luki): ein echtes Foto über die ganze Breite statt des Automaten. Rechts ein
+   Skifahrer, in seiner Brusttasche steckt der Chip (eingesetzt mit Website/werkzeuge/blender/chip_einsetzen.py). Links ist
+   das Foto gespiegelt verlängert, damit die Schrift auf Himmel und Bergen steht und nicht auf der Person. */
+.chip-kopf { position: relative; isolation: isolate; overflow: clip; min-height: min(100svh, 60rem); display: flex; align-items: flex-end;
+  padding-top: 8.5rem !important; padding-bottom: clamp(3rem, 9vh, 6rem) !important; background: #0b1226; color: #fff; }
+.chip-kopf > .sc-wrap { width: 100%; }
+.chip-kopf__bild { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.chip-kopf__bild img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 22% 62%; }
+.chip-kopf::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 14, 32, 0.55) 0%, rgba(8, 14, 32, 0.28) 38%, rgba(8, 14, 32, 0) 58%),
+              linear-gradient(0deg, rgba(8, 14, 32, 0.55) 0%, rgba(8, 14, 32, 0) 45%); }
+.chip-kopf__raster { display: block; }
+.chip-kopf .kopfzeile { max-width: min(46rem, 60%); }
+/* !important: die Farben der allgemeinen Überschriften (v2.css, später geladen) sollen hier nicht greifen */
+.chip-kopf .augenbraue { color: #ffb08a !important; }
+.chip-kopf h1 { color: #fff !important; text-shadow: 0 2px 24px rgba(4, 8, 20, 0.45); }
+.v2 main .chip-kopf h1.sc-display { font-size: clamp(2.5rem, 0.9rem + 3.9vw, 4.6rem); }
+.chip-kopf h1 .leise { color: rgba(255, 255, 255, 0.8) !important; }
+.chip-kopf .kopfzeile__text { color: rgba(255, 255, 255, 0.94) !important; max-width: 34rem; text-shadow: 0 1px 14px rgba(4, 8, 20, 0.5); }
+.chip-kopf .chip-anfang__fakten li { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.chip-kopf .chip-anfang__fakten svg { stroke: #ffb08a; }
+@media (prefers-reduced-motion: no-preference) {
+  .chip-kopf__bild img { animation: app-kopf-zoom 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 78% 70%; }
+}
+@keyframes app-kopf-zoom { from { transform: scale(1.08); } to { transform: none; } }
+@media (min-width: 861px) and (max-width: 1200px) { .chip-kopf__bild img { object-position: 58% 62%; } }
+/* Tablet und Handy: oben das Foto mit dem Skifahrer und der Tasche, darunter die Schrift auf Nachtblau */
+@media (max-width: 860px) {
+  .chip-kopf { display: block; min-height: 0; padding-top: 0 !important; padding-bottom: 2.75rem !important; }
+  .chip-kopf__bild { position: relative; inset: auto; z-index: 0; height: min(64svh, 40rem); }
+  .chip-kopf__bild img { object-position: 71% 50%; }
+  .chip-kopf__bild::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; pointer-events: none;
+    background: linear-gradient(0deg, #0b1226 0%, rgba(11, 18, 38, 0) 100%); }
+  .chip-kopf::before { display: none; }
+  .chip-kopf .kopfzeile { max-width: none; margin-top: -1.25rem; position: relative; }
+}
+
+/* Kopfleiste über dem dunklen Himmel: Marke und Links hell, bis die Leiste beim Scrollen ihre weiße Pille bekommt */
+.oben--foto:not(.ist-unten):not(.ist-menue) .oben__marke { color: #fff; }
+.oben--foto:not(.ist-unten):not(.ist-menue) .oben__seiten > li > a:not([aria-current="page"]) { color: rgba(255, 255, 255, 0.86); }
+@media (hover: hover) and (pointer: fine) {
+  .oben--foto:not(.ist-unten):not(.ist-menue) .oben__seiten > li > a:not([aria-current="page"]):hover { color: var(--sc-ink); }
 }

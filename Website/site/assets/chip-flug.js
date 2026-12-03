@@ -1,23 +1,22 @@
-/* SkiTag · Chip-Seite: der Chip fliegt hinunter in „Probiere den Tag aus“ (Runde nach Feedback 151, überarbeitet).
-   Es fliegt genau derselbe Chip wie unten: die 30 Renderbilder aus Blender (assets/media/chip/00 bis 29.webp, dieselben
-   wie in chip-film.js). Ein festes Element (.chip-flieger) liegt am Anfang genau über dem Bild im Einstieg, fliegt beim
-   Scrollen (vor und zurück) im Bogen hinunter, dreht sich dabei durch die Renderbilder (eine Drehung hin und zurück),
-   kommt in der Mitte etwas näher und kippt leicht. Am Ziel liegt es genau auf dem Chip in „Probiere den Tag aus“
-   (Bild 16, gleiche Größe), dann wird nur noch getauscht.
+/* SkiTag · Chip-Seite: oben der Ausleihautomat, beim Scrollen kommt der Chip aus dem Fach und fliegt hinunter in
+   „Probiere den Tag aus“.
 
-   Feedback 153 („flackert und ist nicht smooth“), darum seit dann:
-   - Die Bilder werden einmal vorab dekodiert (ImageBitmap) und auf eine Leinwand gemalt. Vorher bekam ein <img> bei
-     jedem Bildwechsel eine neue Quelle, und der Browser dekodierte das Bild beim Malen neu: das flackerte.
-   - Die Größe ändert sich nur über transform (scale), nicht über width/height, also ohne neues Layout.
-   - Der Flug folgt dem Scrollen weich nach (eigene Stellung, die der Scrollstellung nachläuft). Er rechnet auf dem
-     Bildschirm nur mit dieser Stellung, darum springt er auch bei groben Mausrad-Stufen nicht.
-   Bei weniger Bewegung bleibt alles still (die Klasse chipflug fehlt dann).
+   Runde 170 (Luki: „eine krasse 3D-Aufnahme, wo es sich so dreht, nicht einfach ein 3D-Zoom; der Chip soll von Anfang an
+   im Fach sein; nicht so komisch schweben“). Alles hängt nur am Scrollen, vor und zurück:
+   1. Ganz oben liegt der Chip im Ausgabefach (assets/media/automat/23.webp). Der Bildschirm zeigt beim Laden einmal den
+      Ablauf (Ausleihen, Anzahl, Bezahlen, Code).
+   2. Die ersten Pixel Scrollen: der Chip dreht sich im Fach, richtet sich auf und kommt nach vorne (48 Bilder aus
+      derselben Blender-Szene, der Automat als Schattenfänger, assets/media/automat/heben/, Rahmen in HEBEN). Sie liegen
+      auf einer Leinwand über dem Bildschirm (.station__heber); darunter zeigt die Station das leere Fach.
+   3. Dann übernimmt ein festes Element (.chip-flieger) genau an dieser Stelle und fliegt im Bogen hinunter. Dabei dreht
+      sich der Chip einmal ganz um sich selbst und neigt sich (96 Bilder, assets/media/flug/, Website/werkzeuge/blender/
+      flug.py): Bild 0 ist das letzte Bild des Herausnehmens, Bild 95 genau Bild 16 der Drehfolge, also der Chip in
+      „Probiere den Tag aus“. Dort wird nur noch getauscht.
+   Hinaufscrollen spielt alles rückwärts, bis der Chip wieder im Fach liegt.
 
-   Runde 160: oben steht der SkiTag-Ausleihautomat (Bildfolge aus Blender, assets/media/automat/, vorher ein Wandgerät). Sein
-   Ablauf läuft beim Laden von selbst, eine Spirale dreht sich und am Ende liegt der Chip im Ausgabefach. Beim ersten Scrollen übernimmt der Flieger
-   genau dort (.chip-flug-start, aus data-chip), beginnt mit demselben Drehbild wie im Fach (data-chipbild) und dreht
-   sich im Flug zum Ruhebild. Vorher (Feedback 157 und 158) waren es eine Jackentasche und ein Automat.
-   Ohne Flug (Handy, Tablet hochkant) läuft nur der Ablauf der Station. */
+   Seit Feedback 153 („flackert“): Bilder einmal vorab als ImageBitmap dekodieren und auf Leinwände malen; Größe nur über
+   transform; der Flug läuft der Scrollstellung weich nach. Ohne Flug (Handy, Tablet hochkant) kommt der Chip beim
+   Scrollen nur aus dem Fach (Schritt 2). Bei weniger Bewegung bleibt das Standbild (Chip im Fach). */
 (function () {
   "use strict";
   var wurzel = document.documentElement;
@@ -27,19 +26,21 @@
   var bild = akt && akt.querySelector(".knopf__bild");
   var klemme = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var weich = function (x) { return x * x * (3 - 2 * x); };
+  var mix = function (a, b, t) { return a + (b - a) * t; };
+  var inOut = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  // Rahmen der Bilder des Herausnehmens (x, y, Breite, Höhe in Pixeln des 800 × 1000-Bilds, aus heben/rahmen.json)
+  var HEBEN = [[153,600,459,319],[153,600,459,319],[153,600,459,319],[153,600,459,319],[153,600,459,361],[153,600,459,317],[153,600,461,319],[153,600,484,319],[153,600,460,319],[153,600,460,319],[153,600,465,319],[153,600,510,388],[153,599,511,391],[153,599,511,370],[153,599,510,392],[153,599,497,394],[153,599,498,394],[153,599,499,394],[153,599,499,394],[153,599,497,394],[153,599,497,394],[153,599,471,388],[153,599,508,375],[195,599,435,313],[366,600,243,311],[276,686,332,221],[278,677,333,230],[283,670,325,237],[279,661,329,252],[358,652,250,255],[356,642,252,265],[354,633,145,200],[352,623,150,207],[350,613,154,214],[348,603,158,219],[346,593,161,224],[344,583,165,230],[342,571,168,237],[341,561,170,242],[339,551,173,246],[338,542,175,250],[336,534,178,253],[335,526,179,256],[334,520,181,259],[333,516,182,259],[333,512,182,261],[332,510,183,261],[332,509,183,262]], VH = "?v=1";
+  // Startquadrat des Fliegers im 800 × 1000-Bild: Mitte des Chips am Ende des Herausnehmens (u, v als Anteile) und
+  // Kantenlänge eines Flugbilds als Anteil der Bildbreite (aus flug.py: 1000 px Flugbild = 349,7 px Automatenbild)
+  var FLUG0 = { u: 0.53, v: 0.64, s: 0.43713 };
 
-  /* Feedback 159: die Ausleihstation (Bildfolge auf einer Leinwand, darüber die Frontplatte als HTML). Der Ablauf hängt
-     nicht mehr am Scrollen: nach dem Laden läuft er in etwa fünf Sekunden von selbst durch (Ausleihen, Anzahl, Bezahlen,
-     Code, dann fällt der Chip ins Fach). Scrollt man früher, läuft er zehnmal so schnell zu Ende, damit der Chip sofort
-     draußen ist. Die Frontplatte liegt über eine perspektivische Matrix (matrix3d) genau auf der Front im Bild. */
   var station = (function () {
     var fig = document.querySelector(".station");
     if (!fig) return null;
     var front = fig.querySelector(".station__front"), startEl = fig.querySelector(".station__start");
+    var innen = fig.querySelector(".station__innen") || fig;
     var zahlen = function (n) { return (fig.getAttribute(n) || "").trim().split(/\s+/).map(Number); };
-    var ecken = zahlen("data-front"), chipR = zahlen("data-chip");
-    // Rahmen des Chips in Bild K der Drehfolge (assets/media/chip/09.webp, Anteile), daraus die Startstelle des Fliegers
-    var CB = [0.2422, 0.1378, 0.7522, 0.8656];   // seit Runde 167 Bild 16 (Ruhebild), der Flieger startet damit
+    var ecken = zahlen("data-front");
     var matrix = function (q, z) {   // Homographie von vier Punkten q auf vier Punkte z, als CSS matrix3d
       var A = [], B = [];
       for (var i = 0; i < 4; i++) {
@@ -58,20 +59,14 @@
       return "matrix3d(" + [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].map(function (v) { return +v.toFixed(8); }).join(",") + ")";
     };
     var legen = function () {
-      var w = fig.clientWidth, h = fig.clientHeight;
+      var w = innen.clientWidth, h = innen.clientHeight;
       if (!w || ecken.length !== 8) return;
       var z = ecken.map(function (v, i) { return v * (i % 2 ? h : w); });
       front.style.transform = matrix([0, 0, 1392, 0, 1392, 3248, 0, 3248], z);
-      if (chipR.length === 4) {
-        // Runde 167: der Chip liegt quer im Fach. Die Startstelle ist ein Feld, dessen Mitte die Mitte des liegenden
-        // Chips ist und dessen Breite die Kantenlänge des Fliegers, wenn seine lange Seite (im Bild senkrecht, CB) so
-        // lang ist wie der liegende Chip breit
-        var S = (chipR[2] - chipR[0]) * w / (CB[3] - CB[1]);
-        var mx = (chipR[0] + chipR[2]) / 2 * w, my = (chipR[1] + chipR[3]) / 2 * h;
-        startEl.style.left = ((mx - S / 2) / w * 100).toFixed(3) + "%";
-        startEl.style.top = ((my - S / 2) / h * 100).toFixed(3) + "%";
-        startEl.style.width = (S / w * 100).toFixed(3) + "%";
-      }
+      var S = FLUG0.s * w;
+      startEl.style.left = ((FLUG0.u * w - S / 2) / w * 100).toFixed(3) + "%";
+      startEl.style.top = ((FLUG0.v * h - S / 2) / h * 100).toFixed(3) + "%";
+      startEl.style.width = (FLUG0.s * 100).toFixed(3) + "%";
       fig.classList.add("station--bereit");
     };
     legen();
@@ -79,41 +74,66 @@
     addEventListener("resize", function () { if (Math.abs(fig.clientWidth - bw0) > 1) { bw0 = fig.clientWidth; legen(); } });
 
     var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches, lw = fig.querySelector(".station__film");
-    if (ruhig || !lw || !lw.getContext) {   // still: Chip im Fach (Standbild), Bildschirm zeigt den letzten Schritt
+    var hl = fig.querySelector(".station__heber");
+    if (ruhig || !lw || !lw.getContext || !hl) {   // still: Chip im Fach, Bildschirm zeigt den letzten Schritt
       fig.classList.add("station--an", "station--bezahlt");
-      return { tick: function () { return false; }, fertig: function () { return true; }, leer: function () {} };
+      return { tick: function () { return false; }, heben: function () {}, raus: function () {}, hoehe: function () { return 1; } };
     }
     fig.classList.add("station--spielt");
     var schritte = [].slice.call(fig.querySelectorAll(".station__schritt"));
     var knoepfe = [fig.querySelector('[data-tipp="0"]'), fig.querySelector('[data-tipp="1"]')];
-    var c = lw.getContext("2d"), NT = 24, ORD = "assets/media/automat/", VT = "?v=3", bilder = [], leerBild = null;
-    var dpr = Math.min(devicePixelRatio || 1, 2), bw = Math.min(800, Math.ceil(fig.clientWidth * dpr)), bh = Math.round(bw * 1000 / 800);
-    lw.width = bw; lw.height = bh;
-    var holen = function (src) {
+    var c = lw.getContext("2d"), hc = hl.getContext("2d"), NH = HEBEN.length, ORD = "assets/media/automat/", VT = "?v=3";
+    var imFach = null, leer = null, hBilder = [];
+    var dpr = Math.min(devicePixelRatio || 1, 2), bw = Math.min(800, Math.ceil(innen.clientWidth * dpr)), bh = Math.round(bw * 1000 / 800);
+    lw.width = hl.width = bw; lw.height = hl.height = bh;
+    var HS = bw / 800;
+    var holen = function (src, gw, gh) {
       var alsBild = function () { return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); };
       if (!window.createImageBitmap || !window.fetch) return alsBild();
       return fetch(src).then(function (r) { if (!r.ok) throw r; return r.blob(); })
-        .then(function (b) { return createImageBitmap(b, { resizeWidth: bw, resizeHeight: bh, resizeQuality: "high" }).catch(function () { return createImageBitmap(b); }); })
+        .then(function (b) { return createImageBitmap(b, { resizeWidth: gw, resizeHeight: gh, resizeQuality: "high" }).catch(function () { return createImageBitmap(b); }); })
         .catch(alsBild);
     };
-    var adresse = function (i) { return ORD + (i < 10 ? "0" : "") + i + ".webp" + VT; };
-    var reihe = []; for (var i = 0; i < NT; i++) reihe.push(i); reihe.push("leer");
-    var pos = 0, geladen = 0;
+    // erst der Chip im Fach und das leere Fach, dann die Bilder des Herausnehmens der Reihe nach
+    var reihe = ["fach", "leer"]; for (var i = 0; i < NH; i++) reihe.push(i);
+    var pos = 0, geladen = 0, u = 0, raus = false, gemalt = null, hGemalt = null;
     var weiter = function () {
       if (pos >= reihe.length) return;
       var k = reihe[pos++];
-      holen(k === "leer" ? ORD + "leer.webp" + VT : adresse(k)).then(function (b) {
-        if (b) { if (k === "leer") leerBild = b; else bilder[k] = b; }
-        geladen++; weiter();
+      var los = k === "fach" ? holen(ORD + "23.webp" + VT, bw, bh) : k === "leer" ? holen(ORD + "leer.webp" + VT, bw, bh)
+        : holen(ORD + "heben/" + (k < 10 ? "0" : "") + k + ".webp" + VH, Math.max(1, Math.round(HEBEN[k][2] * HS)), Math.max(1, Math.round(HEBEN[k][3] * HS)));
+      los.then(function (b) {
+        if (b) { if (k === "fach") imFach = b; else if (k === "leer") leer = b; else hBilder[k] = b; }
+        geladen++; gemalt = hGemalt = null; malen(); weiter();
       });
     };
     for (var n = 0; n < 4; n++) weiter();
 
-    // Zeitplan in ms: Bildschirm an, Tipp auf „Chip ausleihen“, Tipp auf „Weiter“, Bezahlen, Code, Chip fällt
-    var T = { tipp0: 1050, s1: 1350, tipp1: 2150, s2: 2450, bezahlt: 3350, s3: 3900, chip: 3700, fall: 2000, ende: 5800 };
-    var t = -450, zuletzt = 0, gezeigt = null, istLeer = false, k0 = -1;
-    var malen = function (b, wahl) { if (!b || wahl === gezeigt) return; c.clearRect(0, 0, bw, bh); c.drawImage(b, 0, 0, bw, bh); gezeigt = wahl; fig.classList.add("station--film"); };
-    var anwenden = function () {
+    // Station und Heber nach der Stellung u (0 Chip im Fach, 1 Chip vorne aufrecht) malen
+    var malen = function () {
+      var f = u * (NH - 1), a = Math.floor(f), r = f - a;
+      while (a > 0 && !hBilder[a]) a--;
+      var heraus = u > 0 && leer && hBilder[0];
+      var wahl = heraus ? "leer" : "fach";
+      if (wahl !== gemalt && (heraus ? leer : imFach)) {
+        c.clearRect(0, 0, bw, bh); c.drawImage(heraus ? leer : imFach, 0, 0, bw, bh); gemalt = wahl; fig.classList.add("station--film");
+      }
+      var key = heraus && !raus ? a + ":" + Math.round(r * 20) : "aus";
+      if (key === hGemalt) return;
+      hc.clearRect(0, 0, bw, bh);
+      if (key !== "aus") {
+        var zeig = function (i, al) { var q = HEBEN[i]; hc.globalAlpha = al; hc.drawImage(hBilder[i], q[0] * HS, q[1] * HS, q[2] * HS, q[3] * HS); };
+        zeig(a, 1);
+        if (r > 0.03 && hBilder[a + 1]) zeig(a + 1, r);
+        hc.globalAlpha = 1;
+      }
+      hGemalt = key;
+    };
+
+    // Bildschirm: Zeitplan in ms (Bildschirm an, Tipp auf „Chip ausleihen“, Tipp auf „Weiter“, Bezahlen, Code)
+    var T = { tipp0: 1050, s1: 1350, tipp1: 2150, s2: 2450, bezahlt: 3350, s3: 3900, ende: 4200 };
+    var t = -450, zuletzt = 0, k0 = -1;
+    var schirm = function () {
       fig.classList.toggle("station--an", t > 0);
       var k = t < T.s1 ? 0 : t < T.s2 ? 1 : t < T.s3 ? 2 : 3;
       if (k !== k0) { k0 = k; schritte.forEach(function (el, i) { el.classList.toggle("ist-da", i === k); el.classList.toggle("war-da", i < k); }); }
@@ -121,39 +141,43 @@
       knoepfe[1].classList.toggle("tippt", t >= T.tipp1 && t < T.s2 + 150);
       fig.classList.toggle("station--zahlt", t >= T.s2 && t < T.bezahlt);
       fig.classList.toggle("station--bezahlt", t >= T.bezahlt);
-      if (istLeer && leerBild) { malen(leerBild, "leer"); return; }
-      var nr = Math.round(klemme((t - T.chip) / T.fall) * (NT - 1));
-      for (var d = 0; d <= nr; d++) if (bilder[nr - d]) { malen(bilder[nr - d], nr - d); break; }
     };
     return {
-      // einen Schritt weiter; eilig: es wird gescrollt, dann läuft der Rest zehnmal so schnell
+      // Bildschirm einen Schritt weiter; eilig: es wird gescrollt, dann läuft der Rest zehnmal so schnell
       tick: function (jetzt, eilig) {
         var dt = zuletzt ? Math.min(64, jetzt - zuletzt) : 0; zuletzt = jetzt;
-        if (!bilder[0] && t < 0) return true;              // erst los, wenn das erste Bild da ist
-        if (t < T.ende) t = Math.min(T.ende, t + dt * (eilig ? 10 : 1));
-        anwenden();
-        return t < T.ende || (gezeigt !== NT - 1 && gezeigt !== "leer" && geladen < reihe.length);
+        if (t < T.ende) { t = Math.min(T.ende, t + dt * (eilig ? 10 : 1)); schirm(); }
+        return t < T.ende || geladen < reihe.length;
       },
-      fertig: function () { return t >= T.ende; },
-      leer: function (ja) { if (ja !== istLeer) { istLeer = ja; gezeigt = null; anwenden(); } }
+      heben: function (wert) { if (wert !== u) { u = wert; malen(); } },
+      // der Flieger hat übernommen: Heber-Leinwand leer
+      raus: function (ja) { if (ja !== raus) { raus = ja; malen(); } },
+      hoehe: function () { return fig.getBoundingClientRect().height; }
     };
   })();
 
+  // ohne Flug (Handy, Tablet hochkant): der Chip kommt beim Scrollen nur aus dem Fach
   var aufgeben = function () {
     wurzel.classList.remove("chipflug", "chipflug-an"); if (akt) akt.style.setProperty("--kn-da", "1");
-    // ohne Flug (Handy, Tablet hochkant) läuft nur der Ablauf der Station, der Chip bleibt im Fach
     if (!station) return;
-    var schritt = function (jetzt) { if (station.tick(jetzt, scrollY > 2)) requestAnimationFrame(schritt); };
-    requestAnimationFrame(schritt);
+    var lauf = false, us = -1, letzt = 0;
+    var schritt = function (jetzt) {
+      var dt = letzt ? Math.min(64, jetzt - letzt) : 16; letzt = jetzt;
+      var soll = klemme(scrollY / Math.max(160, station.hoehe() * 0.45));
+      if (us < 0) us = soll; else us += (soll - us) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(soll - us) < 0.002) us = soll;
+      station.heben(us);
+      var weiterLaufen = station.tick(jetzt, scrollY > 2) || us !== soll;
+      if (weiterLaufen) requestAnimationFrame(schritt); else { lauf = false; letzt = 0; }
+    };
+    var los = function () { if (!lauf) { lauf = true; requestAnimationFrame(schritt); } };
+    addEventListener("scroll", los, { passive: true });
+    los();
   };
   if (!start || !ziel || !bild || !wurzel.classList.contains("chipflug")) return aufgeben();
 
-  var ORDNER = "assets/media/chip/", V = "?v=1", N = 30, RUHE = 16, DA = 0.86;
-  // Runde 167: der Chip liegt im Fach; der Flieger zeigt durchgehend das Ruhebild und richtet sich aus der Lage auf
-  var KS = RUHE;
-  var url = function (i) { return ORDNER + (i < 10 ? "0" : "") + i + ".webp" + V; };
-  var inOut = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-  var mix = function (a, b, t) { return a + (b - a) * t; };
+  var ORDNER = "assets/media/flug/", V = "?v=1", N = 96, DA = 0.86, HEB = 0.14;   // HEB: Anteil des Wegs für das Herausnehmen
+  var url = function (i) { return ORDNER + (i < 10 ? "00" : i < 100 ? "0" : "") + i + ".webp" + V; };
 
   var flieger = document.createElement("div");
   flieger.className = "chip-flieger"; flieger.setAttribute("aria-hidden", "true"); flieger.style.visibility = "hidden";
@@ -161,34 +185,33 @@
   var ctx = leinwand.getContext("2d");
   flieger.appendChild(leinwand); document.body.appendChild(flieger);
 
-  var vw = 0, vh = 0, m = null, GROSS = 0;   // GROSS: Kantenlänge der Leinwand in CSS-Pixeln (größte Flugstellung)
+  var vh = 0, m = null, GROSS = 0;   // GROSS: Kantenlänge der Leinwand in CSS-Pixeln (größte Flugstellung)
+  var NAEHER = 0.16;                  // in der Mitte des Flugs kommt der Chip etwas näher
   var messen = function () {
-    vw = innerWidth; vh = innerHeight;
+    vh = innerHeight;
     var y = scrollY, a = start.getBoundingClientRect(), film = ziel.querySelector(".chip-film");
-    if (!film) return false;
+    if (!film || !a.width) return false;
     var z = film.getBoundingClientRect(), b = bild.getBoundingClientRect();
     m = {
       ax: a.left + a.width / 2, ay: a.top + y + a.height / 2, as: a.width,
       zx: z.left + z.width / 2, zy: z.top + y + z.height / 2, zs: z.width,
       ende: Math.max(320, b.top + y - Math.max(70, (vh - b.height) / 2)),
     };
-    m.aus = 0;   // seit Feedback 159 kommt der Chip ohne Scrollen heraus, der Flug beginnt beim ersten Pixel
-    GROSS = Math.ceil(Math.max(m.as, m.zs) * 1.36);
+    GROSS = Math.ceil(Math.max(m.as, m.zs) * (1 + NAEHER) * 1.02);
     flieger.style.width = flieger.style.height = GROSS + "px";
     return true;
   };
 
-  /* Bilder: einmal laden, in der gebrauchten Größe dekodieren, dann nur noch malen */
-  var vorrat = [], gemalt = -1, px = 0;
-  var naechstes = function (i) { for (var d = 0; d < N; d++) { if (vorrat[i - d]) return i - d; if (vorrat[i + d]) return i + d; } return -1; };
+  /* Flugbilder: einmal laden, in der gebrauchten Größe dekodieren, dann nur noch malen. Zuerst jedes achte Bild, dann
+     die Lücken, damit früh überall etwas da ist. */
+  var vorrat = [], px = 0, gemalt = null;
   var laden = function () {
     var dpr = Math.min(devicePixelRatio || 1, 2);
     px = Math.min(900, Math.ceil(GROSS * dpr));
     leinwand.width = leinwand.height = px;
-    // zuerst das Ruhebild, dann von dort nach außen, damit der Anfang des Flugs zuerst fertig ist
-    var reihe = [RUHE];
-    for (var d = 1; d < N; d++) { if (RUHE + d < N) reihe.push(RUHE + d); if (RUHE - d >= 0) reihe.push(RUHE - d); }
-    if (KS !== RUHE) { reihe.splice(reihe.indexOf(KS), 1); reihe.unshift(KS); }   // das Startbild zuerst
+    var reihe = [], schon = {};
+    [8, 4, 2, 1].forEach(function (sch) { for (var i = 0; i < N; i += sch) if (!schon[i]) { schon[i] = 1; reihe.push(i); } });
+    if (!schon[N - 1]) reihe.splice(1, 0, N - 1); else { reihe.splice(reihe.indexOf(N - 1), 1); reihe.splice(1, 0, N - 1); }
     var holen = function (i) {
       var alsBild = function () {
         return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = url(i); })
@@ -199,25 +222,32 @@
         .then(function (b) { return createImageBitmap(b, { resizeWidth: px, resizeHeight: px, resizeQuality: "high" }).catch(function () { return createImageBitmap(b); }); })
         .catch(alsBild);
     };
-    // vier zugleich, damit das Dekodieren den Rest der Seite nicht aufhält
     var pos = 0;
     var weiter = function () {
       if (pos >= reihe.length) return;
       var i = reihe[pos++];
-      holen(i).then(function (b) { if (b) { vorrat[i] = b; if (gemalt < 0 || Math.abs(i - soll) < Math.abs(gemalt - soll)) { gemalt = -2; anstossen(); } } weiter(); });
+      holen(i).then(function (b) { if (b) { vorrat[i] = b; gemalt = null; anstossen(); } weiter(); });
     };
     for (var k = 0; k < 4; k++) weiter();
   };
-  var soll = KS;
-  var malen = function (nr) {
-    var i = naechstes(nr);
-    if (i < 0 || i === gemalt) return;
+  // nächstes geladenes Bild unter und über f; dazwischen weich überblenden
+  var malen = function (f) {
+    var a = Math.floor(f), b = Math.ceil(f);
+    while (a > 0 && !vorrat[a]) a--;
+    while (b < N - 1 && !vorrat[b]) b++;
+    if (!vorrat[a] && vorrat[b]) a = b;
+    if (!vorrat[b]) b = a;
+    if (!vorrat[a]) return false;
+    var r = b > a ? (f - a) / (b - a) : 0, key = a + ":" + b + ":" + Math.round(r * 16);
+    if (key === gemalt) return true;
     ctx.clearRect(0, 0, px, px);
-    ctx.drawImage(vorrat[i], 0, 0, px, px);
-    gemalt = i;
+    ctx.drawImage(vorrat[a], 0, 0, px, px);
+    if (r > 0.03 && b !== a) { ctx.globalAlpha = r; ctx.drawImage(vorrat[b], 0, 0, px, px); ctx.globalAlpha = 1; }
+    gemalt = key;
+    return true;
   };
 
-  var zeit0 = performance.now(), letzte = zeit0, laeuft = false, fs = -1, angekommen = null, sichtbar = false, istRaus = null;
+  var letzte = performance.now(), laeuft = false, fs = -1, angekommen = null, istRaus = null;
   var zeichnen = function (jetzt) {
     if (!m && !messen()) return false;
     var y = scrollY, f = klemme(y / m.ende);
@@ -225,46 +255,40 @@
     var dt = Math.min(64, jetzt - letzte); letzte = jetzt;
     if (fs < 0) fs = f; else fs += (f - fs) * (1 - Math.exp(-dt / 110));
     if (Math.abs(f - fs) < 0.0004) fs = f;
-    var ys = fs * m.ende;                           // Scrollstellung in Pixeln, wie sie der Flug gerade sieht
-    var gestartet = ys > 0.5;
-    var stationLaeuft = station ? station.tick(jetzt, gestartet) : false;
-    var draussen = !station || (station.fertig() && gestartet);   // Chip liegt im Fach und es wird gescrollt: ab hier fliegt er
-    if (station) station.leer(draussen);
-    var fl = klemme((ys - m.aus) / (DA * m.ende - m.aus));   // bei 86 % sitzt der Chip genau auf dem Ziel
-    var g = inOut(fl), t = (jetzt - zeit0) / 1000;
-    /* Runde 167 (Luki: „nicht so komisch nach KI“): ein ruhiger Weg ohne Ausholen, ohne Überschwingen in der Größe und
-       ohne Drehen durch die Bilder. Der Chip wird aus dem Fach gehoben: am Anfang liegt er quer und flach wie im Fach
-       (gedreht und nach hinten gekippt), im ersten Teil des Wegs richtet er sich auf und wächst gleichmäßig auf seine
-       Größe unten. */
-    var yv = Math.min(fs, 1) * m.ende;
+    var ys = fs * m.ende;                                    // Scrollstellung in Pixeln, wie sie der Flug gerade sieht
+    var stationLaeuft = station ? station.tick(jetzt, ys > 0.5) : false;
+    var yA = HEB * DA * m.ende;                              // bis hier kommt der Chip aus dem Fach
+    var uA = klemme(ys / yA);
+    if (station) station.heben(uA);
+    var fl = klemme((ys - yA) / (DA * m.ende - yA));        // bei 86 % sitzt der Chip genau auf dem Ziel
+    var g = inOut(fl);
     var x = mix(m.ax, m.zx, g);
-    var yy = mix(m.ay, m.zy, mix(fl, g, 0.4)) - yv;
-    var s = mix(m.as, m.zs, g);
-    var lieg = 1 - weich(klemme(fl / 0.45));
-    soll = RUHE;
-    malen(soll);
-    var k = s / GROSS, hg = GROSS / 2;
-    flieger.style.transform = "translate3d(" + (x - s / 2).toFixed(2) + "px," + (yy - s / 2).toFixed(2) + "px,0) scale(" + k.toFixed(4) + ") translate(" + hg + "px," + hg + "px) perspective(" + (GROSS * 3) + "px) rotateX(" + (64 * lieg).toFixed(2) + "deg) rotateZ(" + (-81 * lieg).toFixed(2) + "deg) translate(" + (-hg) + "px," + (-hg) + "px)";
-    // Schatten: Deckkraft als Variable, der Schatten ist ein eigenes Element unter der Leinwand
-    flieger.style.setProperty("--schatten", (weich(klemme(fl / 0.15)) * (1 - g) * 0.5).toFixed(2));
+    var yy = mix(m.ay, m.zy, mix(fl, g, 0.4)) - Math.min(fs, 1) * m.ende;
+    var s = mix(m.as, m.zs, g) * (1 + NAEHER * Math.sin(Math.PI * g));
+    var gut = malen(fl * (N - 1));
+    var k = s / GROSS;
+    flieger.style.transform = "translate3d(" + (x - s / 2).toFixed(2) + "px," + (yy - s / 2).toFixed(2) + "px,0) scale(" + k.toFixed(4) + ")";
     // erst tauschen, wenn der Flug wirklich am Ziel ist (nicht, solange er noch nachläuft)
-    var da = fs >= DA && f >= DA && gemalt >= 0;
+    var da = fs >= DA && f >= DA && gut;
     if (da !== angekommen) { angekommen = da; akt.style.setProperty("--kn-da", da ? "1" : "0"); }
-    // der Flieger ist nur zwischen Tasche und Ziel zu sehen; solange der Chip in der Tasche steckt, zeigt ihn die Bildfolge
-    var zeigen = draussen && !da && gemalt >= 0;
-    if (zeigen !== istRaus) { istRaus = zeigen; flieger.style.visibility = zeigen ? "visible" : "hidden"; wurzel.classList.toggle("chipflug-an", zeigen); }
-    sichtbar = !station || station.fertig();
+    // der Flieger ist nur zwischen Fach und Ziel zu sehen; vorher zeigt den Chip die Station
+    var zeigen = uA >= 1 && !da && gut;
+    if (zeigen !== istRaus) {
+      istRaus = zeigen;
+      if (station) station.raus(zeigen);
+      flieger.style.visibility = zeigen ? "visible" : "hidden"; wurzel.classList.toggle("chipflug-an", zeigen);
+    }
     bild.style.setProperty("--unscharf", weich(klemme((fs - 0.7) / 0.16)).toFixed(3));
-    return fs !== f || !sichtbar || stationLaeuft;                    // weiterlaufen, solange er nachläuft oder noch nicht übernommen hat
+    return fs !== f || stationLaeuft;
   };
   var schleife = function (jetzt) {
     if (zeichnen(jetzt) && !document.hidden) requestAnimationFrame(schleife); else laeuft = false;
   };
   var anstossen = function () { if (!laeuft) { laeuft = true; letzte = performance.now(); requestAnimationFrame(schleife); } };
   addEventListener("scroll", anstossen, { passive: true });
-  addEventListener("resize", function () { var alt = GROSS; m = null; messen(); if (GROSS > alt * 1.15) { gemalt = -1; vorrat = []; laden(); } anstossen(); });
+  addEventListener("resize", function () { var alt = GROSS; m = null; messen(); if (GROSS > alt * 1.15) { gemalt = null; vorrat = []; laden(); } anstossen(); });
   addEventListener("load", function () { m = null; messen(); anstossen(); });
   document.addEventListener("visibilitychange", anstossen);
-  if (messen()) laden(); else addEventListener("load", function () { if (!px) laden(); });
+  if (messen()) laden(); else addEventListener("load", function () { if (!px) { messen(); laden(); } });
   anstossen();
 })();

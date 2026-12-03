@@ -392,7 +392,72 @@ def bild(t, pfad, ausschnitt=None):
     else: r.use_border = False
     Z.rendern(pfad)
 
-if NUR == 'vorschau': bild(1.0, f'{aus}/vorschau.png')
+if NUR == 'lage': pass
+elif NUR in ('heben', 'hebenprobe'):
+    # Runde 170: der Chip hebt sich aus dem Fach, richtet sich auf und kommt zur Kamera, bis er wie Bild 16 der
+    # Drehfolge vor dem Automaten steht. Nur der Chip wird gerechnet: der Automat ist Schattenfänger (unsichtbar, hält aber
+    # den Chip ab, wo er dahinter liegt, und zeigt dessen Schatten). Die Seite legt die Bilder über leer.webp.
+    HB = int(os.environ.get('HB', '36'))
+    HU, HV, HD = float(os.environ.get('HU', '0.53')), float(os.environ.get('HV', '0.6')), float(os.environ.get('HD', '1050'))
+    setzen(1.0)
+    STUDIO = os.environ.get('HSTUDIO') == '1'      # Fassung wie die Drehfolge (ohne Automat, Look Punchy), die Seite blendet hinüber
+    for o in list(geraet_sam.objects) + list(innen_sam.objects):
+        if o.type in ('MESH', 'CURVE', 'FONT'):
+            if STUDIO: o.hide_render = True
+            else: o.is_shadow_catcher = True
+    if STUDIO:
+        for nm in ('softbox', 'streifen'): bpy.data.objects[nm].hide_render = False
+        fl.energy = 0
+        sc.view_settings.look = 'AgX - Punchy'
+    fr = cam.data.view_frame(scene=sc)            # oben rechts, unten rechts, unten links, oben links (Kameraraum)
+    lokal = fr[3] + (fr[0] - fr[3]) * HU + (fr[2] - fr[3]) * HV
+    E = cam.matrix_world @ (lokal.normalized() * HD)
+    M3w = geraet.matrix_world.to_3x3()
+    Q0 = (M3w @ Q_ENDE_LOKAL.to_matrix()).to_quaternion()
+    Q1 = (Z.P @ Z.Euler((0.08, -0.08, 0.0), 'YXZ').to_matrix() @ Z.P.transposed() @ Z.GRUND).to_quaternion()
+    if Q0.dot(Q1) < 0: Q1.negate()
+    NW = (M3w @ LIEG_N).normalized()
+    # erst flach auf der Matte drehen, bis die lange Seite von dir weg zeigt, dann zu dir aufrichten (kein Rollen schräg im Raum)
+    VORN = lambda q: (q.to_matrix() @ (Z.GRUND.transposed() @ Vector((0, -1, 0)))).normalized()
+    D = VORN(Q1).rotation_difference(NW)               # kippt die Vorderseite von „zu dir“ nach „oben“
+    QM = D @ Q1
+    if QM.dot(Q0) < 0: QM.negate()
+    DI = D.inverted()
+    print('Winkel Vorderseite im Fach zur Mattennormale', round(math.degrees(VORN(Q0).angle(NW)), 1))
+    P0 = Vector((0, 0, 0)); P1 = P0 + NW * 55; P2 = E + Vector((0, 260, -70)); P3 = E
+    def bez(s): u = 1 - s; return P0 * u**3 + P1 * 3 * u * u * s + P2 * 3 * u * s * s + P3 * s**3
+    LB = {nm: bpy.data.objects[nm].location.copy() for nm in CHIPLICHT}
+    KB = {nm: bpy.data.objects[nm].location.copy() for nm in ('softbox', 'streifen')}
+    def heben(s):
+        sp = s * s * (3 - 2 * s) if s < 1 else 1.0
+        p = bez(0.5 - 0.5 * math.cos(math.pi * s))
+        ya = glatt((s - 0.03) / 0.45); pa = glatt((s - 0.28) / 0.62)
+        q = Quaternion().slerp(DI, pa) @ Q0.slerp(QM, ya)
+        dreh.matrix_world = Matrix.Translation(p) @ q.to_matrix().to_4x4()
+        for nm, l in LB.items(): bpy.data.objects[nm].location = l + p
+        if STUDIO:
+            for nm in ('softbox', 'streifen'): bpy.data.objects[nm].location = KB[nm] + p
+        bpy.context.view_layer.update()
+    # für flug.py: Blickrichtung der Kamera auf den Chip am Ende und der Abstand (dort geht der Flug weiter)
+    blick = (E - cam.location); BLICK = {'blick': [round(v, 6) for v in blick.normalized()], 'abstand': round(blick.length, 2),
+                                         'linse': round(cam.data.lens, 3), 'sensor': cam.data.sensor_height}
+    if os.environ.get('HNUR') == 'lage':
+        json.dump(BLICK, open(f'{aus}/blick.json', 'w'), indent=1); print('BLICK', BLICK); sys.exit(0)
+    pfade = []
+    reihe = [int(k) for k in os.environ.get('HI', str(HB - 1)).split(',')] if NUR == 'hebenprobe' else range(HB)
+    for i in reihe:
+        s = i / (HB - 1); heben(s)
+        a = rahmen_von(chip_sam.objects)
+        fa = [proj(welt((x, YT, z))) for x in (FA[0] - 30, FA[1] + 30) for z in (FA[2] - 40, FA[3] + 40)]
+        b = [max(0, min([a[0] - 0.05] + [p[0] for p in fa])), max(0, min([a[1] - 0.04] + [p[1] for p in fa])),
+             min(1, max([a[2] + 0.05] + [p[0] for p in fa])), min(1, max([a[3] + 0.07] + [p[1] for p in fa]))]
+        pfad = f'{aus}/{"g" if STUDIO else "h"}{i:02d}.png'; pfade.append({'bild': i, 'rahmen': a})
+        if not (os.path.exists(pfad) and os.environ.get('WEITER') == '1'):
+            r = sc.render; r.use_border = True; r.use_crop_to_border = False
+            r.border_min_x, r.border_max_x = b[0], b[2]; r.border_min_y, r.border_max_y = 1 - b[3], 1 - b[1]
+            Z.rendern(pfad)
+        json.dump({'ziel': [HU, HV, HD], 'bilder': pfade}, open(f'{aus}/heben.json', 'w'), indent=1)
+elif NUR == 'vorschau': bild(1.0, f'{aus}/vorschau.png')
 elif NUR == 'start': bild(0.0, f'{aus}/start.png')
 elif NUR == 'leer':
     setzen(1.0)

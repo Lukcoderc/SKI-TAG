@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
 <link rel="stylesheet" href="assets/v2.css?v=13">
-<link rel="stylesheet" href="assets/wir-seite.css?v=19">
+<link rel="stylesheet" href="assets/wir-seite.css?v=21">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -86,31 +86,22 @@
   <!-- Das sind wir (Runde 167, Luki: oben muss es krass aussehen). Vier Lagen: oben Weiß mit Titel links und großem Foto
        rechts, darunter die Porträts auf Grau, das wie nach hinten versetzt wirkt (Schatten der weißen Lage fällt darauf),
        dann kommt „Unsere Idee“ wieder in Weiß nach vorn (Schatten nach oben auf das Grau), das Bildfenster und am Ende
-       der Kontakt, ruhig und ohne Punktraster. Öffentliches Repo: nur Vornamen, als Kontakt nur die Team-Adresse. -->
+       der Kontakt, ruhig und ohne Punktraster. Öffentliches Repo: volle Namen nur auf den Teamkarten (Wunsch von Luki, Runde 169), als Kontakt nur die Team-Adresse. -->
   <section id="wir" class="wir3-held" aria-labelledby="wir-titel">
     <div class="w wir3-held__raster">
       <div class="wir3-held__text">
-        <p class="auge wir3-held__auge"><span class="wir3-punkt" aria-hidden="true"></span>Junior Company · Schulprojekt</p>
+        <p class="auge">Eine Idee. Ein Ziel.</p>
         <h1 id="wir-titel" class="wir3-titel">Das sind <span class="wir3-blau">wir.</span></h1>
-        <p class="lead wir3-held__lead">Drei HTL-Schüler, ein Ziel: Wer am Berg stürzt, soll Hilfe rufen können, auch ohne Handy und Handynetz. Dafür führen wir SkiTag ein Schuljahr lang als <b>Junior Company</b>, und jeder baut seinen Teil selbst.</p>
+        <p class="lead wir3-held__lead">Drei HTL-Schüler, ein Ziel: Wer am Berg stürzt, soll Hilfe rufen können, auch ohne Handy und Handynetz. Dafür haben wir SkiTag als <b>Junior Company</b> gegründet, und jeder baut seinen Teil selbst.</p>
         <div class="wir3-held__knoepfe">
           <a class="k-voll" href="#kontakt">Schreib uns <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="k-rand" href="#team">Lern uns kennen</a>
         </div>
-        <dl class="wir3-zahlen">
-          <div><dt>3</dt><dd>Schüler aus der HTL</dd></div>
-          <div><dt>1</dt><dd>Schuljahr als Junior Company</dd></div>
-          <div><dt>1</dt><dd>Knopf für den Notruf</dd></div>
-        </dl>
       </div>
       <figure class="wir3-held__bild">
         <div class="wir3-held__rahmen">
           <img src="assets/media/wir-held.webp?v=1" srcset="assets/media/wir-held-m.webp?v=1 800w, assets/media/wir-held.webp?v=1 1200w" sizes="(min-width: 861px) 34rem, 92vw" alt="Eine Liftstütze vor blauem Himmel, darunter verschneite Tannen und eine leere Piste." width="1200" height="1600" fetchpriority="high" decoding="async">
         </div>
-        <figcaption class="wir3-held__karte">
-          <svg class="wir3-held__chip" viewBox="0 0 240 132" aria-hidden="true"><use href="#chip-tag"/></svg>
-          <span><b>Selbst fotografiert.</b> Hier am Lift soll SkiTag einmal helfen.</span>
-        </figcaption>
       </figure>
     </div>
   </section>
@@ -120,9 +111,8 @@
   <section id="team" class="wir3-team" aria-labelledby="team-titel">
     <div class="w">
       <div class="wir3-team__kopf">
-        <div><p class="auge">Das Team</p>
-        <h2 id="team-titel" class="titel-2">Drei Schüler. <span class="wir3-blau">Drei Aufgaben.</span></h2></div>
-        <p class="lead">Fahr über ein Foto (am Handy: tippen), dann siehst du, wie du die Person direkt erreichst. Persönlich bitte nur bei wirklich wichtigen Anfragen, alles andere geht an unsere Team-Adresse.</p>
+        <p class="auge">Das Team</p>
+        <h2 id="team-titel" class="titel-2">Die Köpfe <span class="wir3-blau">hinter SkiTag.</span></h2>
       </div>
       <ul class="wir2__leute" aria-label="Das Team" data-oeffnen>
         <li class="wir2__person">
@@ -134,7 +124,7 @@
             <span class="wir2__mail-hinweis" aria-live="polite">Klicken zum Kopieren</span>
           </button><div class="wir2__tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span class="wir2__mail-adresse">Telefonnummer folgt</span><span class="wir2__mail-hinweis">Platzhalter</span></div></div>
           </div>
-          <b class="titel-3">Maximilian</b>
+          <b class="titel-3">Maximilian Joszt</b>
           <span class="wir2__rolle">Hardware</span>
         </li>
         <li class="wir2__person">
@@ -147,7 +137,7 @@
             <span class="wir2__mail-hinweis" aria-live="polite">Klicken zum Kopieren</span>
           </button><div class="wir2__tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span class="wir2__mail-adresse">Telefonnummer folgt</span><span class="wir2__mail-hinweis">Platzhalter</span></div></div>
           </div>
-          <b class="titel-3">Tobias</b>
+          <b class="titel-3">Tobias Strobl</b>
           <span class="wir2__rolle">Management · CEO</span>
         </li>
         <li class="wir2__person">
@@ -160,29 +150,23 @@
             <span class="wir2__mail-hinweis" aria-live="polite">Klicken zum Kopieren</span>
           </button><div class="wir2__tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span class="wir2__mail-adresse">Telefonnummer folgt</span><span class="wir2__mail-hinweis">Platzhalter</span></div></div>
           </div>
-          <b class="titel-3">Lukas</b>
+          <b class="titel-3">Lukas Eder</b>
           <span class="wir2__rolle">Netzwerk · Software</span>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- Unsere Idee: wieder Weiß, tritt nach vorn (Schatten nach oben auf das Grau), dieses Mal das Foto links.
-       Inhalt nur aus PRODUCT.md und der Chip-Seite, als Idee beschrieben. -->
+  <!-- Unsere Idee: Weiß (Runde 170, Luki: kein Hintergrund, kurzer Text), tritt nach vorn (Schatten nach oben auf das Grau),
+       das Foto links. Inhalt nur aus PRODUCT.md und der Chip-Seite, als Idee beschrieben. -->
   <section id="idee" class="wir3-idee" aria-labelledby="idee-titel">
     <div class="w wir3-idee__raster">
       <!-- Unsplash 6QSEQRcyS74, Kristian Sarmiento, Unsplash-Lizenz -->
       <img class="wir3-idee__bild" src="assets/media/wir-idee-m.webp?v=1" srcset="assets/media/wir-idee-m.webp?v=1 720w, assets/media/wir-idee.webp?v=1 1200w" sizes="(min-width: 861px) 30rem, 92vw" alt="Ein Skifahrer allein auf einer breiten Piste, dahinter verschneite Berge" width="1200" height="1500" loading="lazy" decoding="async">
       <div class="wir3-idee__text">
-        <p class="auge">Unsere Idee</p>
-        <h2 id="idee-titel" class="titel-2">Hilfe, auch wenn <span class="wir3-blau">das Handy nicht kann.</span></h2>
-        <p>Bei einem Unfall am Berg hat das Handy oft kein Netz, ist leer oder steckt unerreichbar in der Jacke. Genau dann muss Hilfe trotzdem schnell wissen, wo du bist.</p>
-        <p>Darum bauen wir einen kleinen Chip zum Ausleihen mit nur einem Knopf. Drei Sekunden halten schickt den Notruf mit deinem Standort über ein eigenes Funknetz an den Liftstationen, und ein Mitarbeiter der Bergbahn fährt zu dir.</p>
-        <ul class="wir3-punkte">
-          <li><b>Ein Knopf.</b> Drei Sekunden halten, fertig.</li>
-          <li><b>Eigenes Funknetz.</b> Empfänger an den Liftstationen.</li>
-          <li><b>Kein Handy nötig.</b> Ohne SIM-Karte und ohne Handynetz.</li>
-        </ul>
+        <h2 id="idee-titel" class="wir3-idee__titel">Unsere Idee.</h2>
+        <p class="wir3-idee__unter">Hilfe, auch wenn <span class="wir3-blau">das Handy nicht kann.</span></p>
+        <p>Nach einem Sturz hat das Handy oft kein Netz oder steckt unerreichbar in der Jacke. Darum bauen wir einen Chip mit einem Knopf, der deinen Standort direkt an die Bergbahn schickt.</p>
         <a class="k-text wir3-idee__mehr" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
@@ -220,7 +204,7 @@
       <div class="wir3-kontakt__rechts">
         <p class="wir3-kontakt__frage">Worum geht's?</p>
         <details class="wk__schreiben wir3-anliegen"><summary><span class="wir3-anliegen__zeichen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 9.5 9l3.5 5 2.5-3.5L21 19z"/><path d="M14 5.5 19 3"/></svg></span><span class="wir3-anliegen__text"><b>Bergbahn oder Skischule</b><span>Mehr über SkiTag für euer Skigebiet erfahren</span></span><svg class="wk__auf" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="wk__wahl"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=skitag.team%40gmail.com&amp;su=SkiTag%20f%C3%BCr%20unser%20Skigebiet" target="_blank" rel="noopener">Gmail <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=skitag.team%40gmail.com&amp;subject=SkiTag%20f%C3%BCr%20unser%20Skigebiet" target="_blank" rel="noopener">Outlook <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="mailto:skitag.team@gmail.com?subject=SkiTag%20f%C3%BCr%20unser%20Skigebiet">Mail-App am Gerät</a></div></details>
-        <details class="wk__schreiben wir3-anliegen"><summary><span class="wir3-anliegen__zeichen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="wir3-anliegen__text"><b>Sponsor oder Partner</b><span>Uns als Schulprojekt unterstützen</span></span><svg class="wk__auf" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="wk__wahl"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=skitag.team%40gmail.com&amp;su=Unterst%C3%BCtzung%20f%C3%BCr%20SkiTag" target="_blank" rel="noopener">Gmail <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=skitag.team%40gmail.com&amp;subject=Unterst%C3%BCtzung%20f%C3%BCr%20SkiTag" target="_blank" rel="noopener">Outlook <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="mailto:skitag.team@gmail.com?subject=Unterst%C3%BCtzung%20f%C3%BCr%20SkiTag">Mail-App am Gerät</a></div></details>
+        <details class="wk__schreiben wir3-anliegen"><summary><span class="wir3-anliegen__zeichen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="wir3-anliegen__text"><b>Sponsor oder Partner</b><span>Uns als Junior Company unterstützen</span></span><svg class="wk__auf" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="wk__wahl"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=skitag.team%40gmail.com&amp;su=Unterst%C3%BCtzung%20f%C3%BCr%20SkiTag" target="_blank" rel="noopener">Gmail <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=skitag.team%40gmail.com&amp;subject=Unterst%C3%BCtzung%20f%C3%BCr%20SkiTag" target="_blank" rel="noopener">Outlook <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="mailto:skitag.team@gmail.com?subject=Unterst%C3%BCtzung%20f%C3%BCr%20SkiTag">Mail-App am Gerät</a></div></details>
         <details class="wk__schreiben wir3-anliegen"><summary><span class="wir3-anliegen__zeichen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 16.9v.1"/></svg></span><span class="wir3-anliegen__text"><b>Einfach neugierig</b><span>Fragen, Ideen oder Kritik</span></span><svg class="wk__auf" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="wk__wahl"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=skitag.team%40gmail.com&amp;su=Frage%20zu%20SkiTag" target="_blank" rel="noopener">Gmail <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=skitag.team%40gmail.com&amp;subject=Frage%20zu%20SkiTag" target="_blank" rel="noopener">Outlook <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="mailto:skitag.team@gmail.com?subject=Frage%20zu%20SkiTag">Mail-App am Gerät</a></div></details>
         <div class="wir3-daten">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.2v5.3c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
@@ -268,7 +252,7 @@
   <div class="fuss__innen">
     <div class="fuss__marke">
       <b><svg class="logo-zeichen" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>SkiTag</b>
-      <span>SkiTag Junior Company · ein Schulprojekt im Programm von Junior Achievement Austria, kein eingetragenes Unternehmen</span><span class="fuss__kontakt">Tobias, Maximilian und Lukas<a href="mailto:skitag.team@gmail.com">skitag.team@gmail.com</a></span>
+      <span>SkiTag Junior Company im Programm von Junior Achievement Austria, kein eingetragenes Unternehmen</span><span class="fuss__kontakt">Tobias, Maximilian und Lukas<a href="mailto:skitag.team@gmail.com">skitag.team@gmail.com</a></span>
     </div>
     <nav aria-label="Seite">
       <b>Seite</b>
@@ -288,7 +272,7 @@
     <p class="fuss__wort-zeile"><span style="--i:0">S</span><span style="--i:1">K</span><span style="--i:2">I</span><span style="--i:3">T</span><span style="--i:4">A</span><span style="--i:5">G</span></p>
   </div>
   <div class="fuss__leiste">
-    <span>© 2026 SkiTag Junior Company · Schulprojekt</span>
+    <span>© 2026 SkiTag Junior Company</span>
   </div>
 </footer>
 
@@ -304,6 +288,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=10" defer></script>
+<script src="assets/wir-seite.js?v=12" defer></script>
 </body>
 </html>

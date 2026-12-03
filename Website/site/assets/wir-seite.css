@@ -233,17 +233,10 @@ section#kontakt { scroll-margin-top: 4.5rem; }
 .wir3-held__rahmen { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 4 / 5; border-radius: clamp(1.5rem, 3vw, 2.5rem); background: #cfdcef;
   box-shadow: var(--schatten-gross); }
 .wir3-held__rahmen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.wir3-held__karte { position: absolute; z-index: 2; left: clamp(-2.5rem, -3vw, -1rem); bottom: 11%; display: flex; align-items: center; gap: 0.85rem;
-  max-width: min(21rem, 86%); padding: 0.85rem 1.1rem 0.85rem 0.85rem; border-radius: 18px; background: rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: var(--schatten);
-  font-size: 0.88rem; line-height: 1.35; color: var(--v-text); }
-.wir3-held__karte b { display: block; color: var(--v-tinte); }
-.wir3-held__chip { flex: none; width: 3.4rem; height: auto; filter: drop-shadow(0 4px 6px rgba(11, 20, 39, 0.25)); }
 @media (max-width: 860px) {
   .wir3-held { padding-top: 7rem; }
   .wir3-held__bild { width: min(100%, 30rem); justify-self: center; }
   .wir3-held__rahmen { aspect-ratio: 4 / 4.6; }
-  .wir3-held__karte { left: 0.8rem; bottom: 1rem; }
   .wir3-held__bild::before { inset: 8% -4% -4% 10%; }
 }
 @media (max-width: 420px) { .wir3-zahlen dd { font-size: 0.8rem; } }
@@ -267,11 +260,6 @@ section#kontakt { scroll-margin-top: 4.5rem; }
 .wir3-idee__bild { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: clamp(1.3rem, 2.4vw, 2rem); box-shadow: var(--schatten); }
 .wir3-idee__text > p:not(.auge) { margin: 1.1rem 0 0; max-width: 36rem; font-size: var(--sc-t-lg, 1.12rem); line-height: 1.6; color: var(--v-text); }
 .wir3-idee__text .titel-2 { max-width: 15ch; }
-.wir3-punkte { list-style: none; margin: clamp(1.6rem, 3vw, 2.2rem) 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 36rem; }
-.wir3-punkte li { position: relative; padding: 0.85rem 1rem 0.85rem 2.9rem; border-radius: 14px; background: var(--v-blau-hell); color: var(--v-text); line-height: 1.4; }
-.wir3-punkte li::before { content: ""; position: absolute; left: 1rem; top: 50%; width: 1.15rem; height: 1.15rem; margin-top: -0.575rem; border-radius: 50%;
-  background: var(--v-blau) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-4.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.8rem no-repeat; }
-.wir3-punkte b { color: var(--v-tinte); }
 .wir3-idee__mehr { margin-top: 1.6rem; }
 @media (max-width: 860px) { .wir3-idee__bild { aspect-ratio: 4 / 3.4; max-height: 28rem; object-position: 50% 60%; } }
 
@@ -321,3 +309,11 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 /* Auftritt des Kopfs (wir-seite.js setzt .wir3-los): die blaue Fläche schiebt sich hinter das Foto */
 .js-wir3 .wir3-held__bild::before { opacity: 0; transform: translate(-8%, 8%) scale(0.92); transition: opacity 900ms ease 500ms, transform 1400ms cubic-bezier(0.16, 1, 0.3, 1) 500ms; }
 .js-wir3 .wir3-held.wir3-los .wir3-held__bild::before { opacity: 1; transform: none; }
+
+
+/* Team: nur Kennzeile und Überschrift, kein Hinweistext mehr */
+.wir3-team__kopf { display: block; }
+
+/* Unsere Idee: „Unsere Idee.“ als große fette Überschrift, der Satz darunter; Hintergrund schlicht Weiß (Runde 170, Luki) */
+.wir3-idee__titel { margin: 0; font: 800 clamp(3rem, 1.4rem + 5vw, 6rem)/0.94 var(--sc-font-display); letter-spacing: -0.055em; color: var(--v-tinte); }
+.wir3-idee__unter { margin: 0.9rem 0 0 !important; font: 650 clamp(1.35rem, 1rem + 1.2vw, 2rem)/1.15 var(--sc-font-display) !important; letter-spacing: -0.03em; color: var(--v-tinte) !important; }
