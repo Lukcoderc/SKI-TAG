@@ -25,7 +25,7 @@
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
 <link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=55">
+<link rel="stylesheet" href="assets/chip-seite.css?v=56">
 <link rel="stylesheet" href="assets/chip-film.css?v=30">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2.css?v=13">
@@ -104,16 +104,14 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
        Jeder Abschnitt mit id und data-unter erscheint als Unterkapitel in der Kopfleiste (kopfleiste.js). -->
   <section class="sc-section seite-anfang chip-kopf" aria-labelledby="seite-titel">
     <!-- Runde 170 (Luki: „Hol dir Inspiration, wie eine gute Winterjacke aussieht, und mach daraus ein 3D-Modell mit dem Chip in
-         der Tasche … die Jacke mit dem Chip will ich rechts haben und ein Hintergrundbild, das dazupasst“, dann „in eine ganz
-         normale Jackentasche“): hinten ein Bergfoto (Unsplash, Alessio Soggetti), rechts die gerenderte Daunenjacke, der Chip
-         steckt in der offenen Hüfttasche (Website/werkzeuge/blender/jacke/jacke.py). Jacke: 3D-Modell „Puffer Jacket“ von
-         oluwaphemi, CC BY 4.0, Nachweis im Impressum. Der Kreis zeigt die Tasche aus der Nähe. -->
+         der Tasche … die Jacke mit dem Chip will ich rechts haben und ein Hintergrundbild, das dazupasst“, „in eine ganz normale
+         Jackentasche“, dann „so reingezoomt auf die Jackentasche, richtig hohe Qualität“ und die Tasche höher): hinten ein
+         Bergfoto (Unsplash, Alessio Soggetti), rechts groß die gerenderte Daunenjacke, nah an der Hüfttasche, in der der Chip
+         steckt (Website/werkzeuge/blender/jacke/jacke.py, Modus held). Jacke: 3D-Modell „Puffer Jacket“ von oluwaphemi,
+         CC BY 4.0, Nachweis im Impressum. -->
     <div class="chip-kopf__bild" aria-hidden="true"><img src="assets/media/chip-berg.webp?v=1" srcset="assets/media/chip-berg-m.webp?v=1 1400w, assets/media/chip-berg.webp?v=1 2400w" sizes="100vw" alt="" width="2400" height="1602" decoding="async" fetchpriority="high"></div>
-    <figure class="chip-jacke" role="img" aria-label="Eine dunkelblaue Daunenjacke, in ihrer seitlichen Tasche mit Reißverschluss steckt der SkiTag. Ein Kreis zeigt die Tasche aus der Nähe.">
-      <img class="chip-jacke__jacke" src="assets/media/chip-jacke.webp?v=1" srcset="assets/media/chip-jacke-m.webp?v=1 581w, assets/media/chip-jacke.webp?v=1 968w" sizes="(max-width: 860px) 80vw, 40vw" alt="" width="968" height="1200" decoding="async" fetchpriority="high">
-      <span class="chip-jacke__ring"></span>
-      <span class="chip-jacke__strich"></span>
-      <span class="chip-jacke__nah"><img src="assets/media/chip-tasche-nah.webp?v=2" alt="" width="560" height="560" decoding="async"></span>
+    <figure class="chip-jacke" role="img" aria-label="Nahaufnahme einer dunkelblauen Daunenjacke: aus ihrer offenen Seitentasche mit Reißverschluss schaut der SkiTag heraus.">
+      <img src="assets/media/chip-jacke.webp?v=2" srcset="assets/media/chip-jacke-m.webp?v=2 1100w, assets/media/chip-jacke.webp?v=2 2000w" sizes="(max-width: 860px) 140vw, 60vw" alt="" width="2000" height="2500" decoding="async" fetchpriority="high">
     </figure>
     <div class="sc-wrap chip-kopf__raster">
       <header class="kopfzeile" data-sc-in data-sc-stagger="80">
