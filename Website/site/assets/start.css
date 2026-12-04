@@ -116,3 +116,5 @@
 }
 /* 2026-12-05 (Tobias): „Einfach mal losfahren!“ oben rechts im Foto statt unten */
 .fenster--streifen .streifen-wort { left: auto; bottom: auto; right: var(--aussen, clamp(1.25rem, 5vw, 5rem)); top: clamp(1rem, 2.4vw, 1.8rem); text-align: right; }
+/* 2026-12-05 (Tobias): „Einfach mal losfahren!“ doch oben links */
+.fenster--streifen .streifen-wort { right: auto; left: var(--aussen, clamp(1.25rem, 5vw, 5rem)); text-align: left; }
