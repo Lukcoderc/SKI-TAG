@@ -114,3 +114,5 @@
   .schau__marke b { font-size: clamp(1.35rem, 1.05rem + 0.75vw, 1.8rem); letter-spacing: -0.02em; }
   .schau__marke span { font-size: clamp(1.02rem, 0.9rem + 0.3vw, 1.2rem); line-height: 1.45; }
 }
+/* 2026-12-05 (Tobias): „Einfach mal losfahren!“ oben rechts im Foto statt unten */
+.fenster--streifen .streifen-wort { left: auto; bottom: auto; right: var(--aussen, clamp(1.25rem, 5vw, 5rem)); top: clamp(1rem, 2.4vw, 1.8rem); text-align: right; }
