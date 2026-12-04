@@ -106,10 +106,6 @@
 .streifen-wort .sw-spur path { stroke: #2a4a8f; }
 /* 2026-12-05 (Tobias): Schein um „losfahren!“ etwas zurück */
 .streifen-wort .sw--ziel { text-shadow: 0 0 1px rgba(255,255,255,0.8), 0 0 10px rgba(255,255,255,0.55); }
-/* 2026-12-05 (Tobias): „Was ist SKITAG?“ oben im Bild im Blau des Knopfs „Das sind wir“, mit dem hellen Ring,
-   statt Dunkelblau auf dem dunklen Foto */
-.held .held__knoepfe .knopf-hell { background: #2a4a8f; border-color: transparent; color: #fff; box-shadow: 0 0 0 3px rgba(233, 238, 248, 0.9), 0 14px 28px -14px rgba(14, 29, 64, 0.6); }
-@media (hover: hover) and (pointer: fine) { .held .held__knoepfe .knopf-hell:hover { background: #33579f; border-color: transparent; } }
 /* 2026-12-05 (Tobias): Frage „Was ist SKITAG?“ im Blau wie „wir.“ auf der Wir-Seite, die vier Beschriftungen am Chip
    größer, damit weniger leeres Weiß bleibt */
 .schau__titel { color: #2a4a8f; }
