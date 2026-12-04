@@ -309,9 +309,9 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 }
 
 .wir4-stapel { --p0: translate3d(0, 0, 0) scale(1) rotateX(0deg);
-  --p1: translate3d(-7%, -4.5%, 0) scale(0.93) rotateX(0deg);
-  --p2: translate3d(-14%, -9%, 0) scale(0.86) rotateX(0deg);
-  --p3: translate3d(-14%, -9%, 0) scale(0.86) rotateX(0deg);
+  --p1: translate3d(-17%, -2.5%, 0) scale(0.95) rotateX(0deg);
+  --p2: translate3d(-33%, -5%, 0) scale(0.9) rotateX(0deg);
+  --p3: translate3d(-33%, -5%, 0) scale(0.9) rotateX(0deg);
   --weg: translate3d(0, 14%, 0) scale(1.03) rotateX(-80deg);
   position: relative; margin: 0; justify-self: end; aspect-ratio: 4 / 5; perspective: 1800px;
   animation: stapel-rein 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
