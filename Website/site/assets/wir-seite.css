@@ -807,3 +807,8 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir5-idee .w > .auge, .wir5-idee .wir8-idee__titel { margin-left: calc(-0.5 * var(--aussen)); }
   .wir8-idee__text { padding-right: 0; }
 }
+
+/* Runde 26 (2026-12-04, Tobias): „Unser Ziel“ gut lesbar statt blass */
+.wir11-ziel__auge { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.15rem); font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 10px rgba(5, 14, 34, 0.45); }
+.wir11-ziel__auge::before { content: ""; width: 1.8rem; height: 3px; border-radius: 3px; background: #9fbcf5; }
