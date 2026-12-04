@@ -12,7 +12,7 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(SplitText);
 
-  var titel = Array.prototype.slice.call(document.querySelectorAll("h2.sc-display, h2.szene__titel, h2.wir-h2"));
+  var titel = Array.prototype.slice.call(document.querySelectorAll("h2.sc-display, h2.szene__titel, h2.wir-h2, p.streifen-wort"));
   var vh = window.innerHeight;
   titel = titel.filter(function (h) {
     var r = h.getBoundingClientRect();
