@@ -768,3 +768,5 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 /* Wort im Streifen größer, drei Wörter */
 .streifen-wort { font-size: clamp(1.7rem, 1rem + 2.4vw, 3rem) !important; font-weight: 750 !important; letter-spacing: -0.03em !important; text-transform: none !important; line-height: 1 !important;
   bottom: clamp(1.2rem, 3vw, 2.4rem) !important; text-shadow: 0 2px 18px rgba(14, 29, 64, 0.55) !important; }
+/* kein Text im Fotostreifen auf Die App (Tobias), Abdunkelung wieder wie vorher */
+.app-bruch--schatten .app-bruch__fenster::after { background: linear-gradient(180deg, rgba(14, 29, 64, 0.22), rgba(14, 29, 64, 0) 22%, rgba(14, 29, 64, 0) 78%, rgba(14, 29, 64, 0.26)) !important; }
