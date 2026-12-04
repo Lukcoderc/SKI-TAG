@@ -92,7 +92,7 @@
   var band = eins(".app-kontakt");
   if (band) {
     var tlb = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
-    var bandText = alle("h3, p", band), bandKnopf = eins(".app-kontakt__knopf", band);
+    var bandText = alle("h3, p", band), bandKnopf = eins(".app-kontakt__knopf, .app-knopf", band);
     // Start und Ende in derselben Form (vier verschiedene Werte), sonst kürzt der Browser „inset(0% 38% 0% 38%)“ ab und
     // GSAP öffnet das Band nur von einer Seite
     gsap.set(bandText, { x: -30, opacity: 0 }); gsap.set(bandKnopf, { x: 30, opacity: 0 });
