@@ -175,3 +175,18 @@
   }, { rootMargin: "80px 0px" });
   Array.prototype.forEach.call(document.querySelectorAll(".wir9-collage, .wir5-band, .wir5-idee"), function (el) { io.observe(el); });
 })();
+
+/* 2026-12-04 · Linien im Team zeichnen sich einmal hinein, sobald der Teil ins Bild kommt */
+(function () {
+  "use strict";
+  var team = document.querySelector(".wir3-team"), linien = team && team.querySelector(".wir15-linien");
+  if (!linien || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  team.classList.add("linien-warten");
+  var io = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    io.disconnect();
+    requestAnimationFrame(function () { team.classList.add("linien-an"); });
+  }, { threshold: 0.15 });
+  io.observe(team);
+})();

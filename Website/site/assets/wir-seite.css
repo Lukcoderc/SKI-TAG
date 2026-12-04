@@ -675,3 +675,27 @@ section#kontakt.wir3-kontakt { background: linear-gradient(180deg, var(--v-grau-
 }
 /* weniger Abstand vom Kontakt zum Footer */
 section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); background: linear-gradient(180deg, var(--v-grau-2, #f1f3f6) 0%, var(--v-grau-2, #f1f3f6) 55%, #fff 100%); }
+
+/* Runde 15 (2026-12-04, Tobias)
+   Team: weiche Linien im Blau, die sich einmal von oben nach unten hineinzeichnen.
+   Kopf-Collage: sauberer Lauf ohne Hänger. Jede Strecke hat ihre eigene Kurve: das Vorrücken startet sofort und läuft
+   weich aus (statt langsam anzulaufen), das Ausblenden vorn läuft gleichzeitig; nur transform und opacity. */
+.wir3-team { overflow: hidden; }
+.wir3-team > .w { position: relative; z-index: 1; }
+.wir15-linien { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.wir15-linien path { fill: none; stroke: rgba(159, 188, 245, 0.32); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.linien-warten .wir15-linien path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.linien-an .wir15-linien path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(0.65, 0, 0.2, 1); transition-delay: calc(var(--i) * 0.12s); }
+@media (max-width: 860px) { .wir15-linien path:nth-child(even) { display: none; } }
+
+.wir9-collage--schleife .wir9-collage__karte { animation-name: collage-lauf; animation-timing-function: linear; backface-visibility: hidden; }
+@keyframes collage-lauf {
+  0% { transform: none; opacity: 0; z-index: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  7% { transform: none; opacity: 1; z-index: 1; }
+  33.2% { transform: none; opacity: 1; z-index: 1; }
+  33.3% { transform: none; opacity: 1; z-index: 3; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  45% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 3; }
+  66.5% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 3; }
+  66.6% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 2; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+  74% { transform: translate3d(-32%, 16%, 0) scale(0.6); opacity: 0; z-index: 2; }
+  74.1%, 100% { transform: none; opacity: 0; z-index: 1; } }

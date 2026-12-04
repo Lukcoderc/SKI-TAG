@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=147">
 <link rel="stylesheet" href="assets/v2.css?v=14">
-<link rel="stylesheet" href="assets/wir-seite.css?v=56">
+<link rel="stylesheet" href="assets/wir-seite.css?v=58">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -112,6 +112,9 @@
   <!-- Das Team auf Grau, wie eine Lage weiter hinten. Die Porträts öffnen sich beim Hineinscrollen von der Mitte aus
        (wir-seite.js), beim Drüberfahren steigt der Kontakt ins Bild wie bisher. -->
   <section id="team" class="wir3-team" aria-labelledby="team-titel">
+    <!-- 2026-12-04 (Tobias): wieder Linien im Blau, als weiche Schlangenlinien, die sich beim Hinscrollen von oben nach unten
+         hineinzeichnen (einmalig, CSS-Übergang auf stroke-dashoffset, danach ruhig) -->
+    <svg class="wir15-linien" viewBox="0 0 1200 820" preserveAspectRatio="none" aria-hidden="true"><path style="--i:0" pathLength="1" d="M80 -20 C130 160 30 380 80 520 S110.0 760 80 840"/><path style="--i:1" pathLength="1" d="M250 -20 C200 160 300 380 250 520 S220.0 760 250 840"/><path style="--i:2" pathLength="1" d="M420 -20 C470 160 370 380 420 520 S450.0 760 420 840"/><path style="--i:3" pathLength="1" d="M600 -20 C550 160 650 380 600 520 S570.0 760 600 840"/><path style="--i:4" pathLength="1" d="M780 -20 C830 160 730 380 780 520 S810.0 760 780 840"/><path style="--i:5" pathLength="1" d="M950 -20 C900 160 1000 380 950 520 S920.0 760 950 840"/><path style="--i:6" pathLength="1" d="M1120 -20 C1170 160 1070 380 1120 520 S1150.0 760 1120 840"/></svg>
     <div class="w">
       <div class="wir3-team__kopf">
         <p class="auge">Das Team</p>
@@ -302,6 +305,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=21" defer></script>
+<script src="assets/wir-seite.js?v=22" defer></script>
 </body>
 </html>
