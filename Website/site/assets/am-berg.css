@@ -215,3 +215,11 @@
 }
 /* keine orange Ecke beim Hover (alte Regel färbte das Schatten-Pseudo-Element) */
 .am-berg__karte:is(:hover, :focus-visible, .ist-offen)::before { transform: none; background: none; }
+
+/* 2026-12-04 (Tobias: weißer Strich am Rand beim Hover): das Foto wird beim Zoomen auf einer eigenen Ebene beschnitten,
+   an den runden Ecken blitzte dabei heller Schnee durch. Jetzt schneidet eine Maske die ganze Karte auf einmal, und ein
+   dunkler Rand in der Farbe des Hintergrunds liegt über allem. */
+.am-berg__karte .am-berg__foto { -webkit-mask-image: -webkit-radial-gradient(white, black); mask-image: radial-gradient(white, black); background: #0b1534; }
+.am-berg__karte .am-berg__foto img { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); backface-visibility: hidden; }
+.am-berg__karte::after { display: block; content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  border-radius: clamp(1.1rem, 1.8vw, 1.6rem); box-shadow: inset 0 0 0 1.5px #0b1534; }

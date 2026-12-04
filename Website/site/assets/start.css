@@ -79,3 +79,8 @@
 .fenster--streifen { position: relative; z-index: 1; box-shadow: 0 34px 60px -28px rgba(14, 29, 64, 0.45), 0 -18px 40px -30px rgba(14, 29, 64, 0.3); }
 .fenster--streifen::after { display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(14, 29, 64, 0.22), rgba(14, 29, 64, 0) 22%, rgba(14, 29, 64, 0) 78%, rgba(14, 29, 64, 0.26)); }
+/* etwas abgedunkelt, mit kleinem Wort links unten */
+.fenster--streifen::after { background: linear-gradient(180deg, rgba(14, 29, 64, 0.3), rgba(14, 29, 64, 0.12) 30%, rgba(14, 29, 64, 0.12) 60%, rgba(14, 29, 64, 0.5)); }
+.fenster--streifen .streifen-wort { position: absolute; z-index: 2; left: var(--aussen, clamp(1.25rem, 5vw, 5rem)); bottom: clamp(1rem, 2.4vw, 1.8rem); margin: 0;
+  font: 700 clamp(0.95rem, 0.8rem + 0.4vw, 1.2rem)/1 var(--sc-font-display, inherit); letter-spacing: 0.08em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 1px 12px rgba(14, 29, 64, 0.5); }
