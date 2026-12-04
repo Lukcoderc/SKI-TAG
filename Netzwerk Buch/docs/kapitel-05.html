@@ -25,7 +25,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Sendeintervall und Kapazität</h1>
-      <p class="stand">Kapitel 5 · Stand 9. November 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 5 · Stand 4. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-03.html">Kapitel 3, Warum LoRa</a> · <a href="kapitel-04.html">Kapitel 4, Funkprotokoll</a></p>
     </div>
   </div>
@@ -54,7 +54,7 @@
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
-            <li>Der Takt von 20 Sekunden kostet kaum Akku, den meisten Strom brauchen GPS und das Mithören.</li>
+            <li>Der Takt von 20 Sekunden kostet kaum Akku, den meisten Strom braucht das GPS.</li>
             <li>Feste Zeitfenster enden in einem Kanal bei rund 66 Chips.</li>
             <li>Ohne Fenster kommen nach dem Modell bei 100 Chips nur rund 10 % der Pakete durch.</li>
           </ul>
@@ -64,21 +64,21 @@
 
         <h2 id="takt" data-kurz="Warum alle 20 Sekunden">Warum alle 20 Sekunden</h2>
         <p>Der Takt bestimmt, wie alt eine Position höchstens ist. Bei 50 km/h liegen zwischen zwei Positionen rund 280 Meter. Für die Gruppe in der App reicht das, und einen Notruf sendet der Chip ohnehin sofort.</p>
-        <p>Überraschend ist, was der Takt für den Akku bedeutet: fast nichts. Den meisten Strom brauchen GPS und das ständige Mithören, nicht das Senden.</p>
+        <p>Überraschend ist, was der Takt für den Akku bedeutet: fast nichts. Den meisten Strom braucht das GPS, nicht das Senden. Das Zuhören war früher der zweitgrößte Posten. Seit dem 4. Dezember 2026 hört der Chip nur noch 3 Sekunden nach dem eigenen Paket zu, siehe <a href="kapitel-06.html#widerspruch">Kapitel 6</a>.</p>
       </div>
       <div class="tabelle">
         <table>
           <thead><tr><th scope="col">Verbraucher im Chip</th><th scope="col">Strom im Schnitt</th><th scope="col">Quelle</th></tr></thead>
           <tbody>
             <tr><td>GPS</td><td>18 bis 41 mA</td><td>Datenblätter zum L76K, die Angaben gehen auseinander</td></tr>
-            <tr><td>Ständig mithören</td><td>5 bis 10 mA</td><td>Datenblatt RAK3172 und Messungen von Nutzern</td></tr>
+            <tr><td>Zuhören, 3 von 20 Sekunden</td><td>rund 0,75 bis 1,5 mA</td><td>5 bis 10 mA beim Zuhören (Datenblatt RAK3172 und Messungen von Nutzern), gerechnet auf 3 s je Takt</td></tr>
             <tr><td>Senden alle 20 Sekunden</td><td>rund 1 mA</td><td>87 bis 115 mA beim Senden, gerechnet auf 226 ms</td></tr>
             <tr><td>Senden alle 60 Sekunden</td><td>rund 0,4 mA</td><td>wie oben</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt ergibt das mit dem 1000-mAh-Akku rund 19 bis 41 Stunden, ohne Mikrocontroller und Vibration. Maximilian rechnet im <a href="https://ma-xi.github.io/SKI-TAG-Hardware/kapitel-06.html#e-akku">Werkstattbuch</a> mit dem oberen GPS-Wert: rund 55 mA im Betrieb, also rund 440 mAh an einem Skitag von 8 Stunden. Sein Ziel: Am Abend sind noch mindestens 30 % im Akku. Gemessen ist das noch nicht, die echte Zahl misst Maximilian am Muster-Chip. Kälte ist nicht eingerechnet, sie senkt die nutzbare Akku-Kapazität. Darum hat er 1000 statt 500 mAh gewählt. Ein längerer Takt spart davon kaum etwas, der Akku ist also kein Grund für ihn.</p>
+        <p class="nach-tabelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt ergibt das mit dem 1000-mAh-Akku rund 23 bis 50 Stunden, ohne Mikrocontroller und Vibration. Als der Chip noch dauernd zuhörte, waren es 19 bis 41 Stunden. Maximilian rechnet im <a href="https://ma-xi.github.io/SKI-TAG-Hardware/kapitel-06.html#e-akku">Werkstattbuch</a> mit dem oberen GPS-Wert: rund 55 mA im Betrieb, also rund 440 mAh an einem Skitag von 8 Stunden. Sein Ziel: Am Abend sind noch mindestens 30 % im Akku. Gemessen ist das noch nicht, die echte Zahl misst Maximilian am Muster-Chip. Kälte ist nicht eingerechnet, sie senkt die nutzbare Akku-Kapazität. Darum hat er 1000 statt 500 mAh gewählt. Ein längerer Takt spart davon kaum etwas, der Akku ist also kein Grund für ihn.</p>
 
         <h2 id="fenster" data-kurz="Feste Zeitfenster">Wie weit feste Zeitfenster tragen</h2>
         <p>Heute hat jeder Chip eines von 5 Fenstern zu je 4 Sekunden. Das ist großzügig, denn ein Paket dauert nur 226 ms. Kürzere Fenster würden mehr Chips erlauben, aber der Platz für die Antwort des Servers bestimmt, wie weit das geht:</p>
