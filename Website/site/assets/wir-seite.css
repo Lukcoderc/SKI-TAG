@@ -462,3 +462,50 @@ section#kontakt.wir3-kontakt .wir3-daten { background: #e8ebf0; }
 .wir6-band__satz { font-size: clamp(3.4rem, 1rem + 7.4vw, 9.4rem); }
 /* der Strich zwischen Idee und Kontakt */
 .wir5-idee { border-bottom: 6px solid var(--v-blau); }
+
+/* =====================================================================================================================
+   Runde 9 (2026-12-04, Tobias): Kopf als Collage aus zwei Fotos wie am Anfang. Hinten groß bis an den rechten Rand,
+   vorn unten links ein kleineres Foto, das wie ein Video durch drei Bilder wechselt (je 5 s). Teamkarten rundherum rund.
+   ===================================================================================================================== */
+.wir9-collage { position: relative; margin: 0; }
+.wir9-collage__hinten, .wir9-collage__vorn { position: absolute; overflow: hidden; border-radius: var(--v-r-l); background: #cfdcef;
+  box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); }
+.wir9-collage__hinten { top: 0; right: 0; bottom: 11%; left: 20%; border-top-right-radius: 0; border-bottom-right-radius: 0;
+  animation: collage-hinten 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.wir9-collage__hinten img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+  animation: collage-zoom 26s ease-in-out infinite alternate; }
+.wir9-collage__vorn { z-index: 2; left: 0; bottom: 0; width: 44%; aspect-ratio: 4 / 5;
+  box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), 0 50px 90px -30px rgba(11, 20, 39, 0.55), 0 14px 28px -10px rgba(11, 20, 39, 0.3);
+  animation: collage-vorn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
+.wir9-collage__vorn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  animation: lauf3-blende 15s linear infinite, lauf3-zoom 15s linear infinite; }
+.wir9-collage__vorn img:nth-of-type(1) { opacity: 1; animation-delay: -0.8s; }
+.wir9-collage__vorn img:nth-of-type(2) { animation-delay: 4.2s; }
+.wir9-collage__vorn img:nth-of-type(3) { animation-delay: 9.2s; }
+@keyframes lauf3-blende { 0% { opacity: 0; } 5% { opacity: 1; } 33.3% { opacity: 1; } 38.3% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes lauf3-zoom { 0% { transform: scale(1.14); } 38.3%, 100% { transform: scale(1.02); } }
+@keyframes collage-zoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+@keyframes collage-hinten { from { opacity: 0; transform: translate3d(8%, 0, 0); } }
+@keyframes collage-vorn { from { opacity: 0; transform: translate3d(0, 16%, 0) scale(0.94); } }
+.wir9-collage__balken { position: absolute; z-index: 3; left: 1rem; right: 1rem; bottom: 1rem; display: flex; gap: 0.35rem; }
+.wir9-collage__balken i { position: relative; flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.4); }
+.wir9-collage__balken i::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; transform: scaleX(0);
+  animation: lauf3-balken 15s linear infinite; }
+.wir9-collage__balken i:nth-child(1)::after { animation-delay: -0.8s; }
+.wir9-collage__balken i:nth-child(2)::after { animation-delay: 4.2s; }
+.wir9-collage__balken i:nth-child(3)::after { animation-delay: 9.2s; }
+@keyframes lauf3-balken { 0% { transform: scaleX(0); } 33.2% { transform: scaleX(1); } 33.3%, 100% { transform: scaleX(0); } }
+.wir9-collage.ruht img, .wir9-collage.ruht .wir9-collage__balken i::after { animation-play-state: paused; }
+@media (min-width: 861px) {
+  .wir9-collage { justify-self: stretch; height: clamp(32rem, calc(100svh - 9rem), 58rem); margin-right: calc(-1 * var(--aussen) - 2rem); }
+}
+@media (max-width: 860px) {
+  .wir9-collage { order: 3; aspect-ratio: 1 / 1.08; margin: 2.4rem calc(-1 * var(--v-rand)) 2.6rem 0; }
+  .wir9-collage__hinten { left: 16%; bottom: 14%; }
+  .wir9-collage__vorn { width: 48%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wir9-collage__hinten, .wir9-collage__vorn, .wir9-collage__hinten img, .wir9-collage__vorn img, .wir9-collage__balken i::after { animation: none; }
+  .wir9-collage__vorn img:nth-of-type(1) { opacity: 1; }
+}
+.wir3-team .wir2__person { border-radius: var(--v-r-l); }

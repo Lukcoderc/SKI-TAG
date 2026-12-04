@@ -171,5 +171,5 @@
   var io = new IntersectionObserver(function (eintraege) {
     eintraege.forEach(function (e) { e.target.classList.toggle("ruht", !e.isIntersecting); });
   }, { rootMargin: "80px 0px" });
-  Array.prototype.forEach.call(document.querySelectorAll(".wir4-stapel, .wir5-band, .wir5-idee"), function (el) { io.observe(el); });
+  Array.prototype.forEach.call(document.querySelectorAll(".wir9-collage, .wir5-band, .wir5-idee"), function (el) { io.observe(el); });
 })();

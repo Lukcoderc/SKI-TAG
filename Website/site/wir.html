@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=147">
 <link rel="stylesheet" href="assets/v2.css?v=14">
-<link rel="stylesheet" href="assets/wir-seite.css?v=46">
+<link rel="stylesheet" href="assets/wir-seite.css?v=47">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -102,14 +102,18 @@
           <span class="wir3-wir__text"><b>Maximilian, Tobias und Lukas</b>HTL-Schüler und Junior Company</span>
         </div>
       </div>
-      <!-- 2026-12-04 (Tobias, Runde 4): Fotostapel (Runde 6: gerade, mit Schatten, bis an den Rand). Vier Fotos liegen hintereinander, das vordere klappt
-           nach vorn weg und das nächste rückt nach (nur transform und opacity, darum auch am Handy flüssig). Fotos: Unsplash
-           svS24gSgqRs Patrick Robert Doyle, KpuCXkq3wyQ Logan Weaver, 8Gy3yCFgwi0 Tatsuya Yagi, SUZB9IOO3Wg Loïc Ansermoz. -->
-      <figure class="wir4-stapel">
-        <div class="wir4-stapel__karte" style="--n:0"><img src="assets/media/wir-video-1-m.webp?v=1" srcset="assets/media/wir-video-1-m.webp?v=1 720w, assets/media/wir-video-1.webp?v=1 1400w" sizes="(min-width: 861px) 34vw, 78vw" alt="Skifahrer sitzen im Sessellift, dahinter ragt ein spitzer, verschneiter Gipfel in den blauen Himmel." width="720" height="900" decoding="async" fetchpriority="high"></div>
-        <div class="wir4-stapel__karte" style="--n:1"><img src="assets/media/wir-video-2-m.webp?v=1" srcset="assets/media/wir-video-2-m.webp?v=1 720w, assets/media/wir-video-2.webp?v=1 1400w" sizes="(min-width: 861px) 34vw, 78vw" alt="" width="720" height="900" decoding="async"></div>
-        <div class="wir4-stapel__karte" style="--n:2"><img src="assets/media/wir-video-3-m.webp?v=1" srcset="assets/media/wir-video-3-m.webp?v=1 720w, assets/media/wir-video-3.webp?v=1 1400w" sizes="(min-width: 861px) 34vw, 78vw" alt="" width="720" height="900" decoding="async"></div>
-        <div class="wir4-stapel__karte" style="--n:3"><img src="assets/media/wir-video-4-m.webp?v=1" srcset="assets/media/wir-video-4-m.webp?v=1 720w, assets/media/wir-video-4.webp?v=1 1400w" sizes="(min-width: 861px) 34vw, 78vw" alt="" width="720" height="900" decoding="async"></div>
+      <!-- 2026-12-04 (Tobias, Runde 9): Collage aus zwei Fotos wie am Anfang. Hinten groß der Lift vor dem Gipfel bis an
+           den rechten Rand, vorn unten links ein kleineres Foto, das wie ein kurzes Video durch drei Bilder wechselt
+           (Überblenden mit leichtem Zoom, Balken zeigen den Lauf). Fotos: Unsplash svS24gSgqRs Patrick Robert Doyle,
+           KpuCXkq3wyQ Logan Weaver, 8Gy3yCFgwi0 Tatsuya Yagi, SUZB9IOO3Wg Loïc Ansermoz. -->
+      <figure class="wir9-collage">
+        <div class="wir9-collage__hinten"><img src="assets/media/wir-video-1-m.webp?v=1" srcset="assets/media/wir-video-1-m.webp?v=1 720w, assets/media/wir-video-1.webp?v=1 1400w" sizes="(min-width: 861px) 44vw, 88vw" alt="Skifahrer sitzen im Sessellift, dahinter ragt ein spitzer, verschneiter Gipfel in den blauen Himmel." width="720" height="900" fetchpriority="high" decoding="async"></div>
+        <div class="wir9-collage__vorn">
+          <img src="assets/media/wir-video-2-m.webp?v=1" srcset="assets/media/wir-video-2-m.webp?v=1 720w, assets/media/wir-video-2.webp?v=1 1400w" sizes="(min-width: 861px) 22vw, 50vw" alt="" width="720" height="900" decoding="async">
+          <img src="assets/media/wir-video-3-m.webp?v=1" srcset="assets/media/wir-video-3-m.webp?v=1 720w, assets/media/wir-video-3.webp?v=1 1400w" sizes="(min-width: 861px) 22vw, 50vw" alt="" width="720" height="900" decoding="async">
+          <img src="assets/media/wir-video-4-m.webp?v=1" srcset="assets/media/wir-video-4-m.webp?v=1 720w, assets/media/wir-video-4.webp?v=1 1400w" sizes="(min-width: 861px) 22vw, 50vw" alt="" width="720" height="900" decoding="async">
+          <div class="wir9-collage__balken" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
       </figure>
     </div>
   </section>
@@ -304,6 +308,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=19" defer></script>
+<script src="assets/wir-seite.js?v=20" defer></script>
 </body>
 </html>
