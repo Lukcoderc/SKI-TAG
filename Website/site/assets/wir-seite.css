@@ -509,3 +509,22 @@ section#kontakt.wir3-kontakt .wir3-daten { background: #e8ebf0; }
   .wir9-collage__vorn img:nth-of-type(1) { opacity: 1; }
 }
 .wir3-team .wir2__person { border-radius: var(--v-r-l); }
+
+/* Runde 10 (2026-12-04, Tobias): Unsere Idee ohne Einzelfoto. Links Text, rechts seitlich die Fotos, die langsam nach
+   unten laufen; der Satz kleiner, damit man die Bilder sieht. Am Handy läuft das Band quer unter dem Text. */
+.wir5-idee { padding-bottom: var(--v-abstand); }
+.wir6-band__satz { font-size: clamp(1.8rem, 1rem + 2.2vw, 3.2rem); top: auto; bottom: clamp(1.2rem, 2.5vw, 2rem); left: clamp(1.2rem, 2.5vw, 2rem); right: clamp(1.2rem, 2.5vw, 2rem); translate: none; line-height: 1.02; }
+.wir5-band::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0) 50%, rgba(8, 15, 32, 0.75)); }
+@media (min-width: 861px) {
+  .wir8-idee__feld { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .wir5-idee .wir5-band { margin: 0 calc(-1 * var(--aussen) - 2rem) 0 0; height: auto; min-height: 44rem;
+    border-radius: var(--v-r-l) 0 0 var(--v-r-l); box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); }
+  .wir5-idee .wir5-band__spur { position: absolute; inset: 0 0 auto; flex-direction: column; width: 100%; height: auto; gap: 0.6rem;
+    animation: band-runter 120s linear infinite; }
+  .wir5-idee .wir5-band__spur li { height: auto; }
+  .wir5-idee .wir5-band__spur img { width: 100%; height: auto; }
+}
+@keyframes band-runter { from { transform: translate3d(0, -33.3333%, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (max-width: 860px) {
+  .wir5-idee .wir5-band { margin: 0 calc(-1 * var(--v-rand)); height: 22rem; }
+}
