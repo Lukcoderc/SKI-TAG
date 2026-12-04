@@ -324,3 +324,13 @@ html.tagwelt-dunkel .tag__fahrer-kopf { fill: #fff; }
 /* 2026-12-04 Leistung: Karten und Uhr sind (fast) deckend weiß, die Hintergrund-Unschärfe sieht man nicht,
    sie kostet aber bei jedem Scroll-Bild Rechenzeit (vor allem am Handy und auf großen Monitoren). */
 .tag__karte, .tag__uhr { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Skifahrer von vorn (Runde 2): Ski etwas kräftiger, Arme schlanker als der Rumpf */
+.tag__fahrer-ski { stroke-width: 2.8; }
+.tag__fahrer-arme { stroke-width: 2.1; }
+/* Skifahrer von oben: Jacke als runde Form, Arme greifen nach vorn zu den Stöcken */
+.tag__fahrer-jacke { stroke: #0e1d40; stroke-width: 7.4; stroke-linecap: round; fill: none; }
+html.tagwelt-dunkel .tag__fahrer-jacke, .talfahrt__fahrer .tag__fahrer-jacke { stroke: #fff; }
+.tag__fahrer-arme { stroke-width: 2.2; }
+.tag__fahrer-ski { stroke-width: 2.6; }
+.tag__fahrer-kopf, html.tagwelt-dunkel .tag__fahrer-kopf, .talfahrt__fahrer .tag__fahrer-kopf { fill: var(--orange); stroke: #0e1d40; stroke-width: 1.2; }
+html.tagwelt-dunkel .tag__fahrer-kopf, .talfahrt__fahrer .tag__fahrer-kopf { stroke: #fff; }

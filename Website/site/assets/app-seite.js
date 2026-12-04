@@ -138,6 +138,19 @@
     };
     var los = function () { v.preload = "auto"; v.defaultPlaybackRate = TEMPO_LOGIN; v.playbackRate = TEMPO_LOGIN; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     v.addEventListener("timeupdate", textSetzen);
+    // 2026-12-04 (Tobias, Runde 2): die Abdeckungen über den Karten der Ansichtswahl fliegen Bild für Bild mit den Karten
+    // ein (gleicher Startpunkt, gleiche Vergrößerung), damit der kleine Text auch während der Animation nie zu sehen ist.
+    var wahl = alle(film, ".app-wahl span"), WAHL_AB = [5.16, 5.95, 6.52], WAHL_DAUER = [0.28, 0.27, 0.33];
+    var wahlSetzen = function () {
+      var t = v.ended ? 99 : v.currentTime;
+      wahl.forEach(function (s, i) {
+        var p = Math.min(1, Math.max(0, (t - WAHL_AB[i]) / WAHL_DAUER[i])), e = 1 - Math.pow(1 - p, 1.5);
+        s.style.opacity = p <= 0 ? 0 : Math.min(1, p * 3);
+        s.style.transform = p >= 1 ? "none" : "scale(" + (0.45 + 0.55 * e).toFixed(4) + ")";
+      });
+    };
+    var wahlTakt = function () { wahlSetzen(); if (!v.paused && !v.ended) { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(wahlTakt); else requestAnimationFrame(wahlTakt); } };
+    if (wahl.length) { v.addEventListener("play", wahlTakt); v.addEventListener("seeked", wahlSetzen); v.addEventListener("ended", wahlSetzen); v.addEventListener("pause", wahlSetzen); wahlSetzen(); }
     /* Runde 170 (Luki): der Film endet auf der Wahl „Wie fahren Sie heute?“ und bleibt dort stehen, keine Schleife mehr.
        Von vorn beginnt er nur über den Knopf „Einloggen nochmal ansehen“. */
     v.addEventListener("ended", function () { clearTimeout(warte); textSetzen(); });

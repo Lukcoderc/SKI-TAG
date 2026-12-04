@@ -164,10 +164,11 @@
       '<rect x="-12" y="-6" width="24" height="20" rx="5" class="tag__gondel-kabine"/><rect x="-8.5" y="-2.5" width="17" height="7" rx="2" class="tag__gondel-fenster"/></g>' +
     '<g class="tag__fahrer"><g class="tag__fahrer-dreh">' +
       // 2026-12-04 (Tobias: sah aus wie ein Snowboarder): zwei Ski, gebeugte Knie, Oberkörper nach vorn, zwei Stöcke
-      '<path d="M-11 9.6 L10 5.2 Q12.4 4.7 12.6 2.9 M-9 12.4 L12 8 Q14.4 7.5 14.6 5.7" class="tag__fahrer-ski"/>' +
-      '<path d="M-6.5 8.5 L4.6 -6.4 M-4 11 L7 -4.2" class="tag__fahrer-stock"/>' +
-      '<path d="M-2 -2 L2.2 -9.4 M-2 -2 L3.6 1.8 L-0.4 7.6 M-2 -2 L5.6 3.6 L2.2 10.2" class="tag__fahrer-koerper"/>' +
-      '<path d="M1.4 -8.2 L6.2 -5.2" class="tag__fahrer-arme"/><circle cx="4.4" cy="-12.6" r="3" class="tag__fahrer-kopf"/></g></g>';
+      // 2026-12-04 (Tobias, Runde 2): von oben gesehen, Blick den Hang hinunter; die zwei Spurlinien laufen in die Ski
+      '<path d="M-2.5 -2 L-2.5 17.5 M2.5 -2 L2.5 17.5" class="tag__fahrer-ski"/>' +
+      '<path d="M-7.4 12 L-9.4 1 M7.4 12 L9.4 1" class="tag__fahrer-stock"/>' +
+      '<path d="M-4.4 12 L-7.4 12 M4.4 12 L7.4 12 M-4.6 7.6 L-7.4 12 M4.6 7.6 L7.4 12" class="tag__fahrer-arme"/>' +
+      '<path d="M-3.2 7.4 L3.2 7.4" class="tag__fahrer-jacke"/><circle cx="0" cy="11.6" r="2.9" class="tag__fahrer-kopf"/></g></g>';
   linie.parentNode.insertBefore(spurSvg, linie.nextSibling);
   wurzel.classList.add("js-spur");
   var spur = { seil: spurSvg.querySelector(".tag__seil-linie"), stuetzen: spurSvg.querySelector(".tag__stuetzen"),
@@ -216,7 +217,7 @@
     spurBis(i + 1);
     var neig = Math.atan2(q[0] - o[0], 8) * 180 / Math.PI;   // in die Kurve legen
     spur.fahrer.setAttribute("transform", "translate(" + p[0].toFixed(1) + " " + p[1].toFixed(1) + ")");
-    spur.dreh.setAttribute("transform", "rotate(" + (-neig * 0.9).toFixed(1) + ") scale(1.5)");
+    spur.dreh.setAttribute("transform", "rotate(" + (-neig).toFixed(1) + ") scale(1.9)");
   };
 
   var einblenden = function (h, da, sanft) {
@@ -326,10 +327,11 @@
     g.innerHTML = '<path class="talfahrt__spur"/><path class="talfahrt__spur"/>' +
       '<g class="tag__fahrer talfahrt__fahrer"><g class="tag__fahrer-dreh">' +
       // 2026-12-04 (Tobias: sah aus wie ein Snowboarder): zwei Ski, gebeugte Knie, Oberkörper nach vorn, zwei Stöcke
-      '<path d="M-11 9.6 L10 5.2 Q12.4 4.7 12.6 2.9 M-9 12.4 L12 8 Q14.4 7.5 14.6 5.7" class="tag__fahrer-ski"/>' +
-      '<path d="M-6.5 8.5 L4.6 -6.4 M-4 11 L7 -4.2" class="tag__fahrer-stock"/>' +
-      '<path d="M-2 -2 L2.2 -9.4 M-2 -2 L3.6 1.8 L-0.4 7.6 M-2 -2 L5.6 3.6 L2.2 10.2" class="tag__fahrer-koerper"/>' +
-      '<path d="M1.4 -8.2 L6.2 -5.2" class="tag__fahrer-arme"/><circle cx="4.4" cy="-12.6" r="3" class="tag__fahrer-kopf"/></g></g>';
+      // 2026-12-04 (Tobias, Runde 2): von oben gesehen, Blick den Hang hinunter; die zwei Spurlinien laufen in die Ski
+      '<path d="M-2.5 -2 L-2.5 17.5 M2.5 -2 L2.5 17.5" class="tag__fahrer-ski"/>' +
+      '<path d="M-7.4 12 L-9.4 1 M7.4 12 L9.4 1" class="tag__fahrer-stock"/>' +
+      '<path d="M-4.4 12 L-7.4 12 M4.4 12 L7.4 12 M-4.6 7.6 L-7.4 12 M4.6 7.6 L7.4 12" class="tag__fahrer-arme"/>' +
+      '<path d="M-3.2 7.4 L3.2 7.4" class="tag__fahrer-jacke"/><circle cx="0" cy="11.6" r="2.9" class="tag__fahrer-kopf"/></g></g>';
     ebene.appendChild(g);
     var spuren = g.querySelectorAll(".talfahrt__spur"), fahrer = g.querySelector(".talfahrt__fahrer"), dreh = fahrer.firstChild;
     // von der Bergstation (880, 104) zum Tal unten links beim Lift, in weichen Bögen quer zum Hang
@@ -355,7 +357,7 @@
       var a = pts[Math.min(N - 1, n)], vor = pts[Math.min(N - 1, n + 2)], nach = pts[Math.max(0, n - 2)];
       var neig = Math.atan2(vor[0] - nach[0], Math.max(0.5, vor[1] - nach[1])) * 180 / Math.PI;
       fahrer.setAttribute("transform", "translate(" + a[0].toFixed(1) + " " + a[1].toFixed(1) + ")");
-      dreh.setAttribute("transform", "rotate(" + (-neig * 0.5).toFixed(1) + ") scale(" + (0.62 + p * 0.25).toFixed(3) + ")");
+      dreh.setAttribute("transform", "rotate(" + (-neig).toFixed(1) + ") scale(" + (0.62 + p * 0.25).toFixed(3) + ")");
       fahrer.style.opacity = p < 0.02 ? "0" : p > 0.97 ? "0" : "1";
     };
     setzen(0);

@@ -519,3 +519,28 @@
 @media (min-width: 900px) {
   .innen__bild { translate: 0 clamp(14px, 3.2vh, 40px); }
 }
+
+/* 2026-12-04 (Tobias, Runde 2): „Probiere den Tag aus“ größer, die Textspalte soll ungefähr so hoch wie das Foto sein. */
+@media (min-width: 861px) {
+  #der-chip .knopf__titel { font-size: clamp(3.4rem, 1.6rem + 3.9vw, 6rem); }
+  #der-chip .knopf__text .augenbraue { font-size: 1rem; margin-bottom: 1.1rem; }
+  #der-chip .knopf__schritte { margin-top: clamp(2.2rem, 5vh, 3.4rem); gap: clamp(1.6rem, 3.6vh, 2.6rem); }
+  #der-chip .knopf__schritte li { padding-left: 1.5rem; }
+  #der-chip .knopf__schritte li::before { width: 3px; }
+  #der-chip .knopf__schritte b { font-size: clamp(1.6rem, 0.9rem + 1.1vw, 2.2rem); }
+  #der-chip .knopf__schritte span { font-size: clamp(1.1rem, 0.85rem + 0.4vw, 1.35rem); margin-top: 0.4rem; max-width: 30ch; }
+  #der-chip .knopf__status { margin-top: 1.6rem; }
+}
+
+/* Die beiden Knöpfe mit blauem Rand: Rand dicker, Knopf insgesamt sichtbarer */
+.v2 main .knopf-hell[data-aktion="nochmal"], .v2 main .knopf-hell.masz__legen {
+  border: 2.5px solid var(--v-blau); color: var(--v-blau); font-weight: 700;
+  padding: 0.95rem 1.6rem; font-size: 1.05rem;
+  box-shadow: 0 10px 24px -12px rgba(42, 74, 143, 0.55);
+}
+.v2 main .knopf-hell.masz__legen[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--v-blau), 0 10px 24px -12px rgba(42, 74, 143, 0.55); }
+/* 2026-12-04 Runde 2: Textspalte breiter, damit „Probiere den“ in einer Zeile steht und der Text neben dem Foto Gewicht hat */
+@media (min-width: 861px) {
+  #der-chip .knopf__buehne { grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1fr); }
+  #der-chip .knopf__titel { font-size: clamp(3.2rem, 1.4rem + 3.3vw, 5.6rem); text-wrap: balance; }
+}

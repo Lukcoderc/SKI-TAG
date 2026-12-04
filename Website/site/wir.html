@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=147">
 <link rel="stylesheet" href="assets/v2.css?v=14">
-<link rel="stylesheet" href="assets/wir-seite.css?v=23">
+<link rel="stylesheet" href="assets/wir-seite.css?v=27">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -70,7 +70,7 @@
     <ul class="oben__seiten">
       <li><a href="chip.html">Der Chip</a></li>
       <li><a href="app.html">Die App</a></li>
-      <li><a href="skitag.html">Am Skitag</a></li>
+      <li><a href="skitag.html">So läuft’s ab</a></li>
       <li><a href="feedback.html">Feedback</a></li>
     </ul>
     <div class="oben__rechts">
@@ -99,16 +99,15 @@
         </div>
       </div>
       <figure class="wir3-held__bild">
-        <!-- 2026-12-04 (Tobias): Collage. Das Hauptfoto läuft über den rechten Rand hinaus, darunter ein zweites Foto im
-             gleichen Format (statt der blauen Fläche), dazu eine Karte, die ins Bild ragt. -->
-        <div class="wir3-held__rahmen wir3-held__rahmen--hinten" aria-hidden="true">
-          <!-- Unsplash XdT7bP2vY1A, Raphael Nicolas, Unsplash-Lizenz -->
-          <img src="assets/media/fenster-lift-m.webp?v=1" srcset="assets/media/fenster-lift-m.webp?v=1 1400w, assets/media/fenster-lift.webp?v=1 2800w" sizes="(min-width: 861px) 40vw, 80vw" alt="" width="1400" height="933" loading="lazy" decoding="async">
+        <!-- 2026-12-04 (Tobias, Runde 2): ein Bildlauf am Rand statt Collage. Drei Fotos (Lifte und Gondeln) blenden
+             nacheinander über, jedes zoomt langsam; unten zeigen drei Balken wie bei einer Story, wo der Lauf steht.
+             Fotos: Unsplash 67nYLbu_eQc (Marijn van der Marel), -YO66eByt5M (Tiffany Bell), KuSnH7rCNFg (Tim Simon), Unsplash-Lizenz -->
+        <div class="wir3-held__rahmen wir3-lauf">
+          <img class="wir3-lauf__bild" style="--n:0" src="assets/media/wir-lauf-1-m.webp?v=1" srcset="assets/media/wir-lauf-1-m.webp?v=1 1200w, assets/media/wir-lauf-1.webp?v=1 2400w" sizes="(min-width: 861px) 55vw, 100vw" alt="Rote Gondeln schweben über einer verschneiten Piste, dahinter ein Gipfel und blauer Himmel." width="1200" height="900" fetchpriority="high" decoding="async">
+          <img class="wir3-lauf__bild" style="--n:1" src="assets/media/wir-lauf-2-m.webp?v=1" srcset="assets/media/wir-lauf-2-m.webp?v=1 1200w, assets/media/wir-lauf-2.webp?v=1 2400w" sizes="(min-width: 861px) 55vw, 100vw" alt="" width="1200" height="800" decoding="async">
+          <img class="wir3-lauf__bild" style="--n:2" src="assets/media/wir-lauf-3-m.webp?v=1" srcset="assets/media/wir-lauf-3-m.webp?v=1 1200w, assets/media/wir-lauf-3.webp?v=1 2400w" sizes="(min-width: 861px) 55vw, 100vw" alt="" width="1200" height="675" decoding="async">
+          <div class="wir3-lauf__balken" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>
         </div>
-        <div class="wir3-held__rahmen">
-          <img src="assets/media/wir-held.webp?v=1" srcset="assets/media/wir-held-m.webp?v=1 800w, assets/media/wir-held.webp?v=1 1200w" sizes="(min-width: 861px) 34rem, 92vw" alt="Eine Liftstütze vor blauem Himmel, darunter verschneite Tannen und eine leere Piste." width="1200" height="1600" fetchpriority="high" decoding="async">
-        </div>
-        <figcaption class="wir3-held__marke"><span class="wir3-punkt" aria-hidden="true"></span><span>An Liften und Pisten wie diesen soll <b>SkiTag einmal schützen.</b></span></figcaption>
       </figure>
     </div>
   </section>
@@ -168,14 +167,20 @@
        das Foto links. Inhalt nur aus PRODUCT.md und der Chip-Seite, als Idee beschrieben. -->
   <section id="idee" class="wir3-idee" aria-labelledby="idee-titel">
     <div class="w wir3-idee__raster">
-      <!-- 2026-12-04 (Tobias): Foto wie oben bis an den Rand, ohne Collage. Unsplash z9jpjTPosgc, Greg Rosenke, Unsplash-Lizenz -->
-      <figure class="wir3-idee__figur"><img class="wir3-idee__bild" src="assets/media/app-foto-allein-nebel-m.webp?v=1" srcset="assets/media/app-foto-allein-nebel-m.webp?v=1 1400w, assets/media/app-foto-allein-nebel.webp?v=1 2600w" sizes="(min-width: 861px) 45vw, 92vw" alt="Ein Skifahrer allein im Nebel vor verschneiten Tannen" width="1400" height="927" loading="lazy" decoding="async"></figure>
+
       <div class="wir3-idee__text">
         <h2 id="idee-titel" class="wir3-idee__titel">Unsere Idee.</h2>
         <p class="wir3-idee__unter">Hilfe, auch wenn <span class="wir3-blau">das Handy nicht kann.</span></p>
         <p>Am Anfang stand ein einfacher Gedanke: Wer am Berg stürzt, soll mit einem Knopf Hilfe holen können, ohne Handy und ohne Netz. Aus diesem Gedanken ist SkiTag geworden.</p>
         <a class="k-text wir3-idee__mehr" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
+    </div>
+    <!-- 2026-12-04 (Tobias, Runde 2): Endlos-Collage aus Liften und Pisten, läuft langsam nach links (die Liste steht
+         zweimal hintereinander, die zweite ist für Vorleser versteckt). Hover hält sie an. Fotos: Unsplash IKCQQxbpoE4,
+         -NvwflKaE9c, 8k2nEZgpeVk, -c9R5D6mwIE, 4ndDGQisbD8, YyvYYpAF1a4 (Namen in den .json neben den Bildern). -->
+    <div class="wir3-band wir3-idee__bild">
+      <ul class="wir3-band__spur" aria-hidden="true"><li style="--k:0"><img src="assets/media/wir-band-1.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:1"><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:2"><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:4"><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:5"><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:6"><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:0"><img src="assets/media/wir-band-1.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:1"><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:2"><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:4"><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:5"><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:6"><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li></ul>
+      <p class="wir3-band__marke"><span class="wir3-punkt" aria-hidden="true"></span><span>An Liften und Pisten wie diesen soll <b>SkiTag einmal schützen.</b></span></p>
     </div>
   </section>
 
@@ -263,7 +268,7 @@
     </div>
     <nav aria-label="Seite">
       <b>Seite</b>
-      <a href="index.html">Start</a><a href="chip.html">Der Chip</a><a href="app.html">Die App</a><a href="skitag.html">Am Skitag</a><a href="feedback.html">Feedback</a><a href="wir.html" aria-current="page">Das sind wir</a>
+      <a href="index.html">Start</a><a href="chip.html">Der Chip</a><a href="app.html">Die App</a><a href="skitag.html">So läuft’s ab</a><a href="feedback.html">Feedback</a><a href="wir.html" aria-current="page">Das sind wir</a>
     </nav>
     <nav aria-label="Rechtliches">
       <b>Rechtliches</b>
