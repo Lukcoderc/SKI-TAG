@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=147">
 <link rel="stylesheet" href="assets/v2.css?v=14">
-<link rel="stylesheet" href="assets/wir-seite.css?v=42">
+<link rel="stylesheet" href="assets/wir-seite.css?v=45">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -165,8 +165,8 @@
     </div>
   </section>
 
-  <!-- Unsere Idee (2026-12-04, Tobias Runde 6): weiß, Titel und Gedanke oben, darunter drei Karten im Schatten-Stil der
-       Seite: groß der Chip (Knopf), dunkel mit Funkwellen (eigener Funk), Foto einer Liftstation (Hilfe kommt).
+  <!-- Unsere Idee (2026-12-04, Tobias Runde 7): weiß, Überschrift und Text, direkt darunter groß das laufende Fotoband
+       mit dem Satz, alles ein Teil. Der Kontakt danach liegt auf Grau, damit klar ist: jetzt kommt etwas anderes.
        Inhalt nur aus PRODUCT.md, Start- und Chip-Seite, als Idee beschrieben. -->
   <section id="idee" class="wir5-idee" aria-labelledby="idee-titel">
     <div class="w">
@@ -180,30 +180,16 @@
           <a class="k-voll" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
-      <ul class="wir6-karten">
-        <li class="wir6-karte wir6-karte--chip">
-          <img class="wir6-karte__chip" src="assets/media/produkt-frei.webp?v=1" alt="Der SkiTag-Chip: dunkles Gehäuse mit orangem Rand und großem runden Knopf." width="859" height="540" loading="lazy" decoding="async">
-          <div class="wir6-karte__text"><h3>Ein Knopf</h3><p>Kurz drücken ruft deine Gruppe. Drei Sekunden halten schickt einen Notruf mit deinem Standort.</p></div>
-        </li>
-        <li class="wir6-karte wir6-karte--funk">
-          <div class="wir6-funk" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-          <div class="wir6-karte__text"><h3>Eigener Funk</h3><p>Kein Handynetz nötig. Empfänger an den Liftstationen fangen das Signal auf.</p></div>
-        </li>
-        <li class="wir6-karte wir6-karte--foto">
-          <img class="wir6-karte__foto" src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-          <div class="wir6-karte__text"><h3>Hilfe kommt</h3><p>Die Bergbahn sieht, wo du bist, und ein Mitarbeiter fährt direkt zu dir.</p></div>
-        </li>
-      </ul>
+    </div>
+    <!-- Fotoband (Runde 7: gehört zu „Unsere Idee“, direkt unter dem Text): Fotos Kante an Kante über die ganze Breite, ziehen langsam
+         seitlich, darauf groß der Satz. Fotos: Unsplash -NvwflKaE9c, 8k2nEZgpeVk, -c9R5D6mwIE, 4ndDGQisbD8, YyvYYpAF1a4,
+         dreimal hintereinander, damit es auch auf sehr breiten Bildschirmen lückenlos läuft. -->
+    <div class="wir5-band">
+      <ul class="wir5-band__spur" aria-hidden="true"><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li></ul>
+      <p class="wir6-band__satz">Hilfe braucht <span>kein Handynetz.</span></p>
     </div>
   </section>
 
-  <!-- Fotoband als Trennung zwischen Idee und Kontakt (Runde 6): Fotos Kante an Kante über die ganze Breite, ziehen langsam
-       seitlich, darauf groß der Satz. Fotos: Unsplash -NvwflKaE9c, 8k2nEZgpeVk, -c9R5D6mwIE, 4ndDGQisbD8, YyvYYpAF1a4,
-       dreimal hintereinander, damit es auch auf sehr breiten Bildschirmen lückenlos läuft. -->
-  <div class="wir5-band">
-    <ul class="wir5-band__spur" aria-hidden="true"><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li></ul>
-    <p class="wir6-band__satz">Hilfe braucht <span>kein Handynetz.</span></p>
-  </div>
 
   <!-- Kontakt (Runde 167): ruhig, ohne Punktraster. Links wer antwortet und die Adresse (Klick kopiert sie, wir-seite.js),
        rechts drei Anliegen, jedes öffnet die Auswahl Gmail, Outlook oder Mail-App mit passendem Betreff, darunter der
@@ -312,6 +298,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=16" defer></script>
+<script src="assets/wir-seite.js?v=18" defer></script>
 </body>
 </html>

@@ -132,11 +132,11 @@
   var liste = eins(".wir2__leute[data-oeffnen]");
   if (liste && !schonDa(liste)) {
     var flaechen = alle(".wir2__portrait", liste), innen = alle(".wir2__foto, .wir2__initial", liste), texte = alle(".titel-3, .wir2__rolle", liste);
-    gsap.set(flaechen, { clipPath: "inset(46% 0% 46% 0% round 28px)" });
+    gsap.set(flaechen, { clipPath: "inset(46% 0% 46% 0% round 24px)" });
     gsap.set(innen, { scale: 1.3 });
     gsap.set(texte, { y: 14, opacity: 0 });
     var tlt = gsap.timeline({ paused: true });
-    tlt.to(flaechen, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.25, ease: "power4.inOut", stagger: 0.16, clearProps: "clipPath" }, 0)
+    tlt.to(flaechen, { clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 1.25, ease: "power4.inOut", stagger: 0.16, clearProps: "clipPath" }, 0)
        .to(innen, { scale: 1, duration: 1.8, ease: "expo.out", stagger: 0.16, clearProps: "transform" }, 0.2)
        .to(texte, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.06, clearProps: "transform,opacity" }, 0.8);
     einmal(liste, tlt, "top 78%");
