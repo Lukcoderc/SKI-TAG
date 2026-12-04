@@ -21,3 +21,9 @@
 .druck-satz__ring { position: absolute; left: -0.45em; top: 50%; width: 0.5em; height: 0.5em; margin-top: -0.25em; border-radius: 50%;
   border: 0.06em solid #ff7a45; opacity: 0; pointer-events: none; }
 .fenster--druck::after { background: linear-gradient(180deg, rgba(8, 15, 38, 0) 30%, rgba(8, 15, 38, 0.62) 100%); }
+
+/* 2026-12-04 (Tobias): die Fläche bei „Kälte. Nässe. Stürze.“ deutlich breiter, aber mit Luft zum Rand */
+@media (min-width: 861px) {
+  #gebaut .spec { --spec-b: min(100vw - 6rem, 1760px); width: var(--spec-b); max-width: none;
+    margin-inline: calc((100% - var(--spec-b)) / 2); }
+}
