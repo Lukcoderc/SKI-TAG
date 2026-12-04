@@ -738,8 +738,9 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   color: #fff; background: rgba(11, 20, 39, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transform: none; }
 .wir3-team .wir2__portrait .wir2__foto + .wir2__folgt svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
-/* Runde 18 (2026-12-04, Tobias): bei Unsere Idee steht die Fotospalte links und läuft bis an den linken Rand, der Text rechts */
-@media (min-width: 861px) {
-  .wir8-idee__feld { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
-  .wir5-idee .wir5-band { order: -1; margin-right: 0; margin-left: calc(-1 * var(--aussen)); border-radius: 0 var(--v-r-l) var(--v-r-l) 0; }
-}
+/* Runde 18 (2026-12-04, Tobias): Fotospalte wieder rechts bis zum Rand, im Stil der früheren Zwei-Spalten-Collage:
+   weißer Grund, kleine Abstände, leicht gerundete Bilder, außen weniger rund. */
+.wir5-idee .wir5-band { background: #fff; padding: 0 0 0 0; border-radius: 12px 0 0 12px; }
+.wir5-idee .wir5-band__spur { gap: 0.5rem; }
+.wir5-idee .wir5-band__spur li { border-radius: 12px; }
+@media (max-width: 860px) { .wir5-idee .wir5-band { border-radius: 12px 0 0 12px; } }
