@@ -64,3 +64,14 @@
 }
 /* Entsättigung steckt jetzt im Bild selbst, kein CSS-Filter mehr auf dem großen Foto */
 .held__film { filter: none !important; }
+
+/* 2026-12-04 (Tobias): Knopf „Was ist SKITAG?“ oben größer, kräftiger und dunkelblau */
+.held .held__knoepfe .knopf-hell { background: #0e1d40; color: #fff; border: 1px solid #0e1d40; font-weight: 750; font-size: 1.12rem;
+  min-height: 3.4rem; padding: 0 1.6rem; box-shadow: 0 14px 28px -14px rgba(14, 29, 64, 0.6); transition: background-color 200ms ease, transform 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .held .held__knoepfe .knopf-hell:hover { background: #2a4a8f; border-color: #2a4a8f; color: #fff; transform: translateY(-1px); } }
+.held .held__knoepfe .knopf-dunkel { min-height: 3.4rem; font-size: 1.12rem; font-weight: 750; padding: 0 1.6rem; }
+
+/* Bildstreifen mit der Piste: so flach wie der Fotostreifen auf Die App, Foto läuft normal mit */
+.fenster--streifen { height: clamp(11rem, 24vw, 19rem); clip-path: none; }
+.fenster--streifen .fenster__bild { position: absolute; }
+@media (max-width: 700px) { .fenster--streifen { height: clamp(8.5rem, 34vw, 12rem); } }
