@@ -800,3 +800,10 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 }
 /* Überschrift „Unsere Idee.“ bündig über der Collage */
 @media (min-width: 861px) { .wir5-idee .w > .auge, .wir5-idee .wir8-idee__titel { margin-left: calc(-1 * var(--aussen) + 1.5rem); } }
+
+/* Runde 25 (2026-12-04, Tobias): wieder etwas nach innen, damit es zum Kopf oben passt, aber breiter als die normale Spalte */
+@media (min-width: 861px) {
+  .wir8-idee__feld { margin-inline: calc(-0.5 * var(--aussen)); }
+  .wir5-idee .w > .auge, .wir5-idee .wir8-idee__titel { margin-left: calc(-0.5 * var(--aussen)); }
+  .wir8-idee__text { padding-right: 0; }
+}
