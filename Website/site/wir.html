@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=147">
 <link rel="stylesheet" href="assets/v2.css?v=14">
-<link rel="stylesheet" href="assets/wir-seite.css?v=45">
+<link rel="stylesheet" href="assets/wir-seite.css?v=46">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -165,18 +165,24 @@
     </div>
   </section>
 
-  <!-- Unsere Idee (2026-12-04, Tobias Runde 7): weiß, Überschrift und Text, direkt darunter groß das laufende Fotoband
-       mit dem Satz, alles ein Teil. Der Kontakt danach liegt auf Grau, damit klar ist: jetzt kommt etwas anderes.
+  <!-- Unsere Idee (2026-12-04, Tobias Runde 8): ein großes Feld. Groß „Unsere Idee.“, darunter links ein Foto (Unsplash
+       yJfRmG5b6hQ, madan gc), rechts der Gedanke groß und die Stichpunkte. Direkt darunter groß das laufende Fotoband
+       mit „Hilfe braucht kein Handynetz.“, alles ein Teil. Ein Strich trennt es vom Kontakt auf Grau.
        Inhalt nur aus PRODUCT.md, Start- und Chip-Seite, als Idee beschrieben. -->
   <section id="idee" class="wir5-idee" aria-labelledby="idee-titel">
     <div class="w">
-      <div class="wir5-idee__kopf">
-        <div>
-          <p class="auge">Unsere Idee</p>
-          <h2 id="idee-titel" class="wir5-idee__titel"><span class="wir4-zeile">Ein Knopf,</span> <span class="wir4-zeile wir3-blau">der Hilfe holt.</span></h2>
-        </div>
-        <div class="wir5-idee__gedanke">
-          <p>Am Anfang stand ein einfacher Gedanke: Wer am Berg stürzt, soll mit einem Knopf Hilfe holen können. Ohne Handschuhe ausziehen, ohne Handy entsperren, ohne Netz.</p>
+      <p class="auge">Ein Gedanke, ein Chip</p>
+      <h2 id="idee-titel" class="wir8-idee__titel"><span class="wir4-zeile">Unsere</span> <span class="wir4-zeile wir3-blau">Idee.</span></h2>
+      <div class="wir8-idee__feld">
+        <figure class="wir8-idee__bild"><img src="assets/media/wir-idee-m.webp?v=1" srcset="assets/media/wir-idee-m.webp?v=1 720w, assets/media/wir-idee.webp?v=1 1400w" sizes="(min-width: 861px) 40vw, 92vw" alt="Eine Person in roter Jacke steigt über einen verschneiten Grat, dahinter ein spitzer Gipfel im tiefblauen Himmel." width="1400" height="1750" loading="lazy" decoding="async"></figure>
+        <div class="wir8-idee__text">
+          <p class="wir8-idee__lead">Wer am Berg stürzt, soll mit einem Knopf Hilfe holen können. Ohne Handschuhe ausziehen, ohne Handy entsperren, ohne Netz.</p>
+          <ul class="wir8-idee__punkte">
+            <li><b>Kurz drücken</b> ruft deine Gruppe.</li>
+            <li><b>Drei Sekunden halten</b> schickt einen Notruf mit deinem Standort an die Bergbahn.</li>
+            <li><b>Eigener Funk:</b> Empfänger an den Liftstationen fangen das Signal auf, kein Handynetz nötig.</li>
+            <li><b>Hilfe kommt:</b> Ein Mitarbeiter der Bergbahn fährt direkt zu dir.</li>
+          </ul>
           <a class="k-voll" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
@@ -298,6 +304,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=18" defer></script>
+<script src="assets/wir-seite.js?v=19" defer></script>
 </body>
 </html>

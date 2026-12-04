@@ -405,31 +405,60 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 section#kontakt.wir3-kontakt { background: var(--v-grau-2, #f1f3f6); box-shadow: inset 0 40px 44px -32px rgba(11, 20, 39, 0.32); }
 section#kontakt.wir3-kontakt .wir3-daten { background: #e8ebf0; }
 
-/* Runde 7 · Die Köpfe moderner: Name und Rolle stehen unten im Bild auf einem dunklen Verlauf, die Rolle als kleine
-   Pille. Platzhalter sind blaue Flächen mit großem, zartem Anfangsbuchstaben statt weißer Kästen. Beim Drüberfahren
-   (am Handy Antippen) hebt sich die Karte leicht und der Kontakt ersetzt Name und Rolle. */
-.wir3-team .wir2__person { gap: 0; }
-.wir3-team .wir2__portrait { border-radius: var(--v-r-l); transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 450ms ease; }
-.wir3-team .wir2__portrait::after { content: ""; position: absolute; inset: 40% 0 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 15, 32, 0), rgba(8, 15, 32, 0.78)); }
-.wir3-team .wir2__person:has(.wir2__initial) .wir2__portrait {
-  background: radial-gradient(120% 80% at 20% 0%, #3d68c4 0%, #23448f 45%, #142a5c 100%); }
-.wir3-team .wir2__initial { color: rgba(255, 255, 255, 0.13); font-size: clamp(6rem, 3rem + 11vw, 15rem); }
-.wir3-team .wir2__folgt { left: auto; right: clamp(0.7rem, 1.4vw, 1.1rem); top: clamp(0.7rem, 1.4vw, 1.1rem); bottom: auto; z-index: 2;
-  padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.85); font-size: 0.75rem; }
-.wir3-team .wir2__person > .titel-3, .wir3-team .wir2__person > .wir2__rolle { position: absolute; z-index: 2; left: clamp(0.9rem, 1.8vw, 1.5rem);
-  right: clamp(0.9rem, 1.8vw, 1.5rem); pointer-events: none; transition: opacity 250ms ease, transform 350ms cubic-bezier(0.16, 1, 0.3, 1); }
-.wir3-team .wir2__person > .titel-3 { bottom: clamp(3rem, 4.8vw, 4rem); margin: 0; font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.7rem); color: #fff; }
-.wir3-team .wir2__person > .wir2__rolle { bottom: clamp(0.9rem, 1.8vw, 1.5rem); right: auto; padding: 0.3rem 0.75rem; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16); color: #fff; font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.85rem); font-weight: 600; }
-.wir3-team .wir2__person:is(:focus-within, .ist-auf) > :is(.titel-3, .wir2__rolle) { opacity: 0; transform: translateY(8px); }
-@media (hover: hover) and (pointer: fine) {
-  .wir3-team .wir2__person:hover .wir2__portrait { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 70px -24px rgba(0, 0, 0, 0.7); }
-  .wir3-team .wir2__person:hover > :is(.titel-3, .wir2__rolle) { opacity: 0; transform: translateY(8px); }
+
+/* =====================================================================================================================
+   Runde 8 (2026-12-04, Tobias)
+   Kopf: leichter Ton statt reinem Weiß, größerer Text, der Stapel füllt die Höhe.
+   Die Köpfe: längliche Karten, oben gerundet, unten eckig; Foto oben, Name und Rolle darunter auf Weiß (wie vorher
+   die Farben: weiße Platzhalter), Schatten.
+   Unsere Idee: großes Feld mit Foto, Gedanke und Stichpunkten, darunter groß das Fotoband; ein Strich trennt zum Kontakt.
+   ===================================================================================================================== */
+.wir3-held { background: radial-gradient(70rem 40rem at 15% 0%, #e9f0fb, rgba(233, 240, 251, 0) 70%), linear-gradient(180deg, #f6f8fb, #eef2f7); }
+.wir3-titel { font-size: clamp(4rem, 1rem + 8.4vw, 9.6rem); }
+.wir3-held__lead { max-width: 36rem; font-size: clamp(1.2rem, 1rem + 0.75vw, 1.6rem); line-height: 1.5; }
+.wir3-held__knoepfe .k-voll, .wir3-held__knoepfe .k-rand { font-size: 1.05rem; padding: 0.95rem 1.4rem; }
+.wir6-wir { padding: 1rem 1.6rem 1rem 1rem; }
+.wir6-wir .wir3-wir__bilder > * { width: 3.2rem; height: 3.2rem; }
+.wir6-wir .wir3-wir__text { font-size: 1rem; }
+.wir6-wir .wir3-wir__text b { font-size: 1.08rem; }
+@media (min-width: 861px) {
+  .wir3-held { padding-block: clamp(5.5rem, 10vh, 7rem) clamp(2rem, 4vh, 3rem); }
+  .wir3-held__raster { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+  .wir4-stapel { height: clamp(32rem, calc(100svh - 8.5rem), 60rem); }
 }
+
+/* Die Köpfe: längliche Karten */
+.wir3-team .wir2__person { gap: 0; overflow: hidden; border-radius: var(--v-r-l) var(--v-r-l) 0 0; background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 34px 64px -24px rgba(0, 0, 0, 0.6), 0 10px 20px -8px rgba(0, 0, 0, 0.3);
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1); }
+.wir3-team .wir2__portrait { aspect-ratio: 3 / 4.2; border-radius: 0; border: 0; box-shadow: none; }
+.wir3-team .wir2__person > .titel-3 { margin: 0; padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 1.8vw, 1.4rem) 0; color: var(--v-tinte);
+  font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.5rem); }
+.wir3-team .wir2__person > .wir2__rolle { padding: 0.3rem clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 1.8vw, 1.4rem); color: var(--v-leise); font-size: 0.95rem; }
+@media (hover: hover) and (pointer: fine) { .wir3-team .wir2__person:hover { transform: translateY(-6px); } }
 @media (max-width: 600px) {
-  .wir3-team .wir2__person > .titel-3 { bottom: 2.4rem; font-size: 0.98rem; }
-  .wir3-team .wir2__folgt { font-size: 0.62rem; padding: 0.25rem 0.5rem; }
+  .wir3-team .wir2__person > .titel-3 { padding: 0.75rem 0.75rem 0; font-size: 0.98rem; }
+  .wir3-team .wir2__person > .wir2__rolle { padding: 0.2rem 0.75rem 0.8rem; font-size: 0.78rem; }
 }
-@media (prefers-reduced-motion: reduce) { .wir3-team .wir2__portrait { transition: none; } }
-@media (hover: hover) and (pointer: fine) { .wir3-team .wir2__person:hover .wir2__initial { color: rgba(255, 255, 255, 0.22); } }
+@media (prefers-reduced-motion: reduce) { .wir3-team .wir2__person { transition: none; } }
+
+/* Unsere Idee: großes Feld */
+.wir5-idee { padding-block: var(--v-abstand) 0; }
+.wir8-idee__titel { margin: 0.4rem 0 0; font: 800 clamp(4rem, 1rem + 8.4vw, 9.6rem)/0.88 var(--sc-font-display); letter-spacing: -0.06em; color: var(--v-tinte); }
+.wir8-idee__feld { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+@media (min-width: 861px) { .wir8-idee__feld { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+.wir8-idee__bild { margin: 0; overflow: hidden; border-radius: var(--v-r-l); aspect-ratio: 4 / 5; max-height: 44rem;
+  box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); }
+.wir8-idee__bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+@media (max-width: 860px) { .wir8-idee__bild { aspect-ratio: 4 / 3.6; } }
+.wir8-idee__lead { margin: 0; max-width: 34rem; font: 650 clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem)/1.18 var(--sc-font-display); letter-spacing: -0.03em; color: var(--v-tinte); }
+.wir8-idee__punkte { display: grid; gap: 0; margin: clamp(1.8rem, 3vw, 2.4rem) 0 clamp(2rem, 3vw, 2.6rem); padding: 0; list-style: none; max-width: 36rem; }
+.wir8-idee__punkte li { position: relative; padding: 1rem 0 1rem 2.4rem; border-top: 1px solid var(--v-linie); font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.22rem); line-height: 1.45; color: var(--v-text); }
+.wir8-idee__punkte li:last-child { border-bottom: 1px solid var(--v-linie); }
+.wir8-idee__punkte li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: var(--v-blau) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.6L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.95rem no-repeat; }
+.wir8-idee__punkte b { color: var(--v-tinte); }
+.wir5-idee .wir5-band { margin-top: clamp(3.5rem, 7vw, 6rem); height: clamp(24rem, 66vh, 44rem); }
+.wir6-band__satz { font-size: clamp(3.4rem, 1rem + 7.4vw, 9.4rem); }
+/* der Strich zwischen Idee und Kontakt */
+.wir5-idee { border-bottom: 6px solid var(--v-blau); }
