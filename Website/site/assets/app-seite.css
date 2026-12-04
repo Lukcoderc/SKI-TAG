@@ -739,3 +739,5 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 .app-zugaenge-info + .app-zugaenge { margin-top: 0; }
 @media (max-width: 860px) { .app-zugaenge-info { grid-column: 1 / -1; } }
 @media (max-width: 600px) { #ueberblick .app-zugaenge-info { order: 2; margin-top: 2rem; } #ueberblick .app-zugaenge { order: 3; margin-top: 0; } }
+/* 2026-12-04 (Tobias: am Handy fuhr der Skifahrer im Foto über die Felder): am Handy kein Fotostreifen zwischen den Szenen */
+@media (max-width: 700px) { .app-bruch { display: none; } }

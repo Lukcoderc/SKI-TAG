@@ -180,15 +180,27 @@
     var w = spurSvg.getBoundingClientRect().width, H = mass.hoehe, mitte = w / 2;
     spurSvg.setAttribute("viewBox", "0 0 " + w.toFixed(1) + " " + H.toFixed(1));
     var yB = (mass.anteile[BERG] || 0.5) * H;
+    var srB = spurSvg.getBoundingClientRect(), pB = wurzel.querySelectorAll(".tag__punkt")[BERG];
+    if (pB && srB.height) { var rB = pB.getBoundingClientRect(); yB = (rB.top + rB.height / 2 - srB.top) * H / srB.height; }
     spur.seil.setAttribute("d", "M" + mitte + " 0 V" + yB.toFixed(1));
     var st = "";
     for (var y = 90; y < yB - 40; y += 240) st += '<path d="M' + (mitte - 7) + " " + y + " H" + (mitte + 7) + " M" + mitte + " " + y + " h0.01" + '"/>';
     spur.stuetzen.innerHTML = st;
     // Carving: weiche Bögen links und rechts der Mitte, eine Welle etwa alle 220 px
-    var A = Math.min(w * 0.36, 26), L = 220, pts = [];
+    // 2026-12-04 (Tobias: die Spur verfehlte die Punkte): zwischen zwei Halten passen immer ganze Halbbögen, so läuft die
+    // Spur genau durch jeden Punkt auf der Mittellinie.
+    var A = Math.min(w * 0.36, 26), pts = [], marken = [];
+    // die Punkte selbst ausmessen (ihre Mitte, umgerechnet ins SVG), damit die Spur genau durch sie läuft
+    var sr = spurSvg.getBoundingClientRect(), punkte = wurzel.querySelectorAll(".tag__punkt"), faktor = sr.height ? H / sr.height : 1;
+    for (var m = BERG; m < punkte.length; m++) { var pr = punkte[m].getBoundingClientRect(), ym = (pr.top + pr.height / 2 - sr.top) * faktor; if (ym >= yB && (!marken.length || ym > marken[marken.length - 1] + 1)) marken.push(ym); }
+    if (!marken.length || marken[0] > yB + 1) marken.unshift(yB);
+    if (marken[marken.length - 1] < H - 1) marken.push(H);
+    var seite = 1;
     for (var yy = yB; yy <= H + 0.5; yy += 4) {
-      var t = (yy - yB) / L, ein = Math.min(1, (yy - yB) / 60);
-      pts.push([mitte + A * ein * Math.sin(t * Math.PI * 2), yy]);
+      var s = 0; while (s < marken.length - 2 && yy > marken[s + 1]) s++;
+      var y0 = marken[s], y1 = marken[s + 1] || H, lang = Math.max(1, y1 - y0), boegen = Math.max(1, Math.round(lang / 110));
+      var t = Math.min(1, Math.max(0, (yy - y0) / lang)), ein = Math.min(1, (yy - yB) / 60);
+      pts.push([mitte + (s % 2 ? -1 : 1) * seite * A * ein * Math.sin(t * boegen * Math.PI), yy]);
     }
     // Runde nach Feedback 152: die Spur wird nur bis zum Skifahrer als Pfad gebaut (statt einer ganzen Linie, die per
     // stroke-dasharray versteckt wird). Safari am iPhone zeigte mit dem Strich-Trick den Rest der Spur schon vorher.
