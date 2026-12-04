@@ -754,3 +754,10 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir5-idee .wir5-band { order: -1; margin: 0; border-radius: 12px; box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); }
 }
 @media (max-width: 860px) { .wir5-idee .wir5-band { margin: 0; border-radius: 12px; box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); } }
+
+/* Runde 20 (2026-12-04, Tobias: sah aus wie Knöpfe): Heute/Bald als reiner Text, ohne Flächen */
+.wir11-ziel__heute, .wir11-ziel__bald { padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.wir11-ziel__heute { color: rgba(255, 255, 255, 0.7); }
+.wir11-ziel__bald { color: #fff; font-weight: 750; }
+.wir11-ziel__pfeil { width: 2rem; color: #9fbcf5; }
+.wir11-ziel__weg { gap: 0.75rem; }

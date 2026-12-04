@@ -741,3 +741,8 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 @media (max-width: 600px) { #ueberblick .app-zugaenge-info { order: 2; margin-top: 2rem; } #ueberblick .app-zugaenge { order: 3; margin-top: 0; } }
 /* 2026-12-04 (Tobias: am Handy fuhr der Skifahrer im Foto über die Felder): am Handy kein Fotostreifen zwischen den Szenen */
 @media (max-width: 700px) { .app-bruch { display: none; } }
+/* 2026-12-04 (Tobias): Hinweis, dass die App unter jeder Ansicht eine Beschreibung zeigt (im Handy-Bild weggelassen) */
+.app-wahl-hinweis { display: flex; gap: 0.55rem; align-items: flex-start; margin: 1rem 0 0; max-width: 32rem; padding: 0.75rem 0.95rem;
+  border-radius: 12px; background: var(--eis, #eef3fa); color: var(--sc-ink, #0e1d40); font-size: 0.92rem; line-height: 1.45; }
+.app-wahl-hinweis svg { flex: none; width: 1.05rem; height: 1.05rem; margin-top: 0.12rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+@media (max-width: 860px) { .app-wahl-hinweis { grid-column: 1 / -1; font-size: 0.86rem; } }
