@@ -317,3 +317,54 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 /* Unsere Idee: „Unsere Idee.“ als große fette Überschrift, der Satz darunter; Hintergrund schlicht Weiß (Runde 170, Luki) */
 .wir3-idee__titel { margin: 0; font: 800 clamp(3rem, 1.4rem + 5vw, 6rem)/0.94 var(--sc-font-display); letter-spacing: -0.055em; color: var(--v-tinte); }
 .wir3-idee__unter { margin: 0.9rem 0 0 !important; font: 650 clamp(1.35rem, 1rem + 1.2vw, 2rem)/1.15 var(--sc-font-display) !important; letter-spacing: -0.03em; color: var(--v-tinte) !important; }
+
+/* ===================== 2026-12-04 (Tobias) =====================
+   Kopf als Collage: das Hauptfoto läuft über den rechten Rand des Fensters hinaus, darunter liegt ein zweites Foto im
+   gleichen Format (statt der blauen Fläche), ebenfalls bis an den Rand. Eine weiße Karte ragt links ins Bild.
+   --aussen = Abstand vom Raster bis zum Fensterrand. */
+.wir3-held, .wir3-idee { --aussen: max(var(--v-rand), (100vw - var(--v-breite)) / 2); }
+.wir3-held__bild::before { display: none; }
+.wir3-held__bild { margin-right: calc(-1 * var(--aussen) - 3rem); }
+.wir3-held__rahmen { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+@media (min-width: 861px) {
+  .wir3-held__rahmen:not(.wir3-held__rahmen--hinten) { aspect-ratio: auto; height: clamp(26rem, 68vh, 44rem); margin-left: 8%; }
+}
+.wir3-held__rahmen--hinten { position: absolute; z-index: 0; left: -6%; right: 0; top: 16%; bottom: -12%; aspect-ratio: auto;
+  box-shadow: 0 30px 60px -30px rgba(11, 20, 39, 0.45); }
+.wir3-held__rahmen--hinten img { object-position: 50% 45%; }
+.wir3-held__marke { position: absolute; z-index: 2; left: 0; bottom: 12%; display: flex; gap: 0.8rem; align-items: center; max-width: 17.5rem;
+  padding: 0.95rem 1.15rem; border-radius: 18px; background: rgba(255, 255, 255, 0.96); color: var(--v-text); font-size: 0.95rem; line-height: 1.4;
+  box-shadow: var(--v-schatten-gross); }
+.wir3-held__marke b { color: var(--v-tinte); }
+.wir3-held__marke .wir3-punkt { flex: none; background: var(--v-orange); }
+@media (max-width: 860px) {
+  .wir3-held__bild { width: auto; justify-self: stretch; margin-right: calc(-1 * var(--v-rand) - 1.5rem); margin-bottom: 2.5rem; }
+  .wir3-held__rahmen:not(.wir3-held__rahmen--hinten) { margin-left: 10%; }
+  .wir3-held__rahmen--hinten { left: 0; top: 18%; bottom: -10%; }
+  .wir3-held__marke { left: 0; bottom: -1.5rem; max-width: 15rem; font-size: 0.86rem; padding: 0.75rem 0.9rem; }
+}
+/* Auftritt: das hintere Foto und die Karte kommen nach dem Hauptfoto */
+.js-wir3 .wir3-held__rahmen--hinten { opacity: 0; transform: translate(-6%, 5%); transition: opacity 900ms ease 450ms, transform 1300ms cubic-bezier(0.16, 1, 0.3, 1) 450ms; }
+.js-wir3 .wir3-held__marke { opacity: 0; transform: translateY(14px) scale(0.97); transition: opacity 700ms ease 1100ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms; }
+.js-wir3 .wir3-held.wir3-los .wir3-held__rahmen--hinten, .js-wir3 .wir3-held.wir3-los .wir3-held__marke { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js-wir3 .wir3-held__rahmen--hinten, .js-wir3 .wir3-held__marke { opacity: 1; transform: none; transition: none; } }
+
+/* Unsere Idee: ein Foto wie oben, bis an den linken Rand, ohne Collage; Rundung und Schatten bleiben */
+.wir3-idee__figur { margin: 0 0 0 calc(-1 * var(--aussen) - 3rem); }
+.wir3-idee__bild { aspect-ratio: auto; height: clamp(24rem, 62vh, 40rem); object-position: 45% 60%; border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: var(--v-schatten-gross); }
+@media (min-width: 861px) { .wir3-idee__raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .wir3-idee__figur { margin-left: calc(-1 * var(--v-rand) - 1.5rem); margin-right: 1.5rem; }
+  .wir3-idee__bild { height: auto; aspect-ratio: 4 / 3; max-height: 26rem; }
+}
+
+/* „Uns geht es nicht um Daten“: kantiger und eingelassen, als wäre die Fläche ein Stück eingesunken */
+.wir3-daten { border-radius: 6px; background: #eef1f5; box-shadow: inset 0 2px 7px rgba(11, 20, 39, 0.13), inset 0 0 0 1px rgba(11, 20, 39, 0.05); }
+.wir3-idee { overflow-x: clip; }
+/* Collage deutlicher: das hintere Foto schaut links und unten sichtbar hervor */
+@media (min-width: 861px) {
+  .wir3-held__rahmen:not(.wir3-held__rahmen--hinten) { margin-left: 18%; height: clamp(24rem, 62vh, 40rem); }
+  .wir3-held__rahmen--hinten { left: 0; top: 24%; bottom: -14%; }
+  .wir3-held__marke { left: 6%; bottom: 4%; }
+  .wir3-held { padding-bottom: clamp(6rem, 11vw, 9rem); }
+}

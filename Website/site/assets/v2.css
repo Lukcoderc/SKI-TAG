@@ -32,7 +32,7 @@
   --v-r-s: 10px; --v-r: 16px; --v-r-l: 24px;
   --v-schatten: 0 1px 2px rgba(11, 20, 39, 0.05), 0 4px 12px -4px rgba(11, 20, 39, 0.08), 0 24px 48px -24px rgba(11, 20, 39, 0.18);
   --v-schatten-gross: 0 2px 4px rgba(11, 20, 39, 0.04), 0 12px 24px -8px rgba(11, 20, 39, 0.1), 0 48px 96px -32px rgba(11, 20, 39, 0.28);
-  --v-breite: 1200px;
+  --v-breite: 75rem;           /* 1200px bei 16px, wächst auf großen Bildschirmen mit (seite.css) */
   --v-rand: clamp(20px, 4vw, 40px);
   --v-abstand: clamp(5rem, 11vw, 9rem);
   --v-weich: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -48,7 +48,7 @@ html.v2 body { font-family: var(--sc-font-text); color: var(--v-text); font-feat
 
 /* ------------------------------------------------------------------ Raster -- */
 .w { width: 100%; max-width: calc(var(--v-breite) + 2 * var(--v-rand)); margin-inline: auto; padding-inline: var(--v-rand); box-sizing: border-box; }
-.w--schmal { max-width: calc(860px + 2 * var(--v-rand)); }
+.w--schmal { max-width: calc(53.75rem + 2 * var(--v-rand)); }
 .abschnitt { padding-block: var(--v-abstand); }
 .abschnitt--grau { background: var(--v-grau); }
 .abschnitt--eng { padding-block: calc(var(--v-abstand) * 0.6); }
@@ -313,3 +313,6 @@ html.v2 body { font-family: var(--sc-font-text); color: var(--v-text); font-feat
 /* Feedback 158: Punktraster als Funkwellen auf einer Leinwand (assets/punktraster.js), bei „Schreib uns.“ und als Variante in der App */
 .punktraster { position: relative; isolation: isolate; overflow: clip; }
 .punktraster__flaeche { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* Sehr breite Bildschirme: Raster breiter, damit links und rechts keine riesigen Ränder bleiben */
+@media (min-width: 1800px) { :root { --v-breite: max(75rem, min(80vw, 100rem)); } }

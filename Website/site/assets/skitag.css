@@ -247,8 +247,10 @@ html.tagwelt-dunkel .tag__karte time, html.tagwelt-dunkel .tag__hinweis { color:
 .tag__gondel-fenster { fill: #dfe9f6; }
 .tag__carve { fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; opacity: 0.9; }
 .tag__fahrer { transition: opacity 250ms ease; }
-.tag__fahrer-ski { stroke: var(--orange); stroke-width: 3; stroke-linecap: round; fill: none; }
-.tag__fahrer-koerper, .tag__fahrer-arme { stroke: #0e1d40; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.tag__fahrer-ski { stroke: var(--orange); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.tag__fahrer-stock { stroke: #0e1d40; stroke-width: 1.3; stroke-linecap: round; fill: none; opacity: 0.85; }
+html.tagwelt-dunkel .tag__fahrer-stock, .talfahrt__fahrer .tag__fahrer-stock { stroke: #fff; }
+.tag__fahrer-koerper, .tag__fahrer-arme { stroke: #0e1d40; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .tag__fahrer-kopf { fill: #0e1d40; }
 html.tagwelt-dunkel .tag__seil-linie, html.tagwelt-dunkel .tag__stuetzen path, html.tagwelt-dunkel .tag__gondel-buegel { stroke: rgba(255, 255, 255, 0.75); }
 html.tagwelt-dunkel .tag__gondel-rolle { fill: #fff; }
@@ -312,3 +314,13 @@ html.tagwelt-dunkel .tag__fahrer-kopf { fill: #fff; }
    die Striche zwischen den drei Stationen sind weg */
 .tk-zeile-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .tag-kopf__stationen li + li::before { content: none; display: none; }
+
+/* Nacht ohne hellen Strich am Grat (2026-12-04, Tobias): die drei Panoramen liegen übereinander. An der weichen
+   Schnittkante schimmerten die hellen Tag- und Goldfassungen unter der Nachtfassung durch. Sobald es fast ganz Nacht
+   ist, blenden die beiden darunter aus; die Nachtfassung deckt dann allein. */
+.tw-panorama:not(.tw-panorama--gold):not(.tw-panorama--nacht) { opacity: clamp(0, (1 - var(--nacht, 0)) * 8, 1); }
+.tw-panorama--gold { opacity: calc(var(--gold, 0) * clamp(0, (1 - var(--nacht, 0)) * 8, 1)); }
+
+/* 2026-12-04 Leistung: Karten und Uhr sind (fast) deckend weiß, die Hintergrund-Unschärfe sieht man nicht,
+   sie kostet aber bei jedem Scroll-Bild Rechenzeit (vor allem am Handy und auf großen Monitoren). */
+.tag__karte, .tag__uhr { -webkit-backdrop-filter: none; backdrop-filter: none; }

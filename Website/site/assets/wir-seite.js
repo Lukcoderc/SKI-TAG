@@ -122,7 +122,7 @@
   var held = eins(".wir3-held");
   if (held) {
     document.documentElement.classList.add("js-wir3");
-    var titel = eins(".wir3-titel", held), rahmen = eins(".wir3-held__rahmen", held), bild = eins(".wir3-held__rahmen img", held);
+    var titel = eins(".wir3-titel", held), rahmen = eins(".wir3-held__rahmen:not(.wir3-held__rahmen--hinten)", held), bild = eins(".wir3-held__rahmen:not(.wir3-held__rahmen--hinten) img", held);
     var rest = alle(".wir3-held__text > .auge, .wir3-held__lead, .wir3-held__knoepfe", held);
     var tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.1 });
     var zeilen = window.SplitText ? SplitText.create(titel, { type: "words", mask: "words" }) : null;

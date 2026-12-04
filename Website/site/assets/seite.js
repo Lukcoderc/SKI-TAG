@@ -440,7 +440,7 @@
     var wegLinie = akt.querySelector(".kn-weg ol"), hilfeCss = "";
 
     // In der Vorführung verkürzt: Halten 1,2 s (echt 3 s, Feedback 72), Abbrechen 3 s (echt 5 s, Feedback 77).
-    var HALTEN = 1200, FRIST = 3000, LAUF = 7000, GRUPPE = 4600;
+    var HALTEN = 1200, FRIST = 3000, LAUF = 7000, GRUPPE = 7600;
     var taktLaeuft = false, zustand = "ruhe", start = 0, hilfe = 0, gruppe = 0, letzteSekunde = -1, stufe = "";
     var START_TEXT = "";   // Runde 164: kein Hinweis „Probier es aus …“ mehr (Luki)
 

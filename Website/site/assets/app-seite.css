@@ -668,3 +668,45 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .app-login-nochmal { display: none; } }
 /* Runde 170 (Luki): am Handy steht die Erklärung der Ansichten schon im Handybild daneben, darum dort ausgeblendet */
 @media (max-width: 600px) { .app-absatz--ansichten { display: none; } }
+
+/* Wahl der Ansicht im Login-Film (2026-12-04, Tobias): die weißen Karten der echten App bleiben, ihre Erklärtexte werden
+   abgedeckt (die stehen links im Text), es bleibt nur der Name, mittig neben dem Symbol. Lage in Prozent der Filmfläche,
+   gemessen am letzten Bild von login.webm. app-seite.js setzt .zeigt-wahl, sobald die Karten im Film stehen. */
+.app-film { container-type: inline-size; }
+.app-wahl { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.app-wahl span { position: absolute; left: 25.9%; width: 60.5%; top: var(--o); height: var(--h); display: flex; align-items: center;
+  background: #fff; color: #0b1226; font: 700 6.4cqw/1.05 "Bricolage Grotesque", var(--sc-font-display); letter-spacing: -0.02em;
+  opacity: 0; transition: opacity 320ms ease; }
+.app-film.zeigt-wahl .app-wahl span { opacity: 1; }
+.app-film.zeigt-wahl .app-wahl span:nth-child(2) { transition-delay: 80ms; }
+.app-film.zeigt-wahl .app-wahl span:nth-child(3) { transition-delay: 160ms; }
+
+/* Zeigefinger in klickbaren Kästen (2026-12-04, Tobias): damit man sofort sieht, dass man draufdrücken kann.
+   Klein unten links in den vier Kästen im Überblick, in den Reitern der Szenen oben rechts (unten liegt dort der Balken). */
+:root { --finger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11.5V4.6a1.6 1.6 0 0 1 3.2 0V10m0-.6a1.6 1.6 0 0 1 3.2 0V11m0-.4a1.6 1.6 0 0 1 3.2 0V12.2m0 0a1.6 1.6 0 0 1 3.2 0v2.9A6.9 6.9 0 0 1 14.9 22h-1.5a6.2 6.2 0 0 1-4.8-2.3l-4-5a1.7 1.7 0 0 1 2.6-2.2L9 14.4'/%3E%3C/svg%3E"); }
+.app-zugaenge a { position: relative; }
+.app-zugaenge a::after, .szene.ist-klick .szene__marken li::after {
+  content: ""; position: absolute; width: 1rem; height: 1rem; background: var(--v-blau, #2a4a8f); opacity: 0.7; pointer-events: none;
+  -webkit-mask: var(--finger) center / contain no-repeat; mask: var(--finger) center / contain no-repeat;
+  transition: opacity 200ms ease, transform 200ms var(--sc-ease-out);
+}
+.app-zugaenge a::after { left: 0.7rem; bottom: 0.55rem; }
+.szene.ist-klick .szene__marken li { position: relative; }
+.szene.ist-klick .szene__marken li::after { right: 0.55rem; top: 0.6rem; width: 0.9rem; height: 0.9rem; }
+.szene.ist-klick .szene__marken li.ist-jetzt::after { opacity: 0.35; }
+@media (hover: hover) and (pointer: fine) {
+  .app-zugaenge a:hover::after, .szene.ist-klick .szene__marken li:not(.ist-jetzt):hover::after { opacity: 1; transform: translateY(-2px) rotate(-8deg); }
+}
+
+/* Szenen (2026-12-04, Tobias: bei „Allein unterwegs“ ein Loch in der Mitte): Text und Handy stehen als Paar in der Mitte,
+   statt dass die Textspalte die ganze Breite nimmt und das Handy an den rechten Rand rückt. */
+@media (min-width: 900px) {
+  .szene__raster { grid-template-columns: minmax(0, 36rem) auto; justify-content: center; gap: clamp(3rem, 8vw, 9rem); }
+  .szene--links .szene__raster { grid-template-columns: auto minmax(0, 36rem); }
+  .szene__wechsel, .szene__marken { max-width: 34rem; }
+}
+.szene.ist-klick .szene__marken li { padding-right: 1.9rem; }
+@media (max-width: 899px) {
+  .szene.ist-klick .szene__marken li { padding-right: 1.25rem; }
+  .szene.ist-klick .szene__marken li::after { right: 0.35rem; top: 0.45rem; width: 0.7rem; height: 0.7rem; }
+}

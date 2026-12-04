@@ -126,13 +126,15 @@
     if (ohneBewegungApp || !("IntersectionObserver" in window)) return;
     /* Runde 167 (Luki): langsamer, damit man mitlesen kann, am Ende kurz stehen, dann von vorn. Sobald im Film
        eingeloggt ist (ab etwa 4,8 s), wechselt der Text daneben auf die Wahl der Ansicht. */
-    var TEMPO_LOGIN = 0.72, EINGELOGGT = 5.0;
+    // 2026-12-04 (Tobias): Einloggen etwas langsamer (vorher 0,72), WAHL = ab hier stehen die Karten der Ansichtswahl still
+    var TEMPO_LOGIN = 0.58, EINGELOGGT = 5.0, WAHL = 7.1;
     var wechsel = film.closest("section").querySelector("[data-login-wechsel]");
     var teile = wechsel ? alle(wechsel, ".app-wechsel__teil") : [];
     var drin = false, warte = 0;
     var textSetzen = function () {
       var an = v.currentTime >= EINGELOGGT;
       teile.forEach(function (t, i) { t.classList.toggle("ist-an", an ? i === 1 : i === 0); });
+      film.classList.toggle("zeigt-wahl", v.ended || v.currentTime >= WAHL);
     };
     var los = function () { v.preload = "auto"; v.defaultPlaybackRate = TEMPO_LOGIN; v.playbackRate = TEMPO_LOGIN; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     v.addEventListener("timeupdate", textSetzen);

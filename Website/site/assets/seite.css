@@ -2458,3 +2458,13 @@ body:has(.held--video) .oben:not(.ist-unten):not(.ist-menue) a:focus-visible, bo
 @media (min-width: 861px) and (max-width: 1400px) {
   .held--video .held__kopf h1 { font-size: clamp(2.4rem, 3.85vw, 4.4rem); }
 }
+
+/* ------------------------------------- große und breite Bildschirme -- */
+/* (2026-12-04) Bis 1600 × 1000 px bleibt alles wie am Mac (1rem = 16px). Darüber wächst 1rem mit
+   der kleineren der beiden Seiten, damit Schrift, Abstände und Raster auf großen Monitoren
+   nicht winzig in der Mitte stehen. Auf sehr breiten Bildschirmen (Ultrawide, curved) darf das
+   Raster zusätzlich breiter werden, sonst bleiben links und rechts riesige leere Flächen. */
+html { font-size: clamp(100%, min(1vw, 1.6vh), 200%); }
+@media (min-width: 1800px) {
+  html:root { --sc-maxw: max(82rem, min(84vw, 108rem)); }
+}

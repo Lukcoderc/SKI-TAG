@@ -12,9 +12,9 @@
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="scrollcraft.css?v=16">
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
-<link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/v2.css?v=13">
-<link rel="stylesheet" href="assets/wir-seite.css?v=21">
+<link rel="stylesheet" href="assets/seite.css?v=147">
+<link rel="stylesheet" href="assets/v2.css?v=14">
+<link rel="stylesheet" href="assets/wir-seite.css?v=23">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -99,9 +99,16 @@
         </div>
       </div>
       <figure class="wir3-held__bild">
+        <!-- 2026-12-04 (Tobias): Collage. Das Hauptfoto läuft über den rechten Rand hinaus, darunter ein zweites Foto im
+             gleichen Format (statt der blauen Fläche), dazu eine Karte, die ins Bild ragt. -->
+        <div class="wir3-held__rahmen wir3-held__rahmen--hinten" aria-hidden="true">
+          <!-- Unsplash XdT7bP2vY1A, Raphael Nicolas, Unsplash-Lizenz -->
+          <img src="assets/media/fenster-lift-m.webp?v=1" srcset="assets/media/fenster-lift-m.webp?v=1 1400w, assets/media/fenster-lift.webp?v=1 2800w" sizes="(min-width: 861px) 40vw, 80vw" alt="" width="1400" height="933" loading="lazy" decoding="async">
+        </div>
         <div class="wir3-held__rahmen">
           <img src="assets/media/wir-held.webp?v=1" srcset="assets/media/wir-held-m.webp?v=1 800w, assets/media/wir-held.webp?v=1 1200w" sizes="(min-width: 861px) 34rem, 92vw" alt="Eine Liftstütze vor blauem Himmel, darunter verschneite Tannen und eine leere Piste." width="1200" height="1600" fetchpriority="high" decoding="async">
         </div>
+        <figcaption class="wir3-held__marke"><span class="wir3-punkt" aria-hidden="true"></span><span>An Liften und Pisten wie diesen soll <b>SkiTag einmal schützen.</b></span></figcaption>
       </figure>
     </div>
   </section>
@@ -161,12 +168,12 @@
        das Foto links. Inhalt nur aus PRODUCT.md und der Chip-Seite, als Idee beschrieben. -->
   <section id="idee" class="wir3-idee" aria-labelledby="idee-titel">
     <div class="w wir3-idee__raster">
-      <!-- Unsplash 6QSEQRcyS74, Kristian Sarmiento, Unsplash-Lizenz -->
-      <img class="wir3-idee__bild" src="assets/media/wir-idee-m.webp?v=1" srcset="assets/media/wir-idee-m.webp?v=1 720w, assets/media/wir-idee.webp?v=1 1200w" sizes="(min-width: 861px) 30rem, 92vw" alt="Ein Skifahrer allein auf einer breiten Piste, dahinter verschneite Berge" width="1200" height="1500" loading="lazy" decoding="async">
+      <!-- 2026-12-04 (Tobias): Foto wie oben bis an den Rand, ohne Collage. Unsplash z9jpjTPosgc, Greg Rosenke, Unsplash-Lizenz -->
+      <figure class="wir3-idee__figur"><img class="wir3-idee__bild" src="assets/media/app-foto-allein-nebel-m.webp?v=1" srcset="assets/media/app-foto-allein-nebel-m.webp?v=1 1400w, assets/media/app-foto-allein-nebel.webp?v=1 2600w" sizes="(min-width: 861px) 45vw, 92vw" alt="Ein Skifahrer allein im Nebel vor verschneiten Tannen" width="1400" height="927" loading="lazy" decoding="async"></figure>
       <div class="wir3-idee__text">
         <h2 id="idee-titel" class="wir3-idee__titel">Unsere Idee.</h2>
         <p class="wir3-idee__unter">Hilfe, auch wenn <span class="wir3-blau">das Handy nicht kann.</span></p>
-        <p>Nach einem Sturz hat das Handy oft kein Netz oder steckt unerreichbar in der Jacke. Darum bauen wir einen Chip mit einem Knopf, der deinen Standort direkt an die Bergbahn schickt.</p>
+        <p>Am Anfang stand ein einfacher Gedanke: Wer am Berg stürzt, soll mit einem Knopf Hilfe holen können, ohne Handy und ohne Netz. Aus diesem Gedanken ist SkiTag geworden.</p>
         <a class="k-text wir3-idee__mehr" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
@@ -281,13 +288,13 @@
 </a>
 
 <script src="assets/v2.js?v=2" defer></script>
-<script src="assets/seite.js?v=90" defer></script>
+<script src="assets/seite.js?v=91" defer></script>
 <script src="assets/sprung-anfang.js?v=23" defer></script>
 <script src="assets/kopfleiste.js?v=2" defer></script>
 <script src="assets/vendor/gsap.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=12" defer></script>
+<script src="assets/wir-seite.js?v=13" defer></script>
 </body>
 </html>

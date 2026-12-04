@@ -24,11 +24,11 @@
 /* Seitenwechsel (Feedback 94): Browser ohne Übergang zwischen Seiten bekommen ein eigenes kurzes Einblenden (seite.css, seite.js) */
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
-<link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/chip-seite.css?v=56">
-<link rel="stylesheet" href="assets/chip-film.css?v=30">
+<link rel="stylesheet" href="assets/seite.css?v=147">
+<link rel="stylesheet" href="assets/chip-seite.css?v=57">
+<link rel="stylesheet" href="assets/chip-film.css?v=32">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/v2.css?v=13">
+<link rel="stylesheet" href="assets/v2.css?v=14">
 <link rel="stylesheet" href="assets/v2-alt.css?v=3">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
@@ -161,6 +161,8 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
         <!-- Feedback 142 (Lukas wählte aus Vorschlägen): Gruppe rufen als Mitteilungen. Dein Chip rückt nach links, rechts
              gleiten drei Karten herein wie Handy-Mitteilungen, in jeder wackelt ein kleiner Chip, dann ein Häkchen.
              Abgespielt per CSS bei data-zustand="gruppe" (chip-film.css, „Gruppe rufen als Mitteilungen“). -->
+        <!-- Kurz drücken (2026-12-04, Tobias): Funkwellen laufen von deinem Chip zu den Chips der Gruppe -->
+        <div class="gm-wellen" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="gm" aria-hidden="true">
           <p class="gm__kopf">Deine Gruppe:</p>
           <div class="gm__karte" style="--i:0"><span class="gm__chip"><img src="assets/media/chip-3d.webp?v=3" alt="" width="600" height="800" decoding="async" loading="lazy"></span><span class="gm__text"><b>Anna</b><span>Chip vibriert</span><span>Sieht deinen Standort in der App</span></span><i class="gm__ok"></i></div>
@@ -500,7 +502,7 @@ ScrollCraft.mount(document.body);
 </script>
 <script src="assets/vendor/gsap.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
-<script src="assets/seite.js?v=90" defer></script>
+<script src="assets/seite.js?v=91" defer></script>
 <script src="assets/gsap-effekte.js?v=7" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>

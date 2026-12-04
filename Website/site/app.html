@@ -24,10 +24,10 @@
 /* Seitenwechsel (Feedback 94): Browser ohne Übergang zwischen Seiten bekommen ein eigenes kurzes Einblenden (seite.css, seite.js) */
 if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");
 </script>
-<link rel="stylesheet" href="assets/seite.css?v=146">
-<link rel="stylesheet" href="assets/app-seite.css?v=42">
+<link rel="stylesheet" href="assets/seite.css?v=147">
+<link rel="stylesheet" href="assets/app-seite.css?v=43">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/v2.css?v=13">
+<link rel="stylesheet" href="assets/v2.css?v=14">
 <link rel="stylesheet" href="assets/v2-alt.css?v=3">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
@@ -150,6 +150,8 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
               <!-- Feedback 156: Aufnahmen aus der echten App, je Teil ein Film; app-seite.js spielt den passenden -->
               <div class="app-film" data-film>
                 <video class="app-film__clip" data-clip="0" muted playsinline preload="none" poster="assets/media/app-film/login.webp?v=2" width="600" height="1298"><source src="assets/media/app-film/login.webm?v=3" type="video/webm"><source src="assets/media/app-film/login.mp4?v=3" type="video/mp4"></video>
+                <!-- 2026-12-04 (Tobias): bei der Wahl der Ansicht nur die Namen in den weißen Karten, die Erklärung steht links -->
+                <div class="app-wahl"><span style="--o:30.6%; --h:15.9%">Solo-Fahrt</span><span style="--o:50.8%; --h:16.3%">Familie &amp; Gruppe</span><span style="--o:71.1%; --h:19.1%">Alles im Blick</span></div>
               </div>
             </div>
           </div>
@@ -405,13 +407,13 @@ ScrollCraft.mount(document.body);
 </script>
 <script src="assets/vendor/gsap.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
-<script src="assets/seite.js?v=90" defer></script>
+<script src="assets/seite.js?v=91" defer></script>
 <script src="assets/gsap-effekte.js?v=7" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
 <script src="assets/sprung-anfang.js?v=23" defer></script>
 <script src="assets/kopfleiste.js?v=2" defer></script>
-<script src="assets/app-seite.js?v=16" defer></script>
+<script src="assets/app-seite.js?v=17" defer></script>
 <script src="assets/app-auftritt.js?v=2" defer></script>
 <script src="assets/v2.js?v=2" defer></script>
 </body>

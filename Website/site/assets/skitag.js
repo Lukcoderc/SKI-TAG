@@ -163,8 +163,11 @@
     '<g class="tag__gondel"><path d="M0 -15 V-6" class="tag__gondel-buegel"/><circle cy="-15" r="2.6" class="tag__gondel-rolle"/>' +
       '<rect x="-12" y="-6" width="24" height="20" rx="5" class="tag__gondel-kabine"/><rect x="-8.5" y="-2.5" width="17" height="7" rx="2" class="tag__gondel-fenster"/></g>' +
     '<g class="tag__fahrer"><g class="tag__fahrer-dreh">' +
-      '<path d="M-9 9 L9 5" class="tag__fahrer-ski"/><path d="M-1 -9 L1 0 L-3 7 M1 0 L5 6" class="tag__fahrer-koerper"/>' +
-      '<path d="M-1 -6 L-7 -2 M0 -6 L7 -4" class="tag__fahrer-arme"/><circle cx="-1.5" cy="-12.5" r="3.2" class="tag__fahrer-kopf"/></g></g>';
+      // 2026-12-04 (Tobias: sah aus wie ein Snowboarder): zwei Ski, gebeugte Knie, Oberkörper nach vorn, zwei Stöcke
+      '<path d="M-11 9.6 L10 5.2 Q12.4 4.7 12.6 2.9 M-9 12.4 L12 8 Q14.4 7.5 14.6 5.7" class="tag__fahrer-ski"/>' +
+      '<path d="M-6.5 8.5 L4.6 -6.4 M-4 11 L7 -4.2" class="tag__fahrer-stock"/>' +
+      '<path d="M-2 -2 L2.2 -9.4 M-2 -2 L3.6 1.8 L-0.4 7.6 M-2 -2 L5.6 3.6 L2.2 10.2" class="tag__fahrer-koerper"/>' +
+      '<path d="M1.4 -8.2 L6.2 -5.2" class="tag__fahrer-arme"/><circle cx="4.4" cy="-12.6" r="3" class="tag__fahrer-kopf"/></g></g>';
   linie.parentNode.insertBefore(spurSvg, linie.nextSibling);
   wurzel.classList.add("js-spur");
   var spur = { seil: spurSvg.querySelector(".tag__seil-linie"), stuetzen: spurSvg.querySelector(".tag__stuetzen"),
@@ -322,8 +325,11 @@
     g.setAttribute("class", "talfahrt");
     g.innerHTML = '<path class="talfahrt__spur"/><path class="talfahrt__spur"/>' +
       '<g class="tag__fahrer talfahrt__fahrer"><g class="tag__fahrer-dreh">' +
-      '<path d="M-9 9 L9 5" class="tag__fahrer-ski"/><path d="M-1 -9 L1 0 L-3 7 M1 0 L5 6" class="tag__fahrer-koerper"/>' +
-      '<path d="M-1 -6 L-7 -2 M0 -6 L7 -4" class="tag__fahrer-arme"/><circle cx="-1.5" cy="-12.5" r="3.2" class="tag__fahrer-kopf"/></g></g>';
+      // 2026-12-04 (Tobias: sah aus wie ein Snowboarder): zwei Ski, gebeugte Knie, Oberkörper nach vorn, zwei Stöcke
+      '<path d="M-11 9.6 L10 5.2 Q12.4 4.7 12.6 2.9 M-9 12.4 L12 8 Q14.4 7.5 14.6 5.7" class="tag__fahrer-ski"/>' +
+      '<path d="M-6.5 8.5 L4.6 -6.4 M-4 11 L7 -4.2" class="tag__fahrer-stock"/>' +
+      '<path d="M-2 -2 L2.2 -9.4 M-2 -2 L3.6 1.8 L-0.4 7.6 M-2 -2 L5.6 3.6 L2.2 10.2" class="tag__fahrer-koerper"/>' +
+      '<path d="M1.4 -8.2 L6.2 -5.2" class="tag__fahrer-arme"/><circle cx="4.4" cy="-12.6" r="3" class="tag__fahrer-kopf"/></g></g>';
     ebene.appendChild(g);
     var spuren = g.querySelectorAll(".talfahrt__spur"), fahrer = g.querySelector(".talfahrt__fahrer"), dreh = fahrer.firstChild;
     // von der Bergstation (880, 104) zum Tal unten links beim Lift, in weichen Bögen quer zum Hang

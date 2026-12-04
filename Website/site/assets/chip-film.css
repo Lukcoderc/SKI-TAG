@@ -318,3 +318,36 @@
 .nr__helfer-name { fill: rgba(255, 255, 255, 0.85); stroke: none; font: 600 6.8px/1 var(--sc-font-text); letter-spacing: 0.02em; }
 .nr__helfer-hub { opacity: 1; }
 #der-chip[data-zustand="lauf"] .nr__helfer-hub { animation: none; }
+
+/* Kurz drücken länger und mit Funkwellen (2026-12-04, Tobias). Der Zustand dauert 7,6 s statt 4,6 s (seite.js GRUPPE),
+   die Karten bleiben entsprechend länger stehen. Von deinem Chip laufen Bögen hinüber zu den Karten der Gruppe;
+   jede Karte wackelt, wenn eine Welle ankommt. Am Handy liegen die Karten unter dem Chip, dort laufen die Wellen nach unten. */
+#der-chip[data-zustand="gruppe"] .gm__karte { animation-duration: 7.3s; }
+#der-chip[data-zustand="gruppe"] .gm__kopf { animation-duration: 7.6s; }
+#der-chip[data-zustand="gruppe"] .gm__chip img { animation: gm-wackeln 0.08s linear 8 both, gm-wackeln 0.08s linear 8 both, gm-wackeln 0.08s linear 8 both;
+  animation-delay: calc(0.95s + var(--i) * 0.3s), calc(2.55s + var(--i) * 0.3s), calc(4.15s + var(--i) * 0.3s); }
+.gm-wellen { position: absolute; z-index: 1; left: 23%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.gm-wellen i { position: absolute; left: 0; top: 0; width: 9rem; height: 9rem; margin: -4.5rem 0 0 -4.5rem; border-radius: 50%;
+  border: 4px solid transparent; border-right-color: #fff;
+  filter: drop-shadow(0 0 3px rgba(14, 29, 64, 0.45)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.6)); opacity: 0; will-change: transform, opacity; }
+#der-chip[data-zustand="gruppe"] .gm-wellen i { animation: gm-welle 1.6s cubic-bezier(0.3, 0.5, 0.4, 1) 4 both; }
+#der-chip[data-zustand="gruppe"] .gm-wellen i:nth-child(2) { animation-delay: 0.4s; }
+#der-chip[data-zustand="gruppe"] .gm-wellen i:nth-child(3) { animation-delay: 0.8s; }
+@keyframes gm-welle {
+  0% { opacity: 0; transform: translateX(4.5rem) scale(0.7); }
+  12% { opacity: 1; }
+  70% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateX(17rem) scale(1.7); }
+}
+@media (max-width: 860px) {
+  .gm-wellen { left: 50%; top: 30%; }
+  .gm-wellen i { border-right-color: transparent; border-bottom-color: #fff; }
+  @keyframes gm-welle {
+    0% { opacity: 0; transform: translateY(2.5rem) scale(0.55); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(11rem) scale(1.5); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #der-chip[data-zustand="gruppe"] .gm-wellen i { animation: none; opacity: 0; }
+}
