@@ -755,3 +755,9 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 #ueberblick.app-blick { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .js-app .app-wechsel { align-items: start; transition: height 650ms cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) { .js-app .app-wechsel { transition: none; } }
+
+/* 2026-12-04 (Tobias): Fotostreifen mit Schatten wie auf der Startseite */
+.app-bruch--schatten { position: relative; z-index: 1; box-shadow: 0 34px 60px -28px rgba(14, 29, 64, 0.45), 0 -18px 40px -30px rgba(14, 29, 64, 0.3); }
+.app-bruch--schatten .app-bruch__fenster { position: relative; }
+.app-bruch--schatten .app-bruch__fenster::after { display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 29, 64, 0.22), rgba(14, 29, 64, 0) 22%, rgba(14, 29, 64, 0) 78%, rgba(14, 29, 64, 0.26)) !important; }

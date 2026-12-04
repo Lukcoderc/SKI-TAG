@@ -75,3 +75,7 @@
 .fenster--streifen { height: clamp(11rem, 24vw, 19rem); clip-path: none; }
 .fenster--streifen .fenster__bild { position: absolute; }
 @media (max-width: 700px) { .fenster--streifen { height: clamp(8.5rem, 34vw, 12rem); } }
+/* Streifen mit Schatten (Schatten-Stil): weicher Schatten nach unten und ein leichter innerer Rand oben und unten */
+.fenster--streifen { position: relative; z-index: 1; box-shadow: 0 34px 60px -28px rgba(14, 29, 64, 0.45), 0 -18px 40px -30px rgba(14, 29, 64, 0.3); }
+.fenster--streifen::after { display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 29, 64, 0.22), rgba(14, 29, 64, 0) 22%, rgba(14, 29, 64, 0) 78%, rgba(14, 29, 64, 0.26)); }
