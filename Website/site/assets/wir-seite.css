@@ -673,3 +673,5 @@ section#kontakt.wir3-kontakt { background: linear-gradient(180deg, var(--v-grau-
 @media (max-width: 860px) {
   .wir5-idee .wir5-band { margin: 0; height: 28rem; border-radius: var(--v-r-l); box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); }
 }
+/* weniger Abstand vom Kontakt zum Footer */
+section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); background: linear-gradient(180deg, var(--v-grau-2, #f1f3f6) 0%, var(--v-grau-2, #f1f3f6) 55%, #fff 100%); }
