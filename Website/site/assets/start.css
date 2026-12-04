@@ -62,3 +62,5 @@
 @media (max-width: 860px) {
   .held__video::after { background: linear-gradient(180deg, rgba(20, 26, 38, 0.6) 0%, rgba(20, 26, 38, 0.45) 40%, rgba(20, 26, 38, 0.12) 70%, rgba(20, 26, 38, 0.25) 100%); }
 }
+/* Entsättigung steckt jetzt im Bild selbst, kein CSS-Filter mehr auf dem großen Foto */
+.held__film { filter: none !important; }

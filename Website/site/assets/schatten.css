@@ -31,3 +31,10 @@
    und dunkle Bänder gehen wieder randlos bis zum Rand der Seite. Wie in Runde 165 gewünscht fällt kein Schatten der
    Seite in ein Bild hinein, und die Bilder selbst haben keinen Schatten an ihren Kanten. ---------- */
 :is(.held--video, .am-berg--nacht, .fenster, .app-bruch, .app-abend, .app-kopf--foto, #innenleben) { box-shadow: none !important; }
+
+/* 2026-12-04: Handys ohne filter: drop-shadow. Der Filter wurde bei jeder Bewegung im Handybildschirm neu gerechnet und
+   hat die Seiten ausgebremst; ein box-shadow an der gerundeten Form sieht gleich aus und kostet fast nichts. */
+.iphone, .app-iphone, .nacht .app-iphone, .app-abend .app-iphone, .app-blick .app-iphone { filter: none !important;
+  border-radius: calc(var(--b, 19rem) * 0.17); box-shadow: -26px 26px 40px -18px hsl(var(--schatten-ton) / 0.32); }
+.nacht .app-iphone, .app-abend .app-iphone { box-shadow: -26px 26px 44px -16px rgba(0, 0, 0, 0.5); }
+.app-start__handy.iphone { box-shadow: none; }

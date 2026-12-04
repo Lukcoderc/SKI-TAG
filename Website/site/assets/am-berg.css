@@ -199,3 +199,19 @@
 .am-berg__karte:is(:hover, :focus-visible, .ist-offen) .am-berg__tipp { opacity: 0; transform: scale(0.8); animation: none; }
 @keyframes karte-tipp { 0%, 78%, 100% { transform: none; } 84% { transform: scale(0.88); } 90% { transform: scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .am-berg__tipp { animation: none; } }
+
+/* 2026-12-04 (Tobias: Hover ruckelt, Karten sehen schief aus): schnell und leicht. Kein clip-path mehr (der musste bei
+   jedem Bild neu schneiden), sondern overflow + Rundung; Hover reagiert sofort und kurz; kein Filter auf den Fotos. */
+.am-berg__karte .am-berg__foto { clip-path: none; overflow: hidden; border-radius: clamp(1.1rem, 1.8vw, 1.6rem); transform: translateZ(0); }
+.am-berg__karte { transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.am-berg__karte .am-berg__foto img { filter: none !important; transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.am-berg__karte .am-berg__inhalt { transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.am-berg__unter, .am-berg__kann li { transition: opacity 220ms ease, transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.am-berg__kann li:nth-child(n) { transition-delay: 0ms; }
+.am-berg__karte .am-berg__name b::after { transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .am-berg__karte:hover { transform: scale(0.985); }
+  .am-berg__karte:hover .am-berg__foto img { transform: scale(1.05); }
+}
+/* keine orange Ecke beim Hover (alte Regel färbte das Schatten-Pseudo-Element) */
+.am-berg__karte:is(:hover, :focus-visible, .ist-offen)::before { transform: none; background: none; }

@@ -34,11 +34,8 @@
   var liste = $(".am-berg__punkte"), punkte = $$(".am-berg__punkte li"), punktText = $$(".am-berg__punkte li span"), karten = $$(".am-berg__karte");
   var bilder = karten.map(function (k) { return k.querySelector("img"); }), texte = karten.map(function (k) { return k.querySelector(".am-berg__kopfzeile"); });
 
-  // 1 · Fläche: von der abgerundeten Karte zur vollen Breite
-  gsap.fromTo(akt, { clipPath: handy ? "inset(0% 3% 0% 3% round 28px)" : "inset(0% 6% 0% 6% round 48px)" }, {
-    clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
-    scrollTrigger: { trigger: akt, start: "top bottom", end: "top 25%", scrub: 0.6 }
-  });
+  // 1 · (2026-12-04) Der mitlaufende Beschnitt der ganzen Fläche beim Scrollen ist raus: er musste die große Fläche in
+  //     jedem Bild neu zeichnen und hat auf vielen Rechnern geruckelt.
 
   // 2 · Auftritt
   var buchstaben = SplitText.create(titel, { type: "words,chars", wordsClass: "ab-wort", charsClass: "ab-zeichen" }).chars;
@@ -48,8 +45,8 @@
   gsap.set(auge, { x: -24, opacity: 0 });
   if (zeilen.length) gsap.set(zeilen, { yPercent: 105 });
   if (liste) { gsap.set([liste].concat(punkte), { "--linie": 0 }); gsap.set(punkte, { "--strich": 0 }); gsap.set(punktText, { y: 22, opacity: 0 }); }
-  gsap.set(karten, { y: handy ? 120 : 220, rotateX: 32, rotateY: function (i) { return handy ? 0 : [-14, 0, 14][i] || 0; }, scale: 0.82, opacity: 0, transformPerspective: 1200, transformOrigin: "50% 100%" });
-  gsap.set(bilder, { scale: 1.45, transition: "none" });
+  // Karten: nur Verschieben und Einblenden (kein 3D, kein Vergrößern der großen Fotos)
+  gsap.set(karten, { y: handy ? 50 : 70, opacity: 0 });
   gsap.set(texte, { y: 26, opacity: 0 });
 
   var tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
@@ -62,18 +59,11 @@
   ScrollTrigger.create({ trigger: akt, start: "top 42%", once: true, onEnter: function () { tl.play(); } });
   // die Karten liegen weiter unten: eigener Auslöser, sobald sie selbst gut im Bild sind
   var tlk = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
-  tlk.to(karten, { y: 0, rotateX: 0, rotateY: 0, scale: 1, opacity: 1, duration: 1.6, stagger: 0.14 }, 0)
-    .to(bilder, { scale: 1.02, duration: 2.2, ease: "power3.out", stagger: 0.14, clearProps: "transition,transform,scale" }, 0)
-    .to(texte, { y: 0, opacity: 1, duration: 0.9, stagger: 0.14 }, 0.7);
+  tlk.to(karten, { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, clearProps: "transform,opacity" }, 0)
+    .to(texte, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, clearProps: "transform,opacity" }, 0.4);
   ScrollTrigger.create({ trigger: $(".am-berg__karten"), start: "top 78%", once: true, onEnter: function () { tlk.play(); } });
 
-  // 3 · Tiefe beim Weiterscrollen (erst nach dem Auftritt, damit sich beides nicht in die Quere kommt)
-  if (!handy) tlk.eventCallback("onComplete", function () {
-    karten.forEach(function (k, i) {
-      gsap.fromTo(k, { y: 0 }, { y: [-40, 30, -70][i] || 0, ease: "none",
-        scrollTrigger: { trigger: akt, start: "top 20%", end: "bottom top", scrub: 0.8 } });
-    });
-  });
+  // 3 · (2026-12-04) Die Karten verschieben sich beim Scrollen nicht mehr gegeneinander: sie stehen ruhig in einer Reihe.
 })();
 
 /* Runde 161: Am Handy (ohne Hover) öffnet ein Antippen die Karte, ein zweites schließt sie; es ist immer nur eine offen. */
