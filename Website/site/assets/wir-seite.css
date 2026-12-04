@@ -864,3 +864,18 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 @keyframes wir3-auf { to { clip-path: inset(0 0 0 0 round 999px); } }
 @keyframes wir3-glanz { to { transform: translateX(480%); } }
 @media (prefers-reduced-motion: reduce) { .wir3-mark { animation: none; clip-path: none; } .wir3-mark::after { display: none; } }
+
+/* 2026-12-05 (Tobias): „drei HTL-Schüler mit einem Ziel“ wie die Daten-Box unten: eine eingedrückte Fläche mit innerem
+   Schatten. Sie liegt erst erhaben auf und wird dann hineingedrückt. Bleibt inline, damit der Abstand zur Zeile darüber
+   und darunter gleich bleibt, und immer in einer Zeile. */
+.wir3-mark { display: inline; position: static; overflow: visible; clip-path: none; white-space: nowrap; vertical-align: baseline;
+  margin: 0 0.05em; padding: 0.12em 0.5em; line-height: inherit; border-radius: 8px;
+  font-weight: 750; color: #2a4a8f; letter-spacing: -0.01em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: #fff; box-shadow: 0 8px 18px -8px rgba(11, 20, 39, 0.35), 0 0 0 1px rgba(11, 20, 39, 0.06);
+  animation: wir3-rein 900ms cubic-bezier(0.22, 1, 0.36, 1) 700ms forwards; }
+.wir3-mark::after { content: none; display: none; animation: none; }
+@keyframes wir3-rein {
+  55% { background: #f4f6f9; box-shadow: 0 1px 2px rgba(11, 20, 39, 0.1), 0 0 0 1px rgba(11, 20, 39, 0.05); }
+  to { background: #e8ecf2; box-shadow: inset 0 2px 7px rgba(11, 20, 39, 0.16), inset 0 0 0 1px rgba(11, 20, 39, 0.06); } }
+@media (prefers-reduced-motion: reduce) { .wir3-mark { animation: none; background: #e8ecf2; box-shadow: inset 0 2px 7px rgba(11, 20, 39, 0.16), inset 0 0 0 1px rgba(11, 20, 39, 0.06); } }

@@ -43,7 +43,13 @@
       var spur = p.querySelector(".sw-spur path");
       var tl = gsap.timeline({ scrollTrigger: { trigger: p.parentNode, start: "top 92%", end: "center 50%", scrub: 0.6 } });
       tl.fromTo(w, { xPercent: -120, opacity: 0 }, { xPercent: 0, opacity: 1, ease: "power3.out", stagger: 0.18, duration: 1 });
-      if (spur) tl.fromTo(spur, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "power2.inOut", duration: 0.7 }, ">-0.15");
+      /* 2026-12-05 (Tobias: Linie „spawnt“): pathLength + non-scaling-stroke misst den Strich in Pixeln, darum wird die Linie
+         jetzt mit einem Ausschnitt von links nach rechts aufgezogen, weich und mit dem Scrollen */
+      if (spur) {
+        var svg = spur.ownerSVGElement;
+        gsap.set(spur, { strokeDasharray: "none", strokeDashoffset: 0 });
+        tl.fromTo(svg, { clipPath: "inset(-50% 100% -50% 0%)" }, { clipPath: "inset(-50% 0% -50% 0%)", ease: "power2.inOut", duration: 1.1 }, ">-0.3");
+      }
     });
   }
 
