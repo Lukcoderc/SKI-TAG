@@ -44,3 +44,10 @@
 }
 /* „SKI TAG“ im Hintergrund: auf dem hellen Foto ein Hauch Blau statt Weiß */
 .held--video .held__wort { color: rgba(14, 30, 66, 0.05); }
+/* Runde 2 (Tobias: zu weiß): engerer Ausschnitt, die Berge füllen mehr vom Bild, Schleier etwas kräftiger */
+.held__film { object-position: 50% 70%; filter: contrast(1.05) saturate(0.95); }
+@media (min-width: 861px) {
+  .held__video::after { background:
+    linear-gradient(90deg, rgba(14, 30, 66, 0.68) 0%, rgba(14, 30, 66, 0.5) 36%, rgba(14, 30, 66, 0.18) 64%, rgba(14, 30, 66, 0.1) 100%),
+    linear-gradient(180deg, rgba(14, 30, 66, 0.36) 0%, rgba(14, 30, 66, 0.12) 12%, rgba(14, 30, 66, 0) 24%); }
+}

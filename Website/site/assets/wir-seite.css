@@ -828,3 +828,9 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir9-collage { min-height: clamp(30rem, calc(100svh - 12.5rem), 56rem); }
 }
 @media (max-width: 860px) { .wir3-held { padding-bottom: 3.5rem; } }
+/* Noch mehr Weiß vor dem blauen Team-Teil */
+@media (min-width: 861px) {
+  .wir3-held { padding-bottom: clamp(6.5rem, 13vh, 10rem); }
+  .wir9-collage { min-height: clamp(28rem, calc(100svh - 16rem), 54rem); }
+}
+@media (max-width: 860px) { .wir3-held { padding-bottom: 5rem; } }
