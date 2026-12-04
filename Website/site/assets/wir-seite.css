@@ -347,53 +347,8 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
   .wir4-stapel__karte[style*="--n:3"] { transform: var(--p3); z-index: 1; }
 }
 
-/* Unsere Idee: dunkel, groß, Fotos als laufender Hintergrund */
-.wir4-idee { position: relative; z-index: 2; isolation: isolate; overflow: hidden; background: var(--v-nacht, #0b1427); color: #fff;
-  padding-block: clamp(6rem, 13vw, 11rem); }
-.wir4-idee__grund { position: absolute; inset: 0; z-index: -1; }
-.wir4-idee__grund::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(8, 15, 32, 0.72) 0%, rgba(8, 15, 32, 0.55) 40%, rgba(8, 15, 32, 0.86) 100%),
-              linear-gradient(90deg, rgba(8, 15, 32, 0.6), rgba(8, 15, 32, 0.1) 70%); }
-.wir4-idee__spur { display: flex; height: 100%; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform;
-  animation: idee-lauf 140s linear infinite; }
-.wir4-idee__spur li { flex: none; height: 100%; }
-.wir4-idee__spur img { display: block; height: 100%; width: auto; }
-@keyframes idee-lauf { to { transform: translate3d(-50%, 0, 0); } }
-.wir4-idee.ruht .wir4-idee__spur { animation-play-state: paused; }
-.wir4-idee__auge { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 clamp(1.2rem, 2vw, 1.8rem); font-size: 0.82rem; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
-.wir4-idee__auge::before { content: ""; width: 2.6rem; height: 2px; background: currentColor; }
-.wir4-idee__titel { margin: 0; max-width: 12ch; font: 800 clamp(3.4rem, 1rem + 8.4vw, 10rem)/0.88 var(--sc-font-display); letter-spacing: -0.06em;
-  color: #fff; text-wrap: balance; }
-.wir4-zeile { display: inline-block; }
-.wir4-idee__hell { color: #9fbcf5; }
-.wir4-idee__raster { display: grid; gap: clamp(2.5rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5.5rem); }
-@media (min-width: 961px) { .wir4-idee__raster { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: start; } }
-.wir4-idee__lead { margin: 0; max-width: 30ch; font: 600 clamp(1.45rem, 1.05rem + 1.3vw, 2.3rem)/1.22 var(--sc-font-display); letter-spacing: -0.025em; color: #fff; }
-.wir4-idee__text { margin: 1.3rem 0 0; max-width: 34rem; font-size: clamp(1.08rem, 1rem + 0.35vw, 1.3rem); line-height: 1.55; color: rgba(255, 255, 255, 0.78); }
-.wir4-idee__mehr { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem; padding: 0.95rem 1.4rem; border-radius: 999px;
-  background: #fff; color: var(--v-tinte); font-weight: 650; text-decoration: none; transition: transform 200ms ease, background-color 200ms ease; }
-.wir4-idee__mehr svg { width: 1rem; height: 1rem; transition: transform 200ms ease; }
-@media (hover: hover) and (pointer: fine) { .wir4-idee__mehr:hover { background: #e7eefc; } .wir4-idee__mehr:hover svg { transform: translateX(3px); } }
-.wir4-idee__schritte { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.22); }
-.wir4-idee__schritte li { display: grid; grid-template-columns: clamp(3.4rem, 5vw, 5rem) minmax(0, 1fr); column-gap: 1rem; align-items: baseline;
-  padding-block: clamp(1.3rem, 2.2vw, 1.9rem); border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
-.wir4-idee__schritte b { grid-row: span 2; font: 800 clamp(1.8rem, 1.2rem + 1.6vw, 2.8rem)/1 var(--sc-font-display); letter-spacing: -0.05em; color: #9fbcf5; }
-.wir4-idee__schritte h3 { margin: 0; font: 720 clamp(1.35rem, 1.05rem + 0.9vw, 1.9rem)/1.1 var(--sc-font-display); letter-spacing: -0.03em; color: #fff; }
-.wir4-idee__schritte p { margin: 0.45rem 0 0; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.5; color: rgba(255, 255, 255, 0.76); }
-@media (max-width: 860px) {
-  .wir4-idee__grund::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0.78), rgba(8, 15, 32, 0.66) 40%, rgba(8, 15, 32, 0.9)); }
-  .wir4-idee__spur { animation-duration: 110s; }
-}
-@media (prefers-reduced-motion: reduce) { .wir4-idee__spur { animation: none; } }
 /* Kontakt beginnt direkt unter dem dunklen Abschnitt */
 section#kontakt.wir3-kontakt { box-shadow: inset 0 30px 36px -30px rgba(11, 20, 39, 0.3); }
-/* Fotos im Hintergrund gehen weich ineinander über statt mit harter Kante; etwas mehr Bild sichtbar */
-.wir4-idee__spur li { margin-right: -10rem; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10rem, #000 calc(100% - 10rem), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 10rem, #000 calc(100% - 10rem), transparent 100%); }
-.wir4-idee__grund::after {
-  background: linear-gradient(180deg, rgba(8, 15, 32, 0.62) 0%, rgba(8, 15, 32, 0.42) 45%, rgba(8, 15, 32, 0.84) 100%),
-              linear-gradient(90deg, rgba(8, 15, 32, 0.55), rgba(8, 15, 32, 0.05) 75%); }
 /* Handy: der Fotostapel kommt gleich unter den Titel, damit er im ersten Bild zu sehen ist */
 @media (max-width: 860px) {
   .wir3-held__text { display: contents; }
@@ -406,3 +361,63 @@ section#kontakt.wir3-kontakt { box-shadow: inset 0 30px 36px -30px rgba(11, 20, 
   .wir3-held__knoepfe { order: 5; }
   .wir3-zahlen { order: 6; }
 }
+
+/* =====================================================================================================================
+   2026-12-04 · Tobias Runde 5
+   Kopf: der Fotostapel ragt wieder bis an den rechten Rand. Das Team liegt auf Dunkelblau und schiebt sich mit einer
+   schrägen Kante unter den Kopf; sein Schatten fällt auf das Weiß von „Unsere Idee“. Danach ein Fotoband als Trennung
+   zum Kontakt, oben und unten weich ins Weiß verlaufend.
+   ===================================================================================================================== */
+.wir3-held, .wir5-idee { --aussen: max(var(--v-rand), (100vw - var(--v-breite)) / 2); --schraeg: clamp(3rem, 8vw, 9rem); }
+@media (min-width: 861px) {
+  .wir3-held { padding-bottom: calc(var(--schraeg) + 1.5rem); }
+  .wir4-stapel { justify-self: end; height: clamp(28rem, calc(100svh - 12rem), 50rem); margin-right: calc(-1 * var(--aussen) - 4%); }
+}
+@media (max-width: 860px) {
+  .wir3-held { padding-bottom: calc(var(--schraeg) + 1rem); }
+  .wir4-stapel { margin-left: auto; margin-right: calc(-1 * var(--v-rand) - 9vw); width: min(80vw, 26rem); }
+}
+
+/* Team auf Dunkelblau, schräge Oberkante */
+.wir3-team { position: relative; z-index: 3; margin-top: calc(-1 * var(--schraeg, clamp(3rem, 8vw, 9rem)));
+  --schraeg: clamp(3rem, 8vw, 9rem);
+  padding-top: calc(var(--v-abstand) + var(--schraeg)); box-shadow: none; color: #fff;
+  background: radial-gradient(60rem 30rem at 85% 20%, rgba(80, 125, 220, 0.35), rgba(80, 125, 220, 0)), linear-gradient(160deg, #1d3a7a 0%, var(--v-nacht) 70%);
+  clip-path: polygon(0 0, 100% var(--schraeg), 100% 100%, 0 100%); }
+.wir3-team .auge { color: #9fbcf5; }
+.wir3-team .titel-2 { color: #fff; }
+.wir3-team .wir3-blau { color: #9fbcf5; }
+.wir3-team .titel-3 { color: #fff; }
+.wir3-team .wir2__rolle { color: rgba(255, 255, 255, 0.7); }
+.wir3-team .wir2__portrait { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55); }
+
+/* Unsere Idee: weiß, der Schatten des Teams fällt von oben darauf */
+.wir5-idee { position: relative; z-index: 2; background: #fff; padding-block: var(--v-abstand) clamp(3rem, 6vw, 5rem);
+  box-shadow: inset 0 46px 46px -34px rgba(11, 20, 39, 0.38); }
+.wir5-idee__kopf { display: grid; gap: clamp(1.6rem, 3vw, 2.5rem) clamp(3rem, 6vw, 6rem); align-items: end; }
+@media (min-width: 961px) { .wir5-idee__kopf { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
+.wir5-idee__titel { margin: 0.5rem 0 0; font: 800 clamp(3rem, 1rem + 6vw, 7.4rem)/0.9 var(--sc-font-display); letter-spacing: -0.06em; color: var(--v-tinte); text-wrap: balance; }
+.wir5-idee__gedanke p { margin: 0 0 1.6rem; max-width: 32rem; font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem); line-height: 1.5; color: var(--v-text); }
+.wir5-idee__schritte { display: grid; gap: 0 clamp(1.5rem, 3vw, 3rem); margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; list-style: none; }
+@media (min-width: 761px) { .wir5-idee__schritte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wir5-idee__schritte li { padding-top: clamp(1.2rem, 2vw, 1.6rem); border-top: 2px solid var(--v-linie); }
+@media (max-width: 760px) { .wir5-idee__schritte li { padding-bottom: 1.3rem; } }
+.wir5-idee__schritte b { display: block; font: 800 clamp(2rem, 1.4rem + 1.6vw, 3rem)/1 var(--sc-font-display); letter-spacing: -0.05em; color: var(--v-blau); }
+.wir5-idee__schritte h3 { margin: 0.7rem 0 0; font: 720 clamp(1.3rem, 1.05rem + 0.7vw, 1.7rem)/1.1 var(--sc-font-display); letter-spacing: -0.03em; color: var(--v-tinte); }
+.wir5-idee__schritte p { margin: 0.5rem 0 0; max-width: 24rem; font-size: 1.05rem; line-height: 1.5; color: var(--v-text); }
+
+/* Fotoband als Trennung: läuft seitlich, oben und unten Verlauf ins Weiß */
+.wir5-band { position: relative; z-index: 1; height: clamp(15rem, 40vh, 28rem); overflow: hidden; background: #fff;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%); }
+.wir5-band__spur { display: flex; height: 100%; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform;
+  animation: band-drittel 100s linear infinite; }
+.wir5-band__spur li { flex: none; height: 100%; margin-right: -8rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8rem, #000 calc(100% - 8rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 8rem, #000 calc(100% - 8rem), transparent 100%); }
+.wir5-band__spur img { display: block; height: 100%; width: auto; }
+.wir5-band.ruht .wir5-band__spur { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .wir5-band__spur { animation: none; } }
+section#kontakt.wir3-kontakt { box-shadow: none; }
+@keyframes idee-lauf { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes band-drittel { to { transform: translate3d(-33.3333%, 0, 0); } }
