@@ -54,3 +54,11 @@
 /* Runde 3: neues Foto (helle Berge, hellblauer Himmel), wieder voller Ausschnitt */
 .held__film { object-position: 50% 55%; filter: none; }
 @media (max-width: 860px) { .held__film { object-position: 50% 60%; } }
+/* Runde 4 (Tobias: zu blau): Foto entsättigt, Schleier grauer statt blau */
+.held__film { filter: saturate(0.35) brightness(1.04); }
+.held__video::after { background:
+  linear-gradient(90deg, rgba(20, 26, 38, 0.62) 0%, rgba(20, 26, 38, 0.42) 36%, rgba(20, 26, 38, 0.12) 64%, rgba(20, 26, 38, 0.05) 100%),
+  linear-gradient(180deg, rgba(20, 26, 38, 0.3) 0%, rgba(20, 26, 38, 0.08) 12%, rgba(20, 26, 38, 0) 24%); }
+@media (max-width: 860px) {
+  .held__video::after { background: linear-gradient(180deg, rgba(20, 26, 38, 0.6) 0%, rgba(20, 26, 38, 0.45) 40%, rgba(20, 26, 38, 0.12) 70%, rgba(20, 26, 38, 0.25) 100%); }
+}
