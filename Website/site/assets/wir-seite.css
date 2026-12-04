@@ -744,3 +744,6 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 .wir5-idee .wir5-band__spur { gap: 0.5rem; }
 .wir5-idee .wir5-band__spur li { border-radius: 12px; }
 @media (max-width: 860px) { .wir5-idee .wir5-band { border-radius: 12px 0 0 12px; } }
+/* Linien bis ganz unten: Strichlänge in Bildschirm-Pixeln (wegen non-scaling-stroke), länger als jede Linie */
+.linien-warten .wir15-linien path { stroke-dasharray: 4000 4000; stroke-dashoffset: 4000; }
+.linien-an .wir15-linien path { stroke-dashoffset: 0; transition-duration: 3.2s; }
