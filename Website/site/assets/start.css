@@ -21,3 +21,7 @@
 .druck-satz__ring { position: absolute; left: -0.45em; top: 50%; width: 0.5em; height: 0.5em; margin-top: -0.25em; border-radius: 50%;
   border: 0.06em solid #ff7a45; opacity: 0; pointer-events: none; }
 .fenster--druck::after { background: linear-gradient(180deg, rgba(8, 15, 38, 0) 30%, rgba(8, 15, 38, 0.62) 100%); }
+
+/* 2026-12-04 (Tobias): derselbe graue Hover wie bei den vier Punkten auch bei den drei Zahlen oben */
+.spec__zahlen > div { transition: background-color 300ms ease; }
+.spec__zahlen > div:hover { background: #fafbfc; }
