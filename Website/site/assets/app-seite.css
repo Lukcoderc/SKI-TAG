@@ -733,3 +733,9 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 /* Abdeckungen der Ansichtswahl: Deckkraft und Größe setzt app-seite.js Bild für Bild aus der Videozeit */
 .app-wahl span { transition: none; transform-origin: -38% -6%; will-change: transform, opacity; }
 .app-wahl span { left: 24.8%; width: 61.6%; padding-left: 1.1%; box-sizing: border-box; transform-origin: -34.6% -6%; }
+
+/* 2026-12-04 (Tobias): kurzer Hinweis über den vier Feldern, ohne eigene Box */
+.app-zugaenge-info { margin: clamp(1.6rem, 3vw, 2.2rem) 0 0.8rem; font-size: 0.98rem; font-weight: 600; color: var(--leise, #5b6473); }
+.app-zugaenge-info + .app-zugaenge { margin-top: 0; }
+@media (max-width: 860px) { .app-zugaenge-info { grid-column: 1 / -1; } }
+@media (max-width: 600px) { #ueberblick .app-zugaenge-info { order: 2; margin-top: 2rem; } #ueberblick .app-zugaenge { order: 3; margin-top: 0; } }
