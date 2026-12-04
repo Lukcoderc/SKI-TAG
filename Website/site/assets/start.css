@@ -104,3 +104,5 @@
 /* 2026-12-05 (Tobias): „losfahren!“ im Blau des Nach-oben-Knopfs, mit hellem Schein, damit es auf dem Foto lesbar bleibt */
 .streifen-wort .sw--ziel { color: #2a4a8f; text-shadow: 0 0 1px #fff, 0 0 14px rgba(255,255,255,0.95), 0 0 28px rgba(255,255,255,0.7); }
 .streifen-wort .sw-spur path { stroke: #2a4a8f; }
+/* 2026-12-05 (Tobias): Schein um „losfahren!“ etwas zurück */
+.streifen-wort .sw--ziel { text-shadow: 0 0 1px rgba(255,255,255,0.8), 0 0 10px rgba(255,255,255,0.55); }

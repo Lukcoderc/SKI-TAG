@@ -840,8 +840,11 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir9-collage { min-height: clamp(27rem, calc(100svh - 19rem), 52rem); }
 }
 @media (max-width: 860px) { .wir3-held { padding-bottom: 6.5rem; } }
-/* 2026-12-05 (Tobias): „Drei HTL-Schüler. Ein Ziel.“ als eigene Zeile, zweiter Teil grau wie bei „Die App.“ */
-.wir3-ziel { margin: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(0.9rem, 1.6vw, 1.3rem); font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; color: var(--sc-ink, #0e1d40); }
-.wir3-ziel span { display: block; }
-.wir3-ziel__grau { color: #9aa1b2; margin-top: 0.12em; }
-.wir3-ziel { order: 4; }
+/* 2026-12-05 (Tobias): „drei HTL-Schüler mit einem Ziel“ im Text, hervorgehoben wie mit einem Marker,
+   der beim Laden von links nach rechts darüberzieht */
+.wir3-mark { font-weight: 700; color: #2a4a8f; padding: 0 0.12em; margin: 0 -0.04em;
+  background: linear-gradient(transparent 44%, rgba(42, 74, 143, 0.2) 44%, rgba(42, 74, 143, 0.2) 94%, transparent 94%) no-repeat 0 0 / 0% 100%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  animation: wir3-marker 900ms cubic-bezier(0.22, 1, 0.36, 1) 650ms forwards; }
+@keyframes wir3-marker { to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .wir3-mark { animation: none; background-size: 100% 100%; } }
