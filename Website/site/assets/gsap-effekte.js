@@ -12,7 +12,7 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(SplitText);
 
-  var titel = Array.prototype.slice.call(document.querySelectorAll("h2.sc-display, h2.szene__titel, h2.wir-h2, p.streifen-wort"));
+  var titel = Array.prototype.slice.call(document.querySelectorAll("h2.sc-display, h2.szene__titel, h2.wir-h2"));
   var vh = window.innerHeight;
   titel = titel.filter(function (h) {
     var r = h.getBoundingClientRect();
@@ -33,6 +33,16 @@
     gsap.set(teil.words, { yPercent: 110 });
     beob.observe(h);
   });
+
+  /* Wort im Fotostreifen: gleitet Wort für Wort von links herein, im Takt des Scrollens */
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    Array.prototype.slice.call(document.querySelectorAll("p.streifen-wort")).forEach(function (p) {
+      var w = SplitText.create(p, { type: "words", mask: "words", wordsClass: "gs-wort" }).words;
+      gsap.fromTo(w, { xPercent: -120, opacity: 0 }, { xPercent: 0, opacity: 1, ease: "power3.out", stagger: 0.18,
+        scrollTrigger: { trigger: p.parentNode, start: "top 92%", end: "center 55%", scrub: 0.6 } });
+    });
+  }
 
   /* Bildfenster-Satz: Wörter starten blass und werden mit dem Scrollen nacheinander voll weiß (wie .wir2__satz) */
   if (window.ScrollTrigger) {
