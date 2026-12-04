@@ -430,3 +430,92 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 .wir3-band__marke { bottom: clamp(3.6rem, 6vw, 5.6rem); }
 @media (max-width: 860px) { .wir3-band__marke { bottom: 2.4rem; left: var(--v-rand); right: var(--v-rand); max-width: none; } }
 @media (min-width: 861px) { .wir3-band__marke { bottom: clamp(5.4rem, 8vw, 7.4rem); } }
+
+/* 2026-12-04 Runde 3: „Unser Ziel“ sitzt jetzt mitten auf der Collage (eigener Abschnitt mit Sturmfoto entfällt).
+   Zwei Reihen laufen gegeneinander, der Satz liegt als Karte darüber. */
+.wir3-band { padding-block: clamp(2rem, 3.5vw, 3rem) clamp(2.6rem, 4.5vw, 3.8rem); }
+.wir3-band__reihen { display: grid; gap: clamp(0.8rem, 1.4vw, 1.4rem); }
+.wir3-band__spur--rueck { animation-direction: reverse; animation-duration: 95s; }
+.wir3-band__spur--rueck li, .wir3-band__spur--rueck li:nth-child(3n) { height: clamp(10rem, 16vw, 15rem); }
+.wir3-band__spur--rueck li:nth-child(2n) { translate: none; }
+.wir3-band__satz { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; box-sizing: border-box;
+  width: min(42rem, calc(100% - 2 * var(--v-rand))); padding: clamp(1.4rem, 2.6vw, 2.4rem) clamp(1.4rem, 3vw, 2.8rem);
+  border-radius: clamp(1.2rem, 2vw, 1.8rem); background: rgba(255, 255, 255, 0.94); text-align: center;
+  box-shadow: 0 30px 70px -28px rgba(11, 20, 39, 0.55), 0 0 0 1px rgba(11, 20, 39, 0.05); }
+@supports (backdrop-filter: blur(8px)) { .wir3-band__satz { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px) saturate(1.2); } }
+.wir3-band__satz .auge { margin: 0 0 0.7rem; }
+.wir3-band__satz p { margin: 0 auto; max-width: 22ch; font: 660 clamp(1.7rem, 1rem + 2.4vw, 3.2rem)/1.1 var(--sc-font-display); letter-spacing: -0.04em; color: var(--v-tinte); text-wrap: balance; }
+.wir3-band__satz p span { color: var(--v-blau); }
+@media (max-width: 860px) {
+  .wir3-band__spur li { height: 11rem; } .wir3-band__spur li:nth-child(3n) { height: 9.5rem; }
+  .wir3-band__spur--rueck li, .wir3-band__spur--rueck li:nth-child(3n) { height: 9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wir3-band { overflow: hidden; } }
+
+/* Runde 3: Kopf wieder als Collage. Hinten ruhiges Foto, vorn der Bildlauf (wie ein Video). */
+@media (min-width: 861px) {
+  .wir3-held__rahmen.wir3-lauf { margin-left: 12%; height: clamp(26rem, 68vh, 44rem); }
+}
+@media (min-width: 1800px) { .wir3-held__rahmen.wir3-lauf { margin-left: 18%; } }
+.wir3-held__rahmen--hinten img { object-position: 50% 40%; }
+@media (max-width: 860px) {
+  .wir3-held__rahmen.wir3-lauf { margin-left: 10%; }
+}
+
+/* Runde 3b: keine Kästchen, sondern ein durchgehendes Fotoband über die ganze Breite (wie früher das große Ziel-Foto).
+   Fotos hängen nahtlos aneinander und laufen langsam durch; der Satz liegt mittig darauf. */
+.wir3-band { padding: 0; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.wir3-band__reihen { gap: 0; }
+.wir3-band__spur { gap: 0; padding: 0; animation-duration: 90s; }
+.wir3-band__spur li, .wir3-band__spur li:nth-child(3n), .wir3-band__spur li:nth-child(2n) {
+  height: clamp(24rem, 62vh, 40rem); border-radius: 0; box-shadow: none; translate: none; background: #9fb3c8; }
+.wir3-band__reihen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 60% at 50% 50%, rgba(11, 20, 39, 0.28), transparent 75%); }
+@media (max-width: 860px) {
+  .wir3-band__spur li, .wir3-band__spur li:nth-child(3n), .wir3-band__spur li:nth-child(2n) { height: 26rem; }
+}
+
+/* Runde 3c: vorderes Bild = Bildlauf aus vier Fotos (Lift, Freunde, Schwung, Tiefschnee), je 5 s, mit spürbarem Zoom und Schwenk */
+.wir3-lauf--4 .wir3-lauf__bild { animation: lauf4-blende 20s linear infinite, lauf4-zoom 20s linear infinite; animation-delay: calc(var(--n) * 5s - 0.8s); }
+.wir3-lauf--4 .wir3-lauf__balken i::after { animation: lauf4-balken 20s linear infinite; animation-delay: calc(var(--n) * 5s - 0.8s); }
+@keyframes lauf4-blende { 0% { opacity: 0; } 4% { opacity: 1; } 29% { opacity: 1; } 33% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes lauf4-zoom { 0% { scale: 1.22; translate: 0 2.5%; } 33%, 100% { scale: 1.04; translate: 0 -1.5%; } }
+@keyframes lauf4-balken { 0% { transform: scaleX(0); } 32.9% { transform: scaleX(1); } 33%, 100% { transform: scaleX(0); } }
+.wir3-lauf__balken i { width: 2rem; }
+@media (prefers-reduced-motion: reduce) { .wir3-lauf--4 .wir3-lauf__bild, .wir3-lauf--4 .wir3-lauf__balken i::after { animation: none; } }
+
+/* Runde 3c: Ziel-Satz ohne Box. Groß und weiß direkt auf dem Fotoband, links dunkler Verlauf für Lesbarkeit,
+   orange Unterstreichung unter dem Kern des Satzes. */
+.wir3-band__reihen::after { background: linear-gradient(90deg, rgba(8, 16, 34, 0.82) 0%, rgba(8, 16, 34, 0.55) 38%, rgba(8, 16, 34, 0.08) 72%, transparent 100%); }
+.wir3-band__satz { left: max(var(--v-rand), (100% - var(--v-breite, 76rem)) / 2); translate: 0 -50%; width: min(46rem, calc(100% - 2 * var(--v-rand)));
+  padding: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; text-align: left; }
+.wir3-band__satz .auge { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem; color: rgba(255, 255, 255, 0.82); }
+.wir3-band__satz .auge::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--v-orange); box-shadow: 0 0 0 5px rgba(255, 122, 26, 0.22); }
+.wir3-band__satz p { margin: 0; max-width: 15ch; font-size: clamp(2.3rem, 1.1rem + 3.6vw, 5rem); line-height: 1.02; letter-spacing: -0.045em;
+  color: #fff; text-shadow: 0 2px 24px rgba(8, 16, 34, 0.35); text-wrap: balance; }
+.wir3-band__satz p span { color: #fff; background: linear-gradient(var(--v-orange), var(--v-orange)) 0 92% / 100% 0.12em no-repeat; padding-bottom: 0.04em; }
+@media (max-width: 860px) {
+  .wir3-band__reihen::after { background: linear-gradient(180deg, rgba(8, 16, 34, 0.25), rgba(8, 16, 34, 0.72)); }
+  .wir3-band__satz { top: auto; bottom: 1.6rem; translate: none; }
+}
+
+/* Runde 3d: kein Orange, kein eigenes Etikett. Der Satz ist Teil von „Unsere Idee“: Band rückt an den Text heran,
+   zweite Satzhälfte heller statt unterstrichen (wie die zweite Zeile der großen Titel). */
+.wir3-band { margin-top: clamp(1.6rem, 3vw, 2.6rem); }
+.wir3-band__satz p span { background: none; padding: 0; color: rgba(255, 255, 255, 0.66); }
+.wir3-band__satz p span { color: rgba(255, 255, 255, 0.78); }
+
+/* Runde 3e: Kopf ohne Collage. Ein großes Bild (Bildlauf) von oben bis unten am rechten Rand, Text links. */
+@media (min-width: 861px) {
+  .wir3-held { min-height: 100svh; box-sizing: border-box; display: flex; align-items: center; padding-block: clamp(6rem, 12vh, 8rem) clamp(2.5rem, 5vh, 4rem); }
+  .wir3-held__raster { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .wir3-held__rahmen.wir3-lauf { margin-left: 0; height: clamp(30rem, calc(100svh - 11rem), 56rem);
+    border-radius: clamp(1.5rem, 2.6vw, 2.4rem) 0 0 clamp(1.5rem, 2.6vw, 2.4rem); }
+}
+@media (min-width: 1800px) { .wir3-held__rahmen.wir3-lauf { margin-left: 0; } }
+@media (max-width: 860px) { .wir3-held__rahmen.wir3-lauf { margin-left: 0; aspect-ratio: 4 / 4.4; } }
+.wir3-held::before { display: none; }
+.wir3-lauf::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; z-index: 1; pointer-events: none;
+  background: linear-gradient(transparent, rgba(8, 16, 34, 0.45)); }
+.wir3-lauf__balken { left: clamp(1.2rem, 2.4vw, 2rem); bottom: clamp(1.2rem, 2.4vw, 2rem); }
+.wir3-lauf__balken i { width: 2.6rem; }

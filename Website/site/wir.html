@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=147">
 <link rel="stylesheet" href="assets/v2.css?v=14">
-<link rel="stylesheet" href="assets/wir-seite.css?v=27">
+<link rel="stylesheet" href="assets/wir-seite.css?v=34">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -99,14 +99,14 @@
         </div>
       </div>
       <figure class="wir3-held__bild">
-        <!-- 2026-12-04 (Tobias, Runde 2): ein Bildlauf am Rand statt Collage. Drei Fotos (Lifte und Gondeln) blenden
-             nacheinander über, jedes zoomt langsam; unten zeigen drei Balken wie bei einer Story, wo der Lauf steht.
-             Fotos: Unsplash 67nYLbu_eQc (Marijn van der Marel), -YO66eByt5M (Tiffany Bell), KuSnH7rCNFg (Tim Simon), Unsplash-Lizenz -->
-        <div class="wir3-held__rahmen wir3-lauf">
-          <img class="wir3-lauf__bild" style="--n:0" src="assets/media/wir-lauf-1-m.webp?v=1" srcset="assets/media/wir-lauf-1-m.webp?v=1 1200w, assets/media/wir-lauf-1.webp?v=1 2400w" sizes="(min-width: 861px) 55vw, 100vw" alt="Rote Gondeln schweben über einer verschneiten Piste, dahinter ein Gipfel und blauer Himmel." width="1200" height="900" fetchpriority="high" decoding="async">
-          <img class="wir3-lauf__bild" style="--n:1" src="assets/media/wir-lauf-2-m.webp?v=1" srcset="assets/media/wir-lauf-2-m.webp?v=1 1200w, assets/media/wir-lauf-2.webp?v=1 2400w" sizes="(min-width: 861px) 55vw, 100vw" alt="" width="1200" height="800" decoding="async">
-          <img class="wir3-lauf__bild" style="--n:2" src="assets/media/wir-lauf-3-m.webp?v=1" srcset="assets/media/wir-lauf-3-m.webp?v=1 1200w, assets/media/wir-lauf-3.webp?v=1 2400w" sizes="(min-width: 861px) 55vw, 100vw" alt="" width="1200" height="675" decoding="async">
-          <div class="wir3-lauf__balken" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>
+        <!-- 2026-12-04 (Tobias, Runde 3): keine Collage, ein großes Bild bis an den rechten Rand, darin der Bildlauf wie ein kurzes Video: vier Fotos (Unsplash svS24gSgqRs Patrick Robert Doyle,
+             KpuCXkq3wyQ Logan Weaver, 8Gy3yCFgwi0 Tatsuya Yagi, SUZB9IOO3Wg Loïc Ansermoz) blenden nacheinander über und zoomen langsam; Balken unten zeigen den Lauf. -->
+        <div class="wir3-held__rahmen wir3-lauf wir3-lauf--4">
+          <img class="wir3-lauf__bild" style="--n:0" src="assets/media/wir-video-1-m.webp?v=1" srcset="assets/media/wir-video-1-m.webp?v=1 720w, assets/media/wir-video-1.webp?v=1 1400w" sizes="(min-width: 861px) 40vw, 90vw" alt="Skifahrer sitzen im Sessellift, dahinter ragt ein spitzer, verschneiter Gipfel in den blauen Himmel." width="720" height="900" fetchpriority="high" decoding="async">
+          <img class="wir3-lauf__bild" style="--n:1" src="assets/media/wir-video-2-m.webp?v=1" srcset="assets/media/wir-video-2-m.webp?v=1 720w, assets/media/wir-video-2.webp?v=1 1400w" sizes="(min-width: 861px) 40vw, 90vw" alt="" width="720" height="900" decoding="async">
+          <img class="wir3-lauf__bild" style="--n:2" src="assets/media/wir-video-3-m.webp?v=1" srcset="assets/media/wir-video-3-m.webp?v=1 720w, assets/media/wir-video-3.webp?v=1 1400w" sizes="(min-width: 861px) 40vw, 90vw" alt="" width="720" height="900" decoding="async">
+          <img class="wir3-lauf__bild" style="--n:3" src="assets/media/wir-video-4-m.webp?v=1" srcset="assets/media/wir-video-4-m.webp?v=1 720w, assets/media/wir-video-4.webp?v=1 1400w" sizes="(min-width: 861px) 40vw, 90vw" alt="" width="720" height="900" decoding="async">
+          <div class="wir3-lauf__balken" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div>
         </div>
       </figure>
     </div>
@@ -175,21 +175,16 @@
         <a class="k-text wir3-idee__mehr" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
-    <!-- 2026-12-04 (Tobias, Runde 2): Endlos-Collage aus Liften und Pisten, läuft langsam nach links (die Liste steht
-         zweimal hintereinander, die zweite ist für Vorleser versteckt). Hover hält sie an. Fotos: Unsplash IKCQQxbpoE4,
+    <!-- 2026-12-04 (Tobias, Runde 2): Endlos-Collage aus Liften und Pisten, läuft langsam nach links in zwei gegenläufigen Reihen
+         (jede Liste steht zweimal hintereinander). Darauf der Ziel-Satz als Teil von „Unsere Idee“ (früher eigener Abschnitt mit Sturmfoto). Hover hält sie an. Fotos: Unsplash IKCQQxbpoE4,
          -NvwflKaE9c, 8k2nEZgpeVk, -c9R5D6mwIE, 4ndDGQisbD8, YyvYYpAF1a4 (Namen in den .json neben den Bildern). -->
     <div class="wir3-band wir3-idee__bild">
-      <ul class="wir3-band__spur" aria-hidden="true"><li style="--k:0"><img src="assets/media/wir-band-1.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:1"><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:2"><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:4"><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:5"><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:6"><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:0"><img src="assets/media/wir-band-1.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:1"><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:2"><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li><li style="--k:4"><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:5"><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" loading="lazy" decoding="async"></li><li style="--k:6"><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async"></li></ul>
-      <p class="wir3-band__marke"><span class="wir3-punkt" aria-hidden="true"></span><span>An Liften und Pisten wie diesen soll <b>SkiTag einmal schützen.</b></span></p>
-    </div>
-  </section>
-
-  <section class="fenster fenster--hell" style="--lage:46% 50%" aria-labelledby="ziel-titel">
-    <div class="fenster__bild"><img src="assets/media/fenster-sturm.webp?v=1" srcset="assets/media/fenster-sturm-m.webp?v=1 1400w, assets/media/fenster-sturm.webp?v=1 2400w" sizes="(max-aspect-ratio: 1/1) 170vh, 100vw" alt="Zwei Menschen kämpfen sich im Schneesturm über einen Berg, daneben eine Reihe Markierungsstangen." width="2400" height="1600" loading="lazy" decoding="async"></div>
-    <div class="w fenster__innen">
-      <h2 id="ziel-titel" class="nur-vorlesen">Unser Ziel</h2>
-      <p class="auge">Unser Ziel</p>
-      <p class="wir2__satz">Ob nach einem Sturz Hilfe kommt, soll nicht davon abhängen, ob <span>dein Handy Netz hat.</span></p>
+      <div class="wir3-band__reihen" aria-hidden="true">
+        <ul class="wir3-band__spur"><li style="--k:0"><img src="assets/media/wir-band-1.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li style="--k:1"><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li style="--k:2"><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li style="--k:4"><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li style="--k:5"><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li style="--k:6"><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li style="--k:0"><img src="assets/media/wir-band-1.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li style="--k:1"><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li style="--k:2"><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li style="--k:4"><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li style="--k:5"><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li style="--k:6"><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li></ul>
+      </div>
+      <div class="wir3-band__satz">
+        <p>Auf diesen Pisten soll Hilfe nicht mehr <span>vom Handynetz abhängen.</span></p>
+      </div>
     </div>
   </section>
 
