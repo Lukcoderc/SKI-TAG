@@ -122,3 +122,5 @@
 .fenster--streifen .streifen-wort .sw-spur { left: -1%; right: auto; width: 102%; bottom: -0.3em; }
 /* 2026-12-05 (Tobias): Frage „Was ist SKITAG?“ im dunklen Blau wie der Knopf „So funktioniert der Chip“ */
 .schau__titel { color: var(--sc-ink); }
+/* 2026-12-05 (Tobias): „Einfach mal losfahren!“ steht links auf derselben Linie wie der Inhalt darüber und darunter */
+.fenster--streifen .streifen-wort { left: calc(max(0px, (100% - var(--sc-maxw)) / 2) + var(--sc-gutter)); }
