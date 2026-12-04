@@ -798,3 +798,5 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir8-idee__text { padding-right: clamp(0rem, 3vw, 3rem); }
   .wir8-idee__lead, .wir8-idee__punkte { max-width: 44rem; }
 }
+/* Überschrift „Unsere Idee.“ bündig über der Collage */
+@media (min-width: 861px) { .wir5-idee .w > .auge, .wir5-idee .wir8-idee__titel { margin-left: calc(-1 * var(--aussen) + 1.5rem); } }

@@ -286,3 +286,19 @@
   szenen.forEach(setzen);
   starten();
 })();
+
+/* 2026-12-04 (Tobias: zu viel Weiß unter „Einloggen“): die Fläche mit dem wechselnden Text ist immer so hoch wie der
+   gerade sichtbare Teil; beim Wechsel gleitet die Höhe weich mit, die Felder darunter rücken nach. */
+(function () {
+  "use strict";
+  var w = document.querySelector("[data-login-wechsel]");
+  if (!w) return;
+  var setzen = function () {
+    var a = w.querySelector(".app-wechsel__teil.ist-an") || w.querySelector(".app-wechsel__teil");
+    if (a) w.style.height = a.offsetHeight + "px";
+  };
+  if ("MutationObserver" in window) new MutationObserver(setzen).observe(w, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(setzen); [].forEach.call(w.querySelectorAll(".app-wechsel__teil"), function (t) { ro.observe(t); }); }
+  window.addEventListener("resize", setzen);
+  setzen();
+})();
