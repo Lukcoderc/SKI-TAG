@@ -767,3 +767,20 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir8-idee__feld { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
   .wir5-idee .wir5-band { margin-left: calc(-0.55 * var(--aussen)); min-height: clamp(42rem, 88vh, 58rem); }
 }
+
+/* Runde 22 (2026-12-04, Tobias): Text neben der Collage größer und leichter (wie der Text oben im Kopf), Collage etwas
+   kleiner; Heute/Bald gut lesbar, ohne Box. */
+@media (min-width: 861px) {
+  .wir8-idee__feld { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5.5rem); }
+  .wir5-idee .wir5-band { margin-left: calc(-0.3 * var(--aussen)); min-height: clamp(36rem, 76vh, 48rem); }
+}
+.wir8-idee__lead { max-width: 36rem; font: 450 clamp(1.45rem, 1rem + 1.25vw, 2.15rem)/1.32 var(--sc-font, inherit); letter-spacing: -0.015em; color: var(--v-tinte); }
+.wir8-idee__punkte { max-width: 38rem; }
+.wir8-idee__punkte li { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.32rem); padding-block: 1.1rem; }
+.wir8-idee__punkte li::before { top: 1.3rem; }
+.wir11-ziel__weg { gap: 0.9rem; margin-top: clamp(1rem, 1.8vw, 1.4rem) !important; }
+.wir11-ziel__heute, .wir11-ziel__bald { font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem); }
+.wir11-ziel__heute { color: rgba(255, 255, 255, 0.78); text-decoration-thickness: 2px; text-decoration-color: rgba(255, 255, 255, 0.6); }
+.wir11-ziel__bald { color: #fff; font-weight: 800; text-decoration: underline; text-decoration-color: #9fbcf5; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.wir11-ziel__pfeil { width: 2.4rem; color: #fff; }
+.wir8-idee__lead { font-family: inherit; font-weight: 450; font-size: clamp(1.45rem, 1rem + 1.25vw, 2.15rem); line-height: 1.32; }
