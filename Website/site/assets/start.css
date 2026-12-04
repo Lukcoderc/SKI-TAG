@@ -118,3 +118,7 @@
 .fenster--streifen .streifen-wort { left: auto; bottom: auto; right: var(--aussen, clamp(1.25rem, 5vw, 5rem)); top: clamp(1rem, 2.4vw, 1.8rem); text-align: right; }
 /* 2026-12-05 (Tobias): „Einfach mal losfahren!“ doch oben links */
 .fenster--streifen .streifen-wort { right: auto; left: var(--aussen, clamp(1.25rem, 5vw, 5rem)); text-align: left; }
+/* 2026-12-05 (Tobias): die Linie unterstreicht jetzt den ganzen Satz „Einfach mal losfahren!“ */
+.fenster--streifen .streifen-wort .sw-spur { left: -1%; right: auto; width: 102%; bottom: -0.3em; }
+/* 2026-12-05 (Tobias): Frage „Was ist SKITAG?“ im dunklen Blau wie der Knopf „So funktioniert der Chip“ */
+.schau__titel { color: var(--sc-ink); }
