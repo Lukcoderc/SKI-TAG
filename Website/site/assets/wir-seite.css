@@ -812,3 +812,11 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 .wir11-ziel__auge { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.15rem); font-weight: 800;
   letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 10px rgba(5, 14, 34, 0.45); }
 .wir11-ziel__auge::before { content: ""; width: 1.8rem; height: 3px; border-radius: 3px; background: #9fbcf5; }
+
+/* Runde 27 (2026-12-04, Tobias): der Knopf „Schreib uns“ steht nie tiefer als das kleinere Bild. Die Collage ist
+   mindestens so hoch wie die Textspalte; der Text bleibt mittig. */
+@media (min-width: 861px) {
+  .wir3-held__raster { align-items: stretch; }
+  .wir3-held__text { align-self: center; }
+  .wir9-collage { height: auto; min-height: clamp(32rem, calc(100svh - 9rem), 58rem); align-self: stretch; }
+}
