@@ -528,3 +528,36 @@ section#kontakt.wir3-kontakt .wir3-daten { background: #e8ebf0; }
 @media (max-width: 860px) {
   .wir5-idee .wir5-band { margin: 0 calc(-1 * var(--v-rand)); height: 22rem; }
 }
+
+/* Runde 11 (2026-12-04, Tobias): seitliche Collage bei Unsere Idee aus zwei Fotospalten, die gegeneinander laufen
+   (links nach unten, rechts nach oben), am Laptop neben dem Text, am Handy als hohe Collage unter dem Text.
+   Team: Schlangenlinien statt gerader Linien. Kopf: vorderes Foto wechselt per seitlichem Schieben statt Überblenden. */
+.wir5-idee .wir5-band { display: flex; gap: 0.6rem; background: #fff; }
+.wir5-idee .wir5-band__spur { position: relative; inset: auto; flex: 1 1 0; min-width: 0; flex-direction: column; width: auto; height: max-content; gap: 0.6rem;
+  animation: band-runter 120s linear infinite; }
+.wir5-idee .wir5-band__spur--hoch { animation-name: band-hoch; animation-duration: 140s; }
+.wir5-idee .wir5-band__spur li { height: auto; overflow: hidden; border-radius: calc(var(--v-r-l) * 0.6); }
+.wir5-idee .wir5-band__spur img { width: 100%; height: auto; }
+@keyframes band-hoch { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -33.3333%, 0); } }
+.wir5-band.ruht .wir5-band__spur { animation-play-state: paused; }
+@media (max-width: 860px) {
+  .wir5-idee .wir5-band { height: 30rem; margin: 0 calc(-1 * var(--v-rand)); border-radius: 0; gap: 0.45rem; }
+  .wir5-idee .wir5-band__spur { gap: 0.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wir5-idee .wir5-band__spur { animation: none; } }
+
+.wir3-team { background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cpath d='M60 0c24 30 24 90 0 120s-24 90 0 120' fill='none' stroke='white' stroke-opacity='0.07' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 120px 240px repeat,
+    radial-gradient(60rem 30rem at 85% 0%, rgba(80, 125, 220, 0.32), rgba(80, 125, 220, 0)),
+    linear-gradient(180deg, #172f66 0%, var(--v-nacht) 100%); }
+
+.wir9-collage__vorn img { opacity: 1; transform: translate3d(100%, 0, 0); animation: lauf3-schieben 15s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.wir9-collage__vorn img:nth-of-type(1) { transform: none; }
+@keyframes lauf3-schieben {
+  0% { transform: translate3d(100%, 0, 0); z-index: 3; }
+  5% { transform: translate3d(0, 0, 0); z-index: 3; }
+  33.3% { transform: translate3d(0, 0, 0); z-index: 2; }
+  38.3% { transform: translate3d(-30%, 0, 0); z-index: 2; }
+  38.4%, 100% { transform: translate3d(100%, 0, 0); z-index: 1; } }
+@media (prefers-reduced-motion: reduce) { .wir9-collage__vorn img { animation: none; } }
+@media (min-width: 861px) { .wir5-idee .wir5-band { contain: size; min-height: clamp(36rem, 78vh, 48rem); } }
