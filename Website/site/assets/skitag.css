@@ -334,3 +334,7 @@ html.tagwelt-dunkel .tag__fahrer-jacke, .talfahrt__fahrer .tag__fahrer-jacke { s
 .tag__fahrer-ski { stroke-width: 2.6; }
 .tag__fahrer-kopf, html.tagwelt-dunkel .tag__fahrer-kopf, .talfahrt__fahrer .tag__fahrer-kopf { fill: var(--orange); stroke: #0e1d40; stroke-width: 1.2; }
 html.tagwelt-dunkel .tag__fahrer-kopf, .talfahrt__fahrer .tag__fahrer-kopf { stroke: #fff; }
+
+/* 2026-12-04 (Tobias): vom Skifahrer bleiben nur die Ski, die ihre Spur in den Schnee ziehen, ohne Mensch. */
+.tag__fahrer-stock, .tag__fahrer-koerper, .tag__fahrer-arme, .tag__fahrer-jacke, .tag__fahrer-kopf { display: none; }
+.tag__fahrer-ski { stroke-width: 2.6; }
