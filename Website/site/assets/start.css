@@ -101,3 +101,6 @@
 .streifen-wort .sw--ziel { position: relative; color: #a8dcff; }
 .streifen-wort .sw-spur { position: absolute; left: -2%; right: -2%; bottom: -0.32em; width: 104%; height: 0.36em; overflow: visible; }
 .streifen-wort .sw-spur path { fill: none; stroke: #a8dcff; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+/* 2026-12-05 (Tobias): „losfahren!“ im Blau des Nach-oben-Knopfs, mit hellem Schein, damit es auf dem Foto lesbar bleibt */
+.streifen-wort .sw--ziel { color: #2a4a8f; text-shadow: 0 0 1px #fff, 0 0 14px rgba(255,255,255,0.95), 0 0 28px rgba(255,255,255,0.7); }
+.streifen-wort .sw-spur path { stroke: #2a4a8f; }
