@@ -820,3 +820,11 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir3-held__text { align-self: center; }
   .wir9-collage { height: auto; min-height: clamp(32rem, calc(100svh - 9rem), 58rem); align-self: stretch; }
 }
+/* Knopf und kleineres Bild enden immer auf derselben Höhe */
+@media (min-width: 861px) { .wir3-held__text { align-self: end; } }
+/* Mehr weißer Abstand zwischen Kopf und dem blauen Team-Teil */
+@media (min-width: 861px) {
+  .wir3-held { padding-bottom: clamp(4.5rem, 9vh, 7rem); }
+  .wir9-collage { min-height: clamp(30rem, calc(100svh - 12.5rem), 56rem); }
+}
+@media (max-width: 860px) { .wir3-held { padding-bottom: 3.5rem; } }
