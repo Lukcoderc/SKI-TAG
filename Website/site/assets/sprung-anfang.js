@@ -13,7 +13,7 @@
     return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
   };
   // Dunkelblaue Flächen; beim Gebirge zählt nur der untere, dunkle Teil
-  var dunkel = document.querySelectorAll(".nacht, .fuss, .kachel--nacht, .blick__punkt--nacht, .app-kontakt, .am-berg--nacht, #innenleben, .app-abend");   // Runde 167: auch „Für deinen Skitag“, „Was im Chip steckt“ und die Tagesübersicht
+  var dunkel = document.querySelectorAll(".nacht, .fuss, .kachel--nacht, .blick__punkt--nacht, .app-kontakt, .am-berg--nacht, #innenleben, .app-abend, .wir3-team, .wir5-band");   // 2026-12-04: auch Team und Fotocollage auf „Das sind wir“   // Runde 167: auch „Für deinen Skitag“, „Was im Chip steckt“ und die Tagesübersicht
   // die Fläche der Vorführung wird nur dunkel, solange der Notruf läuft
   var vorfuehrung = document.getElementById("der-chip"), vorfuehrungBild = vorfuehrung && vorfuehrung.querySelector(".knopf__bild");
   var gebirge = document.querySelector(".gebirge");

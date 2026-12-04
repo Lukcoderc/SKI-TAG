@@ -561,3 +561,78 @@ section#kontakt.wir3-kontakt .wir3-daten { background: #e8ebf0; }
   38.4%, 100% { transform: translate3d(100%, 0, 0); z-index: 1; } }
 @media (prefers-reduced-motion: reduce) { .wir9-collage__vorn img { animation: none; } }
 @media (min-width: 861px) { .wir5-idee .wir5-band { contain: size; min-height: clamp(36rem, 78vh, 48rem); } }
+
+/* =====================================================================================================================
+   Runde 12 (2026-12-04, Tobias)
+   Kopf: Collage als Schleife aus drei Fotos. Das hintere Foto schiebt sich nach vorn, das vordere geht weg, hinten
+   kommt ein neues; ohne Namenskarte, größere Knöpfe, etwas mehr Text.
+   Idee: auf der Collage das Ziel mit „Heute: das Handy → Bald: nur der Chip“.
+   Team: keine Linien, keine weißen Kästen; Foto mit Schatten, Name und Rolle weiß darunter, Platzhalter als Glas.
+   Kontakt: das Grau läuft unten weich in das Weiß über dem Gebirge des Footers.
+   ===================================================================================================================== */
+.wir9-collage--schleife .wir9-collage__karte { position: absolute; top: 0; right: 0; bottom: 11%; left: 20%; overflow: hidden; opacity: 0;
+  border-radius: var(--v-r-l); background: #cfdcef; transform-origin: 0 100%; will-change: transform, opacity;
+  box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), 0 40px 80px -30px rgba(11, 20, 39, 0.5), 0 12px 24px -10px rgba(11, 20, 39, 0.25);
+  animation: collage-schleife 15s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.wir9-collage--schleife .wir9-collage__karte img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(1) { animation-delay: -1s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(2) { animation-delay: -11s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(3) { animation-delay: -6s; }
+@keyframes collage-schleife {
+  0% { transform: none; opacity: 0; z-index: 1; }
+  6% { opacity: 1; }
+  33.3% { transform: none; opacity: 1; z-index: 1; }
+  33.4% { transform: none; z-index: 3; }
+  42% { transform: translate3d(-25%, 12.36%, 0) scale(0.5); z-index: 3; }
+  66.6% { transform: translate3d(-25%, 12.36%, 0) scale(0.5); opacity: 1; z-index: 3; }
+  66.7% { z-index: 2; }
+  74% { transform: translate3d(-25%, 30%, 0) scale(0.5); opacity: 0; z-index: 2; }
+  74.1%, 100% { transform: none; opacity: 0; z-index: 1; } }
+.wir9-collage.ruht .wir9-collage__karte { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .wir9-collage--schleife .wir9-collage__karte { animation: none; }
+  .wir9-collage--schleife .wir9-collage__karte:nth-child(1) { opacity: 1; }
+  .wir9-collage--schleife .wir9-collage__karte:nth-child(3) { opacity: 1; z-index: 3; transform: translate3d(-25%, 12.36%, 0) scale(0.5); }
+}
+.wir3-held__lead { max-width: 38rem; }
+.wir3-held__knoepfe { gap: 0.9rem; margin-top: clamp(1.8rem, 3vw, 2.6rem); }
+.wir3-held__knoepfe .k-voll, .wir3-held__knoepfe .k-rand { font-size: clamp(1.08rem, 1rem + 0.3vw, 1.25rem); padding: 1.15rem 1.8rem; border-radius: 14px; }
+
+/* Idee: das Ziel auf der Collage */
+.wir5-band::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0) 35%, rgba(8, 15, 32, 0.82)); }
+.wir11-ziel { position: absolute; z-index: 2; left: clamp(1.2rem, 2.6vw, 2.2rem); right: clamp(1.2rem, 2.6vw, 2.2rem); bottom: clamp(1.2rem, 2.6vw, 2.2rem); color: #fff; }
+.wir11-ziel p { margin: 0; }
+.wir11-ziel__auge { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; color: #9fbcf5; }
+.wir11-ziel__satz { margin-top: 0.35rem !important; font: 800 clamp(1.7rem, 1rem + 1.9vw, 2.9rem)/1.02 var(--sc-font-display); letter-spacing: -0.04em; }
+.wir11-ziel__weg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: clamp(0.9rem, 1.6vw, 1.3rem) !important; }
+.wir11-ziel__heute, .wir11-ziel__bald { padding: 0.6rem 1rem; border-radius: 12px; font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.05rem); font-weight: 650; white-space: nowrap; }
+.wir11-ziel__heute { background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.5); }
+.wir11-ziel__bald { background: #fff; color: var(--v-blau); box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5); }
+.wir11-ziel__pfeil { display: inline-flex; width: 2.6rem; color: #fff; }
+.wir11-ziel__pfeil svg { width: 100%; height: auto; }
+
+/* Team: ohne Linien und weiße Kästen */
+.wir3-team { background: radial-gradient(60rem 30rem at 85% 0%, rgba(80, 125, 220, 0.32), rgba(80, 125, 220, 0)), linear-gradient(180deg, #172f66 0%, var(--v-nacht) 100%); }
+.wir3-team .wir2__person { overflow: visible; background: none; box-shadow: none; border-radius: 0; gap: 0; }
+.wir3-team .wir2__portrait { aspect-ratio: 3 / 4; border-radius: var(--v-r-l); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 70px -26px rgba(0, 0, 0, 0.7), 0 10px 22px -8px rgba(0, 0, 0, 0.35); }
+.wir3-team .wir2__portrait:has(.wir2__initial) { background: linear-gradient(160deg, rgba(159, 188, 245, 0.28), rgba(159, 188, 245, 0.06) 60%), rgba(255, 255, 255, 0.04); }
+.wir3-team .wir2__initial { color: rgba(255, 255, 255, 0.3); }
+.wir3-team .wir2__folgt { color: rgba(255, 255, 255, 0.75); }
+.wir3-team .wir2__person > .titel-3 { padding: clamp(1rem, 1.6vw, 1.3rem) 0.2rem 0; color: #fff; }
+.wir3-team .wir2__person > .wir2__rolle { padding: 0.3rem 0.2rem 0; color: rgba(255, 255, 255, 0.65); }
+@media (hover: hover) and (pointer: fine) {
+  .wir3-team .wir2__person:hover { transform: none; }
+  .wir3-team .wir2__portrait { transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 500ms ease; }
+  .wir3-team .wir2__person:hover .wir2__portrait { transform: translateY(-8px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 56px 90px -30px rgba(0, 0, 0, 0.8), 0 14px 28px -10px rgba(0, 0, 0, 0.4); }
+  .wir3-team .wir2__person:hover .wir2__initial { color: rgba(255, 255, 255, 0.45); }
+}
+@media (max-width: 600px) {
+  .wir3-team .wir2__person > .titel-3 { padding: 0.7rem 0.1rem 0; }
+  .wir3-team .wir2__person > .wir2__rolle { padding: 0.15rem 0.1rem 0; }
+}
+
+/* Kontakt: Grau läuft unten in Weiß */
+section#kontakt.wir3-kontakt { background: linear-gradient(180deg, var(--v-grau-2, #f1f3f6) 0%, var(--v-grau-2, #f1f3f6) 62%, #fff 100%);
+  padding-bottom: calc(var(--v-abstand) * 1.4); }

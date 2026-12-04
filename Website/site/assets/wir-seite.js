@@ -132,13 +132,15 @@
   var liste = eins(".wir2__leute[data-oeffnen]");
   if (liste && !schonDa(liste)) {
     var flaechen = alle(".wir2__portrait", liste), innen = alle(".wir2__foto, .wir2__initial", liste), texte = alle(".titel-3, .wir2__rolle", liste);
-    gsap.set(flaechen, { clipPath: "inset(46% 0% 46% 0% round 0px)" });
-    gsap.set(innen, { scale: 1.3 });
+    // 2026-12-04: statt Aufziehen steigen die Karten weich und leicht gekippt nacheinander auf, das Bild zoomt zurück
+    var personen = alle(".wir2__person", liste);
+    gsap.set(personen, { y: 90, opacity: 0, rotateX: 14, scale: 0.94, transformPerspective: 900, transformOrigin: "50% 100%" });
+    gsap.set(innen, { scale: 1.25 });
     gsap.set(texte, { y: 14, opacity: 0 });
     var tlt = gsap.timeline({ paused: true });
-    tlt.to(flaechen, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut", stagger: 0.16, clearProps: "clipPath" }, 0)
-       .to(innen, { scale: 1, duration: 1.8, ease: "expo.out", stagger: 0.16, clearProps: "transform" }, 0.2)
-       .to(texte, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.06, clearProps: "transform,opacity" }, 0.8);
+    tlt.to(personen, { y: 0, opacity: 1, rotateX: 0, scale: 1, duration: 1.4, ease: "expo.out", stagger: 0.14, clearProps: "transform,opacity" }, 0)
+       .to(innen, { scale: 1, duration: 1.9, ease: "expo.out", stagger: 0.14, clearProps: "transform" }, 0.05)
+       .to(texte, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.06, clearProps: "transform,opacity" }, 0.55);
     einmal(liste, tlt, "top 78%");
   }
 
