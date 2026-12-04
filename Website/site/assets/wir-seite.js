@@ -145,7 +145,7 @@
   /* Runde 4 · Unsere Idee: die zwei Zeilen steigen aus einer Maske, danach Text und die drei Schritte nacheinander */
   var idee = eins(".wir5-idee");
   if (idee && !schonDa(idee)) {
-    var iZeilen = alle(".wir4-zeile", idee), iRest = alle(".wir5-idee .auge, .wir5-idee__gedanke > *, .wir5-idee__schritte li", idee);
+    var iZeilen = alle(".wir4-zeile", idee), iRest = alle(".wir5-idee .auge, .wir5-idee__gedanke > *, .wir6-karte", idee);
     gsap.set(iZeilen, { yPercent: 60, opacity: 0 });
     gsap.set(iRest, { y: 26, opacity: 0 });
     var tli = gsap.timeline({ paused: true });
@@ -171,5 +171,5 @@
   var io = new IntersectionObserver(function (eintraege) {
     eintraege.forEach(function (e) { e.target.classList.toggle("ruht", !e.isIntersecting); });
   }, { rootMargin: "80px 0px" });
-  Array.prototype.forEach.call(document.querySelectorAll(".wir4-stapel, .wir5-band"), function (el) { io.observe(el); });
+  Array.prototype.forEach.call(document.querySelectorAll(".wir4-stapel, .wir5-band, .wir5-idee"), function (el) { io.observe(el); });
 })();

@@ -291,31 +291,32 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 /* „Uns geht es nicht um Daten“: kantiger und eingelassen, als wäre die Fläche ein Stück eingesunken */
 .wir3-daten { border-radius: 6px; background: #eef1f5; box-shadow: inset 0 2px 7px rgba(11, 20, 39, 0.13), inset 0 0 0 1px rgba(11, 20, 39, 0.05); }
 /* =====================================================================================================================
-   2026-12-04 · Tobias Runde 4
-   Kopf: großer Titel, Zahlenreihe, rechts ein Fotostapel ohne Rundungen. Die Karten liegen schräg hintereinander wie
-   eine Collage; die vordere klappt nach vorn weg, landet hinten und alle rücken eine Lage auf (16 s für alle vier).
-   Nur transform und opacity, damit es auch am Handy flüssig läuft. wir-seite.js hält den Lauf außerhalb des Bildes an.
-   Unsere Idee: ein großer dunkler Abschnitt über die ganze Breite bis zum Kontakt, Fotos ziehen im Hintergrund vorbei.
+   2026-12-04 · Tobias Runde 6: alles im Schatten-Stil der Seite (Rundung --v-r-l, Haarlinie, --v-schatten-gross).
+   Kopf: Text links, unten eine kleine Team-Karte. Rechts ein großer, gerader Fotostapel bis an den rechten Rand: die
+   hinteren Karten stehen versetzt nach links oben und etwas kleiner; die vordere klappt nach vorn weg, landet hinten,
+   alle rücken auf (16 s für vier). Nur transform und opacity; wir-seite.js hält den Lauf außerhalb des Bildes an.
+   Team auf Dunkelblau mit feinen Linien, gerade Kante, Schatten auf das Weiß darunter. Idee: drei Karten.
+   Fotoband: Kante an Kante, groß der Satz darauf.
    ===================================================================================================================== */
+.wir3-held, .wir5-idee { --aussen: max(var(--v-rand), (100vw - var(--v-breite)) / 2); }
 .wir3-titel { font-size: clamp(3.8rem, 1.2rem + 7.6vw, 8.6rem); line-height: 0.88; font-weight: 780; }
 .wir3-held__lead { color: var(--v-text); }
-.wir3-zahlen { border-top: 0; padding-top: 0; }
-.wir3-zahlen div { padding-left: 0.9rem; border-left: 2px solid var(--v-linie); }
-.wir3-zahlen dt { font-size: clamp(2.4rem, 1.6rem + 2.2vw, 3.6rem); }
+.wir6-wir { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: clamp(2rem, 4vw, 3rem); padding: 0.8rem 1.3rem 0.8rem 0.8rem;
+  border-radius: var(--v-r-l); background: #fff; border: 1px solid var(--v-linie); box-shadow: var(--v-schatten); }
 @media (min-width: 861px) {
   .wir3-held { min-height: 100svh; box-sizing: border-box; display: flex; align-items: center; padding-block: clamp(6.5rem, 12vh, 8rem) clamp(3rem, 6vh, 5rem); }
-  .wir3-held__raster { width: 100%; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+  .wir3-held__raster { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
-.wir4-stapel { --p0: translate3d(0, 0, 0) rotate(-2deg) scale(1) rotateX(0deg);
-  --p1: translate3d(8%, -3%, 0) rotate(4deg) scale(0.95) rotateX(0deg);
-  --p2: translate3d(-9%, -6%, 0) rotate(-7deg) scale(0.9) rotateX(0deg);
-  --p3: translate3d(5%, -10%, 0) rotate(8deg) scale(0.85) rotateX(0deg);
-  --weg: translate3d(-4%, 16%, 0) rotate(-6deg) scale(1.04) rotateX(-78deg);
-  position: relative; margin: 0; justify-self: center; height: clamp(25rem, calc(100svh - 15rem), 44rem); width: auto; max-width: 100%;
-  aspect-ratio: 4 / 5; perspective: 1700px; animation: stapel-rein 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
-.wir4-stapel__karte { position: absolute; inset: 0; overflow: hidden; border: clamp(6px, 0.55vw, 10px) solid #fff; background: #cfdcef;
-  box-shadow: 0 2px 4px rgba(11, 20, 39, 0.08), 0 28px 60px -18px rgba(11, 20, 39, 0.42); transform-origin: 50% 100%; backface-visibility: hidden;
+.wir4-stapel { --p0: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  --p1: translate3d(-7%, -4.5%, 0) scale(0.93) rotateX(0deg);
+  --p2: translate3d(-14%, -9%, 0) scale(0.86) rotateX(0deg);
+  --p3: translate3d(-14%, -9%, 0) scale(0.86) rotateX(0deg);
+  --weg: translate3d(0, 14%, 0) scale(1.03) rotateX(-80deg);
+  position: relative; margin: 0; justify-self: end; aspect-ratio: 4 / 5; perspective: 1800px;
+  animation: stapel-rein 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.wir4-stapel__karte { position: absolute; inset: 0; overflow: hidden; border-radius: var(--v-r-l); background: #cfdcef;
+  box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); transform-origin: 50% 100%; backface-visibility: hidden;
   transform: var(--p0); will-change: transform, opacity; animation: stapel 16s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 .wir4-stapel__karte[style*="--n:1"] { animation-delay: -12s; }
 .wir4-stapel__karte[style*="--n:2"] { animation-delay: -8s; }
@@ -332,92 +333,101 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
   75%, 96% { transform: var(--p1); opacity: 1; z-index: 3; }
   100% { transform: var(--p0); opacity: 1; z-index: 4; }
 }
-@keyframes stapel-rein { from { opacity: 0; transform: translate3d(0, 14%, 0) rotate(-6deg) scale(0.9); } }
+@keyframes stapel-rein { from { opacity: 0; transform: translate3d(6%, 4%, 0) scale(0.94); } }
 .wir4-stapel.ruht .wir4-stapel__karte { animation-play-state: paused; }
-@media (max-width: 860px) {
-  .wir4-stapel { height: auto; width: min(76vw, 24rem); margin: 2.5rem 0 1rem; }
-  .wir3-zahlen { gap: 0.6rem; }
+/* groß und bis an den rechten Rand */
+@media (min-width: 861px) {
+  .wir4-stapel { height: clamp(30rem, calc(100svh - 11rem), 54rem); width: auto; margin-right: calc(-1 * var(--aussen) - 2rem); }
+  .wir4-stapel__karte { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .wir4-stapel { animation: none; }
-  .wir4-stapel__karte { animation: none; }
-  .wir4-stapel__karte[style*="--n:0"] { transform: var(--p0); z-index: 4; }
-  .wir4-stapel__karte[style*="--n:1"] { transform: var(--p1); z-index: 3; }
-  .wir4-stapel__karte[style*="--n:2"] { transform: var(--p2); z-index: 2; }
-  .wir4-stapel__karte[style*="--n:3"] { transform: var(--p3); z-index: 1; }
-}
-
-/* Kontakt beginnt direkt unter dem dunklen Abschnitt */
-section#kontakt.wir3-kontakt { box-shadow: inset 0 30px 36px -30px rgba(11, 20, 39, 0.3); }
-/* Handy: der Fotostapel kommt gleich unter den Titel, damit er im ersten Bild zu sehen ist */
 @media (max-width: 860px) {
   .wir3-held__text { display: contents; }
   .wir3-held__raster { gap: 0; }
-  .wir3-held__raster > * { margin-top: 0; }
   .wir3-held .auge { order: 1; }
   .wir3-titel { order: 2; }
-  .wir4-stapel { order: 3; margin: 2.2rem auto 2.6rem; width: min(68vw, 22rem); }
-  .wir3-held__lead { order: 4; margin-top: 0.6rem; }
+  .wir4-stapel { order: 3; width: 82vw; margin: 2.6rem calc(-1 * var(--v-rand)) 2.4rem auto; }
+  .wir4-stapel__karte { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .wir3-held__lead { order: 4; margin-top: 0; }
   .wir3-held__knoepfe { order: 5; }
-  .wir3-zahlen { order: 6; }
+  .wir6-wir { order: 6; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wir4-stapel, .wir4-stapel__karte { animation: none; }
+  .wir4-stapel__karte[style*="--n:0"] { transform: var(--p0); z-index: 4; }
+  .wir4-stapel__karte[style*="--n:1"] { transform: var(--p1); z-index: 3; }
+  .wir4-stapel__karte[style*="--n:2"] { transform: var(--p2); z-index: 2; }
+  .wir4-stapel__karte[style*="--n:3"] { opacity: 0; }
 }
 
-/* =====================================================================================================================
-   2026-12-04 · Tobias Runde 5
-   Kopf: der Fotostapel ragt wieder bis an den rechten Rand. Das Team liegt auf Dunkelblau und schiebt sich mit einer
-   schrägen Kante unter den Kopf; sein Schatten fällt auf das Weiß von „Unsere Idee“. Danach ein Fotoband als Trennung
-   zum Kontakt, oben und unten weich ins Weiß verlaufend.
-   ===================================================================================================================== */
-.wir3-held, .wir5-idee { --aussen: max(var(--v-rand), (100vw - var(--v-breite)) / 2); --schraeg: clamp(3rem, 8vw, 9rem); }
-@media (min-width: 861px) {
-  .wir3-held { padding-bottom: calc(var(--schraeg) + 1.5rem); }
-  .wir4-stapel { justify-self: end; height: clamp(28rem, calc(100svh - 12rem), 50rem); margin-right: calc(-1 * var(--aussen) - 4%); }
-}
-@media (max-width: 860px) {
-  .wir3-held { padding-bottom: calc(var(--schraeg) + 1rem); }
-  .wir4-stapel { margin-left: auto; margin-right: calc(-1 * var(--v-rand) - 9vw); width: min(80vw, 26rem); }
-}
-
-/* Team auf Dunkelblau, schräge Oberkante */
-.wir3-team { position: relative; z-index: 3; margin-top: calc(-1 * var(--schraeg, clamp(3rem, 8vw, 9rem)));
-  --schraeg: clamp(3rem, 8vw, 9rem);
-  padding-top: calc(var(--v-abstand) + var(--schraeg)); box-shadow: none; color: #fff;
-  background: radial-gradient(60rem 30rem at 85% 20%, rgba(80, 125, 220, 0.35), rgba(80, 125, 220, 0)), linear-gradient(160deg, #1d3a7a 0%, var(--v-nacht) 70%);
-  clip-path: polygon(0 0, 100% var(--schraeg), 100% 100%, 0 100%); }
+/* Team auf Dunkelblau mit feinen senkrechten Linien; die weißen Flächen mit Schatten */
+.wir3-team { position: relative; z-index: 3; color: #fff; box-shadow: 0 30px 50px -24px rgba(11, 20, 39, 0.45);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+    radial-gradient(60rem 30rem at 85% 0%, rgba(80, 125, 220, 0.32), rgba(80, 125, 220, 0)),
+    linear-gradient(180deg, #172f66 0%, var(--v-nacht) 100%); }
 .wir3-team .auge { color: #9fbcf5; }
-.wir3-team .titel-2 { color: #fff; }
+.wir3-team .titel-2, .wir3-team .titel-3 { color: #fff; }
 .wir3-team .wir3-blau { color: #9fbcf5; }
-.wir3-team .titel-3 { color: #fff; }
 .wir3-team .wir2__rolle { color: rgba(255, 255, 255, 0.7); }
-.wir3-team .wir2__portrait { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55); }
+.wir3-team .wir2__portrait { border: 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 8px 16px -6px rgba(0, 0, 0, 0.35); }
 
-/* Unsere Idee: weiß, der Schatten des Teams fällt von oben darauf */
-.wir5-idee { position: relative; z-index: 2; background: #fff; padding-block: var(--v-abstand) clamp(3rem, 6vw, 5rem);
-  box-shadow: inset 0 46px 46px -34px rgba(11, 20, 39, 0.38); }
+/* Unsere Idee: weiß, Titel und Gedanke, dann drei Karten */
+.wir5-idee { position: relative; z-index: 2; background: #fff; padding-block: var(--v-abstand); }
 .wir5-idee__kopf { display: grid; gap: clamp(1.6rem, 3vw, 2.5rem) clamp(3rem, 6vw, 6rem); align-items: end; }
 @media (min-width: 961px) { .wir5-idee__kopf { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
-.wir5-idee__titel { margin: 0.5rem 0 0; font: 800 clamp(3rem, 1rem + 6vw, 7.4rem)/0.9 var(--sc-font-display); letter-spacing: -0.06em; color: var(--v-tinte); text-wrap: balance; }
+.wir5-idee__titel { margin: 0.5rem 0 0; font: 800 clamp(3rem, 1rem + 6vw, 7rem)/0.9 var(--sc-font-display); letter-spacing: -0.06em; color: var(--v-tinte); text-wrap: balance; }
+.wir4-zeile { display: inline-block; }
 .wir5-idee__gedanke p { margin: 0 0 1.6rem; max-width: 32rem; font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem); line-height: 1.5; color: var(--v-text); }
-.wir5-idee__schritte { display: grid; gap: 0 clamp(1.5rem, 3vw, 3rem); margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; list-style: none; }
-@media (min-width: 761px) { .wir5-idee__schritte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.wir5-idee__schritte li { padding-top: clamp(1.2rem, 2vw, 1.6rem); border-top: 2px solid var(--v-linie); }
-@media (max-width: 760px) { .wir5-idee__schritte li { padding-bottom: 1.3rem; } }
-.wir5-idee__schritte b { display: block; font: 800 clamp(2rem, 1.4rem + 1.6vw, 3rem)/1 var(--sc-font-display); letter-spacing: -0.05em; color: var(--v-blau); }
-.wir5-idee__schritte h3 { margin: 0.7rem 0 0; font: 720 clamp(1.3rem, 1.05rem + 0.7vw, 1.7rem)/1.1 var(--sc-font-display); letter-spacing: -0.03em; color: var(--v-tinte); }
-.wir5-idee__schritte p { margin: 0.5rem 0 0; max-width: 24rem; font-size: 1.05rem; line-height: 1.5; color: var(--v-text); }
 
-/* Fotoband als Trennung: läuft seitlich, oben und unten Verlauf ins Weiß */
-.wir5-band { position: relative; z-index: 1; height: clamp(15rem, 40vh, 28rem); overflow: hidden; background: #fff;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%); }
+.wir6-karten { display: grid; gap: clamp(1rem, 1.8vw, 1.5rem); margin: clamp(2.8rem, 5vw, 4.5rem) 0 0; padding: 0; list-style: none; }
+@media (min-width: 861px) {
+  .wir6-karten { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(15rem, auto)); }
+  .wir6-karte--chip { grid-row: span 2; }
+}
+.wir6-karte { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 15rem; border-radius: var(--v-r-l); box-shadow: 0 0 0 1px rgba(11, 20, 39, 0.06), var(--v-schatten-gross); }
+.wir6-karte__text { position: relative; z-index: 1; padding: clamp(1.4rem, 2.4vw, 2.2rem); }
+.wir6-karte h3 { margin: 0; font: 760 clamp(1.5rem, 1.1rem + 1.1vw, 2.2rem)/1.05 var(--sc-font-display); letter-spacing: -0.035em; }
+.wir6-karte p { margin: 0.55rem 0 0; max-width: 26rem; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.5; }
+/* Knopf: heller Grund, der Chip schwebt */
+.wir6-karte--chip { justify-content: space-between; min-height: clamp(24rem, 40vw, 34rem); background: linear-gradient(180deg, #f7f8fa, #e9edf3); color: var(--v-tinte); }
+.wir6-karte--chip p { color: var(--v-text); }
+.wir6-karte__chip { align-self: center; width: min(78%, 30rem); height: auto; margin-top: clamp(2rem, 5vw, 4rem); filter: drop-shadow(0 30px 30px rgba(11, 20, 39, 0.28));
+  animation: chip-schweben 6s ease-in-out infinite alternate; }
+@keyframes chip-schweben { from { transform: translateY(-6px) rotate(-1.5deg); } to { transform: translateY(8px) rotate(1.5deg); } }
+/* Funk: dunkel, Wellen laufen von der Mitte aus */
+.wir6-karte--funk { background: radial-gradient(28rem 18rem at 70% 30%, #2a4f9e, var(--v-nacht) 70%); color: #fff; }
+.wir6-karte--funk p { color: rgba(255, 255, 255, 0.76); }
+.wir6-funk { position: absolute; z-index: 0; right: 12%; top: 16%; width: 1rem; height: 1rem; }
+.wir6-funk b { position: absolute; inset: 0; border-radius: 50%; background: var(--v-orange); box-shadow: 0 0 0 6px rgba(255, 90, 28, 0.25); }
+.wir6-funk i { position: absolute; left: 50%; top: 50%; width: 11rem; height: 11rem; margin: -5.5rem 0 0 -5.5rem; border-radius: 50%;
+  border: 1.5px solid rgba(159, 188, 245, 0.7); transform: scale(0.1); opacity: 0; animation: funk-welle 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.wir6-funk i:nth-child(2) { animation-delay: 1.2s; }
+.wir6-funk i:nth-child(3) { animation-delay: 2.4s; }
+@keyframes funk-welle { 0% { transform: scale(0.1); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
+/* Hilfe kommt: Foto mit dunklem Verlauf */
+.wir6-karte--foto { color: #fff; background: #2a3550; }
+.wir6-karte__foto { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.wir6-karte--foto::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(8, 15, 32, 0.1) 0%, rgba(8, 15, 32, 0.45) 40%, rgba(8, 15, 32, 0.9)); }
+.wir6-karte--foto p { color: rgba(255, 255, 255, 0.85); }
+.wir5-idee.ruht .wir6-funk i, .wir5-idee.ruht .wir6-karte__chip { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .wir6-funk i { animation: none; opacity: 0.5; transform: scale(0.6); } .wir6-karte__chip { animation: none; } }
+
+/* Fotoband: Kante an Kante, über die ganze Breite, groß der Satz darauf */
+.wir5-band { position: relative; z-index: 1; isolation: isolate; height: clamp(22rem, 62vh, 40rem); overflow: hidden; background: var(--v-nacht); }
 .wir5-band__spur { display: flex; height: 100%; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform;
-  animation: band-drittel 100s linear infinite; }
-.wir5-band__spur li { flex: none; height: 100%; margin-right: -8rem;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8rem, #000 calc(100% - 8rem), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 8rem, #000 calc(100% - 8rem), transparent 100%); }
+  animation: band-drittel 110s linear infinite; }
+.wir5-band__spur li { flex: none; height: 100%; }
 .wir5-band__spur img { display: block; height: 100%; width: auto; }
-.wir5-band.ruht .wir5-band__spur { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .wir5-band__spur { animation: none; } }
-section#kontakt.wir3-kontakt { box-shadow: none; }
-@keyframes idee-lauf { to { transform: translate3d(-50%, 0, 0); } }
 @keyframes band-drittel { to { transform: translate3d(-33.3333%, 0, 0); } }
+.wir5-band::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 15, 32, 0.78) 0%, rgba(8, 15, 32, 0.5) 45%, rgba(8, 15, 32, 0.05) 80%); }
+.wir6-band__satz { position: absolute; z-index: 2; top: 50%; left: max(var(--v-rand), (100% - var(--v-breite)) / 2); translate: 0 -50%; margin: 0;
+  max-width: 11ch; font: 800 clamp(3rem, 1rem + 6.4vw, 8rem)/0.9 var(--sc-font-display); letter-spacing: -0.06em; color: #fff; text-wrap: balance; }
+.wir6-band__satz span { color: #9fbcf5; }
+.wir5-band.ruht .wir5-band__spur { animation-play-state: paused; }
+@media (max-width: 860px) {
+  .wir5-band::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0.2), rgba(8, 15, 32, 0.8)); }
+  .wir6-band__satz { top: auto; bottom: 2rem; translate: none; right: var(--v-rand); }
+}
+@media (prefers-reduced-motion: reduce) { .wir5-band__spur { animation: none; } }

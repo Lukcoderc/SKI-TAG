@@ -14,7 +14,7 @@
 <script>if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add("ohne-uebergang");</script>
 <link rel="stylesheet" href="assets/seite.css?v=147">
 <link rel="stylesheet" href="assets/v2.css?v=14">
-<link rel="stylesheet" href="assets/wir-seite.css?v=39">
+<link rel="stylesheet" href="assets/wir-seite.css?v=41">
 <link rel="stylesheet" href="assets/schatten.css?v=10">
 </head>
 <body>
@@ -97,13 +97,12 @@
           <a class="k-voll" href="#kontakt">Schreib uns <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="k-rand" href="#team">Lern uns kennen</a>
         </div>
-        <dl class="wir3-zahlen">
-          <div><dt>3</dt><dd>HTL-Schüler, ein Team</dd></div>
-          <div><dt>1</dt><dd>Knopf für den Notruf</dd></div>
-          <div><dt>0</dt><dd>Handynetz nötig</dd></div>
-        </dl>
+        <div class="wir6-wir">
+          <span class="wir3-wir__bilder" aria-hidden="true"><img src="assets/media/team-maximilian.webp?v=1" alt="" width="676" height="845" decoding="async"><span>T</span><span>L</span></span>
+          <span class="wir3-wir__text"><b>Maximilian, Tobias und Lukas</b>HTL-Schüler und Junior Company</span>
+        </div>
       </div>
-      <!-- 2026-12-04 (Tobias, Runde 4): Fotostapel ohne Rundungen. Vier Fotos liegen schräg hintereinander, das vordere klappt
+      <!-- 2026-12-04 (Tobias, Runde 4): Fotostapel (Runde 6: gerade, mit Schatten, bis an den Rand). Vier Fotos liegen hintereinander, das vordere klappt
            nach vorn weg und das nächste rückt nach (nur transform und opacity, darum auch am Handy flüssig). Fotos: Unsplash
            svS24gSgqRs Patrick Robert Doyle, KpuCXkq3wyQ Logan Weaver, 8Gy3yCFgwi0 Tatsuya Yagi, SUZB9IOO3Wg Loïc Ansermoz. -->
       <figure class="wir4-stapel">
@@ -166,32 +165,45 @@
     </div>
   </section>
 
-  <!-- Unsere Idee (2026-12-04, Tobias Runde 5): weiß und übersichtlich. Oben Titel und Gedanke nebeneinander, darunter
-       drei Schritte in einer Reihe. Inhalt nur aus PRODUCT.md, Start- und Chip-Seite, als Idee beschrieben. -->
+  <!-- Unsere Idee (2026-12-04, Tobias Runde 6): weiß, Titel und Gedanke oben, darunter drei Karten im Schatten-Stil der
+       Seite: groß der Chip (Knopf), dunkel mit Funkwellen (eigener Funk), Foto einer Liftstation (Hilfe kommt).
+       Inhalt nur aus PRODUCT.md, Start- und Chip-Seite, als Idee beschrieben. -->
   <section id="idee" class="wir5-idee" aria-labelledby="idee-titel">
     <div class="w">
       <div class="wir5-idee__kopf">
         <div>
           <p class="auge">Unsere Idee</p>
-          <h2 id="idee-titel" class="wir5-idee__titel"><span class="wir4-zeile">Hilfe braucht</span> <span class="wir4-zeile wir3-blau">kein Handynetz.</span></h2>
+          <h2 id="idee-titel" class="wir5-idee__titel"><span class="wir4-zeile">Ein Knopf,</span> <span class="wir4-zeile wir3-blau">der Hilfe holt.</span></h2>
         </div>
         <div class="wir5-idee__gedanke">
           <p>Am Anfang stand ein einfacher Gedanke: Wer am Berg stürzt, soll mit einem Knopf Hilfe holen können. Ohne Handschuhe ausziehen, ohne Handy entsperren, ohne Netz.</p>
           <a class="k-voll" href="chip.html">So funktioniert der Chip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
-      <ol class="wir5-idee__schritte">
-        <li><b aria-hidden="true">01</b><h3>Ein Knopf</h3><p>Kurz drücken ruft deine Gruppe. Drei Sekunden halten schickt einen Notruf mit deinem Standort.</p></li>
-        <li><b aria-hidden="true">02</b><h3>Eigener Funk</h3><p>Kein Handynetz nötig. Empfänger an den Liftstationen fangen das Signal auf.</p></li>
-        <li><b aria-hidden="true">03</b><h3>Hilfe kommt</h3><p>Die Bergbahn sieht, wo du bist, und ein Mitarbeiter fährt direkt zu dir.</p></li>
-      </ol>
+      <ul class="wir6-karten">
+        <li class="wir6-karte wir6-karte--chip">
+          <img class="wir6-karte__chip" src="assets/media/produkt-frei.webp?v=1" alt="Der SkiTag-Chip: dunkles Gehäuse mit orangem Rand und großem runden Knopf." width="859" height="540" loading="lazy" decoding="async">
+          <div class="wir6-karte__text"><h3>Ein Knopf</h3><p>Kurz drücken ruft deine Gruppe. Drei Sekunden halten schickt einen Notruf mit deinem Standort.</p></div>
+        </li>
+        <li class="wir6-karte wir6-karte--funk">
+          <div class="wir6-funk" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+          <div class="wir6-karte__text"><h3>Eigener Funk</h3><p>Kein Handynetz nötig. Empfänger an den Liftstationen fangen das Signal auf.</p></div>
+        </li>
+        <li class="wir6-karte wir6-karte--foto">
+          <img class="wir6-karte__foto" src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+          <div class="wir6-karte__text"><h3>Hilfe kommt</h3><p>Die Bergbahn sieht, wo du bist, und ein Mitarbeiter fährt direkt zu dir.</p></div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- Fotoband als Trennung zwischen Idee und Kontakt: Fotos von Liften und Pisten ziehen langsam seitlich vorbei, oben und
-       unten weich ins Weiß verlaufend. Fotos: Unsplash -NvwflKaE9c, 8k2nEZgpeVk, -c9R5D6mwIE, 4ndDGQisbD8, YyvYYpAF1a4,
-       dreimal hintereinander, damit es auch auf sehr breiten Bildschirmen lückenlos läuft (Namen in den .json neben den Bildern). -->
-  <div class="wir5-band" aria-hidden="true"><ul class="wir5-band__spur"><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li></ul></div>
+  <!-- Fotoband als Trennung zwischen Idee und Kontakt (Runde 6): Fotos Kante an Kante über die ganze Breite, ziehen langsam
+       seitlich, darauf groß der Satz. Fotos: Unsplash -NvwflKaE9c, 8k2nEZgpeVk, -c9R5D6mwIE, 4ndDGQisbD8, YyvYYpAF1a4,
+       dreimal hintereinander, damit es auch auf sehr breiten Bildschirmen lückenlos läuft. -->
+  <div class="wir5-band">
+    <ul class="wir5-band__spur" aria-hidden="true"><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-2.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-3.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li><li><img src="assets/media/wir-band-5.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-6.webp?v=1" alt="" width="1400" height="933" decoding="async"></li><li><img src="assets/media/wir-band-7.webp?v=1" alt="" width="1400" height="1050" decoding="async"></li></ul>
+    <p class="wir6-band__satz">Hilfe braucht <span>kein Handynetz.</span></p>
+  </div>
 
   <!-- Kontakt (Runde 167): ruhig, ohne Punktraster. Links wer antwortet und die Adresse (Klick kopiert sie, wir-seite.js),
        rechts drei Anliegen, jedes öffnet die Auswahl Gmail, Outlook oder Mail-App mit passendem Betreff, darunter der
@@ -300,6 +312,6 @@
 <script src="assets/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="assets/auftritte.js?v=14" defer></script>
-<script src="assets/wir-seite.js?v=15" defer></script>
+<script src="assets/wir-seite.js?v=16" defer></script>
 </body>
 </html>
