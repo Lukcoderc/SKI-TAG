@@ -790,3 +790,11 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 .wir8-idee__lead { max-width: 36rem; font-family: inherit; font-weight: 400; font-size: clamp(1.2rem, 1rem + 0.75vw, 1.6rem); line-height: 1.5;
   letter-spacing: 0; color: var(--v-text); text-wrap: pretty; }
 @media (min-width: 861px) { .wir5-idee .wir5-band { margin-left: calc(-0.65 * var(--aussen)); } }
+
+/* Runde 24 (2026-12-04, Tobias): Platz nutzen. Collage und Text reichen fast bis an beide Ränder (1,5 rem Luft). */
+@media (min-width: 861px) {
+  .wir8-idee__feld { margin-inline: calc(-1 * var(--aussen) + 1.5rem); grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .wir5-idee .wir5-band { margin-left: 0; min-height: clamp(38rem, 80vh, 52rem); }
+  .wir8-idee__text { padding-right: clamp(0rem, 3vw, 3rem); }
+  .wir8-idee__lead, .wir8-idee__punkte { max-width: 44rem; }
+}
