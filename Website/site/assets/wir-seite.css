@@ -699,3 +699,41 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   66.6% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 2; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
   74% { transform: translate3d(-32%, 16%, 0) scale(0.6); opacity: 0; z-index: 2; }
   74.1%, 100% { transform: none; opacity: 0; z-index: 1; } }
+
+/* Runde 16 (2026-12-04, Tobias): die Fotospalte bei Unsere Idee wieder groß und bis an den rechten Rand, eine Spalte mit
+   Querformat-Bildern, die durchlaufen. */
+@media (min-width: 861px) {
+  .wir8-idee__feld { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .wir5-idee .wir5-band { margin-right: calc(-1 * var(--aussen) - 2rem); border-radius: var(--v-r-l) 0 0 var(--v-r-l);
+    min-height: clamp(38rem, 82vh, 52rem); }
+}
+.wir5-idee .wir5-band__spur img { aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 860px) {
+  .wir5-idee .wir5-band { margin: 0 calc(-1 * var(--v-rand)) 0 0; border-radius: var(--v-r-l) 0 0 var(--v-r-l); height: 30rem; }
+}
+@media (min-width: 861px) { .wir5-idee .wir5-band { margin-right: calc(-1 * var(--aussen)); } }
+.wir5-idee { overflow-x: clip; }
+
+/* Runde 16b: Kopf-Collage langsamer und ruhiger (21 s Schleife, 3,5 s gleichmäßiges Vorrücken, weiches Ausblenden) */
+.wir9-collage--schleife .wir9-collage__karte { animation-name: collage-ruhig; animation-duration: 21s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(1) { animation-delay: -1.4s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(2) { animation-delay: -15.4s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(3) { animation-delay: -8.4s; }
+@keyframes collage-ruhig {
+  0% { transform: none; opacity: 0; z-index: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  9% { transform: none; opacity: 1; z-index: 1; }
+  33.2% { transform: none; opacity: 1; z-index: 1; }
+  33.3% { transform: none; opacity: 1; z-index: 3; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); }
+  50% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 3; }
+  66.5% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 3; }
+  66.6% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 2; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  77% { transform: translate3d(-27%, 15%, 0) scale(0.6); opacity: 0; z-index: 2; }
+  77.1%, 100% { transform: none; opacity: 0; z-index: 1; } }
+
+/* Runde 17 (2026-12-04, Tobias): vorläufige Bilder für Tobias (Management) und Lukas (Funknetz), „Foto folgt“ als
+   Glas-Pille darauf, bis die echten Fotos da sind. */
+.wir3-team .wir2__portrait .wir2__foto { width: 100%; height: 100%; object-fit: cover; }
+.wir3-team .wir2__portrait .wir2__foto + .wir2__folgt { position: absolute; z-index: 2; top: 0.8rem; right: 0.8rem; left: auto; bottom: auto;
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 650;
+  color: #fff; background: rgba(11, 20, 39, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transform: none; }
+.wir3-team .wir2__portrait .wir2__foto + .wir2__folgt svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
