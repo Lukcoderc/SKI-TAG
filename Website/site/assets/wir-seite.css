@@ -834,3 +834,9 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir9-collage { min-height: clamp(28rem, calc(100svh - 16rem), 54rem); }
 }
 @media (max-width: 860px) { .wir3-held { padding-bottom: 5rem; } }
+/* Noch mehr Weiß unter „Schreib uns“ bis zum blauen Teil */
+@media (min-width: 861px) {
+  .wir3-held { padding-bottom: clamp(8.5rem, 17vh, 13rem); }
+  .wir9-collage { min-height: clamp(27rem, calc(100svh - 19rem), 52rem); }
+}
+@media (max-width: 860px) { .wir3-held { padding-bottom: 6.5rem; } }

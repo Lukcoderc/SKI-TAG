@@ -51,3 +51,6 @@
     linear-gradient(90deg, rgba(14, 30, 66, 0.68) 0%, rgba(14, 30, 66, 0.5) 36%, rgba(14, 30, 66, 0.18) 64%, rgba(14, 30, 66, 0.1) 100%),
     linear-gradient(180deg, rgba(14, 30, 66, 0.36) 0%, rgba(14, 30, 66, 0.12) 12%, rgba(14, 30, 66, 0) 24%); }
 }
+/* Runde 3: neues Foto (helle Berge, hellblauer Himmel), wieder voller Ausschnitt */
+.held__film { object-position: 50% 55%; filter: none; }
+@media (max-width: 860px) { .held__film { object-position: 50% 60%; } }
