@@ -840,3 +840,8 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
   .wir9-collage { min-height: clamp(27rem, calc(100svh - 19rem), 52rem); }
 }
 @media (max-width: 860px) { .wir3-held { padding-bottom: 6.5rem; } }
+/* 2026-12-05 (Tobias): „Drei HTL-Schüler. Ein Ziel.“ als eigene Zeile, zweiter Teil grau wie bei „Die App.“ */
+.wir3-ziel { margin: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(0.9rem, 1.6vw, 1.3rem); font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; color: var(--sc-ink, #0e1d40); }
+.wir3-ziel span { display: block; }
+.wir3-ziel__grau { color: #9aa1b2; margin-top: 0.12em; }
+.wir3-ziel { order: 4; }
