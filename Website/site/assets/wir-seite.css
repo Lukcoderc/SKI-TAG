@@ -636,3 +636,24 @@ section#kontakt.wir3-kontakt .wir3-daten { background: #e8ebf0; }
 /* Kontakt: Grau läuft unten in Weiß */
 section#kontakt.wir3-kontakt { background: linear-gradient(180deg, var(--v-grau-2, #f1f3f6) 0%, var(--v-grau-2, #f1f3f6) 62%, #fff 100%);
   padding-bottom: calc(var(--v-abstand) * 1.4); }
+
+/* Runde 13 (2026-12-04, Tobias): vorderes Foto der Collage größer; nur noch „Schreib uns“, groß, weiß mit blauem Rand */
+@keyframes collage-schleife {
+  0% { transform: none; opacity: 0; z-index: 1; }
+  6% { opacity: 1; }
+  33.3% { transform: none; opacity: 1; z-index: 1; }
+  33.4% { transform: none; z-index: 3; }
+  42% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); z-index: 3; }
+  66.6% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 3; }
+  66.7% { z-index: 2; }
+  74% { transform: translate3d(-25%, 28%, 0) scale(0.62); opacity: 0; z-index: 2; }
+  74.1%, 100% { transform: none; opacity: 0; z-index: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .wir9-collage--schleife .wir9-collage__karte:nth-child(3) { transform: translate3d(-25%, 12.36%, 0) scale(0.62); }
+}
+.wir3-held__knoepfe .k-voll { background: #fff; color: var(--v-blau) !important; border: 2px solid var(--v-blau);
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem); padding: 1.25rem 2.2rem; border-radius: 16px; gap: 0.6rem;
+  box-shadow: 0 18px 36px -18px rgba(30, 60, 130, 0.45); transition: background 200ms ease, color 200ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.wir3-held__knoepfe .k-voll svg { width: 1.15em; height: 1.15em; }
+@media (hover: hover) and (pointer: fine) { .wir3-held__knoepfe .k-voll:hover { background: var(--v-blau); color: #fff !important; transform: translateY(-2px); } }
+.wir3-held__knoepfe .k-voll { height: auto; min-height: 3.9rem; padding: 0 2.3rem; }
