@@ -784,3 +784,9 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 .wir11-ziel__bald { color: #fff; font-weight: 800; text-decoration: underline; text-decoration-color: #9fbcf5; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
 .wir11-ziel__pfeil { width: 2.4rem; color: #fff; }
 .wir8-idee__lead { font-family: inherit; font-weight: 450; font-size: clamp(1.45rem, 1rem + 1.25vw, 2.15rem); line-height: 1.32; }
+
+/* Runde 23 (2026-12-04, Tobias): der Satz neben der Collage im selben Stil wie der Text oben im Kopf; Collage wieder
+   etwas näher an den Rand */
+.wir8-idee__lead { max-width: 36rem; font-family: inherit; font-weight: 400; font-size: clamp(1.2rem, 1rem + 0.75vw, 1.6rem); line-height: 1.5;
+  letter-spacing: 0; color: var(--v-text); text-wrap: pretty; }
+@media (min-width: 861px) { .wir5-idee .wir5-band { margin-left: calc(-0.65 * var(--aussen)); } }
