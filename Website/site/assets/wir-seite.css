@@ -226,19 +226,7 @@ section#kontakt { scroll-margin-top: 4.5rem; }
 .wir3-zahlen dt { font: 700 clamp(2rem, 1.4rem + 1.6vw, 2.9rem)/1 var(--sc-font-display); letter-spacing: -0.05em; color: var(--v-blau); }
 .wir3-zahlen dd { margin: 0; font-size: 0.9rem; line-height: 1.35; color: var(--v-leise); }
 
-.wir3-held__bild { position: relative; margin: 0; }
-/* blaue Fläche hinter dem Foto, leicht versetzt: gibt dem Kopf Tiefe und Farbe */
-.wir3-held__bild::before { content: ""; position: absolute; inset: 9% -7% -6% 12%; z-index: 0; border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  background: linear-gradient(150deg, #3b62b4 0%, var(--v-blau) 45%, var(--v-nacht) 100%); }
-.wir3-held__rahmen { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 4 / 5; border-radius: clamp(1.5rem, 3vw, 2.5rem); background: #cfdcef;
-  box-shadow: var(--schatten-gross); }
-.wir3-held__rahmen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-@media (max-width: 860px) {
-  .wir3-held { padding-top: 7rem; }
-  .wir3-held__bild { width: min(100%, 30rem); justify-self: center; }
-  .wir3-held__rahmen { aspect-ratio: 4 / 4.6; }
-  .wir3-held__bild::before { inset: 8% -4% -4% 10%; }
-}
+@media (max-width: 860px) { .wir3-held { padding-top: 7rem; } }
 @media (max-width: 420px) { .wir3-zahlen dd { font-size: 0.8rem; } }
 
 /* ---------- Lage 2: Team auf Grau, eine Ebene weiter hinten ---------- */
@@ -252,16 +240,6 @@ section#kontakt { scroll-margin-top: 4.5rem; }
 .wir2__karte-hinweis { margin: -0.1rem 0 0.25rem; font-size: 0.74rem; line-height: 1.3; color: rgba(255, 255, 255, 0.66); }
 @media (max-width: 600px) { .wir2__karte-hinweis { font-size: 0.62rem; } }
 .wir2__karte > :nth-child(4) { transition-delay: 210ms; }
-/* ---------- Lage 3: Unsere Idee tritt nach vorn ---------- */
-.wir3-idee { position: relative; z-index: 2; background: #fff; padding-block: var(--v-abstand);
-  box-shadow: 0 -34px 40px -32px rgba(11, 20, 39, 0.32); }
-.wir3-idee__raster { display: grid; gap: clamp(2.2rem, 5vw, 5rem); align-items: center; }
-@media (min-width: 861px) { .wir3-idee__raster { grid-template-columns: minmax(16rem, 30rem) minmax(0, 1fr); } }
-.wir3-idee__bild { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: clamp(1.3rem, 2.4vw, 2rem); box-shadow: var(--schatten); }
-.wir3-idee__text > p:not(.auge) { margin: 1.1rem 0 0; max-width: 36rem; font-size: var(--sc-t-lg, 1.12rem); line-height: 1.6; color: var(--v-text); }
-.wir3-idee__text .titel-2 { max-width: 15ch; }
-.wir3-idee__mehr { margin-top: 1.6rem; }
-@media (max-width: 860px) { .wir3-idee__bild { aspect-ratio: 4 / 3.4; max-height: 28rem; object-position: 50% 60%; } }
 
 /* ---------- Lage 4: Kontakt, ruhig ---------- */
 section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: var(--v-abstand); background:
@@ -306,216 +284,125 @@ section#kontakt.wir3-kontakt { position: relative; z-index: 2; padding-block: va
 .wir3-daten b { display: block; margin-bottom: 0.15rem; color: var(--v-tinte); font-size: 0.98rem; }
 .wir3-daten a { color: var(--v-blau); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .wir3-punkt::after { animation: none; } }
-/* Auftritt des Kopfs (wir-seite.js setzt .wir3-los): die blaue Fläche schiebt sich hinter das Foto */
-.js-wir3 .wir3-held__bild::before { opacity: 0; transform: translate(-8%, 8%) scale(0.92); transition: opacity 900ms ease 500ms, transform 1400ms cubic-bezier(0.16, 1, 0.3, 1) 500ms; }
-.js-wir3 .wir3-held.wir3-los .wir3-held__bild::before { opacity: 1; transform: none; }
-
 
 /* Team: nur Kennzeile und Überschrift, kein Hinweistext mehr */
 .wir3-team__kopf { display: block; }
 
-/* Unsere Idee: „Unsere Idee.“ als große fette Überschrift, der Satz darunter; Hintergrund schlicht Weiß (Runde 170, Luki) */
-.wir3-idee__titel { margin: 0; font: 800 clamp(3rem, 1.4rem + 5vw, 6rem)/0.94 var(--sc-font-display); letter-spacing: -0.055em; color: var(--v-tinte); }
-.wir3-idee__unter { margin: 0.9rem 0 0 !important; font: 650 clamp(1.35rem, 1rem + 1.2vw, 2rem)/1.15 var(--sc-font-display) !important; letter-spacing: -0.03em; color: var(--v-tinte) !important; }
-
-/* ===================== 2026-12-04 (Tobias) =====================
-   Kopf als Collage: das Hauptfoto läuft über den rechten Rand des Fensters hinaus, darunter liegt ein zweites Foto im
-   gleichen Format (statt der blauen Fläche), ebenfalls bis an den Rand. Eine weiße Karte ragt links ins Bild.
-   --aussen = Abstand vom Raster bis zum Fensterrand. */
-.wir3-held, .wir3-idee { --aussen: max(var(--v-rand), (100vw - var(--v-breite)) / 2); }
-.wir3-held__bild::before { display: none; }
-.wir3-held__bild { margin-right: calc(-1 * var(--aussen) - 3rem); }
-.wir3-held__rahmen { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-@media (min-width: 861px) {
-  .wir3-held__rahmen:not(.wir3-held__rahmen--hinten) { aspect-ratio: auto; height: clamp(26rem, 68vh, 44rem); margin-left: 8%; }
-}
-.wir3-held__rahmen--hinten { position: absolute; z-index: 0; left: -6%; right: 0; top: 16%; bottom: -12%; aspect-ratio: auto;
-  box-shadow: 0 30px 60px -30px rgba(11, 20, 39, 0.45); }
-.wir3-held__rahmen--hinten img { object-position: 50% 45%; }
-.wir3-held__marke { position: absolute; z-index: 2; left: 0; bottom: 12%; display: flex; gap: 0.8rem; align-items: center; max-width: 17.5rem;
-  padding: 0.95rem 1.15rem; border-radius: 18px; background: rgba(255, 255, 255, 0.96); color: var(--v-text); font-size: 0.95rem; line-height: 1.4;
-  box-shadow: var(--v-schatten-gross); }
-.wir3-held__marke b { color: var(--v-tinte); }
-.wir3-held__marke .wir3-punkt { flex: none; background: var(--v-orange); }
-@media (max-width: 860px) {
-  .wir3-held__bild { width: auto; justify-self: stretch; margin-right: calc(-1 * var(--v-rand) - 1.5rem); margin-bottom: 2.5rem; }
-  .wir3-held__rahmen:not(.wir3-held__rahmen--hinten) { margin-left: 10%; }
-  .wir3-held__rahmen--hinten { left: 0; top: 18%; bottom: -10%; }
-  .wir3-held__marke { left: 0; bottom: -1.5rem; max-width: 15rem; font-size: 0.86rem; padding: 0.75rem 0.9rem; }
-}
-/* Auftritt: das hintere Foto und die Karte kommen nach dem Hauptfoto */
-.js-wir3 .wir3-held__rahmen--hinten { opacity: 0; transform: translate(-6%, 5%); transition: opacity 900ms ease 450ms, transform 1300ms cubic-bezier(0.16, 1, 0.3, 1) 450ms; }
-.js-wir3 .wir3-held__marke { opacity: 0; transform: translateY(14px) scale(0.97); transition: opacity 700ms ease 1100ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms; }
-.js-wir3 .wir3-held.wir3-los .wir3-held__rahmen--hinten, .js-wir3 .wir3-held.wir3-los .wir3-held__marke { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js-wir3 .wir3-held__rahmen--hinten, .js-wir3 .wir3-held__marke { opacity: 1; transform: none; transition: none; } }
-
-/* Unsere Idee: ein Foto wie oben, bis an den linken Rand, ohne Collage; Rundung und Schatten bleiben */
-.wir3-idee__figur { margin: 0 0 0 calc(-1 * var(--aussen) - 3rem); }
-.wir3-idee__bild { aspect-ratio: auto; height: clamp(24rem, 62vh, 40rem); object-position: 45% 60%; border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: var(--v-schatten-gross); }
-@media (min-width: 861px) { .wir3-idee__raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-@media (max-width: 860px) {
-  .wir3-idee__figur { margin-left: calc(-1 * var(--v-rand) - 1.5rem); margin-right: 1.5rem; }
-  .wir3-idee__bild { height: auto; aspect-ratio: 4 / 3; max-height: 26rem; }
-}
-
 /* „Uns geht es nicht um Daten“: kantiger und eingelassen, als wäre die Fläche ein Stück eingesunken */
 .wir3-daten { border-radius: 6px; background: #eef1f5; box-shadow: inset 0 2px 7px rgba(11, 20, 39, 0.13), inset 0 0 0 1px rgba(11, 20, 39, 0.05); }
-.wir3-idee { overflow-x: clip; }
-/* Collage deutlicher: das hintere Foto schaut links und unten sichtbar hervor */
+/* =====================================================================================================================
+   2026-12-04 · Tobias Runde 4
+   Kopf: großer Titel, Zahlenreihe, rechts ein Fotostapel ohne Rundungen. Die Karten liegen schräg hintereinander wie
+   eine Collage; die vordere klappt nach vorn weg, landet hinten und alle rücken eine Lage auf (16 s für alle vier).
+   Nur transform und opacity, damit es auch am Handy flüssig läuft. wir-seite.js hält den Lauf außerhalb des Bildes an.
+   Unsere Idee: ein großer dunkler Abschnitt über die ganze Breite bis zum Kontakt, Fotos ziehen im Hintergrund vorbei.
+   ===================================================================================================================== */
+.wir3-titel { font-size: clamp(3.8rem, 1.2rem + 7.6vw, 8.6rem); line-height: 0.88; font-weight: 780; }
+.wir3-held__lead { color: var(--v-text); }
+.wir3-zahlen { border-top: 0; padding-top: 0; }
+.wir3-zahlen div { padding-left: 0.9rem; border-left: 2px solid var(--v-linie); }
+.wir3-zahlen dt { font-size: clamp(2.4rem, 1.6rem + 2.2vw, 3.6rem); }
 @media (min-width: 861px) {
-  .wir3-held__rahmen:not(.wir3-held__rahmen--hinten) { margin-left: 18%; height: clamp(24rem, 62vh, 40rem); }
-  .wir3-held__rahmen--hinten { left: 0; top: 24%; bottom: -14%; }
-  .wir3-held__marke { left: 6%; bottom: 4%; }
-  .wir3-held { padding-bottom: clamp(6rem, 11vw, 9rem); }
+  .wir3-held { min-height: 100svh; box-sizing: border-box; display: flex; align-items: center; padding-block: clamp(6.5rem, 12vh, 8rem) clamp(3rem, 6vh, 5rem); }
+  .wir3-held__raster { width: 100%; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
 }
 
-/* ======================= 2026-12-04, Tobias Runde 2 =======================
-   Kopf: ein Bildlauf am rechten Rand. Drei Fotos blenden im Wechsel über (je 6 s), jedes zoomt dabei langsam;
-   unten zeigen drei Balken den Lauf. Nur Deckkraft, scale und translate werden animiert (Grafikkarte, ruckelfrei). */
-@media (min-width: 861px) {
-  .wir3-held__rahmen.wir3-lauf { margin-left: 4%; height: clamp(26rem, 70vh, 46rem); }
-  .wir3-held { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.wir4-stapel { --p0: translate3d(0, 0, 0) rotate(-2deg) scale(1) rotateX(0deg);
+  --p1: translate3d(8%, -3%, 0) rotate(4deg) scale(0.95) rotateX(0deg);
+  --p2: translate3d(-9%, -6%, 0) rotate(-7deg) scale(0.9) rotateX(0deg);
+  --p3: translate3d(5%, -10%, 0) rotate(8deg) scale(0.85) rotateX(0deg);
+  --weg: translate3d(-4%, 16%, 0) rotate(-6deg) scale(1.04) rotateX(-78deg);
+  position: relative; margin: 0; justify-self: center; height: clamp(25rem, calc(100svh - 15rem), 44rem); width: auto; max-width: 100%;
+  aspect-ratio: 4 / 5; perspective: 1700px; animation: stapel-rein 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.wir4-stapel__karte { position: absolute; inset: 0; overflow: hidden; border: clamp(6px, 0.55vw, 10px) solid #fff; background: #cfdcef;
+  box-shadow: 0 2px 4px rgba(11, 20, 39, 0.08), 0 28px 60px -18px rgba(11, 20, 39, 0.42); transform-origin: 50% 100%; backface-visibility: hidden;
+  transform: var(--p0); will-change: transform, opacity; animation: stapel 16s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.wir4-stapel__karte[style*="--n:1"] { animation-delay: -12s; }
+.wir4-stapel__karte[style*="--n:2"] { animation-delay: -8s; }
+.wir4-stapel__karte[style*="--n:3"] { animation-delay: -4s; }
+.wir4-stapel__karte img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+@keyframes stapel {
+  0%, 17% { transform: var(--p0); opacity: 1; z-index: 4; }
+  18% { z-index: 5; opacity: 1; }
+  22.5% { opacity: 1; }
+  24.5% { transform: var(--weg); opacity: 0; z-index: 5; }
+  25% { transform: var(--p3); opacity: 0; z-index: 1; }
+  31%, 46% { transform: var(--p3); opacity: 1; z-index: 1; }
+  50%, 71% { transform: var(--p2); opacity: 1; z-index: 2; }
+  75%, 96% { transform: var(--p1); opacity: 1; z-index: 3; }
+  100% { transform: var(--p0); opacity: 1; z-index: 4; }
 }
-@media (max-width: 860px) { .wir3-held__rahmen.wir3-lauf { aspect-ratio: 4 / 3.4; } }
-.wir3-lauf__bild { position: absolute; inset: 0; opacity: 0; object-position: 50% 50%;
-  animation: lauf-blende 18s linear infinite, lauf-zoom 18s linear infinite; animation-delay: calc(var(--n) * 6s - 1s); }
-.wir3-lauf__bild[style*="--n:0"] { opacity: 1; }
-@keyframes lauf-blende { 0% { opacity: 0; } 5.56% { opacity: 1; } 33.33% { opacity: 1; } 38.89% { opacity: 0; } 100% { opacity: 0; } }
-@keyframes lauf-zoom { 0% { scale: 1.16; translate: -2% 1%; } 38.89%, 100% { scale: 1.03; translate: 2% -1%; } }
-.wir3-lauf__balken { position: absolute; z-index: 2; left: clamp(1rem, 2vw, 1.6rem); bottom: clamp(1rem, 2vw, 1.5rem); display: flex; gap: 0.4rem; }
-.wir3-lauf__balken i { position: relative; width: 2.6rem; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, 0.38); box-shadow: 0 1px 4px rgba(11, 20, 39, 0.25); }
-.wir3-lauf__balken i::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; transform: scaleX(0);
-  animation: lauf-balken 18s linear infinite; animation-delay: calc(var(--n) * 6s - 1s); }
-@keyframes lauf-balken { 0% { transform: scaleX(0); } 38.88% { transform: scaleX(1); } 38.89%, 100% { transform: scaleX(0); } }
+@keyframes stapel-rein { from { opacity: 0; transform: translate3d(0, 14%, 0) rotate(-6deg) scale(0.9); } }
+.wir4-stapel.ruht .wir4-stapel__karte { animation-play-state: paused; }
+@media (max-width: 860px) {
+  .wir4-stapel { height: auto; width: min(76vw, 24rem); margin: 2.5rem 0 1rem; }
+  .wir3-zahlen { gap: 0.6rem; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .wir3-lauf__bild, .wir3-lauf__balken i::after { animation: none; }
-  .wir3-lauf__balken { display: none; }
+  .wir4-stapel { animation: none; }
+  .wir4-stapel__karte { animation: none; }
+  .wir4-stapel__karte[style*="--n:0"] { transform: var(--p0); z-index: 4; }
+  .wir4-stapel__karte[style*="--n:1"] { transform: var(--p1); z-index: 3; }
+  .wir4-stapel__karte[style*="--n:2"] { transform: var(--p2); z-index: 2; }
+  .wir4-stapel__karte[style*="--n:3"] { transform: var(--p3); z-index: 1; }
 }
 
-/* Unsere Idee: Text oben in zwei Spalten, darunter die Endlos-Collage über die ganze Breite */
-@media (min-width: 861px) {
-  .wir3-idee__raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
-}
-.wir3-idee__text { display: contents; }
-.wir3-idee__titel, .wir3-idee__unter { grid-column: 1; }
-.wir3-idee__text > p:not(.wir3-idee__unter), .wir3-idee__mehr { grid-column: 2; }
-@media (min-width: 861px) {
-  .wir3-idee__titel { grid-row: 1; } .wir3-idee__unter { grid-row: 2; margin: 0; }
-  .wir3-idee__text > p:not(.wir3-idee__unter) { grid-row: 1; align-self: end; margin: 0; font-size: clamp(1.1rem, 0.95rem + 0.4vw, 1.3rem); line-height: 1.6; }
-  .wir3-idee__mehr { grid-row: 2; justify-self: start; }
-  .wir3-idee__raster { row-gap: 1.2rem; }
-}
-@media (max-width: 860px) { .wir3-idee__text > p:not(.wir3-idee__unter), .wir3-idee__mehr, .wir3-idee__titel, .wir3-idee__unter { grid-column: 1; } .wir3-idee__raster { gap: 1rem; } }
-
-.wir3-band { position: relative; margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-block: clamp(1.8rem, 3vw, 2.6rem) clamp(3.5rem, 6vw, 5rem); overflow: hidden; }
-.wir3-band__spur { --luecke: clamp(0.8rem, 1.4vw, 1.4rem); display: flex; align-items: center; gap: var(--luecke); padding: 0 var(--luecke) 0 0; margin: 0; list-style: none; width: max-content;
-  animation: band-lauf 80s linear infinite; }
-.wir3-band:hover .wir3-band__spur { animation-play-state: paused; }
-.wir3-band__spur li { flex: none; height: clamp(13rem, 22vw, 21rem); border-radius: clamp(1rem, 1.6vw, 1.5rem); overflow: hidden; background: #cfdcef;
-  box-shadow: 0 22px 44px -22px rgba(11, 20, 39, 0.45), 0 4px 12px -6px rgba(11, 20, 39, 0.2); }
-.wir3-band__spur li:nth-child(2n) { translate: 0 1.6rem; }
-.wir3-band__spur li:nth-child(3n) { height: clamp(11rem, 18vw, 17rem); }
-.wir3-band__spur img { display: block; height: 100%; width: auto; }
-@keyframes band-lauf { to { transform: translateX(-50%); } }
-.wir3-band__marke { position: absolute; z-index: 2; left: max(var(--v-rand), (100vw - var(--v-breite)) / 2); bottom: clamp(0.8rem, 2vw, 1.5rem); margin: 0;
-  display: flex; gap: 0.8rem; align-items: center; max-width: 19rem; padding: 0.95rem 1.15rem; border-radius: 14px; background: #fff;
-  font-size: 0.95rem; line-height: 1.4; color: var(--v-tinte-2, #42506a); box-shadow: 0 18px 40px -18px rgba(11, 20, 39, 0.45), 0 0 0 1px rgba(11, 20, 39, 0.05); }
-.wir3-band__marke b { color: var(--v-tinte); }
-.wir3-band__marke .wir3-punkt { flex: none; background: var(--v-orange); }
-@media (prefers-reduced-motion: reduce) { .wir3-band__spur { animation: none; } .wir3-band { overflow-x: auto; } }
-/* Karte ragt in die Collage hinein statt darunter zu schweben */
-.wir3-band { padding-block: clamp(1.8rem, 3vw, 2.6rem) clamp(2.4rem, 4vw, 3.4rem); }
-.wir3-band__marke { bottom: clamp(1.6rem, 3vw, 2.6rem); }
-/* Karte sitzt auf der Collage (überlappt die Fotos unten links) */
-.wir3-band__marke { bottom: clamp(3.6rem, 6vw, 5.6rem); }
-@media (max-width: 860px) { .wir3-band__marke { bottom: 2.4rem; left: var(--v-rand); right: var(--v-rand); max-width: none; } }
-@media (min-width: 861px) { .wir3-band__marke { bottom: clamp(5.4rem, 8vw, 7.4rem); } }
-
-/* 2026-12-04 Runde 3: „Unser Ziel“ sitzt jetzt mitten auf der Collage (eigener Abschnitt mit Sturmfoto entfällt).
-   Zwei Reihen laufen gegeneinander, der Satz liegt als Karte darüber. */
-.wir3-band { padding-block: clamp(2rem, 3.5vw, 3rem) clamp(2.6rem, 4.5vw, 3.8rem); }
-.wir3-band__reihen { display: grid; gap: clamp(0.8rem, 1.4vw, 1.4rem); }
-.wir3-band__spur--rueck { animation-direction: reverse; animation-duration: 95s; }
-.wir3-band__spur--rueck li, .wir3-band__spur--rueck li:nth-child(3n) { height: clamp(10rem, 16vw, 15rem); }
-.wir3-band__spur--rueck li:nth-child(2n) { translate: none; }
-.wir3-band__satz { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; box-sizing: border-box;
-  width: min(42rem, calc(100% - 2 * var(--v-rand))); padding: clamp(1.4rem, 2.6vw, 2.4rem) clamp(1.4rem, 3vw, 2.8rem);
-  border-radius: clamp(1.2rem, 2vw, 1.8rem); background: rgba(255, 255, 255, 0.94); text-align: center;
-  box-shadow: 0 30px 70px -28px rgba(11, 20, 39, 0.55), 0 0 0 1px rgba(11, 20, 39, 0.05); }
-@supports (backdrop-filter: blur(8px)) { .wir3-band__satz { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px) saturate(1.2); } }
-.wir3-band__satz .auge { margin: 0 0 0.7rem; }
-.wir3-band__satz p { margin: 0 auto; max-width: 22ch; font: 660 clamp(1.7rem, 1rem + 2.4vw, 3.2rem)/1.1 var(--sc-font-display); letter-spacing: -0.04em; color: var(--v-tinte); text-wrap: balance; }
-.wir3-band__satz p span { color: var(--v-blau); }
+/* Unsere Idee: dunkel, groß, Fotos als laufender Hintergrund */
+.wir4-idee { position: relative; z-index: 2; isolation: isolate; overflow: hidden; background: var(--v-nacht, #0b1427); color: #fff;
+  padding-block: clamp(6rem, 13vw, 11rem); }
+.wir4-idee__grund { position: absolute; inset: 0; z-index: -1; }
+.wir4-idee__grund::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8, 15, 32, 0.72) 0%, rgba(8, 15, 32, 0.55) 40%, rgba(8, 15, 32, 0.86) 100%),
+              linear-gradient(90deg, rgba(8, 15, 32, 0.6), rgba(8, 15, 32, 0.1) 70%); }
+.wir4-idee__spur { display: flex; height: 100%; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform;
+  animation: idee-lauf 140s linear infinite; }
+.wir4-idee__spur li { flex: none; height: 100%; }
+.wir4-idee__spur img { display: block; height: 100%; width: auto; }
+@keyframes idee-lauf { to { transform: translate3d(-50%, 0, 0); } }
+.wir4-idee.ruht .wir4-idee__spur { animation-play-state: paused; }
+.wir4-idee__auge { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 clamp(1.2rem, 2vw, 1.8rem); font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
+.wir4-idee__auge::before { content: ""; width: 2.6rem; height: 2px; background: currentColor; }
+.wir4-idee__titel { margin: 0; max-width: 12ch; font: 800 clamp(3.4rem, 1rem + 8.4vw, 10rem)/0.88 var(--sc-font-display); letter-spacing: -0.06em;
+  color: #fff; text-wrap: balance; }
+.wir4-zeile { display: inline-block; }
+.wir4-idee__hell { color: #9fbcf5; }
+.wir4-idee__raster { display: grid; gap: clamp(2.5rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5.5rem); }
+@media (min-width: 961px) { .wir4-idee__raster { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: start; } }
+.wir4-idee__lead { margin: 0; max-width: 30ch; font: 600 clamp(1.45rem, 1.05rem + 1.3vw, 2.3rem)/1.22 var(--sc-font-display); letter-spacing: -0.025em; color: #fff; }
+.wir4-idee__text { margin: 1.3rem 0 0; max-width: 34rem; font-size: clamp(1.08rem, 1rem + 0.35vw, 1.3rem); line-height: 1.55; color: rgba(255, 255, 255, 0.78); }
+.wir4-idee__mehr { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem; padding: 0.95rem 1.4rem; border-radius: 999px;
+  background: #fff; color: var(--v-tinte); font-weight: 650; text-decoration: none; transition: transform 200ms ease, background-color 200ms ease; }
+.wir4-idee__mehr svg { width: 1rem; height: 1rem; transition: transform 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .wir4-idee__mehr:hover { background: #e7eefc; } .wir4-idee__mehr:hover svg { transform: translateX(3px); } }
+.wir4-idee__schritte { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.wir4-idee__schritte li { display: grid; grid-template-columns: clamp(3.4rem, 5vw, 5rem) minmax(0, 1fr); column-gap: 1rem; align-items: baseline;
+  padding-block: clamp(1.3rem, 2.2vw, 1.9rem); border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+.wir4-idee__schritte b { grid-row: span 2; font: 800 clamp(1.8rem, 1.2rem + 1.6vw, 2.8rem)/1 var(--sc-font-display); letter-spacing: -0.05em; color: #9fbcf5; }
+.wir4-idee__schritte h3 { margin: 0; font: 720 clamp(1.35rem, 1.05rem + 0.9vw, 1.9rem)/1.1 var(--sc-font-display); letter-spacing: -0.03em; color: #fff; }
+.wir4-idee__schritte p { margin: 0.45rem 0 0; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.5; color: rgba(255, 255, 255, 0.76); }
 @media (max-width: 860px) {
-  .wir3-band__spur li { height: 11rem; } .wir3-band__spur li:nth-child(3n) { height: 9.5rem; }
-  .wir3-band__spur--rueck li, .wir3-band__spur--rueck li:nth-child(3n) { height: 9rem; }
+  .wir4-idee__grund::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0.78), rgba(8, 15, 32, 0.66) 40%, rgba(8, 15, 32, 0.9)); }
+  .wir4-idee__spur { animation-duration: 110s; }
 }
-@media (prefers-reduced-motion: reduce) { .wir3-band { overflow: hidden; } }
-
-/* Runde 3: Kopf wieder als Collage. Hinten ruhiges Foto, vorn der Bildlauf (wie ein Video). */
-@media (min-width: 861px) {
-  .wir3-held__rahmen.wir3-lauf { margin-left: 12%; height: clamp(26rem, 68vh, 44rem); }
-}
-@media (min-width: 1800px) { .wir3-held__rahmen.wir3-lauf { margin-left: 18%; } }
-.wir3-held__rahmen--hinten img { object-position: 50% 40%; }
+@media (prefers-reduced-motion: reduce) { .wir4-idee__spur { animation: none; } }
+/* Kontakt beginnt direkt unter dem dunklen Abschnitt */
+section#kontakt.wir3-kontakt { box-shadow: inset 0 30px 36px -30px rgba(11, 20, 39, 0.3); }
+/* Fotos im Hintergrund gehen weich ineinander über statt mit harter Kante; etwas mehr Bild sichtbar */
+.wir4-idee__spur li { margin-right: -10rem; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10rem, #000 calc(100% - 10rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 10rem, #000 calc(100% - 10rem), transparent 100%); }
+.wir4-idee__grund::after {
+  background: linear-gradient(180deg, rgba(8, 15, 32, 0.62) 0%, rgba(8, 15, 32, 0.42) 45%, rgba(8, 15, 32, 0.84) 100%),
+              linear-gradient(90deg, rgba(8, 15, 32, 0.55), rgba(8, 15, 32, 0.05) 75%); }
+/* Handy: der Fotostapel kommt gleich unter den Titel, damit er im ersten Bild zu sehen ist */
 @media (max-width: 860px) {
-  .wir3-held__rahmen.wir3-lauf { margin-left: 10%; }
+  .wir3-held__text { display: contents; }
+  .wir3-held__raster { gap: 0; }
+  .wir3-held__raster > * { margin-top: 0; }
+  .wir3-held .auge { order: 1; }
+  .wir3-titel { order: 2; }
+  .wir4-stapel { order: 3; margin: 2.2rem auto 2.6rem; width: min(68vw, 22rem); }
+  .wir3-held__lead { order: 4; margin-top: 0.6rem; }
+  .wir3-held__knoepfe { order: 5; }
+  .wir3-zahlen { order: 6; }
 }
-
-/* Runde 3b: keine Kästchen, sondern ein durchgehendes Fotoband über die ganze Breite (wie früher das große Ziel-Foto).
-   Fotos hängen nahtlos aneinander und laufen langsam durch; der Satz liegt mittig darauf. */
-.wir3-band { padding: 0; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.wir3-band__reihen { gap: 0; }
-.wir3-band__spur { gap: 0; padding: 0; animation-duration: 90s; }
-.wir3-band__spur li, .wir3-band__spur li:nth-child(3n), .wir3-band__spur li:nth-child(2n) {
-  height: clamp(24rem, 62vh, 40rem); border-radius: 0; box-shadow: none; translate: none; background: #9fb3c8; }
-.wir3-band__reihen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 55% 60% at 50% 50%, rgba(11, 20, 39, 0.28), transparent 75%); }
-@media (max-width: 860px) {
-  .wir3-band__spur li, .wir3-band__spur li:nth-child(3n), .wir3-band__spur li:nth-child(2n) { height: 26rem; }
-}
-
-/* Runde 3c: vorderes Bild = Bildlauf aus vier Fotos (Lift, Freunde, Schwung, Tiefschnee), je 5 s, mit spürbarem Zoom und Schwenk */
-.wir3-lauf--4 .wir3-lauf__bild { animation: lauf4-blende 20s linear infinite, lauf4-zoom 20s linear infinite; animation-delay: calc(var(--n) * 5s - 0.8s); }
-.wir3-lauf--4 .wir3-lauf__balken i::after { animation: lauf4-balken 20s linear infinite; animation-delay: calc(var(--n) * 5s - 0.8s); }
-@keyframes lauf4-blende { 0% { opacity: 0; } 4% { opacity: 1; } 29% { opacity: 1; } 33% { opacity: 0; } 100% { opacity: 0; } }
-@keyframes lauf4-zoom { 0% { scale: 1.22; translate: 0 2.5%; } 33%, 100% { scale: 1.04; translate: 0 -1.5%; } }
-@keyframes lauf4-balken { 0% { transform: scaleX(0); } 32.9% { transform: scaleX(1); } 33%, 100% { transform: scaleX(0); } }
-.wir3-lauf__balken i { width: 2rem; }
-@media (prefers-reduced-motion: reduce) { .wir3-lauf--4 .wir3-lauf__bild, .wir3-lauf--4 .wir3-lauf__balken i::after { animation: none; } }
-
-/* Runde 3c: Ziel-Satz ohne Box. Groß und weiß direkt auf dem Fotoband, links dunkler Verlauf für Lesbarkeit,
-   orange Unterstreichung unter dem Kern des Satzes. */
-.wir3-band__reihen::after { background: linear-gradient(90deg, rgba(8, 16, 34, 0.82) 0%, rgba(8, 16, 34, 0.55) 38%, rgba(8, 16, 34, 0.08) 72%, transparent 100%); }
-.wir3-band__satz { left: max(var(--v-rand), (100% - var(--v-breite, 76rem)) / 2); translate: 0 -50%; width: min(46rem, calc(100% - 2 * var(--v-rand)));
-  padding: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; text-align: left; }
-.wir3-band__satz .auge { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem; color: rgba(255, 255, 255, 0.82); }
-.wir3-band__satz .auge::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--v-orange); box-shadow: 0 0 0 5px rgba(255, 122, 26, 0.22); }
-.wir3-band__satz p { margin: 0; max-width: 15ch; font-size: clamp(2.3rem, 1.1rem + 3.6vw, 5rem); line-height: 1.02; letter-spacing: -0.045em;
-  color: #fff; text-shadow: 0 2px 24px rgba(8, 16, 34, 0.35); text-wrap: balance; }
-.wir3-band__satz p span { color: #fff; background: linear-gradient(var(--v-orange), var(--v-orange)) 0 92% / 100% 0.12em no-repeat; padding-bottom: 0.04em; }
-@media (max-width: 860px) {
-  .wir3-band__reihen::after { background: linear-gradient(180deg, rgba(8, 16, 34, 0.25), rgba(8, 16, 34, 0.72)); }
-  .wir3-band__satz { top: auto; bottom: 1.6rem; translate: none; }
-}
-
-/* Runde 3d: kein Orange, kein eigenes Etikett. Der Satz ist Teil von „Unsere Idee“: Band rückt an den Text heran,
-   zweite Satzhälfte heller statt unterstrichen (wie die zweite Zeile der großen Titel). */
-.wir3-band { margin-top: clamp(1.6rem, 3vw, 2.6rem); }
-.wir3-band__satz p span { background: none; padding: 0; color: rgba(255, 255, 255, 0.66); }
-.wir3-band__satz p span { color: rgba(255, 255, 255, 0.78); }
-
-/* Runde 3e: Kopf ohne Collage. Ein großes Bild (Bildlauf) von oben bis unten am rechten Rand, Text links. */
-@media (min-width: 861px) {
-  .wir3-held { min-height: 100svh; box-sizing: border-box; display: flex; align-items: center; padding-block: clamp(6rem, 12vh, 8rem) clamp(2.5rem, 5vh, 4rem); }
-  .wir3-held__raster { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
-  .wir3-held__rahmen.wir3-lauf { margin-left: 0; height: clamp(30rem, calc(100svh - 11rem), 56rem);
-    border-radius: clamp(1.5rem, 2.6vw, 2.4rem) 0 0 clamp(1.5rem, 2.6vw, 2.4rem); }
-}
-@media (min-width: 1800px) { .wir3-held__rahmen.wir3-lauf { margin-left: 0; } }
-@media (max-width: 860px) { .wir3-held__rahmen.wir3-lauf { margin-left: 0; aspect-ratio: 4 / 4.4; } }
-.wir3-held::before { display: none; }
-.wir3-lauf::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; z-index: 1; pointer-events: none;
-  background: linear-gradient(transparent, rgba(8, 16, 34, 0.45)); }
-.wir3-lauf__balken { left: clamp(1.2rem, 2.4vw, 2rem); bottom: clamp(1.2rem, 2.4vw, 2rem); }
-.wir3-lauf__balken i { width: 2.6rem; }

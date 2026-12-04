@@ -104,10 +104,9 @@
 
 /* Feedback 158: das Punktraster hinter „Schreib uns.“ steckt jetzt in assets/punktraster.js (Funkwellen statt Bergkette). */
 
-/* Runde 167 · Auftritte auf „Das sind wir“ (GSAP). Kopf: die Zeilen des Titels steigen aus einer Maske, das Foto
-   öffnet sich von unten und setzt sich von groß auf normal, die blaue Fläche schiebt sich dahinter (CSS), die Karte
-   gleitet herein; beim Scrollen bewegen sich Foto und Karte leicht verschieden schnell. Team: jede Fläche geht von der
-   Mitte nach oben und unten auf, nacheinander. Idee und Kontakt: ruhig einblenden. Ohne GSAP oder bei weniger
+/* Runde 167, überarbeitet in Runde 4 · Auftritte auf „Das sind wir“ (GSAP). Kopf: die Wörter des Titels steigen aus
+   einer Maske, Text, Knöpfe und Zahlen folgen; der Fotostapel kommt per CSS. Team: jede Fläche geht von der Mitte nach
+   oben und unten auf. Idee: Zeilen und Schritte nacheinander. Kontakt: ruhig einblenden. Ohne GSAP oder bei weniger
    Bewegung steht alles einfach da. */
 (function () {
   "use strict";
@@ -122,17 +121,12 @@
   var held = eins(".wir3-held");
   if (held) {
     document.documentElement.classList.add("js-wir3");
-    var titel = eins(".wir3-titel", held), rahmen = eins(".wir3-held__rahmen:not(.wir3-held__rahmen--hinten)", held), bild = eins(".wir3-held__rahmen:not(.wir3-held__rahmen--hinten) img", held);
-    var rest = alle(".wir3-held__text > .auge, .wir3-held__lead, .wir3-held__knoepfe", held);
+    var titel = eins(".wir3-titel", held);
+    var rest = alle(".wir3-held__text > .auge, .wir3-held__lead, .wir3-held__knoepfe, .wir3-zahlen > div", held);
     var tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.1 });
     var zeilen = window.SplitText ? SplitText.create(titel, { type: "words", mask: "words" }) : null;
     if (zeilen) tl.from(zeilen.words, { yPercent: 115, duration: 1.3, stagger: 0.09, onComplete: function () { zeilen.revert(); } }, 0.05);
-    tl.from(rest, { y: 22, opacity: 0, duration: 1, stagger: 0.08, clearProps: "transform,opacity" }, 0.35);
-    tl.fromTo(rahmen, { clipPath: "inset(100% 0% 0% 0% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 40px)", duration: 1.5, ease: "power4.inOut", clearProps: "clipPath" }, 0.1);
-    tl.from(bild, { scale: 1.35, duration: 2.2, clearProps: "transform" }, 0.1);
-    tl.call(function () { held.classList.add("wir3-los"); }, null, 0.2);
-    var bildFig = eins(".wir3-held__bild", held);
-    gsap.to(bildFig, { y: -50, ease: "none", scrollTrigger: { trigger: held, start: "top top", end: "bottom top", scrub: true } });
+    tl.from(rest, { y: 22, opacity: 0, duration: 1, stagger: 0.07, clearProps: "transform,opacity" }, 0.35);
   }
 
   var liste = eins(".wir2__leute[data-oeffnen]");
@@ -148,15 +142,16 @@
     einmal(liste, tlt, "top 78%");
   }
 
-  var idee = eins(".wir3-idee");
+  /* Runde 4 · Unsere Idee: die zwei Zeilen steigen aus einer Maske, danach Text und die drei Schritte nacheinander */
+  var idee = eins(".wir4-idee");
   if (idee && !schonDa(idee)) {
-    var iBild = eins(".wir3-idee__bild", idee), iText = alle(".wir3-idee__text > *", idee);
-    gsap.set(iBild, { clipPath: "inset(0% 100% 0% 0% round 28px)" });
-    gsap.set(iText, { y: 24, opacity: 0 });
+    var iZeilen = alle(".wir4-zeile", idee), iRest = alle(".wir4-idee__auge, .wir4-idee__links > *, .wir4-idee__schritte li", idee);
+    gsap.set(iZeilen, { yPercent: 60, opacity: 0 });
+    gsap.set(iRest, { y: 26, opacity: 0 });
     var tli = gsap.timeline({ paused: true });
-    tli.to(iBild, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.3, ease: "power4.inOut", clearProps: "clipPath" }, 0)
-       .to(iText, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.07, clearProps: "transform,opacity" }, 0.25);
-    einmal(idee, tli, "top 70%");
+    tli.to(iZeilen, { yPercent: 0, opacity: 1, duration: 1.2, ease: "expo.out", stagger: 0.12, clearProps: "transform,opacity" }, 0)
+       .to(iRest, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.07, clearProps: "transform,opacity" }, 0.3);
+    einmal(idee, tli, "top 65%");
   }
 
   var kontakt = eins(".wir3-kontakt");
@@ -167,4 +162,14 @@
     tlk.to(kTeile, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.06, clearProps: "transform,opacity" });
     einmal(kontakt, tlk, "top 72%");
   }
+})();
+
+/* Runde 4 · Fotostapel und Fotolauf laufen nur, solange sie im Bild sind (spart Akku und Ruckler am Handy). */
+(function () {
+  "use strict";
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) { e.target.classList.toggle("ruht", !e.isIntersecting); });
+  }, { rootMargin: "80px 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll(".wir4-stapel, .wir4-idee"), function (el) { io.observe(el); });
 })();
