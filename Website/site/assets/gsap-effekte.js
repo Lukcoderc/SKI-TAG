@@ -38,9 +38,12 @@
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     Array.prototype.slice.call(document.querySelectorAll("p.streifen-wort")).forEach(function (p) {
-      var w = SplitText.create(p, { type: "words", mask: "words", wordsClass: "gs-wort" }).words;
-      gsap.fromTo(w, { xPercent: -120, opacity: 0 }, { xPercent: 0, opacity: 1, ease: "power3.out", stagger: 0.18,
-        scrollTrigger: { trigger: p.parentNode, start: "top 92%", end: "center 55%", scrub: 0.6 } });
+      var w = p.querySelectorAll(".sw");
+      if (!w.length) w = SplitText.create(p, { type: "words", mask: "words", wordsClass: "gs-wort" }).words;
+      var spur = p.querySelector(".sw-spur path");
+      var tl = gsap.timeline({ scrollTrigger: { trigger: p.parentNode, start: "top 92%", end: "center 50%", scrub: 0.6 } });
+      tl.fromTo(w, { xPercent: -120, opacity: 0 }, { xPercent: 0, opacity: 1, ease: "power3.out", stagger: 0.18, duration: 1 });
+      if (spur) tl.fromTo(spur, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "power2.inOut", duration: 0.7 }, ">-0.15");
     });
   }
 
