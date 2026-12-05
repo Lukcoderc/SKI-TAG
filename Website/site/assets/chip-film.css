@@ -366,3 +366,17 @@
     100% { opacity: 0; transform: translateY(11rem) scale(1.5); }
   }
 }
+/* 2026-12-05 (Tobias: Anna, Tom, Lea kaum lesbar): am PC größere Karten und größere Schrift */
+@media (min-width: 861px) {
+  .gm { width: min(27rem, 88%); gap: 0.75rem; }
+  .gm__kopf { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .gm__karte { grid-template-columns: 3.3rem minmax(0, 1fr) auto; gap: 0.9rem; padding: 0.8rem 1rem 0.8rem 0.8rem; border-radius: 20px; }
+  .gm__chip { width: 3.3rem; border-radius: 13px; }
+  .gm__text b { font-size: 1.2rem; }
+  .gm__text span { font-size: 0.98rem; color: #3f485a; }
+  .gm__ok { width: 1.6rem; height: 1.6rem; } .gm__ok::after { left: 0.54rem; top: 0.35rem; width: 0.38rem; height: 0.66rem; }
+}
+@media (min-width: 861px) and (max-width: 1200px) {
+  #der-chip[data-zustand="gruppe"] .knopf__chip.hat-film { left: 50% !important; top: 22% !important; height: 28% !important; }
+  .gm-wellen { top: 22%; }
+}
