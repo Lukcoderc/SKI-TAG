@@ -104,16 +104,15 @@ if (!("CSSViewTransitionRule" in window)) document.documentElement.classList.add
   <!-- Seite „Der Chip“ (Feedback 91): Einstieg, Knopf, Innenleben (Explosionsansicht), Der Weg zur Hilfe.
        Jeder Abschnitt mit id und data-unter erscheint als Unterkapitel in der Kopfleiste (kopfleiste.js). -->
   <section class="sc-section seite-anfang chip-kopf" aria-labelledby="seite-titel">
-    <!-- Runde 170 (Luki: „Hol dir Inspiration, wie eine gute Winterjacke aussieht, und mach daraus ein 3D-Modell mit dem Chip in
-         der Tasche … die Jacke mit dem Chip will ich rechts haben und ein Hintergrundbild, das dazupasst“, „in eine ganz normale
-         Jackentasche“, dann „so reingezoomt auf die Jackentasche, richtig hohe Qualität“ und die Tasche höher): hinten ein
-         Bergfoto (Unsplash, Alessio Soggetti), rechts groß die gerenderte Daunenjacke, nah an der Hüfttasche, in der der Chip
-         steckt (Website/werkzeuge/blender/jacke/jacke.py, Modus held). Jacke: 3D-Modell „Puffer Jacket“ von oluwaphemi,
-         CC BY 4.0, Nachweis im Impressum. -->
-    <div class="chip-kopf__bild" aria-hidden="true"><img src="assets/media/chip-berg.webp?v=1" srcset="assets/media/chip-berg-m.webp?v=1 1400w, assets/media/chip-berg.webp?v=1 2400w" sizes="100vw" alt="" width="2400" height="1602" decoding="async" fetchpriority="high"></div>
-    <figure class="chip-jacke" role="img" aria-label="Nahaufnahme einer dunkelblauen Daunenjacke: aus ihrer offenen Seitentasche mit Reißverschluss schaut der SkiTag heraus.">
-      <img src="assets/media/chip-jacke.webp?v=3" srcset="assets/media/chip-jacke-m.webp?v=3 1100w, assets/media/chip-jacke.webp?v=3 2000w" sizes="(max-width: 860px) 140vw, 60vw" alt="" width="2000" height="2500" decoding="async" fetchpriority="high">
-    </figure>
+    <!-- Runde 170 (Luki: 3D-Winterjacke rechts, der Chip in einer normalen Seitentasche, ein passendes Hintergrundbild; dann
+         „nah auf die Jackentasche“, „die Qualität von der Jacke muss viel höher und das Bild muss über den ganzen Bildschirm
+         gehen“): EIN Bild über den ganzen Bildschirm. Die Daunenjacke (Website/werkzeuge/blender/jacke/jacke.py, Modi breit und
+         held, 5K, 2048 Proben) ist vor das Bergfoto (Unsplash, Alessio Soggetti) gesetzt. Am Handy das Hochformat mit Ärmel.
+         Jacke: 3D-Modell „Puffer Jacket“ von oluwaphemi, CC BY 4.0, Nachweis im Impressum. -->
+    <picture class="chip-kopf__bild" role="img" aria-label="Nahaufnahme einer dunkelblauen Daunenjacke vor verschneiten Bergen: aus ihrer offenen Seitentasche mit Reißverschluss schaut der SkiTag heraus.">
+      <source media="(max-width: 860px)" srcset="assets/media/chip-kopf-hoch-1000.webp?v=1 1000w, assets/media/chip-kopf-hoch-1600.webp?v=1 1600w" sizes="100vw">
+      <img src="assets/media/chip-kopf-breit-2560.webp?v=1" srcset="assets/media/chip-kopf-breit-1600.webp?v=1 1600w, assets/media/chip-kopf-breit-2560.webp?v=1 2560w, assets/media/chip-kopf-breit-3840.webp?v=1 3840w" sizes="100vw" alt="" width="2560" height="1440" decoding="async" fetchpriority="high">
+    </picture>
     <div class="sc-wrap chip-kopf__raster">
       <header class="kopfzeile" data-sc-in data-sc-stagger="80">
         <p class="augenbraue">Der Chip</p>
