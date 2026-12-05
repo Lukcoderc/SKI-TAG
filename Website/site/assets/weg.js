@@ -39,18 +39,18 @@
   var RUF = 1.2 + 5 * TAKT, BB = 1.2 + 6 * TAKT;   // Handy: Anruf bei der Rettung („Ort erklären“), danach fährt ein Mitarbeiter los
   // Runde 169: Foto mit zwei Pisten, die unten an der Liftstation (SX, SY) mit Empfänger zusammenlaufen; die Rettung
   // (RX, RY) sitzt gleich daneben. A mit SkiTag liegt auf der linken Piste, B mit dem Handy auf der rechten.
-  // 2026-12-05: Drohnenfoto mit zwei Sesselliften; Empfänger und Rettung an der großen Liftstütze in der Mitte
-  var AX = 220, AY = 300, BX = 900, BY = 430, SX = 530, SY = 380, RX = 610, RY = 405;
+  // 2026-12-05 (Tobias' Bild): Bergstation oben in der Mitte mit Empfänger, Rettung links daneben
+  var AX = 488, AY = 517, BX = 933, BY = 446, SX = 609, SY = 248, RX = 575, RY = 270;
   /* Runde 170: „Genauer Standort wird an die Bergbahn gesendet“ bleibt so lange stehen, dass man es lesen kann. Der Funk
      braucht dafür etwas länger (SV), alles danach mit SkiTag kommt um V später */
   var SV = 0.5, V = 1.6;
   var ANK_A = 7.2 + V;   // Ankunft des Helfers mit SkiTag
   /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
      bis er die Person findet (Punkte im Foto, weich verbunden) */
-  var SUCHE = [[SX, SY], [620, 430], [720, 470], [820, 500], [935, 485], [860, 445], [935, 412], [BX + 18, BY + 10]];
+  var SUCHE = [[SX, SY], [682, 281], [754, 309], [897, 338], [960, 385], [915, 412], [975, 432], [BX + 18, BY + 10]];
   /* Weg mit SkiTag (Runde 170, nach Lukis Skizze): mit dem Schneemobil von der Station am Fuß der Pisten entlang,
      außen links um die kleine Baumgruppe herum und von links direkt zum genauen Standort */
-  var WEG_A = [[SX, SY], [470, 372], [400, 352], [320, 326], [AX - 16, AY + 6]];
+  var WEG_A = [[SX, SY], [589, 302], [553, 367], [517, 431], [AX - 16, AY + 6]];
   var weichLinie = function (pk) {   // Catmull-Rom durch alle Punkte als kubische Bögen
     var d = "M" + pk[0][0] + " " + pk[0][1];
     for (var i = 0; i < pk.length - 1; i++) {
@@ -270,7 +270,7 @@
   /* Ausschnitt und Größe je nach Breite; der Funk beginnt an der Brust der (größeren) Figur */
   var rahmen = function () {
     // am Handy nur der Ausschnitt um Station und beide Pisten (Feedback 124: Foto; Runde 169: neues Foto)
-    svg.setAttribute("viewBox", schmal.matches ? "126 70 840 560" : "0 0 1200 640");
+    svg.setAttribute("viewBox", schmal.matches ? "290 110 780 520" : "0 0 1200 640");
     G = schmal.matches ? 1.4 : 1;
     e.funk.setAttribute("d", "M" + AX + " " + AY + " C " + (AX + 40) + " " + (AY + 60) + " " + (SX - 110) + " " + (SY - 40) + " " + SX + " " + SY);   // Funk geht durch die Luft, nicht über die Piste
     LF = e.funk.getTotalLength();
