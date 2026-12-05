@@ -1,0 +1,58 @@
+/* ======================================================== Knöpfe (2026-12-05) ==
+   Eine Regel für alle Knöpfe der Website (Tobias):
+   auf blauem Grund weiß, auf jedem anderen Grund blau, beim Drüberfahren orange.
+   Diese Datei wird auf jeder Seite als letzte geladen; „:root body“ vor jeder Regel hebt sie
+   über die älteren Einzelregeln in seite.css, v2.css und den Seiten-CSS (auch deren !important). */
+
+:root { --kn-blau: #2a4a8f; --kn-orange: #ff5a1c; }
+
+/* Alle Knöpfe: blau mit weißer Schrift. */
+:root body :is(.knopf-dunkel, .knopf-hell, .k-voll, .app-knopf) {
+  background: var(--kn-blau) !important;
+  color: #fff !important;
+  border-color: var(--kn-blau) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Blauer Grund: weiß mit blauer Schrift.
+   Blau sind die Nachtabschnitte und auf der App-Seite der Kopf (blau getöntes Foto)
+   und die Kontaktkarte unten. */
+:root body :is(.app-kopf, .app-kontakt, .nacht, .am-berg--nacht, .tw-panorama--nacht, .leiste.ist-nacht)
+  :is(.knopf-dunkel, .knopf-hell, .k-voll, .app-knopf) {
+  background: #fff !important;
+  color: var(--kn-blau) !important;
+  border-color: #fff !important;
+}
+
+/* Drüberfahren: überall orange mit weißer Schrift. */
+@media (hover: hover) and (pointer: fine) {
+  :root body :is(.knopf-dunkel, .knopf-hell, .k-voll, .app-knopf):hover,
+  :root body :is(.app-kopf, .app-kontakt, .nacht, .am-berg--nacht, .tw-panorama--nacht, .leiste.ist-nacht)
+    :is(.knopf-dunkel, .knopf-hell, .k-voll, .app-knopf):hover {
+    background: var(--kn-orange) !important;
+    color: #fff !important;
+    border-color: var(--kn-orange) !important;
+  }
+}
+
+/* Tastatur: dieselbe Farbe wie beim Drüberfahren, dazu ein Ring. */
+:root body :is(.knopf-dunkel, .knopf-hell, .k-voll, .app-knopf):focus-visible {
+  background: var(--kn-orange) !important;
+  color: #fff !important;
+  border-color: var(--kn-orange) !important;
+  outline: 3px solid var(--kn-blau);
+  outline-offset: 3px;
+}
+
+/* App-Knopf: der runde Pfeil passt sich an (blau auf weiß, weiß auf blau und orange). */
+:root body .app-knopf .app-knopf__pfeil { background: rgba(255, 255, 255, 0.18) !important; color: #fff !important; }
+:root body :is(.app-kopf, .app-kontakt) .app-knopf .app-knopf__pfeil { background: var(--kn-blau) !important; color: #fff !important; }
+@media (hover: hover) and (pointer: fine) {
+  :root body .app-knopf:hover .app-knopf__pfeil,
+  :root body :is(.app-kopf, .app-kontakt) .app-knopf:hover .app-knopf__pfeil { background: rgba(255, 255, 255, 0.22) !important; color: #fff !important; }
+}
+:root body .app-knopf::after { display: none; }
+
+/* Ausgeschaltete Knöpfe bleiben in ihrer Farbe, nur blasser, und werden nicht orange. */
+:root body :is(.knopf-dunkel, .knopf-hell, .k-voll)[disabled],
+:root body :is(.knopf-dunkel, .knopf-hell, .k-voll)[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
