@@ -126,3 +126,7 @@
 .fenster--streifen .streifen-wort { left: calc(max(0px, (100% - var(--sc-maxw)) / 2) + var(--sc-gutter)); }
 /* 2026-12-05 (Tobias): Linie direkt unter dem Satz, nicht am unteren Rand des Textblocks */
 .fenster--streifen .streifen-wort .sw-spur { top: 1.02em; bottom: auto; }
+
+/* 2026-12-05 (Tobias): die Frage „Was ist SKITAG?“ größer */
+.blick--schau .schau__titel { font-size: clamp(3.2rem, 1.4rem + 4.6vw, 6rem); line-height: 0.95; }
+@media (max-width: 600px) { .blick--schau .schau__titel { font-size: 2.9rem; } }

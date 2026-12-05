@@ -886,3 +886,12 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 @keyframes wir3-tiefer { to { box-shadow: inset 0 2px 7px rgba(11, 20, 39, 0.16), inset 0 0 0 1px rgba(11, 20, 39, 0.06); } }
 /* 2026-12-05 (Tobias): kein einzelnes Wort allein in der letzten Zeile */
 .wir3-held__lead { text-wrap: pretty; }
+
+/* 2026-12-05 (Tobias, letzte Kleinigkeiten): beide Collagen etwas schneller. Kopf-Collage 16 s statt 21 s (Verzögerungen
+   im gleichen Verhältnis), Fotospalte bei Unsere Idee mit neun Pistenfotos statt fünf, pro Bild rund ein Drittel schneller. */
+.wir9-collage--schleife .wir9-collage__karte { animation-duration: 16s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(1) { animation-delay: -1.07s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(2) { animation-delay: -11.73s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(3) { animation-delay: -6.4s; }
+.wir5-idee .wir5-band__spur { animation-duration: 150s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(2) img { object-position: 50% 75%; }
