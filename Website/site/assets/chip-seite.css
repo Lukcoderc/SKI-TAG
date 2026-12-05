@@ -544,3 +544,8 @@
   #der-chip .knopf__buehne { grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1fr); }
   #der-chip .knopf__titel { font-size: clamp(3.2rem, 1.4rem + 3.3vw, 5.6rem); text-wrap: balance; }
 }
+/* 2026-12-05 (Tobias: Maßlinien unterschiedlich dick): alle Linien rasten auf ganze Pixel ein und sind gleich stark */
+.masz__linie path { stroke-width: 1.5px; shape-rendering: crispEdges; }
+/* nach dem Zeichnen ist jede Linie durchgehend, auch in Safari (dort bleibt sonst eine feine Strichelung stehen) */
+.masz-an.ist-da .masz__linie path { animation: masz-durchgehend 0s linear 2.1s forwards; }
+@keyframes masz-durchgehend { to { stroke-dasharray: none; } }
