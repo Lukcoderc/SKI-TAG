@@ -351,3 +351,18 @@
 @media (prefers-reduced-motion: reduce) {
   #der-chip[data-zustand="gruppe"] .gm-wellen i { animation: none; opacity: 0; }
 }
+/* 2026-12-05 (Tobias): auch am PC steht beim kurzen Drücken der Chip oben in der Mitte, die Funkwellen laufen nach
+   unten zu den drei Karten der Gruppe, die unten mittig stehen. So wird die ganze Höhe der Fläche genutzt. */
+@media (min-width: 861px) {
+  #der-chip[data-zustand="gruppe"] .knopf__chip.hat-film { left: 50% !important; top: 25% !important; height: 34% !important; }
+  .gm { left: 50%; right: auto; top: auto; bottom: 6%; translate: -50% 0; width: min(23rem, 84%); gap: 0.6rem; }
+  .gm__kopf { text-align: center; margin-left: 0; }
+  .gm-wellen { left: 50%; top: 25%; }
+  .gm-wellen i { border-right-color: transparent; border-bottom-color: #fff; }
+  @keyframes gm-welle {
+    0% { opacity: 0; transform: translateY(3.5rem) scale(0.6); }
+    15% { opacity: 1; }
+    70% { opacity: 0.85; }
+    100% { opacity: 0; transform: translateY(11rem) scale(1.5); }
+  }
+}
