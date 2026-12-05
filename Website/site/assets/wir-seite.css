@@ -917,3 +917,6 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 .wir5-band::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0) 50%, rgba(8, 15, 32, 0.68)); }
 .wir5-band::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0) 40%, rgba(8, 15, 32, 0.35) 62%, rgba(8, 15, 32, 0.8)); }
 .wir11-ziel { text-shadow: 0 1px 14px rgba(8, 15, 32, 0.45); }
+
+/* 2026-12-05 (Tobias): Kontakt etwas näher an den blauen Strich, weniger weißer Abstand oben */
+section#kontakt.wir3-kontakt { padding-top: clamp(4rem, 6.5vw, 6rem); }
