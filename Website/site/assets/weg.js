@@ -47,7 +47,7 @@
   var ANK_A = 7.2 + V;   // Ankunft des Helfers mit SkiTag
   /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
      bis er die Person findet (Punkte im Foto, weich verbunden) */
-  var SUCHE = [[SX, SY], [682, 281], [754, 309], [897, 338], [960, 385], [915, 412], [975, 432], [BX + 18, BY + 10]];
+  var SUCHE = [[SX, SY], [690, 270], [645, 293], [745, 313], [700, 336], [885, 342], [1015, 372], [915, 398], [1030, 425], [910, 478], [995, 500], [BX + 18, BY + 10]];   // Tobias: von Anfang an Schlangenlinien, unten vorbei, dann suchend hinauf
   /* Weg mit SkiTag (Runde 170, nach Lukis Skizze): mit dem Schneemobil von der Station am Fuß der Pisten entlang,
      außen links um die kleine Baumgruppe herum und von links direkt zum genauen Standort */
   var WEG_A = [[SX, SY], [589, 302], [553, 367], [517, 431], [AX - 16, AY + 6]];
