@@ -493,6 +493,15 @@
 @media (hover: hover) and (pointer: fine) {
   .oben--foto:not(.ist-unten):not(.ist-menue) .oben__seiten > li > a:not([aria-current="page"]):hover { color: var(--sc-ink); }
 }
+/* Ganz oben über dem Jackenbild ist der Knopf „Das sind wir“ weiß mit blauer Schrift (Luki), wie auf blauem Grund in
+   knoepfe.css; beim Drüberfahren orange wie alle Knöpfe. Der Selektor ist spezifischer als die Regeln in knoepfe.css. */
+:root body .oben--foto:not(.ist-unten):not(.ist-menue) .oben__wir.knopf-dunkel {
+  background: #fff !important; color: var(--kn-blau, #2a4a8f) !important; border-color: #fff !important; }
+@media (hover: hover) and (pointer: fine) {
+  :root body .oben--foto:not(.ist-unten):not(.ist-menue) .oben__wir.knopf-dunkel:hover {
+    background: var(--kn-orange, #ff5a1c) !important; color: #fff !important; border-color: var(--kn-orange, #ff5a1c) !important; }
+}
+
 
 /* „Nochmal“ und „Auf die Karte legen“ (2026-12-04, Tobias): weißer Knopf wie bisher, nur der Rand blau */
 .v2 main .knopf-hell[data-aktion="nochmal"], .v2 main .knopf-hell.masz__legen { border: 1.5px solid var(--v-blau); }
