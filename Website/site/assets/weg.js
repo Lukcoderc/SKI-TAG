@@ -47,7 +47,7 @@
   var ANK_A = 7.2 + V;   // Ankunft des Helfers mit SkiTag
   /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
      bis er die Person findet (Punkte im Foto, weich verbunden) */
-  var SUCHE = [[SX, SY], [650, 282], [690, 280], [730, 305], [775, 310], [820, 335], [865, 333], [910, 355], [955, 362], [985, 395], [1005, 420], [985, 445], [1003, 470], [985, 492], [BX + 18, BY + 10]];   // Tobias: nur leichte Schlangenlinien von Anfang an, unten vorbei, dann suchend hinauf
+  var SUCHE = [[SX, SY], [700, 298], [800, 325], [890, 342], [975, 385], [998, 440], [985, 488], [BX + 18, BY + 10]];   // Tobias: ruhiger Bogen, wenige Kurven, unten vorbei und hinauf
   /* Weg mit SkiTag (Runde 170, nach Lukis Skizze): mit dem Schneemobil von der Station am Fuß der Pisten entlang,
      außen links um die kleine Baumgruppe herum und von links direkt zum genauen Standort */
   var WEG_A = [[SX, SY], [589, 302], [553, 367], [517, 431], [AX - 16, AY + 6]];
@@ -227,7 +227,7 @@
     var sucheAn = ramp(t, BB, BB + 0.5) * (1 - ramp(t, 16.1, 16.7));
     deck(e.suche, sucheAn); deck(e.sucheName, sucheAn); e.suche.setAttribute("stroke-dashoffset", fix(-t * 14));
     alarm(e.helferB, t, BB + 0.1);
-    var hb = ramp(t, BB + 0.4, 16.1), pb = gleiten(hb);
+    var hb = ramp(t, BB + 0.4, 16.1), pb = 0.85 * hb + 0.15 * fahren(hb);   // Tobias: gleichmäßiges Tempo, nicht immer schneller
     helferSetzen(e.helferB, e.pfadB, LB, pb, 14, e.spurB, 1);
     deck(e.helferB, ramp(t, BB, BB + 0.25));
     var hpos = e.pfadB.getPointAtLength(pb * LB);
