@@ -894,4 +894,26 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 .wir9-collage--schleife .wir9-collage__karte:nth-child(2) { animation-delay: -11.73s; }
 .wir9-collage--schleife .wir9-collage__karte:nth-child(3) { animation-delay: -6.4s; }
 .wir5-idee .wir5-band__spur { animation-duration: 150s; }
-.wir9-collage--schleife .wir9-collage__karte:nth-child(2) img { object-position: 50% 75%; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(2) img { object-position: 50% 50%; }
+
+/* 2026-12-05 (Tobias: Wechsel hängt, das alte vordere Foto bleibt kurz unter dem neuen stehen): sauberer Lauf in 13 s.
+   Das vordere Foto geht in gut einer halben Sekunde weg, während das hintere schon nach vorn fährt; hinten blendet das
+   nächste Foto schnell ein. */
+.wir9-collage--schleife .wir9-collage__karte { animation-name: collage-sauber; animation-duration: 13s; animation-timing-function: linear; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(1) { animation-delay: -0.87s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(2) { animation-delay: -9.53s; }
+.wir9-collage--schleife .wir9-collage__karte:nth-child(3) { animation-delay: -5.2s; }
+@keyframes collage-sauber {
+  0% { transform: none; opacity: 0; z-index: 1; animation-timing-function: ease-out; }
+  4% { transform: none; opacity: 1; z-index: 1; }
+  33.2% { transform: none; opacity: 1; z-index: 1; }
+  33.3% { transform: none; opacity: 1; z-index: 3; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  47% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 3; }
+  66.5% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 3; }
+  66.6% { transform: translate3d(-25%, 12.36%, 0) scale(0.62); opacity: 1; z-index: 2; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  71% { transform: translate3d(-34%, 18%, 0) scale(0.58); opacity: 0; z-index: 2; }
+  71.1%, 100% { transform: none; opacity: 0; z-index: 1; } }
+/* Unsere Idee: Verlauf unter „Mehr Sicherheit auf diesen Pisten.“ leichter, damit das Foto darunter nicht dunkelblau wirkt */
+.wir5-band::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0) 50%, rgba(8, 15, 32, 0.68)); }
+.wir5-band::after { background: linear-gradient(180deg, rgba(8, 15, 32, 0) 40%, rgba(8, 15, 32, 0.35) 62%, rgba(8, 15, 32, 0.8)); }
+.wir11-ziel { text-shadow: 0 1px 14px rgba(8, 15, 32, 0.45); }
