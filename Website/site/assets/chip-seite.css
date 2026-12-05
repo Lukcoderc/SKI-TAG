@@ -549,3 +549,7 @@
 /* nach dem Zeichnen ist jede Linie durchgehend, auch in Safari (dort bleibt sonst eine feine Strichelung stehen) */
 .masz-an.ist-da .masz__linie path { animation: masz-durchgehend 0s linear 2.1s forwards; }
 @keyframes masz-durchgehend { to { stroke-dasharray: none; } }
+/* 2026-12-05 (Tobias): „Auf die Karte legen“ und „Wieder daneben legen“ sehen gleich aus: dünner Rand wie im ersten
+   Zustand, Schrift in beiden schwarz */
+.v2 main .knopf-hell.masz__legen, .v2 main .knopf-hell.masz__legen[aria-pressed="true"] { color: #0b1427; }
+.v2 main .knopf-hell.masz__legen[aria-pressed="true"] { box-shadow: 0 10px 24px -12px rgba(42, 74, 143, 0.55); }
