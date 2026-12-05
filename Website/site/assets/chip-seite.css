@@ -559,3 +559,9 @@
   box-shadow: inset 0 16px 24px -18px rgba(14, 29, 64, 0.22); padding-block: clamp(4rem, 8vw, 7rem); }
 .v2 main .masz .masz__buehne { background: #fff; box-shadow: 0 1px 2px rgba(14, 29, 64, 0.06), 0 18px 40px -22px rgba(14, 29, 64, 0.35); }
 .v2 main .masz .masz__mass { background: #fff; }
+/* 2026-12-05 (Tobias: das Chip-Bild reicht bis ganz nach unten): am PC ist die Fläche mit dem Chip so hoch wie der
+   Textblock daneben und steht mittig, unten bleibt Luft bis zum nächsten Abschnitt */
+@media (min-width: 861px) {
+  #der-chip .knopf__buehne { align-items: center; padding-bottom: clamp(3rem, 7vh, 4.5rem); }
+  #der-chip .knopf__bild { height: min(40rem, 74svh); align-self: center; }
+}
