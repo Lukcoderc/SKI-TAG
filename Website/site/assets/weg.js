@@ -39,17 +39,18 @@
   var RUF = 1.2 + 5 * TAKT, BB = 1.2 + 6 * TAKT;   // Handy: Anruf bei der Rettung („Ort erklären“), danach fährt ein Mitarbeiter los
   // Runde 169: Foto mit zwei Pisten, die unten an der Liftstation (SX, SY) mit Empfänger zusammenlaufen; die Rettung
   // (RX, RY) sitzt gleich daneben. A mit SkiTag liegt auf der linken Piste, B mit dem Handy auf der rechten.
-  var AX = 236, AY = 318, BX = 872, BY = 252, SX = 668, SY = 426, RX = 712, RY = 446;
+  // 2026-12-05: Drohnenfoto mit zwei Sesselliften; Empfänger und Rettung an der großen Liftstütze in der Mitte
+  var AX = 220, AY = 300, BX = 900, BY = 430, SX = 530, SY = 380, RX = 610, RY = 405;
   /* Runde 170: „Genauer Standort wird an die Bergbahn gesendet“ bleibt so lange stehen, dass man es lesen kann. Der Funk
      braucht dafür etwas länger (SV), alles danach mit SkiTag kommt um V später */
   var SV = 0.5, V = 1.6;
   var ANK_A = 7.2 + V;   // Ankunft des Helfers mit SkiTag
   /* Weg des Helfers beim Handy: von der Station in die Gegend, dann in Schlangenlinien quer durch den ungefähren Ort,
      bis er die Person findet (Punkte im Foto, weich verbunden) */
-  var SUCHE = [[SX, SY], [760, 412], [830, 360], [935, 336], [805, 308], [850, 276], [BX + 18, BY + 10]];
+  var SUCHE = [[SX, SY], [620, 430], [720, 470], [820, 500], [935, 485], [860, 445], [935, 412], [BX + 18, BY + 10]];
   /* Weg mit SkiTag (Runde 170, nach Lukis Skizze): mit dem Schneemobil von der Station am Fuß der Pisten entlang,
      außen links um die kleine Baumgruppe herum und von links direkt zum genauen Standort */
-  var WEG_A = [[SX, SY], [610, 446], [576, 450], [491, 455], [397, 456], [302, 444], [217, 422], [170, 404], [152, 378], [158, 352], [184, 334], [AX - 16, AY + 6]];
+  var WEG_A = [[SX, SY], [470, 372], [400, 352], [320, 326], [AX - 16, AY + 6]];
   var weichLinie = function (pk) {   // Catmull-Rom durch alle Punkte als kubische Bögen
     var d = "M" + pk[0][0] + " " + pk[0][1];
     for (var i = 0; i < pk.length - 1; i++) {
