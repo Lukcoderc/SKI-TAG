@@ -884,5 +884,3 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 .wir3-mark { background: #e8ecf2; box-shadow: inset 0 1px 3px rgba(11, 20, 39, 0.1), inset 0 0 0 1px rgba(11, 20, 39, 0.05);
   animation: wir3-tiefer 900ms cubic-bezier(0.22, 1, 0.36, 1) 600ms forwards; }
 @keyframes wir3-tiefer { to { box-shadow: inset 0 2px 7px rgba(11, 20, 39, 0.16), inset 0 0 0 1px rgba(11, 20, 39, 0.06); } }
-/* 2026-12-05 (Tobias: dieses Hellblau gibt es sonst nirgends): „hinter SkiTag.“ im Team-Titel hellgrau */
-.wir3-team .wir3-blau { color: #b9c0cb; }
