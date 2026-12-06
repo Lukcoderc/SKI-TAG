@@ -773,3 +773,11 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 
 /* 2026-12-05 (Tobias): Trennfoto zwischen Familie und Allein etwas höher, damit die Skifahrerin ganz im Bild ist */
 .app-bruch--hoch .app-bruch__fenster { height: clamp(14rem, 30vw, 26rem); }
+
+/* 2026-12-06 · Handy (Tobias: am Handy muss alles passen): In den schmalen Reitern der Szenen wurde „Zurückbleiben“
+   vom Zeigefinger abgeschnitten. Bis 560px ist der Finger kleiner und rückt in die Ecke, lange Wörter dürfen mit
+   Bindestrich umbrechen. Am PC ändert sich nichts. */
+@media (max-width: 560px) {
+  .szene.ist-klick .szene__marken li { padding-right: 1.6rem; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+  .szene.ist-klick .szene__marken li::after { top: 0.35rem; right: 0.3rem; width: 1.15rem; height: 1.15rem; }
+}

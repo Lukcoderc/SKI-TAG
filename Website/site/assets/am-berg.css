@@ -231,3 +231,26 @@
 /* 2026-12-05 (Tobias: Namen Familien, Skischulen … kaum lesbar): der Rand-Ring erbte den alten dunklen Verlauf aus
    seite.css und lag damit über der Schrift. Er ist jetzt nur noch ein Rand. */
 .am-berg__karte::after { background: none; }
+
+/* 2026-12-06 · Handy (Tobias: am Handy sieht man nicht, dass man über die Karten wischen kann). Unter den Karten vier
+   Striche, der Strich der Karte im Bild ist lang und weiß, daneben „Wischen →“. Antippen eines Strichs springt zur Karte.
+   Nur bis 760px Breite, wo die Karten zum Wischen nebeneinander liegen; am PC und Tablet gibt es die Leiste nicht. */
+.am-berg__wisch { display: none; }
+@media (max-width: 760px) {
+  .am-berg__wisch:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; }
+  .am-berg__karten { padding-bottom: 1rem; }
+  .am-berg__striche { display: flex; align-items: center; gap: 0.35rem; margin-left: -0.55rem; }
+  .am-berg__striche button { position: relative; width: 2.1rem; height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: width 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .am-berg__striche button::before { content: ""; position: absolute; left: 0.55rem; right: 0.55rem; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.24); transition: background-color 300ms ease; }
+  .am-berg__striche button[aria-current="true"] { width: 3.6rem; }
+  .am-berg__striche button[aria-current="true"]::before { background: #fff; }
+  .am-berg__striche button:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; border-radius: 8px; }
+  .am-berg__wisch-text { display: inline-flex; align-items: center; gap: 0.4rem; font: 600 0.9rem/1 var(--sc-font-text); color: rgba(255, 255, 255, 0.72);
+    transition: opacity 300ms ease; }
+  .am-berg__wisch-text svg { width: 1rem; height: 1rem; animation: wisch-pfeil 1.8s ease-in-out infinite; }
+  .am-berg__wisch.ist-ende .am-berg__wisch-text { opacity: 0; }
+}
+@keyframes wisch-pfeil { 0%, 100% { transform: none; } 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .am-berg__wisch-text svg { animation: none; } .am-berg__striche button { transition: none; } }

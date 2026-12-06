@@ -79,3 +79,54 @@
     });
   });
 })();
+
+/* 2026-12-06 · Handy: Wisch-Leiste unter den Karten. Zeigt, welche Karte im Bild ist, Antippen springt hin.
+   Kommen die Karten das erste Mal ins Bild, rutschen sie einmal kurz nach links und zurück, damit man sieht, dass es
+   weitergeht (nicht bei „weniger Bewegung“). Am PC bleibt die Leiste versteckt (CSS), das Skript tut dort nichts. */
+(function () {
+  "use strict";
+  var liste = document.querySelector(".am-berg__karten"), wisch = document.querySelector(".am-berg__wisch");
+  if (!liste || !wisch) return;
+  var mq = window.matchMedia("(max-width: 760px)");
+  var striche = Array.prototype.slice.call(wisch.querySelectorAll("button"));
+  var karten = Array.prototype.slice.call(liste.querySelectorAll(".am-berg__karte"));
+  var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  wisch.hidden = false;
+  var jetzt = -1, wartet = false;
+  var zeigen = function () {
+    wartet = false;
+    if (!mq.matches) return;
+    var max = liste.scrollWidth - liste.clientWidth, i;
+    if (max <= 2) i = 0;
+    else if (liste.scrollLeft >= max - 4) i = karten.length - 1;
+    else {
+      var links = liste.getBoundingClientRect().left, beste = 1e9; i = 0;
+      karten.forEach(function (k, n) { var d = Math.abs(k.getBoundingClientRect().left - links - parseFloat(getComputedStyle(liste).scrollPaddingLeft || 0)); if (d < beste) { beste = d; i = n; } });
+    }
+    if (i !== jetzt) { jetzt = i; striche.forEach(function (s, n) { s.setAttribute("aria-current", n === i ? "true" : "false"); }); }
+    wisch.classList.toggle("ist-ende", i === karten.length - 1);
+  };
+  liste.addEventListener("scroll", function () { if (!wartet) { wartet = true; requestAnimationFrame(zeigen); } }, { passive: true });
+  window.addEventListener("resize", zeigen);
+  striche.forEach(function (s, n) {
+    s.addEventListener("click", function () {
+      var k = karten[n]; if (!k) return;
+      var ziel = k.offsetLeft - karten[0].offsetLeft;
+      liste.scrollTo({ left: ziel, behavior: ruhig ? "auto" : "smooth" });
+    });
+  });
+  zeigen();
+  // einmal kurz anstupsen, wenn die Karten gut im Bild sind
+  if (ruhig || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting || !mq.matches) return;
+    io.disconnect();
+    setTimeout(function () {
+      if (liste.scrollLeft > 4) return;
+      liste.style.scrollSnapType = "none";
+      liste.scrollTo({ left: 56, behavior: "smooth" });
+      setTimeout(function () { liste.scrollTo({ left: 0, behavior: "smooth" }); setTimeout(function () { liste.style.scrollSnapType = ""; }, 600); }, 520);
+    }, 1300);
+  }, { threshold: 0.6 });
+  io.observe(liste);
+})();

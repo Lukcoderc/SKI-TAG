@@ -920,3 +920,13 @@ section#kontakt.wir3-kontakt { padding-bottom: clamp(2rem, 4vw, 3.5rem); backgro
 
 /* 2026-12-05 (Tobias): Kontakt etwas näher an den blauen Strich, weniger weißer Abstand oben */
 section#kontakt.wir3-kontakt { padding-top: clamp(4rem, 6.5vw, 6rem); }
+
+/* 2026-12-06 · Handy: in den schmalen Teamkarten war der Kontakt (Hinweis, „Tippen zum Kopieren“) unter 10px klein.
+   Etwas größer und mit weniger Sperrung; die Adresse bleibt einzeilig. Am PC ändert sich nichts. */
+@media (max-width: 600px) {
+  .wir2__karte { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .wir2__karte-titel { font-size: 0.66rem; letter-spacing: 0.06em; }
+  .wir2__karte-hinweis { font-size: 0.7rem; }
+  .wir2__karte .wir2__mail-hinweis { font-size: 0.7rem; }
+  .wir2__karte .wir2__mail-adresse { font-size: 0.68rem; }
+}

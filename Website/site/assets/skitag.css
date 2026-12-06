@@ -338,3 +338,11 @@ html.tagwelt-dunkel .tag__fahrer-kopf, .talfahrt__fahrer .tag__fahrer-kopf { str
 /* 2026-12-04 (Tobias): vom Skifahrer bleiben nur die Ski, die ihre Spur in den Schnee ziehen, ohne Mensch. */
 .tag__fahrer-stock, .tag__fahrer-koerper, .tag__fahrer-arme, .tag__fahrer-jacke, .tag__fahrer-kopf { display: none; }
 .tag__fahrer-ski { stroke-width: 2.6; }
+
+/* 2026-12-06 · Handy (Tobias: am Handy muss alles sauber aussehen): Der Text des Ablaufs lief beim Scrollen über die
+   Uhr-Karte statt darunter durch, und im Spalt zur Kopfleiste blitzten Zeilen auf. Die Uhr liegt jetzt über dem Text
+   und rückt näher an die Kopfleiste. Am PC ändert sich nichts. */
+@media (max-width: 899px) {
+  .tag__uhr { z-index: 6; top: 4.45rem; background: #fff; }
+  html.tagwelt-dunkel .tag__uhr { background: #0e1836; }
+}
