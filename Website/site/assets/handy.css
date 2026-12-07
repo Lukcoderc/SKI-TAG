@@ -78,3 +78,12 @@
   #app .app-start__knoepfe { flex-wrap: nowrap; gap: 0.5rem; }
   #app .app-start__knoepfe .knopf-gross { padding-inline: 0.95rem; font-size: 0.9rem; white-space: nowrap; }
 }
+
+/* „Probiere den Tag aus“ am Handy (2026-12-07, Luki: „der Chip buggt immer noch herum“): chip-film.css gab dem Chip in
+   jedem Zustand eine andere Stelle und Größe (Ruhe, Gruppe, Frist, Notruf), dazu 800 ms Gleiten. Bei jedem Druck und
+   jedem Zustandswechsel rutschte er dadurch hin und her. Am Handy steht er jetzt in allen Zuständen an derselben Stelle,
+   oben in der Fläche, klein genug, dass Gruppenkarten und „Notruf gesendet“ darunter Platz haben. */
+@media (max-width: 860px) {
+  #der-chip[data-zustand] .knopf__chip.hat-film { left: 50% !important; top: calc(min(35%, 100% - 15.5rem) / 2 + 3%) !important; height: min(35%, 100% - 15.5rem) !important; }
+  #der-chip .gm-wellen { top: calc(min(35%, 100% - 15.5rem) / 2 + 3%); }
+}
