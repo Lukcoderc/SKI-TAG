@@ -470,7 +470,26 @@
     // sofort auf „halten“, der Chip sprang groß in die Mitte und beim Loslassen wieder hoch zur Gruppe. Jetzt bleibt beim
     // Drücken alles stehen; erst wer länger als ZEIGEN_AB hält, sieht das Halten (Ring, Zahl, Text).
     var ZEIGEN_AB = 260, haltenSichtbar = false;
-    var setzeZustand = function (z, still) { zustand = z; if (still) return; chip.zustand = z; akt.setAttribute("data-zustand", z); };
+    // Runde 2026-12-07 (Luki: „soll so wie vorher sein, nur ohne den Bug“): am Handy steht der Chip je Zustand woanders
+    // (Ruhe groß in der Mitte, Gruppe klein oben, Frist und Notruf dazwischen). Bisher glitt er dorthin über top und
+    // height: das rechnet auf dem iPhone jedes Bild das Layout samt großem Chipbild neu und ruckelt. Jetzt springt die
+    // Box sofort an ihr Ziel, und der Chip gleitet per transform (FLIP) von der alten Stelle dorthin, flüssig auf der GPU.
+    var ankerBox = akt.querySelector(".knopf__chip"), flipHandy = window.matchMedia("(max-width: 860px)"), flipAus = 0;
+    var flip = function (aendern) {
+      if (!ankerBox || !flipHandy.matches || ohneBewegung || !ankerBox.classList.contains("hat-film") || ankerBox.style.translate === "none") { aendern(); return; }
+      var a = ankerBox.getBoundingClientRect();
+      ankerBox.style.transition = "none"; ankerBox.style.transform = "none";
+      aendern();
+      var b = ankerBox.getBoundingClientRect();
+      if (!a.height || !b.height || (Math.abs(a.top - b.top) < 1 && Math.abs(a.height - b.height) < 1 && Math.abs(a.left - b.left) < 1)) { ankerBox.style.transform = ""; ankerBox.style.transition = ""; return; }
+      var dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2), s = a.height / b.height;
+      ankerBox.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
+      void ankerBox.offsetWidth;
+      ankerBox.style.transition = "transform 750ms cubic-bezier(0.16, 1, 0.3, 1)";
+      ankerBox.style.transform = "";
+      clearTimeout(flipAus); flipAus = setTimeout(function () { ankerBox.style.transition = ""; }, 800);
+    };
+    var setzeZustand = function (z, still) { zustand = z; if (still) return; chip.zustand = z; flip(function () { akt.setAttribute("data-zustand", z); }); };
     // Ring: beim Halten 0 bis 1, in der Frist 1 bis 0. --ring füllt den Ring ohne WebGL.
     // Feedback 89: nicht mehr an den ganzen Abschnitt (sonst rechnet der Browser jedes Bild alle Stile darin neu)
     var ringEl = akt.querySelector(".chip-knopf__ring"), ringCss = "";
