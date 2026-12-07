@@ -55,6 +55,7 @@
     band(["0", "1", "2", "3", "4", "5", "0"]);                 // Minute, Zehner
     band(["0", "5", "0"]);                                     // Minute, Einer: nur 0 und 5
     var letzte = [], ziel = -1, stand = -1, zuletzt = 0, laeuft = false;
+    var handyUhr = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
     var weichS = function (x) { return x * x * (3 - 2 * x); };
     var setzen = function (d) {
       var k = Math.floor(d), r = weichS(d - k);                // k: ganze 5-Minuten-Schritte seit 0:00, r: wie weit der nächste rollt
@@ -72,7 +73,11 @@
     };
     var schleife = function (jetzt) {
       var dt = Math.min(64, jetzt - zuletzt); zuletzt = jetzt;
-      stand += (ziel - stand) * (1 - Math.exp(-dt / 170));
+      // Runde 2026-12-07 (Luki: „am Handy geht der Zähler zu schnell rauf“): am Handy wird schnell gewischt, dann sprang
+      // die Uhr über viele Schritte in kurzer Zeit. Dort läuft sie weicher nach und höchstens 5 Schritte (25 Minuten) pro Sekunde.
+      var schritt = (ziel - stand) * (1 - Math.exp(-dt / (handyUhr ? 320 : 170)));
+      if (handyUhr) { var grenze = 5 * dt / 1000; schritt = Math.max(-grenze, Math.min(grenze, schritt)); }
+      stand += schritt;
       if (Math.abs(ziel - stand) < 0.002) stand = ziel;
       setzen(stand);
       if (stand !== ziel) requestAnimationFrame(schleife); else laeuft = false;
@@ -240,6 +245,7 @@
   };
 
   var stand = { vor: 0, f: 0 }, letztesWas = "", bereit = false;
+  var handyLinie = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
   var zeigen = function () {
     if (!mass) messen();
     var f = stand.f;
@@ -259,7 +265,7 @@
     else {
       // lange Lücken (Rückgabe bis Mitternacht): die Uhr bleibt erst nah an der Station und eilt dann weiter
       var luecke = halte[nr + 1].min - halte[nr].min, q = klemme((f - a[nr]) / Math.max(0.0001, a[nr + 1] - a[nr]));
-      m = halte[nr].min + luecke * (luecke > 120 ? Math.pow(q, 2.6) : q);
+      m = halte[nr].min + luecke * (luecke > 120 && !handyLinie ? Math.pow(q, 2.6) : q);   // am Handy gleichmäßig, sonst rast sie am Ende
     }
     if (rollen) rollen(Math.max(halte[0].min, m));
     var was = halte[Math.max(0, nr)].was;
