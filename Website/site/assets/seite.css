@@ -629,7 +629,7 @@ body { font-feature-settings: "ss01" 0; overflow-x: clip; }
 .fuss__kontakt { display: grid !important; gap: 0.15rem; margin-top: var(--sc-4); color: var(--nacht-ink); }
 .fuss__kontakt a { width: max-content; max-width: 100%; color: var(--nacht-soft); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .fuss a { color: var(--nacht-soft); text-decoration: none; }
-.fuss a:hover { color: #fff; }
+@media (hover: hover) and (pointer: fine) { .fuss a:hover { color: #fff; } }
 /* Großer Schriftzug am Ende: füllt die Inhaltsbreite, die Buchstaben fahren
    einzeln von unten hoch, sobald der Fuß ins Bild kommt (seite.js setzt .ist-da). */
 .fuss__wort { container-type: inline-size; max-width: var(--sc-maxw); margin: 0 auto; padding: 0 var(--sc-gutter) clamp(0.75rem, 1.5vw, 1.25rem); box-sizing: border-box; }
@@ -843,7 +843,7 @@ section[id] { scroll-margin-top: 0; }
   .hang__flocken { display: none; }
   .seite[open], .seite.geht-zu { animation: none; }
   .sprungleiste__nav a span, .sprungleiste__nav a::before { transition: none; }
-  .sprungleiste__nav a:hover span { transform: none; }
+  @media (hover: hover) and (pointer: fine) { .sprungleiste__nav a:hover span { transform: none; } }
   .hang__chip, .hang__schatten, .hang__kopf > * { animation: none; }
   .hang .sc-stage__poster, .hang video[data-sc-scrub], .hang__kopf > *, .hang__zwei > * { transform: none; }
   .schluss__chip { animation: none; }
@@ -1204,7 +1204,8 @@ section[id] { scroll-margin-top: 0; }
 
 /* Die aktuelle Seite mit Unterkapiteln: die hellblaue Pille wächst nach rechts und gibt sie frei */
 .oben__seiten > li.ist-aktiv { background: var(--knopf-hell); }
-.oben__seiten > li.ist-aktiv > a[aria-current="page"], .oben__seiten > li.ist-aktiv > a[aria-current="page"]:hover { background: transparent; }
+.oben__seiten > li.ist-aktiv > a[aria-current="page"] { background: transparent; }
+@media (hover: hover) and (pointer: fine) { .oben__seiten > li.ist-aktiv > a[aria-current="page"]:hover { background: transparent; } }
 .oben__unter {
   display: grid; grid-template-columns: 0fr;
   transition: grid-template-columns 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -2060,7 +2061,7 @@ body:has(.held--video) .oben:not(.ist-unten):not(.ist-menue) a:focus-visible, bo
   transition: background-color 200ms ease, transform 200ms var(--sc-ease-out);
 }
 .blick__spiel svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
-.blick__spiel:hover { background: #fff; }
+@media (hover: hover) and (pointer: fine) { .blick__spiel:hover { background: #fff; } }
 .blick__spiel:active { transform: scale(0.96); }
 .blick__spiel:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 @media (max-width: 860px) { .blick__spiel { height: 2.3rem; padding: 0 0.7rem; } .blick__spiel span { display: none; } }
@@ -2210,9 +2211,9 @@ body:has(.held--video) .oben:not(.ist-unten):not(.ist-menue) a:focus-visible, bo
 .spec__raster li { padding: clamp(1.25rem, 2.4vw, 2rem); border-top: 1px solid rgba(14, 29, 64, 0.08); transition: background-color 300ms ease; }
 .spec__raster li:nth-child(-n+3) { border-top: 0; }
 .spec__raster li:not(:nth-child(3n+1)) { border-left: 1px solid rgba(14, 29, 64, 0.08); }
-.spec__raster li:hover { background: #fafbfc; }
+@media (hover: hover) and (pointer: fine) { .spec__raster li:hover { background: #fafbfc; } }
 .spec__raster svg { width: 2.4rem; height: 2.4rem; padding: 0.5rem; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(14, 29, 64, 0.1); fill: none; stroke: var(--sc-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; background: #fff; transition: border-color 300ms, stroke 300ms; }
-.spec__raster li:hover svg { border-color: rgba(255, 90, 28, 0.45); stroke: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .spec__raster li:hover svg { border-color: rgba(255, 90, 28, 0.45); stroke: var(--orange); } }
 .spec__raster h3 { margin: 1rem 0 0; font: 650 1.05rem/1.25 var(--sc-font-display); letter-spacing: -0.015em; color: var(--sc-ink); }
 .spec__raster p { margin: 0.4rem 0 0; font-size: var(--sc-t-sm); line-height: 1.55; color: var(--sc-ink-soft); max-width: 34ch; }
 @media (max-width: 860px) {
@@ -2271,7 +2272,7 @@ body:has(.held--video) .oben:not(.ist-unten):not(.ist-menue) a:focus-visible, bo
 .fq-kopf__satz { margin: 1.25rem 0 0; max-width: 26rem; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); }
 .fq-kopf__mehr { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.5rem; font-weight: 650; color: var(--sc-ink); text-decoration: none; border-bottom: 1px solid rgba(14, 29, 64, 0.25); padding-bottom: 0.2rem; transition: border-color 200ms, gap 200ms var(--sc-ease-out); }
 .fq-kopf__mehr svg { width: 1rem; height: 1rem; }
-.fq-kopf__mehr:hover { border-color: var(--sc-ink); gap: 0.65rem; }
+@media (hover: hover) and (pointer: fine) { .fq-kopf__mehr:hover { border-color: var(--sc-ink); gap: 0.65rem; } }
 .fq-zwei .fq__frage { transition: padding-left 350ms var(--sc-ease-out); }
 @media (hover: hover) and (pointer: fine) { .fq-zwei .fq__frage:hover { padding-left: 0.4rem; } .fq-zwei .fq__frage:hover .fq__nr { color: var(--orange); } }
 @media (min-width: 1000px) {

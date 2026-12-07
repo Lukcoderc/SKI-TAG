@@ -24,7 +24,7 @@
 
 /* 2026-12-04 (Tobias): derselbe graue Hover wie bei den vier Punkten auch bei den drei Zahlen oben */
 .spec__zahlen > div { transition: background-color 300ms ease; }
-.spec__zahlen > div:hover { background: #fafbfc; }
+@media (hover: hover) and (pointer: fine) { .spec__zahlen > div:hover { background: #fafbfc; } }
 
 /* 2026-12-04 (Tobias): ruhiges, helles Foto im Einstieg; das Foto zeigt den Grat unten, der blaue Schleier bleibt */
 .held__video picture { display: block; width: 100%; height: 100%; }

@@ -307,7 +307,7 @@ video[data-sc-scrub] { opacity: 0; transition: opacity 380ms var(--sc-ease-out);
     color-mix(in oklab, var(--sc-accent) 16%, transparent), transparent 70%);
   opacity: 0; transition: opacity var(--sc-d-slow) var(--sc-ease-out);
 }
-[data-sc-spotlight]:hover::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { [data-sc-spotlight]:hover::after { opacity: 1; } }
 
 /* =========================================================== WORLDFLIGHT ==
    One fixed stage for the whole page. The only thing in document flow is the

@@ -1,0 +1,60 @@
+/* ============================================================ Handy-Feinschliff (2026-12-06) ==
+   Luki: am Handy ruckelt es, Knöpfe und Boxen kleben aneinander, Texte sind zu klein, und was am PC nur beim
+   Drüberfahren klar wird, muss beim Antippen eindeutig sein. Alles hier gilt nur für schmale Bildschirme oder
+   Touch, am PC ändert sich nichts. Die Datei wird auf jeder Seite als letzte geladen.
+   Dazu gehören: scrollcraft.js (Hintergrundfarbe springt am Handy nur einmal, statt in jedem Bild die ganze Seite
+   neu rechnen zu lassen) und alle :hover-Regeln stehen jetzt in @media (hover: hover) and (pointer: fine), damit
+   nach dem Antippen nichts „hängen bleibt“ (z. B. ließen sich die Karten bei „Für deinen Skitag“ nicht mehr schließen). */
+
+/* Weicher Wechsel der Hintergrundfarbe, seit sie am Handy nur noch einmal springt (scrollcraft.js, driftSprung) */
+@media (max-width: 860px), (pointer: coarse) {
+  html, body { transition: background-color 500ms ease; }
+}
+@media (prefers-reduced-motion: reduce) { html, body { transition: none; } }
+
+@media (max-width: 600px) {
+  /* Schrift: kleine Texte eine Stufe größer (vorher 12 und 14 px, jetzt 13 und 15 px) */
+  :root { --sc-t-xs: 0.8125rem; --sc-t-sm: 0.9375rem; }
+
+  /* Kopfleiste: „Das sind wir“ und Menü nicht Kante an Kante */
+  .oben__rechts { gap: 0.5rem; }
+
+  /* Fußzeile: Links mit Fläche zum Antippen (vorher 21 px hoch, Zeile an Zeile) */
+  .fuss nav { gap: 0; }
+  .fuss nav > b { margin-bottom: 0.2rem; }
+  .fuss nav a { display: block; padding: 0.55rem 0; }
+  .fuss__kontakt a { padding: 0.4rem 0; }
+  .fuss__nachweis { gap: 0.35rem; }
+
+  /* Startseite, Fragen: „Noch eine Frage? Schreib uns“ größer zum Antippen */
+  .fq-kopf__mehr { padding-block: 0.55rem; }
+
+  /* App-Seite, Einloggen: der Knopf „Einloggen nochmal ansehen“ klebte an den vier Karten */
+  #ueberblick .app-blick__raster .app-zugaenge { margin-top: 1.75rem; }
+  #ueberblick .app-login-nochmal { margin-top: 1.25rem; }
+
+  /* Chip-Seite, Kurz drücken: Mitteilungen der Gruppe lesbar */
+  .gm__text span { font-size: 0.78rem; }
+
+  /* Chip-Seite, Größe: Maße an der Karte lesbar */
+  .masz__mass { font-size: 0.78rem; }
+
+  /* Das sind wir: Kontakt im Foto lesbar */
+  .wir2__karte .wir2__karte-titel { font-size: 0.7rem; }
+  .wir2__karte .wir2__karte-hinweis { font-size: 0.74rem; }
+  .wir2__karte .wir2__mail-adresse { font-size: 0.74rem; overflow-wrap: anywhere; }
+  .wir2__karte .wir2__mail-hinweis { font-size: 0.74rem; }
+}
+
+/* Chip-Seite, „Zwei Stürze“: am Handy stehen die Karten unter dem Foto. Der Startknopf mit seiner Frage lag über der
+   ganzen Box, die Frage rutschte dabei auf die Kante zu den Karten. Jetzt liegt er nur über dem Foto. */
+@media (max-width: 700px) {
+  .berg { display: grid; }
+  .berg > .berg__bild, .berg > .berg__start, .berg > .berg__karten { grid-column: 1; }
+  .berg > .berg__bild, .berg > .berg__start { grid-row: 1; }
+  .berg > .berg__karten { grid-row: 2; }
+  .berg__start { position: relative; inset: auto; gap: 0.7rem; padding: 1rem; }
+  .berg__start p { font-size: 0.875rem; max-width: 18rem; }
+  .berg__wer { font-size: 0.8125rem; }
+  .berg__zahl, .berg__dauer { font-size: 0.78rem; }
+}

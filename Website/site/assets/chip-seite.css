@@ -212,7 +212,7 @@
   background: #fff; color: var(--sc-ink); font: 650 1.02rem/1 var(--sc-font-text); letter-spacing: -0.01em;
   box-shadow: 0 18px 40px -16px rgba(4, 10, 24, 0.6); transition: transform 200ms ease, box-shadow 200ms ease; }
 .berg__los svg { width: 1rem; height: 1rem; fill: currentColor; }
-.berg__los:hover { transform: scale(1.04); box-shadow: 0 22px 46px -16px rgba(4, 10, 24, 0.7); }
+@media (hover: hover) and (pointer: fine) { .berg__los:hover { transform: scale(1.04); box-shadow: 0 22px 46px -16px rgba(4, 10, 24, 0.7); } }
 .berg__los:active { transform: scale(0.97); }
 .berg__los:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 @media (max-width: 700px) { .berg__los { height: 3rem; font-size: 0.95rem; } .berg__start p { font-size: 0.8rem; } }
@@ -279,9 +279,11 @@
    eine helle Box mit dem Warum auf, nach unten. innen-film.js schaltet die Namen erst klickbar, wenn sie zu sehen sind. */
 .innen__mehr { display: none; }
 .chip3d-seite .innen__marken li { cursor: default; outline: none; }
-.chip3d-seite .innen__marken li:hover, .chip3d-seite .innen__marken li:focus-visible, .chip3d-seite .innen__marken li.ist-auf { z-index: 5; }
+.chip3d-seite .innen__marken li:focus-visible, .chip3d-seite .innen__marken li.ist-auf { z-index: 5; }
+@media (hover: hover) and (pointer: fine) { .chip3d-seite .innen__marken li:hover { z-index: 5; } }
 .chip3d-seite .innen__marken li > b::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.4em; vertical-align: 0.18em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; opacity: 0.55; transition: rotate 250ms ease; }
-.chip3d-seite .innen__marken li:hover > b::after, .chip3d-seite .innen__marken li.ist-auf > b::after { rotate: 225deg; vertical-align: -0.02em; }
+.chip3d-seite .innen__marken li.ist-auf > b::after { rotate: 225deg; vertical-align: -0.02em; }
+@media (hover: hover) and (pointer: fine) { .chip3d-seite .innen__marken li:hover > b::after { rotate: 225deg; vertical-align: -0.02em; } }
 /* Infotafel bei „Was im Chip steckt“ (Runde nach Feedback 151, A und C zusammen): fährt man über ein Teil (Fokus,
    Antippen), werden die anderen Teile grau, Überschrift und Satz rechts gehen weg, und an ihrer Stelle klappt die
    Erklärung groß und fett nach unten auf. assets/innen-film.js baut .innen__tafel und setzt .ist-tafel an #innenleben. */
@@ -425,7 +427,8 @@
 #der-chip .knopf-akt__status { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; background: none; }
 
 /* Runde 167 · Luki: der Rand von „Nochmal ansehen“ dunkelblau und besser sichtbar (nur der Rand, sonst bleibt alles) */
-.knopf-hell.weg__nochmal, .knopf-hell.weg__nochmal:hover { border: 2px solid #0e1d40; }
+.knopf-hell.weg__nochmal { border: 2px solid #0e1d40; }
+@media (hover: hover) and (pointer: fine) { .knopf-hell.weg__nochmal:hover { border: 2px solid #0e1d40; } }
 
 /* Runde 167 · Luki: in „Was im Chip steckt“ soll beim Öffnen alles größer werden, auch die Texte. innen-film.js setzt
    --offen (0 zu, 1 offen); der Stapel wächst dort mit, hier die Namen, die Zeilen darunter, die Überschrift und der Satz. */

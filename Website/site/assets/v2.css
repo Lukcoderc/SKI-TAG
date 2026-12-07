@@ -77,19 +77,19 @@ html.v2 body { font-family: var(--sc-font-text); color: var(--v-text); font-feat
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 .k-voll { background: var(--v-blau); color: #fff !important; border: 1px solid var(--v-blau-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(11, 20, 39, 0.2), 0 6px 16px -8px rgba(42, 74, 143, 0.6); }
-.k-voll:hover { background: var(--v-blau-2); }
+@media (hover: hover) and (pointer: fine) { .k-voll:hover { background: var(--v-blau-2); } }
 .k-rand { background: #fff; color: var(--v-tinte) !important; border: 1px solid var(--v-linie-2); box-shadow: 0 1px 2px rgba(11, 20, 39, 0.05); }
-.k-rand:hover { border-color: #bfc5d1; background: #fbfbfc; }
+@media (hover: hover) and (pointer: fine) { .k-rand:hover { border-color: #bfc5d1; background: #fbfbfc; } }
 .k-text { height: auto; padding: 0; color: var(--v-blau) !important; }
-.k-text:hover { color: var(--v-blau-2) !important; }
+@media (hover: hover) and (pointer: fine) { .k-text:hover { color: var(--v-blau-2) !important; } }
 .k-voll:active, .k-rand:active { transform: translateY(1px); }
 .k-voll svg, .k-rand svg, .k-text svg { width: 1rem; height: 1rem; transition: transform 200ms var(--v-weich); }
-.k-voll:hover svg, .k-rand:hover svg, .k-text:hover svg { transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) { .k-voll:hover svg, .k-rand:hover svg, .k-text:hover svg { transform: translateX(3px); } }
 :where(.k-voll, .k-rand, .k-text):focus-visible { outline: 2px solid var(--v-blau); outline-offset: 3px; }
 .k-hell { background: #fff; color: var(--v-tinte) !important; border-color: #fff; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.5); }
-.k-hell:hover { background: #f1f3f7; }
+@media (hover: hover) and (pointer: fine) { .k-hell:hover { background: #f1f3f7; } }
 .k-glas { background: rgba(255, 255, 255, 0.1); color: #fff !important; border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.k-glas:hover { background: rgba(255, 255, 255, 0.18); }
+@media (hover: hover) and (pointer: fine) { .k-glas:hover { background: rgba(255, 255, 255, 0.18); } }
 
 /* ------------------------------------------------------------------ Pille -- */
 .pille { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.85rem 0.4rem 0.5rem; border: 1px solid var(--v-linie); border-radius: 999px; background: #fff;
@@ -158,7 +158,7 @@ html.v2 body { font-family: var(--sc-font-text); color: var(--v-text); font-feat
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v10M5 10h10' fill='none' stroke='%230b1427' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / 60% no-repeat;
   transition: transform 300ms var(--v-weich), background-color 200ms; }
 .v-fragen details[open] summary::after { transform: rotate(45deg); background-color: var(--v-grau-2); }
-.v-fragen summary:hover { color: var(--v-blau); }
+@media (hover: hover) and (pointer: fine) { .v-fragen summary:hover { color: var(--v-blau); } }
 .v-fragen summary:focus-visible { outline: 2px solid var(--v-blau); outline-offset: 4px; border-radius: 6px; }
 .v-fragen details > div { padding: 0 3rem 1.6rem 0; font-size: 1.02rem; line-height: 1.65; color: var(--v-text); max-width: 46rem; }
 .v-fragen details > div p + p { margin-top: 0.75rem; }

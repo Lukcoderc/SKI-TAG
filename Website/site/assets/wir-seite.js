@@ -22,6 +22,8 @@
   };
 
   if (mail && tipp) {
+    // 2026-12-06 (Handy): ohne Maus heißt es „Tipp“ statt „Klick“
+    if (window.matchMedia && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) tippText.textContent = "Tipp auf die Adresse, dann ist sie kopiert.";
     var grund = tippText.textContent, zurueck = 0;
     var zeige = function (text, klasse) {
       tippText.textContent = text;

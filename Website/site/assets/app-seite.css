@@ -354,7 +354,7 @@ html:not(.js-app) .sz-seite[data-seite="0"] { opacity: 1; transform: none; }
 .szene__pause { flex: none; align-self: stretch; width: 3.75rem; height: auto; display: grid; place-items: center; margin: 0; padding: 0; cursor: pointer;
   border-radius: 12px; border: 1px solid var(--linie); background: #fff; color: var(--sc-ink); box-shadow: 0 1px 2px rgba(14, 29, 64, 0.05);
   transition: background-color 200ms ease, border-color 200ms ease, transform 150ms ease; }
-.szene__pause:hover { border-color: var(--sc-ink); background: #f6f7f9; }
+@media (hover: hover) and (pointer: fine) { .szene__pause:hover { border-color: var(--sc-ink); background: #f6f7f9; } }
 .szene__pause:active { transform: scale(0.96); }
 .szene__pause:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .szene__pause svg { width: 0.95rem; height: 0.95rem; fill: currentColor; }
@@ -484,7 +484,7 @@ section:not(.szene--grau):has(+ .app-bruch) { background-color: #fff; }
 .szene--blau .szene__teil p, .szene--blau .szene__teil li { color: var(--nacht-soft); }
 .szene--blau .szene__teil :is(h3, b, strong) { color: var(--nacht-ink); }
 .szene--blau .szene__pause { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: var(--nacht-ink); box-shadow: none; }
-.szene--blau .szene__pause:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.6); }
+@media (hover: hover) and (pointer: fine) { .szene--blau .szene__pause:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.6); } }
 
 /* Feedback 156: Filme aus der echten App im iPhone. Ohne JavaScript steht das Standbild des ersten Films. */
 .app-film { position: absolute; inset: 0; z-index: 5; background: #0b1226; }

@@ -848,6 +848,7 @@
 
     // SkiTag (Leistung): Seitenhöhe merken statt in jedem Bild zu messen; ein ResizeObserver hält sie aktuell
     var docH = document.documentElement.scrollHeight || 0, lastCanvas = '';
+    var driftSprung = !!(window.matchMedia && window.matchMedia('(max-width: 860px), (pointer: coarse)').matches);
     if (window.ResizeObserver) new ResizeObserver(function () { docH = document.documentElement.scrollHeight || 0; }).observe(document.body);
 
     // ---- per-frame scroll read -------------------------------------------
@@ -1017,8 +1018,18 @@
       }
       if (driftA) {
         // SkiTag (Leistung): nur bei echter Änderung, sonst rechnet der Browser in jedem Bild alle Stile neu
+        // SkiTag (Handy, 2026-12-06): jeder neue Farbwert am Wurzelelement lässt das Handy alle Stile der Seite neu
+        // rechnen (bis 90 ms je Bild, das war das Ruckeln vor „Für wen“ und vor den Fragen). Am Handy springt die Farbe
+        // darum nur einmal zur Hälfte des Übergangs und direkt an html und body, den weichen Wechsel macht eine
+        // CSS-Überblendung (handy.css).
+        if (driftSprung) driftT = driftT < 0.5 ? 0 : 1;
         var farbe = mixColor(driftB.rgb, driftA.rgb, driftT);
-        if (farbe !== lastCanvas) { lastCanvas = farbe; docEl.style.setProperty('--sc-canvas', farbe); }
+        if (farbe !== lastCanvas) {
+          lastCanvas = farbe;
+          // am Handy direkt als Hintergrund von html und body: so rechnet der Browser nur diese zwei Elemente neu
+          if (driftSprung) { docEl.style.backgroundColor = farbe; if (document.body) document.body.style.backgroundColor = farbe; }
+          else docEl.style.setProperty('--sc-canvas', farbe);
+        }
       }
 
       if (progressBar) {
