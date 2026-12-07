@@ -62,7 +62,7 @@
    „weniger Bewegung“). Am breiten Bildschirm liegen die Karten oben links und rechts im Himmel, am Handy unter der Szene;
    dort zeigt die Szene nur den Ausschnitt mit beiden Leuten (viewBox aus weg.js). */
 .weg { background: var(--eis); }
-.weg__lede { margin-top: var(--sc-5) !important; max-width: 36rem; }
+.weg__lede { margin-top: var(--sc-5) !important; max-width: 40rem; font-size: clamp(1.15rem, 0.9rem + 0.6vw, 1.45rem) !important; line-height: 1.5; text-wrap: pretty; }
 .berg {
   position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(2rem, 5vw, 3.5rem);
   border-radius: var(--r-gross); background: #0a1633; color: var(--nacht-ink);
@@ -124,7 +124,7 @@
 
 /* Handy: Szene als Ausschnitt mit beiden Leuten, Karten darunter nebeneinander */
 @media (max-width: 700px) {
-  .weg__lede { font-size: var(--sc-t-base) !important; }
+  .weg__lede { font-size: 1.12rem !important; }
   .berg { border-radius: 22px; }
   .berg__name { display: none; }
   .berg__karten { position: static; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; padding: 0.6rem; }
@@ -268,7 +268,7 @@
 @media (max-width: 600px) {
   .weg { padding-block: 4.5rem 3rem; }
   .weg .riesig { font-size: 2.3rem; }
-  .weg__lede { margin-top: 0.75rem !important; font-size: 0.95rem !important; line-height: 1.5; }
+  .weg__lede { margin-top: 0.75rem !important; font-size: 1.06rem !important; line-height: 1.5; }
   .weg .berg { margin-top: 1.25rem; }
   .weg__fuss { margin-top: 1rem; }
   .weg__ohne li { font-size: 0.92rem; }
@@ -312,7 +312,7 @@
 @media (prefers-reduced-motion: reduce) { .innen__tafel.ist-neu::before, .innen__tafel.ist-neu > * { animation: none; clip-path: none; scale: 1 1; } }
 
 .innen__tipp { display: block; margin-top: 0.6rem; font-size: 0.85em; color: rgba(255, 255, 255, 0.55); }
-@media (hover: none) { .innen__tipp { font-size: 0; } .innen__tipp::after { content: "Tipp auf ein Teil, dann siehst du, warum es so gebaut ist."; font-size: 0.85rem; } }
+@media (hover: none) { .innen__tipp { font-size: 0; } .innen__tipp::after { content: "Tipp auf eine Überschrift, dann siehst du, warum das Teil so gebaut ist."; font-size: 0.85rem; } }
 @media (max-width: 899px) {
   .innen__tafel { top: auto; bottom: 0; translate: none; }
   .innen__tafel-name { margin: 0.5rem 0 0.6rem; font-size: clamp(1.9rem, 8vw, 2.4rem); }
@@ -482,10 +482,11 @@
 /* Tablet und Handy: das Hochformat füllt den Bildschirm, die Schrift steht unten auf einem dunklen Verlauf */
 @media (max-width: 860px) {
   .chip-kopf { align-items: flex-end; padding-top: 0 !important; padding-bottom: 2.5rem !important; }
-  .chip-kopf__bild { bottom: auto; height: 80svh; }
-  .chip-kopf__bild::after { content: ""; position: absolute; inset: auto 0 0 0; height: 35%; pointer-events: none;
-    background: linear-gradient(0deg, #0b1a33 0%, rgba(11, 26, 51, 0) 100%); }
-  .chip-kopf__bild img { object-position: 50% 40%; }
+  /* 2026-12-07 (Tobias): das Bild geht bis ganz unten, die Schrift steht auf einem Verlauf über dem Bild */
+  .chip-kopf__bild::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; pointer-events: none;
+    background: linear-gradient(0deg, rgba(11, 26, 51, 0.92) 0%, rgba(11, 26, 51, 0.6) 45%, rgba(11, 26, 51, 0) 100%); }
+  /* das Bild ist höher als der Bildschirm und oben angeschnitten, damit der Chip über der Schrift bleibt */
+  .chip-kopf__bild img { position: relative; top: -22svh; height: calc(100% + 22svh); object-position: 50% 50%; }
   .chip-kopf::before { display: none; }
   .chip-kopf .kopfzeile { max-width: none; }
 }

@@ -290,7 +290,7 @@
   var start = document.createElement("div");
   start.className = "berg__start";
   start.innerHTML = '<button type="button" class="berg__los"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.8.8 0 0 0 1.2.7l7.6-4.8a.8.8 0 0 0 0-1.4L6.2 2.5A.8.8 0 0 0 5 3.2z"/></svg>Ablauf starten</button>'
-    + '<p>Zwei Stürze im selben Moment. Wer bekommt zuerst Hilfe?</p>';
+    + '<p>Zwei Stürze im selben Moment. Wer bekommt zuerst&nbsp;Hilfe?</p>';
   berg.appendChild(start);
   start.querySelector(".berg__los").addEventListener("click", function () {
     start.classList.add("ist-weg");
