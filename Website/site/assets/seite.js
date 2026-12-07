@@ -489,7 +489,19 @@
       ankerBox.style.transform = "";
       clearTimeout(flipAus); flipAus = setTimeout(function () { ankerBox.style.transition = ""; }, 800);
     };
-    var setzeZustand = function (z, still) { zustand = z; if (still) return; chip.zustand = z; flip(function () { akt.setAttribute("data-zustand", z); }); };
+    // Beim Halten bleibt der Chip genau dort, wo er gerade steht (sonst rutscht er unter dem Finger weg, das iPhone
+    // wertet das als Loslassen, und Halten und Gruppe wechseln sich in schneller Folge ab: Lukis Aufnahme vom 07.12.).
+    var festhalten = function (an) {
+      if (!ankerBox) return;
+      if (an && flipHandy.matches) {
+        var cs = getComputedStyle(ankerBox);
+        ankerBox.style.setProperty("top", cs.top, "important"); ankerBox.style.setProperty("height", cs.height, "important"); ankerBox.style.setProperty("left", cs.left, "important");
+      } else { ankerBox.style.removeProperty("top"); ankerBox.style.removeProperty("height"); ankerBox.style.removeProperty("left"); }
+    };
+    var setzeZustand = function (z, still) {
+      zustand = z; if (still) return; chip.zustand = z;
+      flip(function () { festhalten(z === "halten"); akt.setAttribute("data-zustand", z); });
+    };
     // Ring: beim Halten 0 bis 1, in der Frist 1 bis 0. --ring füllt den Ring ohne WebGL.
     // Feedback 89: nicht mehr an den ganzen Abschnitt (sonst rechnet der Browser jedes Bild alle Stile darin neu)
     var ringEl = akt.querySelector(".chip-knopf__ring"), ringCss = "";
@@ -553,10 +565,20 @@
     };
     chip.druecken = druecken; chip.loslassen = loslassen;
 
-    knopf.addEventListener("pointerdown", function (e) { e.preventDefault(); knopf.focus({ preventScroll: true }); if (knopf.setPointerCapture) { try { knopf.setPointerCapture(e.pointerId); } catch (_) {} } druecken(); });
-    knopf.addEventListener("pointerup", loslassen);
-    knopf.addEventListener("pointercancel", loslassen);
-    knopf.addEventListener("lostpointercapture", loslassen);
+    // ein Druck zählt nur einmal: Mehrfach-Ereignisse desselben Fingers (pointerup, lostpointercapture) und ein neuer
+    // Druck innerhalb von 250 ms nach dem Loslassen werden ignoriert
+    var gedrueckt = false, losZeit = 0;
+    knopf.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      if (gedrueckt || performance.now() - losZeit < 250) return;
+      gedrueckt = true;
+      knopf.focus({ preventScroll: true }); if (knopf.setPointerCapture) { try { knopf.setPointerCapture(e.pointerId); } catch (_) {} }
+      druecken();
+    });
+    var los = function () { if (!gedrueckt) return; gedrueckt = false; losZeit = performance.now(); loslassen(); };
+    knopf.addEventListener("pointerup", los);
+    knopf.addEventListener("pointercancel", los);
+    knopf.addEventListener("lostpointercapture", los);
     knopf.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     knopf.addEventListener("keydown", function (e) {
       if (e.key !== " " && e.key !== "Enter") return;
