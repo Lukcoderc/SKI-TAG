@@ -46,9 +46,12 @@
     gsap.set(schritte, { y: 30, opacity: 0 });
     gsap.set(status, { opacity: 0 });
     tl.to(bild, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.4 }, 0);
-    if (!flug) tl.to(chipBox, { y: 0, scale: 1, opacity: 1, duration: 1.1, ease: "power3.out" }, 0.35);
+    // Danach räumt GSAP auf (Runde 2026-12-07, Luki: „der Chip buggt raus“): auf dem iPhone blieb der Chip um eine halbe
+    // Breite und Höhe verschoben, weil GSAPs Zentrierung und die CSS-Zentrierung (translate) zusammen wirkten.
+    // Ohne Inline-Werte gilt wieder nur das CSS.
+    if (!flug) tl.to(chipBox, { y: 0, scale: 1, opacity: 1, duration: 1.1, ease: "power3.out", clearProps: "transform,translate,scale,opacity" }, 0.35);
     tl
-      .to(schritte, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 }, 0.25)
+      .to(schritte, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, clearProps: handy ? "transform,opacity" : "transform" }, 0.25)   // sonst blieb opacity: 1 inline stehen und am Handy lagen beim Wechsel zwei Schritte übereinander
       .to(status, { opacity: 1, duration: 0.8, clearProps: "opacity" }, 0.8)
       .set(bild, { clearProps: "clipPath" });
     einmal(knopf, tl, "top 55%");

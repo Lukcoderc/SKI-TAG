@@ -1107,7 +1107,7 @@ section[id] { scroll-margin-top: 0; }
 .wechsel {
   display: inline-flex; justify-content: center; align-items: baseline; vertical-align: baseline;
   padding: 0; margin: 0; background: none !important; border-radius: 0; overflow: visible; white-space: nowrap;
-  color: var(--wt); transition: color 500ms var(--sc-ease-out);
+  color: var(--wt); transition: color 500ms var(--sc-ease-out), width 650ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .wechsel[data-farbe="0"] { --wt: #2a4a8f; }
 .wechsel[data-farbe="1"] { --wt: #e5450d; }
@@ -2437,8 +2437,9 @@ body:has(.held--video) .oben:not(.ist-unten):not(.ist-menue) a:focus-visible, bo
    ist nur der aktive; die Zeile ist so hoch wie der längste Schritt. */
 @media (max-width: 860px) {
   .knopf__schritte { display: grid; }
-  .knopf__schritte li { display: block; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 250ms var(--sc-ease-out), visibility 0s linear 250ms; }
-  .knopf__schritte li.ist-aktiv { visibility: visible; opacity: 1; transition-delay: 0s; }
+  /* nacheinander statt überblendet: der alte Schritt ist in 160 ms weg, erst dann kommt der neue (sonst standen kurz zwei Texte übereinander) */
+  .knopf__schritte li { display: block; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 160ms ease-in, visibility 0s linear 160ms; }
+  .knopf__schritte li.ist-aktiv { visibility: visible; opacity: 1; transition: opacity 280ms var(--sc-ease-out) 160ms, visibility 0s linear 160ms; }
 }
 /* kleine Handys (wenig Höhe, z. B. iPhone SE): weniger Text über der Fläche, damit Chip und Notruf ganz zu sehen sind */
 @media (max-width: 860px) and (max-height: 640px) {

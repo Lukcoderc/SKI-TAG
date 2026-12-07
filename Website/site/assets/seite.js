@@ -48,12 +48,34 @@
         wort.appendChild(b);
       });
     };
+    /* 2026-12-07 (Luki: bei kurzen Wörtern wie „dich“ ist der Abstand zu „für“ viel zu groß): der Platz bleibt so breit
+       wie das längste Wort, damit keine Zeile umbricht, aber das Wort steht jetzt links darin statt in der Mitte. Ist die
+       Überschrift zentriert (Handy), wird der Platz so breit wie das aktuelle Wort und gleitet weich mit, solange die Zeile
+       dabei nicht umbricht (sonst bleibt er breit und das Wort in der Mitte). */
+    var breiten = {}, max = 0, mitte = false, zeileOben = 0, titelHoehe = 0, titelEl = null;
+    var anpassen = function (text) {
+      if (!mitte || !breiten[text]) { platz.style.width = Math.ceil(max) + "px"; return; }
+      /* ohne Übergang probeweise setzen und messen, dann von der jetzigen Breite aus hingleiten */
+      var vorher = platz.getBoundingClientRect().width, alt = platz.style.transition, ziel = Math.ceil(breiten[text]);
+      platz.style.transition = "none";
+      platz.style.width = ziel + "px";
+      if (Math.abs(platz.offsetTop - zeileOben) > 2 || Math.abs(titelEl.offsetHeight - titelHoehe) > 2) ziel = Math.ceil(max);
+      platz.style.width = vorher + "px";
+      void platz.offsetWidth; platz.style.transition = alt;
+      platz.style.width = ziel + "px";
+    };
     var breiteSetzen = function () {
-      var jetzt = wort.textContent.replace(/\u00a0/g, " "), max = 0;
-      platz.style.width = "auto";
-      woerter.forEach(function (w) { setzeWort(w); max = Math.max(max, platz.getBoundingClientRect().width); });
+      var jetzt = wort.textContent.replace(/\u00a0/g, " ");
+      var alt = platz.style.transition; platz.style.transition = "none";
+      platz.style.width = "auto"; max = 0; breiten = {};
+      woerter.forEach(function (w) { setzeWort(w); breiten[w] = platz.getBoundingClientRect().width; max = Math.max(max, breiten[w]); });
       setzeWort(jetzt);
-      platz.style.width = Math.ceil(max) + "px";
+      var titel = platz.closest("h1, h2, p") || platz.parentNode;
+      mitte = getComputedStyle(titel).textAlign === "center";
+      platz.style.justifyContent = mitte ? "center" : "flex-start";
+      platz.style.width = Math.ceil(max) + "px"; zeileOben = platz.offsetTop; titelEl = titel; titelHoehe = titel.offsetHeight;
+      anpassen(jetzt);
+      void platz.offsetWidth; platz.style.transition = alt;
     };
     setzeWort(wort.textContent);
     breiteSetzen();
@@ -72,7 +94,7 @@
         gsap.to(wort.children, { yPercent: -45, opacity: 0, filter: "blur(5px)", duration: 0.28, ease: "power2.in", stagger: 0.012, onComplete: function () {
           nr = (nr + 1) % woerter.length;
           platz.classList.add("ist-rein");
-          setzeWort(woerter[nr]);
+          setzeWort(woerter[nr]); anpassen(woerter[nr]);
           platz.setAttribute("data-farbe", String(nr % 5));
           platz.classList.remove("ist-raus");
           gsap.fromTo(wort.children, { yPercent: 60, rotate: 5, opacity: 0, filter: "blur(8px)" },
@@ -88,7 +110,7 @@
       setTimeout(function () {
         nr = (nr + 1) % woerter.length;
         platz.classList.add("ist-rein");
-        setzeWort(woerter[nr]);
+        setzeWort(woerter[nr]); anpassen(woerter[nr]);
         platz.setAttribute("data-farbe", String(nr % 5));
         platz.classList.remove("ist-raus");
         requestAnimationFrame(function () { requestAnimationFrame(function () { platz.classList.remove("ist-rein"); }); });
