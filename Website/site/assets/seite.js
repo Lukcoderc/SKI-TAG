@@ -466,7 +466,11 @@
     var taktLaeuft = false, zustand = "ruhe", start = 0, hilfe = 0, gruppe = 0, letzteSekunde = -1, stufe = "";
     var START_TEXT = "";   // Runde 164: kein Hinweis „Probier es aus …“ mehr (Luki)
 
-    var setzeZustand = function (z) { zustand = z; chip.zustand = z; akt.setAttribute("data-zustand", z); };
+    // Runde 2026-12-07 (Luki, Aufnahme vom iPhone: „der Chip buggt herum, wenn man ihn drückt“): jeder kurze Tipp schaltete
+    // sofort auf „halten“, der Chip sprang groß in die Mitte und beim Loslassen wieder hoch zur Gruppe. Jetzt bleibt beim
+    // Drücken alles stehen; erst wer länger als ZEIGEN_AB hält, sieht das Halten (Ring, Zahl, Text).
+    var ZEIGEN_AB = 260, haltenSichtbar = false;
+    var setzeZustand = function (z, still) { zustand = z; if (still) return; chip.zustand = z; akt.setAttribute("data-zustand", z); };
     // Ring: beim Halten 0 bis 1, in der Frist 1 bis 0. --ring füllt den Ring ohne WebGL.
     // Feedback 89: nicht mehr an den ganzen Abschnitt (sonst rechnet der Browser jedes Bild alle Stile darin neu)
     var ringEl = akt.querySelector(".chip-knopf__ring"), ringCss = "";
@@ -515,10 +519,8 @@
       if (zustand === "frist") { abbrechen(); return; }
       if (zustand === "lauf") return;
       hilfe = 0; gruppe = 0; stufe = ""; chip.hilfe = 0; chip.gruppe = 0; nochmal.hidden = true;
-      setzeZustand("halten"); start = performance.now(); letzteSekunde = -1;
+      setzeZustand("halten", true); haltenSichtbar = false; start = performance.now(); letzteSekunde = -1;
       ringAuf(0); zeichnen();
-      aktiv("halten");
-      sage("<strong>Weiter halten.</strong> Loslassen ruft nur deine Gruppe.");
       anstossen();
     };
     var loslassen = function () {
@@ -548,6 +550,11 @@
 
     var anstossen = function () { if (!taktLaeuft) { taktLaeuft = true; requestAnimationFrame(takt); } };
     var takt = function (jetzt) {
+      if (zustand === "halten" && !haltenSichtbar) {
+        if (jetzt - start < ZEIGEN_AB) { requestAnimationFrame(takt); return; }
+        haltenSichtbar = true; setzeZustand("halten"); aktiv("halten");
+        sage("<strong>Weiter halten.</strong> Loslassen ruft nur deine Gruppe.");
+      }
       if (zustand === "halten") {
         var t = klemme((jetzt - start) / HALTEN);
         ringAuf(t);
