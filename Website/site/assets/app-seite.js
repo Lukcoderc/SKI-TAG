@@ -127,7 +127,10 @@
     /* Runde 167 (Luki): langsamer, damit man mitlesen kann, am Ende kurz stehen, dann von vorn. Sobald im Film
        eingeloggt ist (ab etwa 4,8 s), wechselt der Text daneben auf die Wahl der Ansicht. */
     // 2026-12-04 (Tobias): Einloggen etwas langsamer (vorher 0,72), WAHL = ab hier stehen die Karten der Ansichtswahl still
-    var TEMPO_LOGIN = 0.58, EINGELOGGT = 5.0, WAHL = 7.1;
+    // 2026-12-07 (Luki: der Film ruckelte): neu aufgenommen mit 60 Bildern pro Sekunde, das langsamere Tempo steckt
+    // jetzt im Film selbst (vorher 30 Bilder/s mit vielen doppelten, abgespielt mit 0,58, also nur etwa 7 echte Bilder/s).
+    // Die Zeiten unten sind darum Sekunden im neuen Film.
+    var TEMPO_LOGIN = 1, EINGELOGGT = 8.0, WAHL = 11.6;
     var wechsel = film.closest("section").querySelector("[data-login-wechsel]");
     var teile = wechsel ? alle(wechsel, ".app-wechsel__teil") : [];
     var drin = false, warte = 0;
@@ -140,7 +143,7 @@
     v.addEventListener("timeupdate", textSetzen);
     // 2026-12-04 (Tobias, Runde 2): die Abdeckungen über den Karten der Ansichtswahl fliegen Bild für Bild mit den Karten
     // ein (gleicher Startpunkt, gleiche Vergrößerung), damit der kleine Text auch während der Animation nie zu sehen ist.
-    var wahl = alle(film, ".app-wahl span"), WAHL_AB = [5.16, 5.95, 6.52], WAHL_DAUER = [0.28, 0.27, 0.33];
+    var wahl = alle(film, ".app-wahl span"), WAHL_AB = [8.41, 9.75, 10.75], WAHL_DAUER = [0.48, 0.47, 0.57];
     var wahlSetzen = function () {
       var t = v.ended ? 99 : v.currentTime;
       wahl.forEach(function (s, i) {
