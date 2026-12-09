@@ -78,7 +78,7 @@
             <tr><td>Die App läuft über Mobilfunk.</td><td>Gäste und Mitarbeiter sollen sie auch außerhalb des Netzes der Bergbahn nutzen können.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Der Server steht vor Ort bei KitzSki und ist über das Internet erreichbar.</td><td>Er bleibt so unter eigener Kontrolle, die App erreicht ihn trotzdem von überall.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Die Gateways decken die Pisten ab.</td><td>Ohne Empfang kommt kein Notruf an. Geschätzt sind 5 bis 15 km bei freier Sicht, hinter einem Grat oft gar nichts.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
-            <tr class="zeile-offen"><td>Die Notruf-Kette läuft auch ohne Internet.</td><td>So steht es im Geschäftsmodell. Unklar ist, ob das nur für die Person am Chip gilt oder für die ganze Kette.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>„Ohne Internet“ gilt nur für die Person am Chip.</td><td>So steht es im Geschäftsmodell. Gateway, Server und App brauchen Netz, die App Internet. Entschieden am 9. Dezember 2026, siehe <a href="kapitel-14.html#ohne-internet">Kapitel 14</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>Beim Reichweiten-Alarm vibriert nur die Person, die aufpasst.</td><td>Das Ziel ist klar: Das Kind soll nichts merken. Heute vibriert aber das Kind, und die App rechnet nur, solange sie offen ist.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr><td>Eine Empfangsbestätigung kommt erst, wenn der Notruf dauerhaft gespeichert ist.</td><td>Sonst kann ein Absturz einen bestätigten Notruf aus dem Server löschen. Der Server schreibt vor jeder Empfangsbestätigung mit fsync, gebaut und am PC geprüft, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>Ein Alarm erreicht einen Menschen, auch bei gesperrtem Handy.</td><td>Heute läuft er nur bei offener App. Der Server erfährt außerdem nicht, ob er ankam, siehe <a href="kapitel-12.html#alarm">Kapitel 12</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
@@ -194,9 +194,9 @@
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
           <p><strong>Fest:</strong> Ein Notruf funktioniert ohne Handy und ohne SIM-Karte, über LoRa zu Gateways an den Stationen.</p>
-          <p><strong>Entschieden:</strong> Weitergabe nach 60 Sekunden, Rückmeldung am Chip, App über Mobilfunk, Server vor Ort.</p>
+          <p><strong>Entschieden:</strong> Weitergabe nach 60 Sekunden, Rückmeldung am Chip, App über Mobilfunk, Server vor Ort, „ohne Internet“ nur für die Person am Chip.</p>
           <p><strong>Geschätzt:</strong> Der Test kostet rund 100 € für das Netz und 525 bis 560 € für 5 Chips, dazu Versand, Ladebox und Server.</p>
-          <p><strong>Offen:</strong> Ohne Internet, Reichweiten-Alarm, Alarm bei gesperrtem Handy, Eskalation, Zielzeit und Löschfristen.</p>
+          <p><strong>Offen:</strong> Reichweiten-Alarm, Alarm bei gesperrtem Handy, Eskalation, Zielzeit und Löschfristen.</p>
         </div>
       </div>
 
