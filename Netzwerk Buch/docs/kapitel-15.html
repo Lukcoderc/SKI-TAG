@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Sicherheit und Datenschutz · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Wie SkiTag Pakete und Daten schützt, was gespeichert wird und was rechtlich offen ist.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Sicherheit und Datenschutz</h1>
-      <p class="stand">Kapitel 15 · Stand 4. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 15 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-04.html">Kapitel 4, Funkprotokoll</a> · <a href="kapitel-11.html">Kapitel 11, Der Server</a> · <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a></p>
     </div>
   </div>
@@ -56,7 +56,7 @@
             <li>Eine Sicherheitsprüfung am 22. November 2026 fand Lücken im Server. Er ist umgebaut, jeder Chip bekommt schon im Test einen eigenen Schlüssel. Für die Serie bleibt AES-CCM entschieden.</li>
             <li>Die DSGVO gilt auch für den Test. Im Test trägt nur einen Chip, wer mindestens 14 ist und selbst eingewilligt hat.</li>
           </ul>
-          <p><strong>Offen:</strong> Was nur im Chip geht, vor allem eigene Schlüssel einspielen und der Ausleseschutz, liegt bei Maximilian. Das Rechtliche braucht eine Fachperson.</p>
+          <p><strong>Offen:</strong> Ob die Chip-Firmware unter RUI3 an den AES-Baustein herankommt, und ob Schlüssel und Ausleseschutz am echten Chip so wirken wie im Test. Das Rechtliche braucht eine Fachperson.</p>
         </div>
         <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Dieses Kapitel ist keine Rechtsberatung. Die rechtlichen Punkte sind Fragen an eine Fachperson, keine Antworten.</p>
 
@@ -87,7 +87,7 @@
         <h2 id="funk" data-kurz="Sicherheit im Funk">Sicherheit im Funk</h2>
         <p>Der Prüfwert hat 32 Bit, also rund 4,3 Milliarden Möglichkeiten. <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a> nutzt ebenfalls 32 Bit. Bei 10 % Sendezeit und 226 ms sind rund 38 000 Versuche am Tag möglich, also rund 0,3 % Trefferchance im Jahr je Kanal. Das zeigt nur die Größenordnung und gilt nur, solange das Verfahren selbst hält. Größer sind zwei andere Probleme: das selbst gebaute Verfahren und der Schlüssel im Chip. Mietchips gehen durch viele Hände. Mit einem Schlüssel für alle gefährdet ein ausgelesener Chip alle, darum bekommt seit dem Umbau jeder Chip seinen eigenen, siehe <a href="#pruefung">Sicherheitsprüfung</a>.</p>
         <h2 id="garantien" data-kurz="Was heute wirklich gilt">Was heute wirklich gilt</h2>
-        <p>Die Tabelle trennt, was das heutige Paket verspricht, von dem, was es nicht leistet. Alles steht unter dem Vorbehalt, dass der Code der Beschreibung in der <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> entspricht.</p>
+        <p>Die Tabelle trennt, was das heutige Paket verspricht, von dem, was es nicht leistet. Die Angaben sind mit dem Code vom Dezember 2026 abgeglichen, am echten Chip aber nicht geprüft.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -116,7 +116,7 @@
       </div>
       <div class="lesen">
         <p class="nach-tabelle">Das Muster ist nicht falsch: Der Zählermodus macht aus einer guten pseudozufälligen Funktion eine Stromchiffre. Er trägt aber nur, solange keine Eingabe je zweimal mit demselben Schlüssel vorkommt. Und ein bekanntes Muster macht unseren Aufbau nicht geprüft. Im Buch steht darum „selbst gebaute Stromchiffre“, nicht „sicher verschlüsselt“.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Wir haben diese Punkte in <code>proto.h</code> und <code>proto.js</code> der Test-Version gelesen. Von außen geprüft hat sie niemand:</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Diese Punkte stehen so in <code>proto.h</code> und <code>proto.js</code>, Stand Dezember 2026, und beide Seiten sind gegeneinander geprüft. Von außen geprüft hat sie niemand:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -151,7 +151,7 @@
           <tbody>
             <tr><td>Eigener Schlüssel je Chip</td><td data-spalte="Bei SkiTag">Ein ausgelesener Chip gefährdet dann nur sich selbst. Der Server leitet jeden Schlüssel mit AES-CMAC aus seinem Hauptschlüssel und der lesbaren Chip-Nummer ab, nach NIST SP 800-108. So braucht er keine Liste aller Schlüssel. Ein getrennter Schlüssel für den Prüfwert wie heute entfällt, CCM braucht je Chip nur einen. Der Hauptschlüssel liegt nur auf dem Server und im Backup nur verschlüsselt, nie in einem Repo.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Eindeutige Nonces</td><td data-spalte="Bei SkiTag">Eine <a href="kapitel-anhang.html#g-nonce">Nonce</a> darf mit demselben Schlüssel nie zweimal vorkommen, sonst bricht der Schutz zusammen. Erlaubt sind 7 bis 13 Byte. Wir nehmen 13 Byte aus Chip-Nummer, Richtung, Schlüssel-Generation und Zähler. Der Zähler muss Neustart und leeren Akku überstehen, also weiter wie heute im Flash reserviert werden. Schon ein Sprung zurück ist ein Sicherheitsfehler.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr class="zeile-offen"><td>Schlüssel auf den Chip bringen</td><td data-spalte="Bei SkiTag">Neue Schlüssel kommen nur über Kabel oder <a href="kapitel-anhang.html#g-ladebox">Ladebox</a> auf den Chip, nie über LoRa. Beim Aufspielen wird der Ausleseschutz des Chips eingeschaltet, damit niemand den Schlüssel wieder herausliest. Ob der Chip einen solchen Schutz hat, prüft Maximilian.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>Schlüssel auf den Chip bringen</td><td data-spalte="Bei SkiTag">Neue Schlüssel kommen nur über Kabel oder <a href="kapitel-anhang.html#g-ladebox">Ladebox</a> auf den Chip, nie über LoRa. Beim Aufspielen wird der Ausleseschutz des Chips eingeschaltet (Stufe 1 am STM32WLE5), damit niemand den Schlüssel wieder herausliest. Die Firmware nimmt Chip-Nummer und Schlüssel nur in den ersten 2 Minuten nach einem Neustart über das Kabel an und gibt den Schlüssel nie aus, nur eine Prüfziffer. Am echten Chip ist das noch nicht ausprobiert.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Schlüsselwechsel</td><td data-spalte="Bei SkiTag">Jedes Aufspielen erhöht die Schlüssel-Generation. Das erzwingt das Werkzeug zum Aufspielen, so kann es niemand vergessen. Nur mit neuer Generation darf der Zähler wieder bei 0 beginnen. Geht ein Chip verloren, sperrt ihn der Server. Wie oft zusätzlich gewechselt wird, ist noch festzulegen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Downlink genauso schützen</td><td data-spalte="Bei SkiTag">Befehle wie die Übernahme-Meldung bekommen denselben Schutz, mit eigener Richtung in der Nonce. Heute trägt ein Downlink bis zu 8 Befehle für verschiedene Chips. Das bleibt so, aber jeder Befehl bekommt einen eigenen Prüfwert von 8 Byte mit dem Schlüssel seines Chips. Ein Befehl wächst damit von 3 auf 11 Byte, ein Downlink mit 8 Befehlen auf 94 Byte. Er dauert bei SF9 rund 534 ms. Das ist mehr als die 247 ms heute, aber weniger als 8 einzelne Downlinks mit zusammen rund 1,3 s. Einen Gruppenschlüssel braucht es so nicht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
             <tr><td>Echtheit des Kopfes</td><td data-spalte="Bei SkiTag">Kennung, Chip-Nummer und Zähler bleiben lesbar, werden aber als zusätzliche Daten mit geprüft. Eine Änderung fällt dann auf.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
@@ -162,7 +162,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Lukas hat diese Punkte am 3. November 2026 für das Netzwerk entschieden. Sie ändern das Protokoll, also <code>proto.h</code> und <code>proto.js</code>. Alles, was den Chip betrifft, muss Maximilian noch annehmen und in der Firmware bauen.</p>
+        <p class="nach-tabelle">Lukas hat diese Punkte am 3. November 2026 für das Netzwerk entschieden. Sie ändern das Protokoll, also <code>proto.h</code> und <code>proto.js</code>. Den Teil im Chip baut Lukas in der Firmware, sobald klar ist, ob RUI3 an den AES-Baustein herankommt.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Die Seite des Chips ist geprüft. Laut <a href="https://ma-xi.github.io/SKI-TAG-Hardware/kapitel-06.html#e-rak">Werkstattbuch</a> (Stand 4. Dezember 2026) hat der Chip das Funkmodul RAK3172, darin steckt der STM32WLE5CC mit Funk und Mikrocontroller in einem. Laut seinem <a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">Datenblatt</a> (DS13105, Abschnitt 3.23) hat er einen AES-Baustein mit Schlüsseln von 128 oder 256 Bit, der auch CCM beherrscht. Als Ausleseschutz hat er RDP mit drei Stufen: Stufe 0 ohne Schutz, Stufe 1 sperrt das Lesen des Speichers über den Programmier-Anschluss, Stufe 2 sperrt ihn ganz und lässt sich nicht mehr zurücknehmen. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen ist nur noch, ob die Chip-Software unter RUI3 den AES-Baustein direkt ansprechen kann. AES-CCM mit einem eigenen Schlüssel je Chip für den Verleih hat er schon ins Werkstattbuch übernommen. Die übrigen Punkte, etwa der Prüfwert mit 8 Byte und die Schlüssel-Generation, stehen dort noch nicht. Kann der Chip AES nicht selbst, geht CCM auch in Software mit einer geprüften Bibliothek. Wenn kein eigenes Verfahren mehr im Spiel ist, muss eine Fachperson nur noch Nonces, Schlüssel und Zähler prüfen, nicht mehr die Verschlüsselung selbst.</p>
 
         <h2 id="zaehler" data-kurz="Wenn der Zähler zurückspringt">Wenn der Zähler zurückspringt</h2>
@@ -179,20 +179,20 @@
         <p>Einen Störsender kann kein Verfahren verhindern, nur erkennen. Ein Gateway meldet dem Server, wenn der Kanal laut ist, aber keine gültigen Pakete ankommen. Der Chip warnt schon heute nach 90 Sekunden ohne Empfangsbestätigung. Und alle erfahren: SkiTag ersetzt den Notruf 140 nicht.</p>
 
         <h2 id="app" data-kurz="Sicherheit der App">Sicherheit der App</h2>
-        <p>Gäste und Mitarbeiter melden sich mit einem Code an. Die Test-Version vergibt für Gäste 6 Zeichen aus 32 Buchstaben und Zahlen. Zum Vergleich steht hier auch ein Code aus 6 Ziffern:</p>
+        <p>Gäste und Mitarbeiter melden sich mit einem Code an. Der Server vergibt für Gäste 6 Zeichen aus 32 Buchstaben und Zahlen. Zum Vergleich steht hier auch ein Code aus 6 Ziffern:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
           <thead><tr><th scope="col">Code</th><th scope="col">Möglichkeiten</th><th scope="col">Treffer mit 2880 Versuchen am Tag</th></tr></thead>
           <tbody>
             <tr><td>6 Ziffern, zum Vergleich</td><td data-spalte="Möglichkeiten">1 Million</td><td data-spalte="Treffer">rund 0,3 % für einen bestimmten Code</td></tr>
-            <tr><td>6 Zeichen aus 32 Buchstaben und Zahlen, Test-Version</td><td data-spalte="Möglichkeiten">rund 1,07 Milliarden</td><td data-spalte="Treffer">fast null</td></tr>
+            <tr><td>6 Zeichen aus 32 Buchstaben und Zahlen, so im Server</td><td data-spalte="Möglichkeiten">rund 1,07 Milliarden</td><td data-spalte="Treffer">fast null</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
         <p class="nach-tabelle">Die Rechnung nimmt eine einzelne IP-Adresse und höchstens 120 Versuche pro Stunde an. Seit dem Umbau prüft der Server Code und Name zusammen. Mitarbeiter-Zugänge bräuchten mehr als einen kurzen Code, denn sie sehen alle Chips. Die App verlangt aber genau 6 Zeichen, darum gelten für sie eigene Grenzen.</p>
-        <p>Die erste Test-Version sperrte je IP-Adresse. Im Mobilfunk teilen sich oft viele Handys eine Adresse. Rät dort jemand, traf die Sperre alle anderen mit, auch einen Mitarbeiter bei einem Notruf, und sogar das Gateway auf <code>/gw/up</code>.</p>
+        <p>Das erste Test-Paket sperrte je IP-Adresse. Im Mobilfunk teilen sich oft viele Handys eine Adresse. Rät dort jemand, traf die Sperre alle anderen mit, auch einen Mitarbeiter bei einem Notruf, und sogar das Gateway auf <code>/gw/up</code>.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Seit dem 22. November 2026 ist der Server so umgebaut:</p>
         <ul>
           <li><code>/gw/up</code> fällt unter keine Sperre. Jedes Gateway meldet sich mit seinem Namen und seinem eigenen Token an.</li>
@@ -210,20 +210,20 @@
           <thead><tr><th scope="col">Fund</th><th scope="col">Was jetzt gilt</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr><td>Befehle galten als bestätigt, obwohl sie nie ankamen</td><td data-spalte="Was jetzt gilt">Der Chip quittiert mit nur 1 Byte. Der Zähler für Downlinks lief mit der Uhr und hatte darum nur 16 verschiedene untere Bytes. Jetzt zählt er je Downlink um eins weiter, und ein Befehl gilt nur als bestätigt, wenn die Quittung zu einem seiner eigenen Versände passt.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr class="zeile-offen"><td>Ein Schlüssel für alle Chips</td><td data-spalte="Was jetzt gilt">Jeder Chip bekommt seinen eigenen Schlüssel, abgeleitet aus einem Hauptschlüssel, der nur auf dem Server liegt. Jeder Downlink geht an genau einen Chip. Am Chip ändert sich nur der eingetragene Schlüssel. Einspielen und Ausleseschutz macht Maximilian, das fehlt noch.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>Ein Schlüssel für alle Chips</td><td data-spalte="Was jetzt gilt">Jeder Chip bekommt seinen eigenen Schlüssel, abgeleitet aus einem Hauptschlüssel, der nur auf dem Server liegt. Jeder Downlink geht an genau einen Chip. Am Chip ändert sich nur der eingetragene Schlüssel. Einspielen und Ausleseschutz sind in Firmware und Anleitung eingebaut, am echten Chip noch nicht ausprobiert.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Live-Daten nach der Rückgabe</td><td data-spalte="Was jetzt gilt">Ein Live-Stream prüft vor jedem Senden, ob er noch gilt. Bei Rückgabe, um Mitternacht und beim Verlassen der Gruppe endet er.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Ausgabe-Seite von fremden Webseiten bedienbar und aus dem Internet erreichbar</td><td data-spalte="Was jetzt gilt">Änderungen nimmt sie nur noch von sich selbst an. Sie läuft auf einem eigenen Anschluss, der nur im internen Netz des Teams erreichbar ist.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Sperren mit gefälschter Absenderadresse umgehbar</td><td data-spalte="Was jetzt gilt">Der Server glaubt eine weitergegebene Adresse nur noch von seinem eigenen Proxy.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Spuren und Funk-Protokoll ohne Frist</td><td data-spalte="Was jetzt gilt">Im Test löscht der Server beides nach 7 Tagen von selbst. Das Funk-Protokoll enthält Positionen nur noch von ausgegebenen Chips. Freunde sehen eine Spur erst ab dem Beitritt zur Gruppe.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Server mit langsamen Anfragen lahmlegen</td><td data-spalte="Was jetzt gilt">Zeitgrenzen für jede Anfrage, höchstens 5 Live-Verbindungen je Anmeldung, begrenzter Speicher.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr class="zeile-offen"><td>Neuer Notruf nach Neustart des Chips verschluckt</td><td data-spalte="Was jetzt gilt">Nach einem Neustart zählt der Chip seine Ereignisse von vorn. Der Server hält gleiche Nummern nur noch 10 Minuten lang für Wiederholungen, und ein neuer Notruf löscht alte, noch nicht zugestellte Erledigt-Meldungen. Sicher wird es erst, wenn der Chip seine Nummern nach einem Neustart nicht wiederholt.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>Neuer Notruf nach Neustart des Chips verschluckt</td><td data-spalte="Was jetzt gilt">Nach einem Neustart zählt der Chip seine Ereignisse von vorn. Der Server hält gleiche Nummern nur noch 10 Minuten lang für Wiederholungen, und ein neuer Notruf löscht alte, noch nicht zugestellte Erledigt-Meldungen. Die Chip-Firmware reserviert ihre Ereignis-Nummern seit Dezember 2026 im Flash, sie laufen über einen Neustart weiter. Ein Neustart mitten im Notruf setzt denselben Notruf fort.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Notruf mit altem Zähler</td><td data-spalte="Was jetzt gilt">Er wird weiter nicht angenommen, damit niemand alte Notrufe wiederholen kann, aber laut auf der Ausgabe-Seite gemeldet.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Kleinere Funde</td><td data-spalte="Was jetzt gilt">Strenge Kennungen, „vor Ort“ meldet nur, wer übernommen hat, höchstens 3 Notrufe aus der App pro Stunde, keine Anmelde-Tokens auf der Ausgabe-Seite, Server ohne Administratorrechte.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Was nur im Chip geht, hat Maximilian als Liste bekommen: eigene Schlüssel einspielen, Ausleseschutz einschalten, Ereignis-Nummern nach einem Neustart nicht wiederholen, das Speichern des Zählers im Flash prüfen und die Ausgaben für die Fehlersuche abschalten. Für später und nur gemeinsam: eine Quittung mit 2 bis 4 Byte und eine Erledigt-Meldung, die an ihren Notruf gebunden ist. Beides ändert das Protokoll aus <a href="kapitel-04.html">Kapitel 4</a>.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Was nur im Chip geht, steckt seit Dezember 2026 in der Chip-Firmware von Lukas: eigener Schlüssel je Chip, Ausleseschutz beim Einrichten, Ereignis-Nummern, die nach einem Neustart weiterlaufen, ein Zähler im Flash an zwei Speicherplätzen mit Prüfsumme, der nach jedem Schreiben zurückgelesen wird, keine Ausgaben für die Fehlersuche im Feld, und eine Erledigt-Meldung, die nur den bestätigten Notruf beendet. Ein aufgezeichneter Downlink wirkt auch nach einem Neustart nicht noch einmal. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen bleibt die Quittung mit 2 bis 4 Byte, sie ändert das Protokoll aus <a href="kapitel-04.html">Kapitel 4</a>. Und alles davon ist nur am PC und im Testgelände geprüft, nicht auf dem echten Chip.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>In der App fehlt ein Schritt, den Tobias einbaut: Live-Streams mit einem kurzlebigen Ticket öffnen statt mit dem Anmelde-Token in der Adresse. Der Server kann beides.</p>
 
         <h2 id="daten" data-kurz="Welche Daten anfallen">Welche Daten anfallen</h2>
@@ -268,7 +268,7 @@
           <li>Funk-Protokoll: Positionen nach dem Tag entfernen, <a href="kapitel-anhang.html#g-rssi">RSSI</a> ohne Chip-Nummer behalten.</li>
           <li>Codes: laufen um Mitternacht ab, wie es der Mietbeleg verspricht. Wie lange Name und Mietbeleg bleiben, ist offen.</li>
           <li>Notrufe: so lange aufbewahren, wie es rechtlich nötig ist, und danach löschen. Die Dauer ist offen.</li>
-          <li>Skischule: Kursdaten mit dem Kurs löschen. Notizen wie Allergien nimmt der Server gar nicht an, die Skischule führt sie selbst. Das stimmt Lukas mit Tobias für die App ab.</li>
+          <li>Skischule: Kursdaten mit dem Kurs löschen. Gesundheitsangaben wie Allergien sollen nicht auf den Server, die Skischule führt sie selbst. Die Schnittstelle hat heute aber ein freies Notizfeld mit höchstens 200 Zeichen. Ob es wegfällt oder eine klare Regel bekommt, ist offen, siehe <a href="kapitel-20.html#daten">Kapitel 20</a>.</li>
           <li>Backups: verschlüsselt, und jedes verfällt nach wenigen Tagen von selbst. So sind gelöschte Daten bald auch aus den Backups verschwunden. Wie viele Tage, ist offen.</li>
         </ul>
         <p>Auch die App spricht mit Fremden: Kartenkacheln, Wetter und Lawinenbericht kommen heute von anderen Servern, die dabei die IP-Adresse sehen. Laut App-Repo sollen die Karten auf eigene Server wandern.</p>
@@ -279,7 +279,7 @@
           <li>Schlüssel, Passwörter und Tokens nie in ein Repo stellen.</li>
           <li>Einen Chip trägt nur, wer mindestens 14 ist und vorher selbst eingewilligt hat. Jüngere Kinder machen beim Test nicht mit.</li>
           <li>Sperre, Namensprüfung und die übrigen Funde der <a href="#pruefung">Sicherheitsprüfung</a> sind im Server umgebaut. Jeder Chip bekommt seinen eigenen Schlüssel.</li>
-          <li>Nach dem Test löscht Lukas <code>daten/state.json</code>, <code>daten/log-*.ndjson</code> und <code>daten/spur/</code>.</li>
+          <li>Nach dem Test löscht Lukas die Datenbank <code>daten/skitag.db</code> samt ihren Begleitdateien und die Funk-Protokolle <code>daten/log-*.ndjson</code>.</li>
         </ul>
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
@@ -288,7 +288,7 @@
           <p><strong>Offen:</strong> Dafür gibt es kein Sicherheitsversprechen. Es darf nur in den genannten Grenzen laufen.</p>
           <p><strong>Entschieden für den Test:</strong> Nur Personen ab 14 mit eigener Einwilligung, ein eigener Schlüssel je Chip. Der Server ist nach der Sicherheitsprüfung vom 22. November 2026 umgebaut und löscht Spuren nach 7 Tagen, nach dem Test löscht Lukas den Rest.</p>
           <p><strong>Entschieden für die Serie:</strong> AES-CCM statt Eigenbau, eigener Schlüssel je Chip aus dem Hauptschlüssel abgeleitet, Schlüssel-Generation beim Aufspielen, Prüfwert mit 8 Byte, jeder Befehl im Downlink einzeln geschützt, ein Token je Gateway, keine Gesundheitsdaten, nächtliches Löschen.</p>
-          <p><strong>Offen:</strong> Ob die Chip-Software unter RUI3 an den AES-Baustein herankommt (AES-CCM und Ausleseschutz hat der Chip laut Datenblatt), und ob Maximilian die übrigen Änderungen am Chip annimmt, auch die aus der Sicherheitsprüfung. AES-CCM mit eigenem Schlüssel je Chip steht schon im Werkstattbuch. Dazu Rechtsgrundlage, Verantwortung, Einwilligung der Eltern im Betrieb, Folgenabschätzung und die Dauer für Notrufe. Das Rechtliche braucht eine Fachperson vor dem Betrieb.</p>
+          <p><strong>Offen:</strong> Ob die Chip-Firmware unter RUI3 an den AES-Baustein herankommt (AES-CCM und Ausleseschutz hat der Chip laut Datenblatt), und ob die Änderungen aus der Sicherheitsprüfung am echten Chip so wirken wie am PC. AES-CCM mit eigenem Schlüssel je Chip steht schon im Werkstattbuch. Dazu Rechtsgrundlage, Verantwortung, Einwilligung der Eltern im Betrieb, Folgenabschätzung und die Dauer für Notrufe. Das Rechtliche braucht eine Fachperson vor dem Betrieb.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
@@ -312,7 +312,7 @@
 
       <div class="blaettern">
         <a href="kapitel-14.html">Zurück: Kapitel 14, Ausfallsicherheit und Betrieb</a>
-        <a href="kapitel-16.html">Weiter: Kapitel 16, Testen in der Schule</a>
+        <a href="kapitel-16.html">Weiter: Kapitel 16, Testgelände und Schultest</a>
       </div>
     </article>
   </main>

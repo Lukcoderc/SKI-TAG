@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Entscheidungen und offene Punkte · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Was bei SkiTag entschieden ist und was noch offen ist, auf einer Seite.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Entscheidungen und offene Punkte</h1>
-      <p class="stand">Nachschlagen · Stand 4. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Nachschlagen · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
     </div>
   </div>
 </header>
@@ -66,14 +66,22 @@
             <tr><td>Warnung am Chip</td><td data-spalte="Entscheidung">Nach 90 Sekunden ohne <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) warnt der Chip.</td><td data-spalte="Kapitel"><a href="kapitel-14.html#ausfaelle">Kapitel 14</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Knopf in der App</td><td data-spalte="Entscheidung">Der Knopf heißt „Annehmen“, der Tipp darauf ist die Übernahme.</td><td data-spalte="Kapitel"><a href="kapitel-13.html#stufen">Kapitel 13</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Schlüssel im Test</td><td data-spalte="Entscheidung">Jeder Chip bekommt einen eigenen Schlüssel, abgeleitet aus einem Hauptschlüssel, den nur der Server kennt.</td><td data-spalte="Kapitel"><a href="kapitel-15.html#pruefung">Kapitel 15</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr><td>Schultest</td><td data-spalte="Entscheidung">1 Heltec V3 als Gateway, der Server läuft auf einem vorhandenen NAS und ist über Tailscale Funnel erreichbar.</td><td data-spalte="Kapitel"><a href="kapitel-16.html#nas">Kapitel 16</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Schultest</td><td data-spalte="Entscheidung">1 Heltec V3 als Gateway, der Server läuft auf dem NAS des Teams und ist über Tailscale Funnel erreichbar.</td><td data-spalte="Kapitel"><a href="kapitel-16.html#nas">Kapitel 16</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Wer was baut</td><td data-spalte="Entscheidung">Lukas schreibt die Software für Chip, Gateway, Server und Automat, Maximilian baut die Hardware, Tobias macht die App. Stand 5. Dezember 2026.</td><td data-spalte="Kapitel"><a href="kapitel-01.html#wer-macht-was">Kapitel 1</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Speicherung</td><td data-spalte="Entscheidung">Der Server speichert in SQLite, jede Sekunde gebündelt und vor jeder Empfangsbestätigung sofort mit fsync.</td><td data-spalte="Kapitel"><a href="kapitel-11.html#speichern">Kapitel 11</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Antworten an den Chip</td><td data-spalte="Entscheidung">Über das Gateway, das das neueste Paket des Chips zuerst gemeldet hat, nur auf ein Paket, das höchstens 1 Sekunde alt ist.</td><td data-spalte="Kapitel"><a href="kapitel-07.html#mehrere-gateways">Kapitel 7</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Chips je Schlüssel</td><td data-spalte="Entscheidung">Bis zur Serie höchstens 255. Die Chip-Nummer wird zusammen mit AES-CCM breiter, in einer einzigen Änderung am Paket. Stand 4. Dezember 2026.</td><td data-spalte="Kapitel"><a href="kapitel-11.html#groesse">Kapitel 11</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Testgelände</td><td data-spalte="Entscheidung">Am NAS laufen Server, Automat, Simulator, App und die echte Firmware von Chip und Gateway mit nachgestelltem Funk. Seit 5. Dezember 2026.</td><td data-spalte="Kapitel"><a href="kapitel-16.html#testgelaende">Kapitel 16</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Preise am Automaten</td><td data-spalte="Entscheidung">6,99 € je Chip und Tag, ab 2 Chips 5,99 €, ab 5 Chips 4,99 €. Keine Versicherung, Belege immer gedruckt, Gruppe freiwillig. Stand 7. Dezember 2026.</td><td data-spalte="Kapitel"><a href="kapitel-19.html#preise">Kapitel 19</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Skischulen</td><td data-spalte="Entscheidung">Normale Skischulen behalten Chips und Ladestationen, private leihen sie und geben sie bis Liftschluss plus 30 Minuten zurück.</td><td data-spalte="Kapitel"><a href="kapitel-20.html#arten">Kapitel 20</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Schüler und Eltern</td><td data-spalte="Entscheidung">Kein App-Zugang. Skischul-Chips sehen nur Büro, Lehrer, Privatlehrer und die Bergbahn. Stand 6. Dezember 2026.</td><td data-spalte="Kapitel"><a href="kapitel-20.html#rollen">Kapitel 20</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="lesen">
         <h2 id="offene-punkte" data-kurz="Was noch offen ist">Was noch offen ist</h2>
-        <p>Die Übergabe nennt 12 Punkte, die Prüfung des Buchs hat weitere ergeben. So weit sind sie:</p>
+        <p>Die Übergabe nennt 12 Punkte, die Prüfung des Buchs und die Arbeit am Code bis Dezember 2026 haben weitere ergeben. So weit sind sie:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -90,8 +98,8 @@
             <tr class="zeile-offen"><td>9</td><td data-spalte="Thema">Viele Chips</td><td data-spalte="Wo"><a href="kapitel-18.html">Kapitel 18</a>, Zahl fehlt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>10</td><td data-spalte="Thema">Sicherheit in der Serie</td><td data-spalte="Wo"><a href="kapitel-15.html#serie-krypto">Kapitel 15</a>, AES-CCM und Schlüssel je Chip entschieden, der Chip kann AES-CCM laut Datenblatt, Zugriff unter RUI3 offen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr><td>11</td><td data-spalte="Thema">Zähler nach Neu-Aufspielen</td><td data-spalte="Wo"><a href="kapitel-15.html#zaehler">Kapitel 15</a>, Serie: neuer Schlüssel und neue Generation bei jedem Aufspielen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr class="zeile-offen"><td>12</td><td data-spalte="Thema">Noch nie auf echter Hardware</td><td data-spalte="Wo"><a href="kapitel-16.html">Kapitel 16</a> und <a href="kapitel-17.html">Kapitel 17</a></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr><td>13</td><td data-spalte="Thema">Erst speichern, dann bestätigen</td><td data-spalte="Wo"><a href="kapitel-11.html#speichern">Kapitel 11</a>, im neuen Server gebaut, auf echter Hardware nicht erprobt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr class="zeile-offen"><td>12</td><td data-spalte="Thema">Noch nie auf echter Hardware</td><td data-spalte="Wo"><a href="kapitel-16.html">Kapitel 16</a> und <a href="kapitel-17.html">Kapitel 17</a>, echte Firmware läuft nur im Testgelände</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>13</td><td data-spalte="Thema">Erst speichern, dann bestätigen</td><td data-spalte="Wo"><a href="kapitel-11.html#speichern">Kapitel 11</a>, mit SQLite gebaut, am PC und im Testgelände geprüft, auf echter Hardware nicht erprobt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>14</td><td data-spalte="Thema">Alarm erreicht einen Menschen</td><td data-spalte="Wo"><a href="kapitel-12.html#alarm">Kapitel 12</a>, Bausteine fehlen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>15</td><td data-spalte="Thema">Eskalation nach dem letzten Mitarbeiter</td><td data-spalte="Wo"><a href="kapitel-13.html#eskalation">Kapitel 13</a>, im Server gebaut: neue Runde und nach 120 s alle. Leitstand offen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>16</td><td data-spalte="Thema">Vorrang für Notrufe im Gateway</td><td data-spalte="Wo"><a href="kapitel-07.html#puffer">Kapitel 7</a>, heute nicht möglich</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
@@ -99,12 +107,15 @@
             <tr class="zeile-offen"><td>18</td><td data-spalte="Thema">Rettungsablauf mit der Bergbahn</td><td data-spalte="Wo"><a href="kapitel-14.html#rettung">Kapitel 14</a>, mit KitzSki zu klären</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>19</td><td data-spalte="Thema">Dürfen die Prototypen funken?</td><td data-spalte="Wo"><a href="kapitel-17.html#offen">Kapitel 17</a>, Fernmeldebehörde fragen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>20</td><td data-spalte="Thema">Gateway am Berg</td><td data-spalte="Wo"><a href="kapitel-07.html#hardware">Kapitel 7</a>, Gerät und Anzahl offen, Protokoll ungeprüft</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>21</td><td data-spalte="Thema">Chip-Nummer im Fach des Automaten</td><td data-spalte="Wo"><a href="kapitel-19.html#offen">Kapitel 19</a>, Kontakt, NFC oder Barcode</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>22</td><td data-spalte="Thema">Kartenterminal und Kaution</td><td data-spalte="Wo"><a href="kapitel-19.html#offen">Kapitel 19</a>, bei Tobias</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>23</td><td data-spalte="Thema">Notiz zu Skischul-Schülern</td><td data-spalte="Wo"><a href="kapitel-20.html#daten">Kapitel 20</a>, freies Feld widerspricht der Regel ohne Gesundheitsangaben</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="blaettern">
-        <a href="kapitel-18.html">Zurück: Kapitel 18, Ausblick auf den Betrieb</a>
+        <a href="kapitel-20.html">Zurück: Kapitel 20, Skischulen und Rollen</a>
         <a href="kapitel-anhang.html">Weiter: Anhang</a>
       </div>
     </article>

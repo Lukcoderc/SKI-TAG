@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
+<title>Skischulen und Rollen · SkiTag Netzwerk-Buch</title>
+<meta name="description" content="Wie der SkiTag-Server Skischulen führt: zwei Arten, wer welchen Chip sieht, der Knopf in der Skischule und die Leihe.">
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
+    <div class="kopf-titel">
+      <h1>Skischulen und Rollen</h1>
+      <p class="stand">Kapitel 20 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="vorwissen">Baut auf: <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a> · <a href="kapitel-13.html">Kapitel 13, SOS: Vorrang und Fehlalarme</a> · <a href="kapitel-19.html">Kapitel 19, Der Automat</a></p>
+    </div>
+  </div>
+</header>
+
+<div class="buch">
+  <nav class="kapitel-nav" aria-label="Kapitel">
+    <details open>
+      <summary>Inhalt</summary>
+      <ol></ol>
+      <div class="seite-mobil">
+        <p>Auf dieser Seite</p>
+        <ol></ol>
+      </div>
+    </details>
+  </nav>
+
+  <main>
+    <details class="seite-klein">
+      <summary>Auf dieser Seite</summary>
+      <ol></ol>
+    </details>
+    <article>
+      <div class="lesen">
+        <p class="einstieg">Skischulen sind die Kunden, die SkiTag am meisten braucht: viele Kinder, ein Lehrer, ein großes Gebiet. Für das Netz bringen sie zwei neue Fragen. Wer darf welchen Chip sehen? Und wie kommen Chips zu einer Skischule und wieder zurück? Dieses Kapitel beantwortet beides, so wie es der Server seit Dezember 2026 umsetzt.</p>
+        <div class="kurz">
+          <p class="kurz-titel">Kurz gesagt</p>
+          <ul>
+            <li>Normale Skischulen behalten Chips und Ladestationen. Private Skischulen leihen Chips und müssen sie zurückgeben.</li>
+            <li>Skischul-Chips sehen nur Büro, Lehrer, Privatlehrer und die Bergbahn. Schüler und Eltern haben keinen App-Zugang.</li>
+            <li>Ein kurzer Druck am Chip ruft beim Schüler den Lehrer, beim Lehrer die ganze Gruppe.</li>
+          </ul>
+          <p><strong>Offen:</strong> Ob die Notiz zu einem Schüler Gesundheitsangaben enthalten darf, und das Rechtliche zu Kinderdaten.</p>
+        </div>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Der Server kennt Skischulen seit seiner Fassung 3 vom 4. Dezember 2026. Die Ansichten für Büro, Lehrer und Privatlehrer baut Tobias in der App. Geprüft ist das mit Selbsttests und im <a href="kapitel-16.html#testgelaende">Testgelände</a>, nicht mit einer echten Skischule.</p>
+
+        <h2 id="arten" data-kurz="Zwei Arten von Skischulen">Zwei Arten von Skischulen</h2>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Art</th><th scope="col">Beispiel</th><th scope="col">Wie sie zu Chips kommt</th></tr></thead>
+          <tbody>
+            <tr><td>Normale Skischule</td><td data-spalte="Beispiel">Element3</td><td data-spalte="Chips">Bekommt Chips und Ladestationen fest und behält sie. Das Büro teilt jedem Schüler einen Chip zu. Schüler können die Gruppe wechseln, jeder Wechsel steht im Verlauf. Den Automaten braucht sie nicht.</td></tr>
+            <tr><td>Private Skischule</td><td data-spalte="Beispiel">meist ein einzelner Lehrer</td><td data-spalte="Chips">Leiht Chips für eine Stunde oder ein paar Tage, bei der Bergbahn oder mit dem Lehrer-Code am Automaten, ohne Zahlung. Abgerechnet wird über die Skischule. Die Rückgabe ist Pflicht.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lesen">
+        <h2 id="rollen" data-kurz="Wer was sieht">Wer was sieht</h2>
+        <p>Jeder meldet sich in der App mit Code und Vorname an, wie in <a href="kapitel-12.html">Kapitel 12</a>. Der Server gibt dabei eine Rolle zurück, und die Rolle bestimmt, welche Chips jemand sehen und steuern darf:</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Rolle</th><th scope="col">Wer</th><th scope="col">Sieht und darf</th></tr></thead>
+          <tbody>
+            <tr><td>Gast</td><td data-spalte="Wer">wer einen Chip gemietet hat</td><td data-spalte="Darf">die eigene Gruppe, bis zum Ende der Miete</td></tr>
+            <tr><td>Bergbahn</td><td data-spalte="Wer">Mitarbeiter der Pistenrettung</td><td data-spalte="Darf">alle ausgegebenen Chips, alle Notrufe, auch die von Skischul-Chips</td></tr>
+            <tr><td>Büro</td><td data-spalte="Wer">Skischul-Büro</td><td data-spalte="Darf">alle Gruppen, Schüler, Chips und Ladestationen der eigenen Schule. Legt Gruppen, Lehrer und Schüler an.</td></tr>
+            <tr><td>Lehrer</td><td data-spalte="Wer">Lehrer einer normalen Skischule</td><td data-spalte="Darf">die eigene Gruppe im Detail, Schüler zwischen Gruppen verschieben</td></tr>
+            <tr><td>Privatlehrer</td><td data-spalte="Wer">Lehrer einer privaten Skischule</td><td data-spalte="Darf">die eigenen Leihen und die Schüler darin</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Zugänge des Personals und der Skischulen gelten bis Mitternacht. Daneben gibt es Rollen, die nie in der App auftauchen: die Ausgabe-Seite mit Passwort, jeder Automat mit eigenem Token und jedes Gateway mit eigenem Token.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden am 6. Dezember 2026: <strong>Schüler und Eltern bekommen keinen App-Zugang.</strong> Es gibt keinen Eltern-Code und keine Eltern-Ansicht. Die Telefonnummer der Eltern speichert die Skischule nur als Kontakt für Büro und Lehrer. So sieht niemand außerhalb der Skischule und der Bergbahn, wo ein fremdes Kind gerade fährt.</p>
+
+        <h2 id="knopf" data-kurz="Der Knopf in der Skischule">Der Knopf in der Skischule</h2>
+        <p>Am Chip ändert sich nichts, der Server deutet den Knopf nur anders:</p>
+        <ul>
+          <li><strong>Schüler drückt kurz:</strong> Der Chip seines Lehrers vibriert. Der Lehrer sieht in der App, wer ruft.</li>
+          <li><strong>Lehrer drückt kurz:</strong> Alle Chips seiner Gruppe vibrieren, etwa als Zeichen zum Sammeln.</li>
+          <li><strong>Notruf, 3 Sekunden halten:</strong> geht wie bei Gästen an die Bergbahn, nach dem Ablauf aus <a href="kapitel-13.html">Kapitel 13</a>. Zusätzlich sehen ihn Büro und Lehrer.</li>
+        </ul>
+        <p>Büro und Lehrer können außerdem die Chips der eigenen Schüler vibrieren lassen und für einen vermissten Schüler einen Suchauftrag an die Bergbahn schicken. Für fremde Chips lehnt der Server beides ab.</p>
+
+        <h2 id="leihe" data-kurz="Leihe bei privaten Skischulen">Leihe bei privaten Skischulen</h2>
+        <p>Eine Leihe ist die Ausgabe an einen Privatlehrer. Sie entsteht bei der Bergbahn oder mit dem Lehrer-Code am Automaten aus <a href="kapitel-19.html">Kapitel 19</a>:</p>
+        <ol>
+          <li>Der Server legt die Leihe mit den Chips an und gibt ihr eine eigene Gruppe. Codes für Gäste gibt es nicht.</li>
+          <li>Der Lehrer trägt seine Schüler in der App ein, mit Vorname und einem Chip aus der Leihe.</li>
+          <li>Die Rückgabe-Frist ist Liftschluss plus 30 Minuten am letzten Tag. Danach steht die Leihe auf der Ausgabe-Seite als überfällig.</li>
+          <li>Bei jeder Rückgabe zeigt der Automat, ob noch Chips dieser Leihe draußen sind. Ein Chip mit offenem Notruf wird nicht zurückgenommen.</li>
+        </ol>
+
+        <h2 id="daten" data-kurz="Daten über Kinder">Daten über Kinder</h2>
+        <p>Zu einem Schüler speichert der Server Vorname, Alter, Können, Gruppe, Chip, den Kontakt der Eltern und eine kurze Notiz von höchstens 200 Zeichen. Positionen gelten wie bei Gästen 7 Tage, siehe <a href="kapitel-15.html#fristen">Kapitel 15</a>. Das Büro sieht ab der Zuteilung die Spur, nie die eines früheren Trägers.</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
+          <tbody>
+            <tr class="zeile-offen"><td>Notiz zum Schüler</td><td data-spalte="Warum">Kapitel 15 legt fest, dass der Server keine Gesundheitsangaben wie Allergien annimmt. Die Schnittstelle hat aber ein freies Notizfeld. Entweder fällt es weg, oder App und Büro sagen klar, was hinein darf.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Vertrag mit der Skischule</td><td data-spalte="Warum">Die Skischule entscheidet, wessen Daten verarbeitet werden. Wer dabei wofür verantwortlich ist, muss eine Fachperson klären.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>255 Chips je Schlüssel</td><td data-spalte="Warum">Eine große Skischule mit Gästen am selben Berg stößt schnell an die Grenze aus <a href="kapitel-11.html#groesse">Kapitel 11</a>.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lesen">
+        <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
+        <div class="urteil">
+          <p><strong>Entschieden:</strong> Normale Skischulen behalten ihre Chips, private leihen sie und geben sie bis Liftschluss plus 30 Minuten zurück.</p>
+          <p><strong>Entschieden:</strong> Skischul-Chips sehen nur Büro, Lehrer, Privatlehrer und die Bergbahn. Schüler und Eltern haben keinen App-Zugang.</p>
+          <p><strong>Geschätzt:</strong> Gebaut und mit Selbsttests geprüft, mit einer echten Skischule noch nicht.</p>
+          <p><strong>Offen:</strong> Was in die Notiz zu einem Schüler darf, und das Rechtliche zu Kinderdaten.</p>
+        </div>
+
+        <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
+        <ul class="quellen">
+          <li>Schnittstelle des Servers, Fassung 3, Stand 6. Dezember 2026, privates Repository des Teams</li>
+          <li>Entscheidungen des Teams vom 4. und 6. Dezember 2026</li>
+        </ul>
+      </div>
+
+      <div class="blaettern">
+        <a href="kapitel-19.html">Zurück: Kapitel 19, Der Automat</a>
+        <a href="kapitel-entscheidungen.html">Weiter: Entscheidungen und offene Punkte</a>
+      </div>
+    </article>
+  </main>
+
+  <nav class="seiten-nav" aria-label="Auf dieser Seite">
+    <h2>Auf dieser Seite</h2>
+    <ol></ol>
+  </nav>
+</div>
+</body>
+</html>

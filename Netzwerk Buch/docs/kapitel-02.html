@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Anforderungen · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Was das SkiTag-Netzwerk können muss, im Test 2027 und im echten Betrieb.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Anforderungen</h1>
-      <p class="stand">Kapitel 2 · Stand 9. November 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 2 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-01.html">Kapitel 1, Vom Knopfdruck zur App</a></p>
     </div>
   </div>
@@ -80,7 +80,7 @@
             <tr><td>Die Gateways decken die Pisten ab.</td><td>Ohne Empfang kommt kein Notruf an. Geschätzt sind 5 bis 15 km bei freier Sicht, hinter einem Grat oft gar nichts.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
             <tr class="zeile-offen"><td>Die Notruf-Kette läuft auch ohne Internet.</td><td>So steht es im Geschäftsmodell. Unklar ist, ob das nur für die Person am Chip gilt oder für die ganze Kette.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Beim Reichweiten-Alarm vibriert nur die Person, die aufpasst.</td><td>Das Ziel ist klar: Das Kind soll nichts merken. Heute vibriert aber das Kind, und die App rechnet nur, solange sie offen ist.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Eine Empfangsbestätigung kommt erst, wenn der Notruf dauerhaft gespeichert ist.</td><td>Sonst kann ein Absturz einen bestätigten Notruf aus dem Server löschen. In der Test-Version kommt die Empfangsbestätigung noch vor dem Speichern, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>Eine Empfangsbestätigung kommt erst, wenn der Notruf dauerhaft gespeichert ist.</td><td>Sonst kann ein Absturz einen bestätigten Notruf aus dem Server löschen. Der Server schreibt vor jeder Empfangsbestätigung mit fsync, gebaut und am PC geprüft, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>Ein Alarm erreicht einen Menschen, auch bei gesperrtem Handy.</td><td>Heute läuft er nur bei offener App. Der Server erfährt außerdem nicht, ob er ankam, siehe <a href="kapitel-12.html#alarm">Kapitel 12</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Nimmt niemand an, greift eine feste Eskalation.</td><td>Gebaut sind nur die 60 Sekunden je Mitarbeiter. Der vollständige Vorschlag steht in <a href="kapitel-13.html#eskalation">Kapitel 13</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Ein Notruf ist innerhalb einer festen Zeit beim Mitarbeiter.</td><td>Dafür gibt es noch keinen Zielwert. Ohne ihn lässt sich beim Test nicht sagen, ob das Netz schnell genug ist.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
@@ -102,10 +102,10 @@
             <tr><td>Gateways</td><td data-spalte="Test">An einer Gondelstation. Geplant ist ein LoRa-Gateway, Gerät und Anzahl sind offen</td><td data-spalte="Betrieb">Richtige Geräte an den Liftstationen, Anzahl offen, Antenne möglichst außen</td></tr>
             <tr><td>Verbindung zum Server</td><td data-spalte="Test">WLAN, notfalls Handy-Hotspot</td><td data-spalte="Betrieb">Kabel</td></tr>
             <tr><td>Funk</td><td data-spalte="Test">Ein Kanal, 5 feste Zeitfenster von je 4 Sekunden</td><td data-spalte="Betrieb">Offen: <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>, mehrere Kanäle oder längere Abstände</td></tr>
-            <tr><td>Sicherheit</td><td data-spalte="Test">Ein Schlüssel für alle Chips</td><td data-spalte="Betrieb">Vorschlag: eigener Schlüssel pro Chip und Standard-Verschlüsselung</td></tr>
-            <tr><td>Ausgabe der Chips</td><td data-spalte="Test">Von Hand</td><td data-spalte="Betrieb">Automaten, rund um die Uhr</td></tr>
+            <tr><td>Sicherheit</td><td data-spalte="Test">Eigener Schlüssel je Chip, abgeleitet aus einem Hauptschlüssel</td><td data-spalte="Betrieb">Entschieden: AES-CCM mit eigenem Schlüssel je Chip</td></tr>
+            <tr><td>Ausgabe der Chips</td><td data-spalte="Test">Von Hand auf der Ausgabe-Seite, der Automat läuft im Testgelände</td><td data-spalte="Betrieb">Automaten, rund um die Uhr, siehe <a href="kapitel-19.html">Kapitel 19</a></td></tr>
             <tr><td>Laden</td><td data-spalte="Test">Eine Ladebox mit 6 Plätzen, für 5 Chips und einen Ersatz</td><td data-spalte="Betrieb">Induktive Lade-Schubladen</td></tr>
-            <tr><td>Daten</td><td data-spalte="Test">Nach dem Test von Hand löschen</td><td data-spalte="Betrieb">Offen: Fristen und automatisches Löschen</td></tr>
+            <tr><td>Daten</td><td data-spalte="Test">Server löscht Spuren und Protokolle nach 7 Tagen, nach dem Test zusätzlich von Hand</td><td data-spalte="Betrieb">Offen: Fristen und automatisches Löschen</td></tr>
           </tbody>
         </table>
       </div>
@@ -151,7 +151,7 @@
             <tr><td>Server vor Ort, Beispiel: Mini-PC mit Intel N100, 16 GB, 512 GB</td><td data-spalte="Einzelpreis">rund 250 bis 280 €</td><td data-spalte="Wo kaufen"><a href="https://www.smartzone.de/geekom-mini-air-12-im-test/">Test mit Preis</a></td><td data-spalte="Hinweis">Nur ein Beispiel für die Größe, einer für das ganze Netz. Ob die IT von KitzSki selbst einen Server stellt, ist offen.</td></tr>
             <tr><td>Eigene Domain mit .at</td><td data-spalte="Einzelpreis">12,08 € im ersten Jahr, danach 13,48 € pro Jahr</td><td data-spalte="Wo kaufen"><a href="https://www.ovhcloud.com/de/domains/tld/at/">OVHcloud</a></td><td data-spalte="Hinweis">Für das HTTPS-Zertifikat, laufende Kosten.</td></tr>
             <tr><td>Chip, Teile für einen Prototyp</td><td data-spalte="Einzelpreis">etwa 105 bis 112 €</td><td data-spalte="Wo kaufen"><a href="https://ma-xi.github.io/SKI-TAG-Hardware/kapitel-06.html#h-prototyp">Werkstattbuch</a></td><td data-spalte="Hinweis">Schätzung von Maximilian für den Prototyp. Was ein Chip in Serie kostet, ist offen.</td></tr>
-            <tr class="zeile-offen"><td>Lade-Schubladen und Automaten für den Verleih</td><td data-spalte="Einzelpreis" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td><td data-spalte="Wo kaufen">Bereich von Maximilian und Tobias</td><td data-spalte="Hinweis">Nicht Teil des Netzes, der Vollständigkeit halber hier.</td></tr>
+            <tr class="zeile-offen"><td>Lade-Schubladen und Automaten für den Verleih</td><td data-spalte="Einzelpreis" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td><td data-spalte="Wo kaufen">Hardware von Maximilian, Zahlung von Tobias</td><td data-spalte="Hinweis">Die Software des Automaten ist geschrieben, siehe <a href="kapitel-19.html">Kapitel 19</a>. Die Hardware ist nicht Teil des Netzes, der Vollständigkeit halber hier.</td></tr>
           </tbody>
         </table>
       </div>
@@ -168,7 +168,7 @@
           <li>Ein Notruf kommt von der Piste bis in die App, und der Chip zeigt die Rückmeldung an.</li>
           <li>Die Reichweite ist gemessen: die Teststrecke fahren und die Signalstärke auswerten. Gut ist sie ab −115 <a href="kapitel-anhang.html#g-db">dBm</a>, knapp ab −125 dBm.</li>
           <li>Der Ausfall ist geprobt: Gateway und WLAN werden absichtlich abgeschaltet, und wir sehen, was der Chip anzeigt.</li>
-          <li>Der Server bestätigt dem Chip keinen Notruf, den die App nicht bekommen hat. Die Test-Version tut das noch, siehe <a href="kapitel-01.html#schritt-server">Kapitel 1</a>.</li>
+          <li>Der Chip zeigt erst Hilfe an, wenn ein Mensch übernommen hat. Eine Empfangsbestätigung allein heißt nur, dass der Server den Notruf hat, siehe <a href="kapitel-01.html#schritt-server">Kapitel 1</a>.</li>
           <li>Gäste geben Rückmeldung, ob sie Chip und App verstehen.</li>
         </ul>
         <p>Den Testtag beschreibt <a href="kapitel-17.html">Kapitel 17</a>.</p>

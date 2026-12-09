@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>SOS: Vorrang und Fehlalarme · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Wie ein Notruf vor Fehlalarmen geschützt ist und warum ihn fast nichts aufhalten kann.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>SOS: Vorrang und Fehlalarme</h1>
-      <p class="stand">Kapitel 13 · Stand 4. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 13 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-04.html">Kapitel 4, Funkprotokoll</a> · <a href="kapitel-05.html">Kapitel 5, Sendeintervall und Kapazität</a> · <a href="kapitel-06.html">Kapitel 6, Rückkanal zum Chip</a> · <a href="kapitel-11.html">Kapitel 11, Der Server</a> · <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a></p>
     </div>
   </div>
@@ -78,7 +78,7 @@
         <p class="nach-tabelle">Für den Server gibt es also nur drei Ereignisse, die er von einem Chip bekommen kann: CALL, SOS und BOOT beim Start. Welche Geste dahintersteckt, entscheidet allein der Chip, siehe <a href="kapitel-04.html">Kapitel 4</a>.</p>
 
         <h2 id="schutz-vor-fehlalarm" data-kurz="Schutz vor Fehlalarmen">Schutz vor Fehlalarmen</h2>
-        <p>Ein Notruf entsteht nicht durch einen einzigen Druck. Laut <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> braucht es 3 Sekunden Halten und danach eine 5-Sekunden-Abbruch-Zeit, bevor das Ereignis überhaupt gesendet wird. Das ist eine Festlegung in der Chip-Software von Maximilian, aber sie bestimmt, was im Netzwerk überhaupt ankommt, darum gehört sie in dieses Kapitel.</p>
+        <p>Ein Notruf entsteht nicht durch einen einzigen Druck. Laut <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> braucht es 3 Sekunden Halten und danach eine 5-Sekunden-Abbruch-Zeit, bevor das Ereignis überhaupt gesendet wird. Das ist eine Festlegung in der Chip-Firmware, aber sie bestimmt, was im Netzwerk überhaupt ankommt, darum gehört sie in dieses Kapitel.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest. Die Pitch-Präsentation nennt den Grund ausdrücklich: Der Halten-Zwang verhindert Fehlalarme durch versehentliches Drücken, etwa in der Jackentasche oder beim Sturz selbst.</p>
         <p>Zwei Folgen sind aus dem Protokoll ersichtlich. Erstens: Ein kurzer, versehentlicher Druck löst höchstens einen Gruppenruf aus, nie einen Notruf, denn CALL und SOS sind getrennte Gesten. Zweitens: Solange die 5 Sekunden Abbruch-Zeit laufen, ist noch nichts gesendet. Abgebrochen wird durch einen weiteren Druck auf den Knopf, Loslassen genügt nicht. Im Protokoll gibt es dafür kein Ereignis, über Funk geschieht also gar nichts.</p>
 
@@ -124,7 +124,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Zwei Lücken bestehen. Die Stufe Zustellung gibt es heute nicht: Der Server sieht nur „angeboten“, nicht „angekommen“. Und in der Test-Version geht die Empfangsbestätigung noch vor dem Speichern raus, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>. Beides muss vor dem Testtag geklärt sein.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Eine Lücke besteht. Die Stufe Zustellung gibt es heute nicht: Der Server sieht nur „angeboten“, nicht „angekommen“. Sie muss vor dem Testtag geklärt sein. Die zweite Lücke aus dem ersten Test-Paket ist geschlossen: Der Server speichert vor jeder Empfangsbestätigung, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
 
         <h2 id="eskalation" data-kurz="Der Zeitablauf">Der Zeitablauf eines Notrufs</h2>
         <p>Für einen Notruf gilt genau dieser eine Ablauf, und alle Kapitel verwenden ihn. Es gibt zwei Uhren: Die <strong>Chip-Uhr</strong> beginnt beim ersten Senden, die <strong>Server-Uhr T0</strong> beim dauerhaften Speichern. T0 liegt also immer später. Das ist gewollt: Der Chip warnt im Zweifel früher.</p>
@@ -167,7 +167,7 @@
           <div><dt>Zeitmesser startet</dt><dd>Server-Uhr T0: Notruf dauerhaft gespeichert</dd></div>
           <div><dt>Frist</dt><dd>Keine</dd></div>
           <div><dt>Server</dt><dd>Speichert, sendet dann die Empfangsbestätigung. Weitere Kopien bestätigt er erneut, T0 bleibt.</dd></div>
-          <div><dt>Chip</dt><dd>Beendet die schnellen Wiederholungen, meldet aber weiter die Position mit „Notruf läuft“. Eine Warnung bleibt stehen. In der Test-Version beendete die Empfangsbestätigung sie noch, die neue Chip-Software lässt sie stehen.</dd></div>
+          <div><dt>Chip</dt><dd>Beendet die schnellen Wiederholungen, meldet aber weiter die Position mit „Notruf läuft“. Eine Warnung bleibt stehen. Im ersten Test-Paket beendete die Empfangsbestätigung sie noch, die Chip-Firmware lässt sie heute stehen.</dd></div>
           <div><dt>Mitarbeiter-App</dt><dd>Nichts.</dd></div>
           <div><dt>Leitstand</dt><dd>Nichts.</dd></div>
           <div><dt>Wenn etwas verloren geht</dt><dd>Geht die Empfangsbestätigung verloren, wiederholt der Chip, und der Server bestätigt noch einmal.</dd></div>
@@ -266,9 +266,9 @@
           <thead><tr><th scope="col">Frage</th><th scope="col">Antwort</th></tr></thead>
           <tbody>
             <tr><td>Wann beginnt die 180-Sekunden-Frist am Chip?</td><td data-spalte="Antwort">Beim ersten Senden, also weder beim Knopfdruck noch bei der Empfangsbestätigung. Es gibt am Chip nur diese eine Uhr.</td></tr>
-            <tr><td>Was, wenn die Empfangsbestätigung erst nach 90 Sekunden kommt?</td><td data-spalte="Antwort">Der Chip warnt bereits. Die Empfangsbestätigung beendet die schnellen Wiederholungen. Vorschlag: Die Warnung bleibt. In der Test-Version endet sie mit der Empfangsbestätigung.</td></tr>
-            <tr><td>Setzt eine Empfangsbestätigung die Warnung zurück?</td><td data-spalte="Antwort">Vorschlag: Nein, nur die Übernahme-Meldung beendet sie, denn nur die Übernahme-Meldung beweist einen Menschen. In der Test-Version beendet sie noch die Empfangsbestätigung.</td></tr>
-            <tr><td>Was, wenn die Übernahme-Meldung verloren geht?</td><td data-spalte="Antwort">Der Server wiederholt sie bei jedem Paket des Chips, bis die Quittung kommt. In der Test-Version sind es höchstens 6 Versuche, für die Übernahme-Meldung soll diese Grenze entfallen.</td></tr>
+            <tr><td>Was, wenn die Empfangsbestätigung erst nach 90 Sekunden kommt?</td><td data-spalte="Antwort">Der Chip warnt bereits. Die Empfangsbestätigung beendet die schnellen Wiederholungen. Die Warnung bleibt. So ist es in der Chip-Firmware eingestellt, im Zweifel warnt der Chip lieber früher.</td></tr>
+            <tr><td>Setzt eine Empfangsbestätigung die Warnung zurück?</td><td data-spalte="Antwort">Nein, nur die Übernahme-Meldung beendet sie, denn nur die Übernahme-Meldung beweist einen Menschen. So macht es die Chip-Firmware seit Dezember 2026.</td></tr>
+            <tr><td>Was, wenn die Übernahme-Meldung verloren geht?</td><td data-spalte="Antwort">Der Server wiederholt sie bei jedem Paket des Chips, bis die Quittung kommt, ohne Grenze bei der Zahl der Versuche und einen Tag lang. Gruppenrufe versucht er höchstens 6-mal.</td></tr>
             <tr><td>Wann erfährt der Leitstand von einem Notruf?</td><td data-spalte="Antwort">Bei T0 + 120 s. Sofort, wenn kein Mitarbeiter frei und erreichbar ist.</td></tr>
             <tr><td>Was, wenn kein Mitarbeiter verfügbar ist?</td><td data-spalte="Antwort">Der Server springt sofort auf Z6, ohne die 120 s abzuwarten.</td></tr>
             <tr><td>Was, wenn die App verbunden ist, aber nichts anzeigt?</td><td data-spalte="Antwort">Dann fehlt die Zustellung, denn sie zählt erst mit der Anzeige. Nach 15 s geht der Notruf an den Nächsten.</td></tr>
@@ -287,7 +287,7 @@
           <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr class="zeile-offen"><td data-spalte="Punkt">Senden außerhalb des eigenen Fensters kann mit dem Paket eines anderen Chips zusammenstoßen.</td><td data-spalte="Warum">Bei 5 Testchips unwahrscheinlich, bei hunderten im Betrieb unklar. Reicht die Wiederholung, um das auszugleichen?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr><td data-spalte="Punkt">Nach dem letzten Mitarbeiter blieb der Notruf liegen.</td><td data-spalte="Warum">In der ersten Test-Version fand der Server nach dem letzten Angebot niemanden mehr. Der neue Server beginnt dann eine neue Runde, und der Notruf gilt für alle. Ein Leitstand fehlt weiter.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td data-spalte="Punkt">Nach dem letzten Mitarbeiter blieb der Notruf liegen.</td><td data-spalte="Warum">Im ersten Test-Paket fand der Server nach dem letzten Angebot niemanden mehr. Heute beginnt der Server dann eine neue Runde, und der Notruf gilt für alle. Ein Leitstand fehlt weiter.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td data-spalte="Punkt">Es gibt keinen Zielwert, wie schnell ein Notruf beim Mitarbeiter sein muss, siehe <a href="kapitel-02.html#muss">Kapitel 2</a>.</td><td data-spalte="Warum">Ohne Zielwert lässt sich beim Test nicht sagen, ob der Vorrang in der Praxis ausreicht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
         </table>

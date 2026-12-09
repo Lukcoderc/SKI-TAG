@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Ausfallsicherheit und Betrieb · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Was passiert, wenn Teile des Netzes ausfallen, und wie der Betrieb überwacht wird.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 <script src="assets/ausfall.js?v=48" defer></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Ausfallsicherheit und Betrieb</h1>
-      <p class="stand">Kapitel 14 · Stand 4. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 14 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-07.html">Kapitel 7, Die Gateways</a> · <a href="kapitel-11.html">Kapitel 11, Der Server</a> · <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a> · <a href="kapitel-13.html">Kapitel 13, SOS: Vorrang und Fehlalarme</a></p>
     </div>
   </div>
@@ -59,7 +59,7 @@
           </ul>
           <p><strong>Offen:</strong> Was bedeutet „ohne Internet“, und wer wird bei einem Ausfall benachrichtigt?</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das Verhalten stammt aus der <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> und aus dem, was daraus folgt. Ausprobiert ist noch keiner dieser Ausfälle. Die Tabelle ist mit dem Code der Test-Version abgeglichen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Die Tabelle ist mit dem Code von Server, Gateway und Chip vom Dezember 2026 abgeglichen. Einige Ausfälle lassen sich im <a href="kapitel-16.html#testgelaende">Testgelände</a> nachspielen, etwa ein Gateway ohne WLAN. Auf echter Hardware ausprobiert ist noch keiner.</p>
 
         <h2 id="ausfaelle" data-kurz="Was fällt aus?">Was fällt aus?</h2>
         <p>Wähle einen Ausfall und sieh nach, was mit einem Notruf geschieht.</p>
@@ -81,7 +81,7 @@
             <tr><td>Strom an der Station</td><td data-spalte="Notruf">Wie beim Ausfall des Gateways. Der Inhalt des Puffers ist vermutlich verloren.</td><td data-spalte="Am Chip">Warnt nach 90 Sekunden, wenn kein anderes Gateway hört.</td><td data-spalte="Wer es merkt">Die Ausgabe-Seite zeigt das Gateway als „weg“.</td></tr>
             <tr><td>Server vor der Empfangsbestätigung</td><td data-spalte="Notruf">Kommt nicht an. Der Chip wiederholt weiter, nach dem Neustart kann er durchkommen.</td><td data-spalte="Am Chip">Warnt nach 90 Sekunden.</td><td data-spalte="Wer es merkt">Niemand automatisch. Auch die Ausgabe-Seite ist dann weg.</td></tr>
             <tr><td>Server direkt nach der Empfangsbestätigung</td><td data-spalte="Notruf">Ist er nicht gespeichert, ist er im Server weg. Der Chip meldet aber weiter „Notruf läuft“, und der Server legt ihn beim nächsten Paket neu an. Das ursprüngliche T0 geht dabei verloren.</td><td data-spalte="Am Chip">Heute keine Warnung, der Chip hat ja eine Empfangsbestätigung. Vorschlag: Warnung 180 s nach dem ersten Senden.</td><td data-spalte="Wer es merkt">Niemand. Die Regel aus Kapitel 11, erst speichern, dann bestätigen, hält T0 und Verlauf fest.</td></tr>
-            <tr><td>Stromausfall am Server</td><td data-spalte="Notruf">Wie bei einem Absturz. Nach dem Neustart liest der Server den letzten Stand, der bis zu 5 Sekunden alt sein kann. Eine noch nicht angekommene <a href="kapitel-anhang.html#g-uebernahme-meldung">Übernahme-Meldung</a> (HELP 1) ist weg.</td><td data-spalte="Am Chip">Warnt nach 90 Sekunden, solange keine Empfangsbestätigung kam.</td><td data-spalte="Wer es merkt">Niemand automatisch.</td></tr>
+            <tr><td>Stromausfall am Server</td><td data-spalte="Notruf">Wie bei einem Absturz. Nach dem Neustart liest der Server den letzten Stand aus der Datenbank, der bis zu 1 Sekunde alt sein kann. Was eine Empfangsbestätigung bekommen hat, ist immer dabei. Eine noch nicht angekommene <a href="kapitel-anhang.html#g-uebernahme-meldung">Übernahme-Meldung</a> (HELP 1) ist weg.</td><td data-spalte="Am Chip">Warnt nach 90 Sekunden, solange keine Empfangsbestätigung kam.</td><td data-spalte="Wer es merkt">Niemand automatisch.</td></tr>
             <tr><td>Internet am Server</td><td data-spalte="Notruf">Erreicht das Gateway den Server noch, nimmt er den Notruf an. Die Apps bekommen ihn aber nicht.</td><td data-spalte="Am Chip">Der Chip bekommt eine Empfangsbestätigung und warnt heute deshalb nicht. Vorschlag: Warnung 180 s nach dem ersten Senden.</td><td data-spalte="Wer es merkt">Niemand. Das ist die gefährlichste Lücke.</td></tr>
             <tr><td>App geschlossen oder Handy ohne Netz</td><td data-spalte="Notruf">Der Server wartet heute 60 Sekunden, dann ist der nächste Mitarbeiter dran. Er merkt nicht, dass nichts ankam. Vorschlag: Weitergabe nach 15 s ohne Zustellung.</td><td data-spalte="Am Chip">Hat eine Empfangsbestätigung, aber keine Übernahme-Meldung. Er zeigt also keine Übernahme. Vorschlag: Warnung 180 s nach dem ersten Senden.</td><td data-spalte="Wer es merkt">Niemand, solange noch ein Mitarbeiter übrig ist.</td></tr>
             <tr><td>Niemand übernimmt</td><td data-spalte="Notruf">Nach dem letzten Mitarbeiter beginnt der Server eine neue Runde, nach 120 Sekunden gilt der Notruf für alle im Dienst.</td><td data-spalte="Am Chip">Keine Übernahme-Meldung. Vorschlag: Warnung 180 s nach dem ersten Senden.</td><td data-spalte="Wer es merkt">Nicht geregelt. Vorschlag: Zeitablauf aus Kapitel 13, der Leitstand erfährt es bei T0 + 120 s.</td></tr>
@@ -109,7 +109,7 @@
           <li><strong>Der Server prüft seine Zuhörer.</strong> Ist keine Mitarbeiter-App erreichbar, ist das eine Störung und wird sofort gemeldet, siehe <a href="#infrastruktur">Störungen der Alarmierung</a>.</li>
           <li><strong>Erst speichern, dann bestätigen.</strong> Siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</li>
         </ol>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Regel 1 und 2 ändern die Chip-Software und gehören zu Maximilian. Die neue Chip-Software (Stand 4. Dezember 2026, bisher nur am PC getestet) hat beide eingebaut. Regel 3 und 4 gehören zum Server. Heute ändert eine Empfangsbestätigung am Chip nichts Sichtbares: Die LED bleibt rot, erst die Übernahme-Meldung lässt sie blinken.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alle vier Regeln sind gebaut. Regel 1 und 2 stecken in der Chip-Firmware (Stand 4. Dezember 2026), Regel 3 und 4 im Server: Er warnt auf der Ausgabe-Seite, wenn keine Mitarbeiter-App verbunden ist, und speichert vor jeder Empfangsbestätigung. Geprüft ist das am PC und im Testgelände, auf echter Hardware noch nicht. Heute ändert eine Empfangsbestätigung am Chip nichts Sichtbares: Die LED bleibt rot, erst die Übernahme-Meldung lässt sie blinken.</p>
 
         <h2 id="ohne-internet" data-kurz="Was heißt ohne Internet?">Was heißt „ohne Internet“?</h2>
         <p>Laut Geschäftsmodell soll SkiTag ohne Internet funktionieren. Das kann dreierlei bedeuten:</p>

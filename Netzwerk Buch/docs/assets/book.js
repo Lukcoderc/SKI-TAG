@@ -18,9 +18,11 @@ const KAPITEL = [
   { teil: "Notruf und Sicherheit", nr: 13, titel: "SOS: Vorrang und Fehlalarme", datei: "kapitel-13.html" },
   { teil: "Notruf und Sicherheit", nr: 14, titel: "Ausfallsicherheit und Betrieb", datei: "kapitel-14.html" },
   { teil: "Notruf und Sicherheit", nr: 15, titel: "Sicherheit und Datenschutz", datei: "kapitel-15.html" },
-  { teil: "Test und Serie", nr: 16, titel: "Testen in der Schule", datei: "kapitel-16.html" },
+  { teil: "Test und Serie", nr: 16, titel: "Testgelände und Schultest", datei: "kapitel-16.html" },
   { teil: "Test und Serie", nr: 17, titel: "Testplan Februar 2027", datei: "kapitel-17.html" },
   { teil: "Test und Serie", nr: 18, titel: "Ausblick auf den Betrieb", datei: "kapitel-18.html" },
+  { teil: "Verleih und Skischulen", nr: 19, titel: "Der Automat", datei: "kapitel-19.html" },
+  { teil: "Verleih und Skischulen", nr: 20, titel: "Skischulen und Rollen", datei: "kapitel-20.html" },
   { teil: "Nachschlagen", nr: "", titel: "Entscheidungen und offene Punkte", datei: "kapitel-entscheidungen.html" },
   { teil: "Nachschlagen", nr: "", titel: "Anhang", datei: "kapitel-anhang.html" },
 ];
