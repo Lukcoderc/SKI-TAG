@@ -95,7 +95,7 @@
           <tbody>
             <tr><td>Vertraulichkeit</td><td data-spalte="Gilt">Positionen sollen ohne Schlüssel nicht lesbar sein.</td><td data-spalte="Gilt nicht">Kein geprüftes Verfahren. Ein ausgelesener Chip verrät seine eigenen Pakete, auch künftige. Mit einem Schlüssel für alle wären es die Pakete aller Chips.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
             <tr><td>Echtheit</td><td data-spalte="Gilt">Ein Paket ohne Schlüssel soll am Prüfwert scheitern.</td><td data-spalte="Gilt nicht">Wer einen Chip ausliest, kann Pakete dieses Chips fälschen. Mit einem Schlüssel für alle ginge das für jeden Chip, auch die <a href="kapitel-anhang.html#g-uebernahme-meldung">Übernahme-Meldung</a> (HELP 1) an fremde Chips.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
-            <tr><td>Schutz vor Wiederholung</td><td data-spalte="Gilt">Der Server verwirft alte Zähler.</td><td data-spalte="Gilt nicht">Bei Ereignissen speichert der Server den Zähler vor der Bestätigung. Für reine Positionen kann er nach einem Absturz bis zu 5 Sekunden alt sein.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
+            <tr><td>Schutz vor Wiederholung</td><td data-spalte="Gilt">Der Server verwirft alte Zähler.</td><td data-spalte="Gilt nicht">Bei Ereignissen speichert der Server den Zähler vor der Bestätigung. Für reine Positionen kann er nach einem Absturz bis zu 1 Sekunde alt sein.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
             <tr><td>Unsichtbarkeit</td><td data-spalte="Gilt">Keine.</td><td data-spalte="Gilt nicht">Chip-Nummer und Zähler stehen lesbar im Paket. Wer mithört, sieht, dass ein Chip da ist.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-fest"/></svg>Fest</td></tr>
             <tr><td>Verfügbarkeit</td><td data-spalte="Gilt">Keine.</td><td data-spalte="Gilt nicht">Gegen Störsender oder einen vollen Kanal hilft keine Verschlüsselung.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-fest"/></svg>Fest</td></tr>
           </tbody>
@@ -199,7 +199,7 @@
           <li>Fehlversuche zählen je Code: 10 falsche Namen sperren nur diesen Gast-Code für 10 Minuten.</li>
           <li>Dazu harte Grenzen gegen Raten mit vielen Anfragen gleichzeitig: 20 Fehlversuche je IP-Adresse in 10 Minuten und 30 je Minute für den ganzen Server.</li>
           <li>Mitarbeiter werden nie lange gesperrt, nur gebremst: Nach 5 falschen Namen gibt es 30 Sekunden Pause. Jede Anmeldung bekommt ein eigenes Token, das um Mitternacht abläuft.</li>
-          <li>Codes von Gästen laufen um Mitternacht ab, wie es der Mietbeleg verspricht.</li>
+          <li>Codes von Gästen laufen um Mitternacht am letzten Miettag ab, wie es der Mietbeleg verspricht.</li>
         </ul>
 
         <h2 id="pruefung" data-kurz="Sicherheitsprüfung">Die Sicherheitsprüfung vom 22. November 2026</h2>
