@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
-<title>Skischulen und Rollen · SkiTag Netzwerk-Buch</title>
-<meta name="description" content="Wie der SkiTag-Server Skischulen führt: zwei Arten, wer welchen Chip sieht, der Knopf in der Skischule und die Leihe.">
+<title>Der Automat · SkiTag Netzwerk-Buch</title>
+<meta name="description" content="Wie der SkiTag-Automat Chips ausgibt und zurücknimmt, wie er mit dem Server spricht und was ohne Netz passiert.">
 <link rel="stylesheet" href="assets/book.css?v=52">
 <link rel="stylesheet" href="assets/druck.css?v=52" media="print">
 <script src="assets/book.js?v=52" defer></script>
@@ -22,9 +22,9 @@
   <div class="kopf-innen">
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
-      <h1>Skischulen und Rollen</h1>
+      <h1>Der Automat</h1>
       <p class="stand">Kapitel 20 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
-      <p class="vorwissen">Baut auf: <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a> · <a href="kapitel-13.html">Kapitel 13, SOS: Vorrang und Fehlalarme</a> · <a href="kapitel-19.html">Kapitel 19, Der Automat</a></p>
+      <p class="vorwissen">Baut auf: <a href="kapitel-11.html">Kapitel 11, Der Server</a> · <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a></p>
     </div>
   </div>
 </header>
@@ -48,78 +48,119 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Skischulen sind die Kunden, die SkiTag am meisten braucht: viele Kinder, ein Lehrer, ein großes Gebiet. Für das Netz bringen sie zwei neue Fragen. Wer darf welchen Chip sehen? Und wie kommen Chips zu einer Skischule und wieder zurück? Dieses Kapitel beantwortet beides, so wie es der Server seit Dezember 2026 umsetzt.</p>
+        <p class="einstieg">Laut <a href="kapitel-02.html">Kapitel 2</a> sollen Gäste den Chip nicht an einem Schalter holen, sondern rund um die Uhr an einem Automaten. Für das Netz ist der Automat eine weitere Gegenstelle des Servers, und zwar eine, an der Geld fließt und Fächer aufgehen. Dieses Kapitel zeigt, was der Automat tut, wie er mit dem Server spricht und was passiert, wenn das Netz dabei wegbricht.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
-            <li>Normale Skischulen behalten Chips und Ladestationen. Private Skischulen leihen Chips und müssen sie zurückgeben.</li>
-            <li>Skischul-Chips sehen nur Büro, Lehrer, Privatlehrer und die Bergbahn. Schüler und Eltern haben keinen App-Zugang.</li>
-            <li>Ein kurzer Druck am Chip ruft beim Schüler den Lehrer, beim Lehrer die ganze Gruppe.</li>
+            <li>Die Software des Automaten ist geschrieben und läuft im Testgelände. Fächer, Drucker und Kartenterminal gibt es noch nicht.</li>
+            <li>Der Automat fragt bei jeder Miete den Server. Jede Anfrage trägt eine eigene Nummer, damit nichts doppelt ausgegeben wird.</li>
+            <li>Ein Chip kostet 6,99 € am Tag, ab 2 Chips 5,99 € und ab 5 Chips 4,99 € je Chip.</li>
           </ul>
-          <p><strong>Offen:</strong> Ob die Notiz zu einem Schüler Gesundheitsangaben enthalten darf, und das Rechtliche zu Kinderdaten.</p>
+          <p><strong>Offen:</strong> Wie der Automat erkennt, welcher Chip im Fach liegt, und welches Kartenterminal er bekommt.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Der Server kennt Skischulen seit seiner Fassung 3 vom 4. Dezember 2026. Die Ansichten für Büro, Lehrer und Privatlehrer baut Tobias in der App. Geprüft ist das mit Selbsttests und im <a href="kapitel-16.html#testgelaende">Testgelände</a>, nicht mit einer echten Skischule.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Software schreibt Lukas, die Fächer mit Ladeplätzen gehören zur Hardware von Maximilian, die Zahlung klärt Tobias. Stand dieses Kapitels ist der 7. Dezember 2026. Die Software besteht ihre Selbsttests, läuft gegen den echten Server und im <a href="kapitel-17.html#testgelaende">Testgelände</a>. An echter Hardware lief sie noch nie.</p>
 
-        <h2 id="arten" data-kurz="Zwei Arten von Skischulen">Zwei Arten von Skischulen</h2>
-      </div>
-      <div class="tabelle">
-        <table class="stapel">
-          <thead><tr><th scope="col">Art</th><th scope="col">Beispiel</th><th scope="col">Wie sie zu Chips kommt</th></tr></thead>
-          <tbody>
-            <tr><td>Normale Skischule</td><td data-spalte="Beispiel">Element3</td><td data-spalte="Chips">Bekommt Chips und Ladestationen fest und behält sie. Das Büro teilt jedem Schüler einen Chip zu. Schüler können die Gruppe wechseln, jeder Wechsel steht im Verlauf. Den Automaten braucht sie nicht.</td></tr>
-            <tr><td>Private Skischule</td><td data-spalte="Beispiel">meist ein einzelner Lehrer</td><td data-spalte="Chips">Leiht Chips für eine Stunde oder ein paar Tage, bei der Bergbahn oder mit dem Lehrer-Code am Automaten, ohne Zahlung. Abgerechnet wird über die Skischule. Die Rückgabe ist Pflicht.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="lesen">
-        <h2 id="rollen" data-kurz="Wer was sieht">Wer was sieht</h2>
-        <p>Jeder meldet sich in der App mit Code und Vorname an, wie in <a href="kapitel-12.html">Kapitel 12</a>. Der Server gibt dabei eine Rolle zurück, und die Rolle bestimmt, welche Chips jemand sehen und steuern darf:</p>
-      </div>
-      <div class="tabelle">
-        <table class="stapel">
-          <thead><tr><th scope="col">Rolle</th><th scope="col">Wer</th><th scope="col">Sieht und darf</th></tr></thead>
-          <tbody>
-            <tr><td>Gast</td><td data-spalte="Wer">wer einen Chip gemietet hat</td><td data-spalte="Darf">die eigene Gruppe, bis zum Ende der Miete</td></tr>
-            <tr><td>Bergbahn</td><td data-spalte="Wer">Mitarbeiter der Pistenrettung</td><td data-spalte="Darf">alle ausgegebenen Chips, alle Notrufe, auch die von Skischul-Chips</td></tr>
-            <tr><td>Büro</td><td data-spalte="Wer">Skischul-Büro</td><td data-spalte="Darf">alle Gruppen, Schüler, Chips und Ladestationen der eigenen Schule. Legt Gruppen, Lehrer und Schüler an.</td></tr>
-            <tr><td>Lehrer</td><td data-spalte="Wer">Lehrer einer normalen Skischule</td><td data-spalte="Darf">die eigene Gruppe im Detail, Schüler zwischen Gruppen verschieben</td></tr>
-            <tr><td>Privatlehrer</td><td data-spalte="Wer">Lehrer einer privaten Skischule</td><td data-spalte="Darf">die eigenen Leihen und die Schüler darin</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="lesen">
-        <p class="nach-tabelle">Zugänge des Personals und der Skischulen gelten bis Mitternacht. Daneben gibt es Rollen, die nie in der App auftauchen: die Ausgabe-Seite mit Passwort, jeder Automat mit eigenem Token und jedes Gateway mit eigenem Token.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden am 6. Dezember 2026: <strong>Schüler und Eltern bekommen keinen App-Zugang.</strong> Es gibt keinen Eltern-Code und keine Eltern-Ansicht. Die Telefonnummer der Eltern speichert die Skischule nur als Kontakt für Büro und Lehrer. So sieht niemand außerhalb der Skischule und der Bergbahn, wo ein fremdes Kind gerade fährt.</p>
-
-        <h2 id="knopf" data-kurz="Der Knopf in der Skischule">Der Knopf in der Skischule</h2>
-        <p>Am Chip ändert sich nichts, der Server deutet den Knopf nur anders:</p>
+        <h2 id="teile" data-kurz="Aus welchen Teilen er besteht">Aus welchen Teilen er besteht</h2>
+        <p>Im Automaten steckt ein kleiner Rechner, etwa ein Raspberry Pi mit Touchscreen. Darauf laufen zwei Programme:</p>
         <ul>
-          <li><strong>Schüler drückt kurz:</strong> Der Chip seines Lehrers vibriert. Der Lehrer sieht in der App, wer ruft.</li>
-          <li><strong>Lehrer drückt kurz:</strong> Alle Chips seiner Gruppe vibrieren, etwa als Zeichen zum Sammeln.</li>
-          <li><strong>Notruf, 3 Sekunden halten:</strong> geht wie bei Gästen an die Bergbahn, nach dem Ablauf aus <a href="kapitel-13.html">Kapitel 13</a>. Zusätzlich sehen ihn Büro und Lehrer.</li>
+          <li><strong>Der Dienst</strong> steuert Fächer, Belegdrucker und Kartenterminal und spricht mit dem Server. Er lauscht nur auf dem Gerät selbst, von außen ist er nicht erreichbar. Sein Zugangsschlüssel zum Server, das <a href="kapitel-anhang.html#g-token">Token</a>, verlässt das Gerät nie.</li>
+          <li><strong>Die Oberfläche</strong> läuft in einem Browser im Kiosk-Modus, auf Deutsch und Englisch, mit eigener Bildschirm-Tastatur und Knöpfen, die man mit Handschuhen trifft. Sie spricht nur mit dem Dienst, nie direkt mit dem Server.</li>
         </ul>
-        <p>Büro und Lehrer können außerdem die Chips der eigenen Schüler vibrieren lassen und für einen vermissten Schüler einen Suchauftrag an die Bergbahn schicken. Für fremde Chips lehnt der Server beides ab.</p>
 
-        <h2 id="leihe" data-kurz="Leihe bei privaten Skischulen">Leihe bei privaten Skischulen</h2>
-        <p>Eine Leihe ist die Ausgabe an einen Privatlehrer. Sie entsteht bei der Bergbahn oder mit dem Lehrer-Code am Automaten aus <a href="kapitel-19.html">Kapitel 19</a>:</p>
-        <ol>
-          <li>Der Server legt die Leihe mit den Chips an und gibt ihr eine eigene Gruppe. Codes für Gäste gibt es nicht.</li>
-          <li>Der Lehrer trägt seine Schüler in der App ein, mit Vorname und einem Chip aus der Leihe.</li>
-          <li>Die Rückgabe-Frist ist Liftschluss plus 30 Minuten am letzten Tag. Danach steht die Leihe auf der Ausgabe-Seite als überfällig.</li>
-          <li>Bei jeder Rückgabe zeigt der Automat, ob noch Chips dieser Leihe draußen sind. Ein Chip mit offenem Notruf wird nicht zurückgenommen.</li>
-        </ol>
-
-        <h2 id="daten" data-kurz="Daten über Kinder">Daten über Kinder</h2>
-        <p>Zu einem Schüler speichert der Server Vorname, Alter, Können, Gruppe, Chip, den Kontakt der Eltern und eine kurze Notiz von höchstens 200 Zeichen. Positionen gelten wie bei Gästen 7 Tage, siehe <a href="kapitel-15.html#fristen">Kapitel 15</a>. Das Büro sieht ab der Zuteilung die Spur, nie die eines früheren Trägers.</p>
+        <h2 id="ablaeufe" data-kurz="Was der Gast tut">Was der Gast am Automaten tut</h2>
       </div>
       <div class="tabelle">
         <table class="stapel">
-          <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
+          <thead><tr><th scope="col">Auf dem Bildschirm</th><th scope="col">Ablauf</th></tr></thead>
           <tbody>
-            <tr class="zeile-offen"><td>Notiz zum Schüler</td><td data-spalte="Warum">Kapitel 15 legt fest, dass der Server keine Gesundheitsangaben wie Allergien annimmt. Die Schnittstelle hat aber ein freies Notizfeld. Entweder fällt es weg, oder App und Büro sagen klar, was hinein darf.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Vertrag mit der Skischule</td><td data-spalte="Warum">Die Skischule entscheidet, wessen Daten verarbeitet werden. Wer dabei wofür verantwortlich ist, muss eine Fachperson klären.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr><td>255 Chips je Schlüssel</td><td data-spalte="Warum">Eine große Skischule mit Gästen am selben Berg stößt schnell an die Grenze aus <a href="kapitel-11.html#nummern">Kapitel 11</a>. Entschieden: Die Chip-Nummer wird zusammen mit AES-CCM für die Serie breiter.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Chip mieten</td><td data-spalte="Ablauf">Anzahl wählen, je Person Vorname und Erwachsen oder Kind, Gruppe wählen, Dauer von 1 bis 7 Tagen, bezahlen. Dann öffnet sich Fach für Fach, und jeder bekommt einen Beleg mit Code, Freundes-Code und QR-Code zur App.</td></tr>
+            <tr><td>Chip zurückgeben</td><td data-spalte="Ablauf">Ein leeres Fach öffnet sich, Chip hinein, Klappe zu. Der Automat erkennt die Nummer, der Server beendet die Miete.</td></tr>
+            <tr><td>Verlängern oder Beleg</td><td data-spalte="Ablauf">Mit Chip-Nummer und Vorname, wie bei der Anmeldung in der App. Dann den Beleg nochmal drucken oder um 1 bis 7 Tage verlängern.</td></tr>
+            <tr><td>Privat-Skilehrer</td><td data-spalte="Ablauf">Mit dem Lehrer-Code holt ein Lehrer bis zu 12 Chips für seine Schüler, ohne Zahlung. Der Server legt eine Leihe an, die Rückgabe am Automaten ist Pflicht, siehe <a href="kapitel-21.html#leihe">Kapitel 21</a>.</td></tr>
+            <tr><td>Hilfe</td><td data-spalte="Ablauf">Schickt eine Meldung an die Bergbahn, über den Server. Daneben steht der Hinweis auf den Notruf 140.</td></tr>
+            <tr><td>Service</td><td data-spalte="Ablauf">Hinter einer PIN: alle Fächer mit Chip und Akku, Fach öffnen, sperren, als defekt markieren, befüllen.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Ausgegeben werden nur Chips mit mindestens 80 % Akku, der vollste zuerst. Nach 90 Sekunden ohne Berührung springt der Bildschirm zurück zum Anfang.</p>
+
+        <h2 id="preise" data-kurz="Preise und Gruppe">Preise, Belege und Gruppe</h2>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden am 7. Dezember 2026:</p>
+      </div>
+      <div class="tabelle">
+        <table>
+          <thead><tr><th scope="col">Chips in einer Miete</th><th scope="col">Preis je Chip und Tag</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td data-spalte="Preis je Chip und Tag">6,99 €</td></tr>
+            <tr><td>2 bis 4</td><td data-spalte="Preis je Chip und Tag">5,99 €</td></tr>
+            <tr><td>5 oder mehr</td><td data-spalte="Preis je Chip und Tag">4,99 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Verlängern kostet wie ein einzelner Chip. Die Preise stehen am Server, nicht im Automaten. Der Server nimmt eine Miete nur an, wenn der bezahlte Betrag genau stimmt. Eine Versicherung gibt es nicht, und Belege werden immer gedruckt, denn auf ihnen steht der Code für die App.</p>
+        <p>Die Gruppe ist freiwillig. Bei mehreren Chips schlägt der Automat eine Gruppe aus genau diesen Chips vor, der Name ist freiwillig. Man kann stattdessen mit einem Freundes-Code einer bestehenden Gruppe beitreten oder „Keine Gruppe“ wählen, dann steht jeder Chip für sich. Was eine Gruppe in der App kann, steht in <a href="kapitel-12.html">Kapitel 12</a>.</p>
+
+        <h2 id="schnittstelle" data-kurz="Wie er mit dem Server spricht">Wie er mit dem Server spricht</h2>
+        <p>Jeder Automat hat am Server einen Namen und ein eigenes Token. Alle Wege liegen unter <code>/kiosk</code>, Fehler kommen als deutscher Text, den der Automat direkt anzeigt:</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Weg</th><th scope="col">Wozu</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /kiosk/status</code></td><td data-spalte="Wozu">Preise, Adresse der App, Uhrzeit, freie Chips</td></tr>
+            <tr><td><code>POST /kiosk/heartbeat</code></td><td data-spalte="Wozu">Alle 30 Sekunden: Fächer, Akkus, Drucker, Terminal, Tür, Fehler und Warteschlange. Die Antwort kann Befehle bringen, etwa „Fach 3 öffnen“ von der Ausgabe-Seite.</td></tr>
+            <tr><td><code>POST /kiosk/rent</code></td><td data-spalte="Wozu">Miete anlegen: Chips, Namen, Gruppe, Dauer, Zahlung. Antwort mit Code und Freundes-Code je Chip für den Beleg.</td></tr>
+            <tr><td><code>POST /kiosk/return</code></td><td data-spalte="Wozu">Rückgabe eines Chips</td></tr>
+            <tr><td><code>POST /kiosk/extend</code>, <code>POST /kiosk/receipt</code></td><td data-spalte="Wozu">Verlängern und Beleg nachdrucken</td></tr>
+            <tr><td><code>POST /kiosk/help</code></td><td data-spalte="Wozu">Hilfe-Meldung an die Bergbahn</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Jede schreibende Anfrage trägt eine eigene Nummer, die <code>requestId</code>. Kommt dieselbe Nummer noch einmal, etwa weil die Antwort im Netz verloren ging und der Automat wiederholt, bekommt er die erste Antwort zurück, einen Tag lang. So entsteht aus einer Wiederholung nie eine zweite Miete. Schlägt am Server das Speichern fehl, antwortet er mit 503, und der Automat versucht es mit derselben Nummer erneut, nach der Regel aus <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
+
+        <h2 id="ohne-netz" data-kurz="Wenn das Netz wegbricht">Wenn das Netz wegbricht</h2>
+        <p>An einem Automaten treffen Geld, Fächer und ein Server über das Netz zusammen. Für jeden Fehler gibt es eine feste Regel:</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Lage</th><th scope="col">Was der Automat tut</th></tr></thead>
+          <tbody>
+            <tr><td>Normale Miete</td><td data-spalte="Regel">Erst bezahlt, dann beim Server angelegt, dann geöffnet. Lehnt der Server ab oder ist er weg, wird die Zahlung storniert, und kein Fach geht auf.</td></tr>
+            <tr><td>Antwort verloren, nachdem bezahlt wurde</td><td data-spalte="Regel">Zahlung storniert. Die Chips liegen noch im Fach und werden dem Server später als zurückgegeben gemeldet. So bleibt keine Miete ohne Chip übrig.</td></tr>
+            <tr><td>Chip nicht genommen</td><td data-spalte="Regel">Das Fach schließt nach 60 Sekunden von selbst. Die Miete für diesen Chip endet, er ist wieder frei.</td></tr>
+            <tr><td>Rückgabe ohne Netz</td><td data-spalte="Regel">Wird angenommen und mit dem nächsten Herzschlag nachgemeldet, in der richtigen Reihenfolge.</td></tr>
+            <tr><td>Mieten ohne Netz</td><td data-spalte="Regel">Geht nicht, denn nur der Server vergibt die Codes für die App.</td></tr>
+            <tr><td>Rückgabe bei offenem Notruf</td><td data-spalte="Regel">Der Chip wird angenommen, das Fach bleibt gesperrt, bis die Bergbahn den Einsatz abschließt. Der Server lehnt die Rückgabe so lange ab, siehe <a href="kapitel-13.html">Kapitel 13</a>.</td></tr>
+            <tr><td>Steuerung der Fächer weg</td><td data-spalte="Regel">Alle Fächer sind gesperrt, bis sie wieder antwortet. Ein Fach, das nicht aufgeht, gilt als defekt, und der Gast bekommt einen anderen Chip.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lesen">
+        <h2 id="hardware" data-kurz="Die Hardware dahinter">Die Hardware dahinter</h2>
+        <p>Die Software spricht mit der Hardware über einfache Wege, damit Maximilian die Fächer frei bauen kann. Ein Wechsel vom Simulator auf echte Hardware ist nur eine Einstellung, Ablauf, Oberfläche und Server bleiben gleich.</p>
+        <ul>
+          <li><strong>Fächer:</strong> Eine Steuerplatine hängt über USB-Seriell oder das Netz am Rechner und spricht in Textzeilen. Der Automat schickt <code>STAND</code> oder <code>AUF 3</code>, die Platine meldet etwa <code>FACH 3 AUF CHIP-0007 85</code>: Klappe offen, welcher Chip im Ladeplatz liegt, Akku in Prozent.</li>
+          <li><strong>Belegdrucker:</strong> ein Bondrucker mit ESC/POS, über USB oder das Netz, für 58 oder 80 mm Papier, mit QR-Code.</li>
+          <li><strong>Kartenterminal:</strong> noch keins. Ohne Terminal ist Mieten mit Zahlung gesperrt, Privat-Skilehrer können trotzdem Chips holen.</li>
+          <li><strong>Rechner:</strong> Ein Skript richtet einen Raspberry Pi als Kiosk ein: Dienst und Browser starten nach einem Stromausfall von selbst, ohne Desktop, Leisten oder Zurück-Wischen.</li>
+        </ul>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Der Treiber ist gegen einen Nachbau der Platine geprüft, nicht gegen echte Schlösser oder einen echten Drucker. Das Einrichtungs-Skript lief noch auf keinem echten Pi.</p>
+
+        <h2 id="offen" data-kurz="Was noch offen ist">Was noch offen ist</h2>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Frage</th><th scope="col">Stand</th></tr></thead>
+          <tbody>
+            <tr class="zeile-offen"><td>Chip-Nummer im Fach</td><td data-spalte="Frage">Wie erkennt der Automat, welcher Chip eingelegt wurde: Kontakt am Ladeplatz, NFC oder Barcode? Das klärt Maximilian.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Fächer</td><td data-spalte="Frage">Schloss, Klappen-Sensor und wie viele Fächer ein Automat hat.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Akku im Fach</td><td data-spalte="Frage">Liest der Ladeplatz den Akku, oder kommt er nur per Funk über den Server?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Kartenterminal</td><td data-spalte="Frage">Anbieter und Schnittstelle, etwa ZVT, und ob es eine Kaution gibt. Das klärt Tobias.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Netz am Standort</td><td data-spalte="Frage">Wie der Automat am Berg ans Netz kommt und ob er den Server auch ohne Internet erreicht, hängt am Netz der Bergbahn, siehe <a href="kapitel-10.html">Kapitel 10</a>.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
         </table>
       </div>
@@ -127,22 +168,23 @@
       <div class="lesen">
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
-          <p><strong>Entschieden:</strong> Normale Skischulen behalten ihre Chips, private leihen sie und geben sie bis Liftschluss plus 30 Minuten zurück.</p>
-          <p><strong>Entschieden:</strong> Skischul-Chips sehen nur Büro, Lehrer, Privatlehrer und die Bergbahn. Schüler und Eltern haben keinen App-Zugang.</p>
-          <p><strong>Geschätzt:</strong> Gebaut und mit Selbsttests geprüft, mit einer echten Skischule noch nicht.</p>
-          <p><strong>Offen:</strong> Was in die Notiz zu einem Schüler darf, und das Rechtliche zu Kinderdaten.</p>
+          <p><strong>Entschieden:</strong> Preise je Chip und Tag 6,99 €, ab 2 Chips 5,99 €, ab 5 Chips 4,99 €. Keine Versicherung, Belege immer gedruckt, Gruppe freiwillig.</p>
+          <p><strong>Entschieden:</strong> Erst bezahlt, dann angelegt, dann geöffnet. Jede Anfrage trägt eine eigene Nummer, damit eine Wiederholung nie doppelt ausgibt.</p>
+          <p><strong>Geschätzt:</strong> Die Software läuft mit Simulator, gegen den echten Server und im Testgelände. An echter Hardware ist sie nicht geprüft.</p>
+          <p><strong>Offen:</strong> Fächer, Erkennung der Chip-Nummer, Kartenterminal und das Netz am Standort.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
         <ul class="quellen">
-          <li>Schnittstelle des Servers, Fassung 3, Stand 6. Dezember 2026, privates Repository des Teams</li>
-          <li>Entscheidungen des Teams vom 4. und 6. Dezember 2026</li>
+          <li>Software und Anleitung des Automaten, Stand 7. Dezember 2026, privates Repository des Teams</li>
+          <li>Schnittstelle des Servers, Fassung 3, privates Repository des Teams</li>
+          <li><a href="https://www.raspberrypi.com/documentation/">Raspberry Pi Dokumentation</a></li>
         </ul>
       </div>
 
       <div class="blaettern">
-        <a href="kapitel-19.html">Zurück: Kapitel 19, Der Automat</a>
-        <a href="kapitel-entscheidungen.html">Weiter: Entscheidungen und offene Punkte</a>
+        <a href="kapitel-19.html">Zurück: Kapitel 19, Ausblick auf den Betrieb</a>
+        <a href="kapitel-21.html">Weiter: Kapitel 21, Skischulen und Rollen</a>
       </div>
     </article>
   </main>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
-<title>Sicherheit und Datenschutz · SkiTag Netzwerk-Buch</title>
-<meta name="description" content="Wie SkiTag Pakete und Daten schützt, was gespeichert wird und was rechtlich offen ist.">
+<title>Sicherheit · SkiTag Netzwerk-Buch</title>
+<meta name="description" content="Wie SkiTag Funk, Gateways, Server und App gegen Angriffe schützt und was die Serie braucht.">
 <link rel="stylesheet" href="assets/book.css?v=52">
 <link rel="stylesheet" href="assets/druck.css?v=52" media="print">
 <script src="assets/book.js?v=52" defer></script>
@@ -22,7 +22,7 @@
   <div class="kopf-innen">
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
-      <h1>Sicherheit und Datenschutz</h1>
+      <h1>Sicherheit</h1>
       <p class="stand">Kapitel 15 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-04.html">Kapitel 4, Funkprotokoll</a> · <a href="kapitel-11.html">Kapitel 11, Der Server</a> · <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a></p>
     </div>
@@ -48,17 +48,16 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">SkiTag weiß, wo Menschen gerade sind, auch Kinder. Darum müssen zwei Fragen beantwortet sein: Kann jemand das Netz angreifen, und was passiert mit den Daten? Für den Test reicht Einfaches, für den Betrieb nicht.</p>
+        <p class="einstieg">SkiTag weiß, wo Menschen gerade sind, auch Kinder. Darum darf niemand Pakete mitlesen, fälschen oder einen Notruf vortäuschen. Dieses Kapitel zeigt, wie Funk, Gateways, Server und App geschützt sind. Für den Test reicht Einfaches, für den Betrieb nicht. Was mit den Daten passiert, steht in <a href="kapitel-16.html">Kapitel 16</a>.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
             <li>Für das heutige Verfahren gibt dieses Buch kein Sicherheitsversprechen. Es läuft nur mit Prüf-Chips.</li>
             <li>Eine Sicherheitsprüfung am 22. November 2026 fand Lücken im Server. Er ist umgebaut, jeder Chip bekommt schon im Test einen eigenen Schlüssel. Für die Serie bleibt AES-CCM entschieden.</li>
-            <li>Die DSGVO gilt auch für den Test. Im Test trägt nur einen Chip, wer mindestens 14 ist und selbst eingewilligt hat.</li>
+            <li>Die Chip-Firmware hat einen eigenen Schlüssel je Chip und einen Ausleseschutz, geprüft ist das am PC und im Testgelände.</li>
           </ul>
-          <p><strong>Offen:</strong> Ob die Chip-Firmware unter RUI3 an den AES-Baustein herankommt, und ob Schlüssel und Ausleseschutz am echten Chip so wirken wie im Test. Das Rechtliche braucht eine Fachperson.</p>
+          <p><strong>Offen:</strong> Ob die Chip-Firmware unter RUI3 an den AES-Baustein herankommt, und ob Schlüssel und Ausleseschutz am echten Chip so wirken wie im Test.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Dieses Kapitel ist keine Rechtsberatung. Die rechtlichen Punkte sind Fragen an eine Fachperson, keine Antworten.</p>
 
         <h2 id="gefahren" data-kurz="Wovor das Netz schützt">Wovor das Netz schützt</h2>
         <p>Das Bild zeigt, wo Daten lesbar sind und wo nur verschlüsselte Bytes unterwegs sind.</p>
@@ -224,71 +223,15 @@
       </div>
       <div class="lesen">
         <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Was nur im Chip geht, steckt seit Dezember 2026 in der Chip-Firmware von Lukas: eigener Schlüssel je Chip, Ausleseschutz beim Einrichten, Ereignis-Nummern, die nach einem Neustart weiterlaufen, ein Zähler im Flash an zwei Speicherplätzen mit Prüfsumme, der nach jedem Schreiben zurückgelesen wird, keine Ausgaben für die Fehlersuche im Feld, und eine Erledigt-Meldung, die nur den bestätigten Notruf beendet. Ein aufgezeichneter Downlink wirkt auch nach einem Neustart nicht noch einmal. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen bleibt die Quittung mit 2 bis 4 Byte, sie ändert das Protokoll aus <a href="kapitel-04.html">Kapitel 4</a>. Und alles davon ist nur am PC und im Testgelände geprüft, nicht auf dem echten Chip.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>In der App fehlt ein Schritt, den Tobias einbaut: Live-Streams mit einem kurzlebigen Ticket öffnen statt mit dem Anmelde-Token in der Adresse. Der Server kann beides.</p>
-
-        <h2 id="daten" data-kurz="Welche Daten anfallen">Welche Daten anfallen</h2>
-      </div>
-      <div class="tabelle">
-        <table class="stapel">
-          <thead><tr><th scope="col">Daten</th><th scope="col">Wer sie sieht</th><th scope="col">Wie lange heute</th><th scope="col">Stand</th></tr></thead>
-          <tbody>
-            <tr class="zeile-offen"><td>Positionen der Chips</td><td data-spalte="Wer">Eigene Gruppe ab dem Beitritt, Mitarbeiter</td><td data-spalte="Dauer">Im Test 7 Tage, dann löscht der Server sie. Frist für den Betrieb offen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Funk-Protokoll</td><td data-spalte="Wer">Wer die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> für den Verleih öffnet</td><td data-spalte="Dauer">Im Test 7 Tage, dann löscht der Server es. Frist für den Betrieb offen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Code, Name, <a href="kapitel-anhang.html#g-mietbeleg">Mietbeleg</a></td><td data-spalte="Wer">Server, Ausgabe</td><td data-spalte="Dauer">Code und Anmeldung laufen um Mitternacht ab. Wie lange Name und Mietbeleg bleiben, ist offen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Notrufe mit Verlauf</td><td data-spalte="Wer">Mitarbeiter</td><td data-spalte="Dauer">Offen, vielleicht länger aus Beweisgründen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Skischule: Name, Alter, Elterntelefon, Notizen</td><td data-spalte="Wer">Skischule</td><td data-spalte="Dauer">Offen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="lesen">
-        <p class="nach-tabelle">Zwei Dinge dürfen dabei nicht übersehen werden. Das Datenformat der App nennt vermietete Chips „anonym“, weil dort kein Name steht. Über den Mietbeleg lassen sie sich aber einer Person zuordnen, damit sind die Daten personenbezogen. Und die Notizen der Skischule enthalten im Beispiel Allergien. Das sind Gesundheitsdaten, für die strengere Regeln gelten.</p>
-
-        <h2 id="recht" data-kurz="Rechtliche Fragen">Rechtliche Fragen</h2>
-        <p>Die <a href="kapitel-anhang.html#g-dsgvo">DSGVO</a> gilt auch für den Test, sobald echte Menschen einen Chip tragen. Dieses Buch behauptet keine Konformität. Die Tabelle nennt Fragen, die eine Fachperson beantworten muss.</p>
-      </div>
-      <div class="tabelle">
-        <table class="stapel">
-          <thead><tr><th scope="col">Frage</th><th scope="col">Ansatz</th><th scope="col">Stand</th></tr></thead>
-          <tbody>
-            <tr class="zeile-offen"><td>Worauf stützt sich die Verarbeitung?</td><td data-spalte="Ansatz">Test: Einwilligung, die Vorlage steht im <a href="kapitel-anhang.html#g-bauplan">Bauplan</a>. Betrieb: vermutlich der Mietvertrag, im Notfall lebenswichtige Interessen (Art. 6 Abs. 1 lit. d).</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Wer ist verantwortlich?</td><td data-spalte="Ansatz">SkiTag, KitzSki oder beide? Dienstleister brauchen einen Vertrag nach Art. 28.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Was gilt für Kinder?</td><td data-spalte="Ansatz">In Österreich kann ein Kind ab 14 selbst in Online-Dienste einwilligen (§ 4 Abs. 4 DSG). Darunter entscheiden die Eltern. Entschieden ist: Im Test trägt nur einen Chip, wer mindestens 14 ist und selbst eingewilligt hat. Im Betrieb dürfen auch Kinder einen Chip tragen. Wie dann die Eltern einwilligen, ist offen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Braucht es eine Folgenabschätzung?</td><td data-spalte="Ansatz">Laufende Ortung vieler Menschen, auch von Kindern, spricht dafür (Art. 35).</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Dürfen Rettungskräfte Daten bekommen?</td><td data-spalte="Ansatz">Im Notfall sollen Position und Einsatzdaten weitergegeben werden. Das muss in der Datenschutzinformation stehen und eine Rechtsgrundlage haben.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Wie werden Rechte erfüllt?</td><td data-spalte="Ansatz">Auskunft, Löschung und Information am Stand oder im Mietbeleg. Bei einem Datenleck gilt die Meldepflicht (Art. 33, 34). Ein Ablauf dafür fehlt.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Dürfen Allergien gespeichert werden?</td><td data-spalte="Ansatz">Gesundheitsdaten fallen unter Art. 9. Darum nimmt der Server keine Notizen an, siehe unten. Die Skischule führt solche Angaben selbst.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="lesen">
-        <h2 id="fristen" data-kurz="Fristen und Löschen">Fristen und Löschen</h2>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Im Test löscht der Server Spuren und Funk-Protokolle nach 7 Tagen selbst. <svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Für den Betrieb ist entschieden: Der Server löscht jede Nacht selbst, eine Fachperson soll die Fristen noch bestätigen.</p>
-        <ul>
-          <li>Positionen: am Ende des Miettags löschen, außer die Person teilt ihren Tag selbst.</li>
-          <li>Funk-Protokoll: Positionen nach dem Tag entfernen, <a href="kapitel-anhang.html#g-rssi">RSSI</a> ohne Chip-Nummer behalten.</li>
-          <li>Codes: laufen um Mitternacht ab, wie es der Mietbeleg verspricht. Wie lange Name und Mietbeleg bleiben, ist offen.</li>
-          <li>Notrufe: so lange aufbewahren, wie es rechtlich nötig ist, und danach löschen. Die Dauer ist offen.</li>
-          <li>Skischule: Kursdaten mit dem Kurs löschen. Gesundheitsangaben wie Allergien sollen nicht auf den Server, die Skischule führt sie selbst. Die Schnittstelle hat heute aber ein freies Notizfeld mit höchstens 200 Zeichen. Ob es wegfällt oder eine klare Regel bekommt, ist offen, siehe <a href="kapitel-20.html#daten">Kapitel 20</a>.</li>
-          <li>Backups: verschlüsselt, und jedes verfällt nach wenigen Tagen von selbst. So sind gelöschte Daten bald auch aus den Backups verschwunden. Wie viele Tage, ist offen.</li>
-        </ul>
-        <p>Auch die App spricht mit Fremden: Kartenkacheln, Wetter und Lawinenbericht kommen heute von anderen Servern, die dabei die IP-Adresse sehen. Laut App-Repo sollen die Karten auf eigene Server wandern.</p>
-
-        <h2 id="test" data-kurz="Regeln für den Test">Regeln für den Test</h2>
-        <ul>
-          <li>Lukas erzeugt neuen Schlüssel und neue Passwörter, nie gelten die Beispielwerte.</li>
-          <li>Schlüssel, Passwörter und Tokens nie in ein Repo stellen.</li>
-          <li>Einen Chip trägt nur, wer mindestens 14 ist und vorher selbst eingewilligt hat. Jüngere Kinder machen beim Test nicht mit.</li>
-          <li>Sperre, Namensprüfung und die übrigen Funde der <a href="#pruefung">Sicherheitsprüfung</a> sind im Server umgebaut. Jeder Chip bekommt seinen eigenen Schlüssel.</li>
-          <li>Nach dem Test löscht Lukas die Datenbank <code>daten/skitag.db</code> samt ihren Begleitdateien und die Funk-Protokolle <code>daten/log-*.ndjson</code>.</li>
-        </ul>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Live-Streams öffnet die App mit einem kurzlebigen Ticket statt mit dem Anmelde-Token in der Adresse, siehe <a href="kapitel-12.html#technik">Kapitel 12</a>.</p>
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
-          <p><strong>Entschieden:</strong> Im Test schützt eine selbst gebaute Stromchiffre auf Basis von SipHash den Inhalt, ein Prüfwert die Echtheit und ein Zähler gegen Wiederholung.</p>
+          <p><strong>Entschieden:</strong> Im Test schützt eine selbst gebaute Stromchiffre auf Basis von SipHash den Inhalt, ein Prüfwert die Echtheit und ein Zähler gegen Wiederholung. Jeder Chip hat einen eigenen Schlüssel.</p>
           <p><strong>Offen:</strong> Dafür gibt es kein Sicherheitsversprechen. Es darf nur in den genannten Grenzen laufen.</p>
-          <p><strong>Entschieden für den Test:</strong> Nur Personen ab 14 mit eigener Einwilligung, ein eigener Schlüssel je Chip. Der Server ist nach der Sicherheitsprüfung vom 22. November 2026 umgebaut und löscht Spuren nach 7 Tagen, nach dem Test löscht Lukas den Rest.</p>
-          <p><strong>Entschieden für die Serie:</strong> AES-CCM statt Eigenbau, eigener Schlüssel je Chip aus dem Hauptschlüssel abgeleitet, Schlüssel-Generation beim Aufspielen, Prüfwert mit 8 Byte, jeder Befehl im Downlink einzeln geschützt, ein Token je Gateway, keine Gesundheitsdaten, nächtliches Löschen.</p>
-          <p><strong>Offen:</strong> Ob die Chip-Firmware unter RUI3 an den AES-Baustein herankommt (AES-CCM und Ausleseschutz hat der Chip laut Datenblatt), und ob die Änderungen aus der Sicherheitsprüfung am echten Chip so wirken wie am PC. AES-CCM mit eigenem Schlüssel je Chip steht schon im Werkstattbuch. Dazu Rechtsgrundlage, Verantwortung, Einwilligung der Eltern im Betrieb, Folgenabschätzung und die Dauer für Notrufe. Das Rechtliche braucht eine Fachperson vor dem Betrieb.</p>
+          <p><strong>Entschieden für den Test:</strong> Der Server ist nach der Sicherheitsprüfung vom 22. November 2026 umgebaut, jedes Gateway hat ein eigenes Token.</p>
+          <p><strong>Entschieden für die Serie:</strong> AES-CCM statt Eigenbau, eigener Schlüssel je Chip aus dem Hauptschlüssel abgeleitet, Schlüssel-Generation beim Aufspielen, Prüfwert mit 8 Byte, jeder Befehl im Downlink einzeln geschützt, ein Token je Gateway.</p>
+          <p><strong>Offen:</strong> Ob die Chip-Firmware unter RUI3 an den AES-Baustein herankommt (AES-CCM und Ausleseschutz hat der Chip laut Datenblatt), und ob die Änderungen aus der Sicherheitsprüfung am echten Chip so wirken wie am PC.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
@@ -300,19 +243,15 @@
           <li><a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">STM32WLE5xx/WLE4xx, Datenblatt DS13105 Rev 12</a>, Abschnitt 3.23 (AES mit CCM) und 3.5.1 (Ausleseschutz RDP)</li>
           <li>Übergabe „SkiTag: Netzwerk und Server“ vom 29. Oktober 2026, internes Dokument</li>
           <li>Sicherheitsprüfung Server und Gateway vom 22. November 2026, internes Dokument</li>
-          <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Verordnung (EU) 2016/679, DSGVO</a>, Art. 6, 9, 28, 35</li>
-          <li><a href="https://www.jusline.at/gesetz/dsg/paragraf/artikel2zu4">§ 4 DSG</a>, Österreich</li>
-          <li><a href="https://dsb.gv.at/sites/site0344/media/downloads/erlaeuterungen_zur_dsfa-v.pdf">Datenschutzbehörde: Erläuterungen zur Folgenabschätzung</a></li>
           <li><a href="https://thethingsnetwork.org/docs/lorawan/security">The Things Network: LoRaWAN-Sicherheit</a></li>
           <li><a href="https://www.aumasson.jp/siphash/siphash.pdf">Aumasson, Bernstein: SipHash, a fast short-input PRF</a>, 2012</li>
           <li><a href="https://csrc.nist.gov/News/2022/proposal-to-revise-sp-800-38a">NIST: Überarbeitung von SP 800-38A</a>, Zählermodus</li>
-          <li><a href="https://github.com/tobiass3/SKI-TAG/blob/main/docs/datenformat.md">Datenformat der App</a></li>
         </ul>
       </div>
 
       <div class="blaettern">
         <a href="kapitel-14.html">Zurück: Kapitel 14, Ausfallsicherheit und Betrieb</a>
-        <a href="kapitel-16.html">Weiter: Kapitel 16, Testgelände und Schultest</a>
+        <a href="kapitel-16.html">Weiter: Kapitel 16, Datenschutz</a>
       </div>
     </article>
   </main>

@@ -103,7 +103,7 @@
             <tr><td>Verbindung zum Server</td><td data-spalte="Test">WLAN, notfalls Handy-Hotspot</td><td data-spalte="Betrieb">Kabel</td></tr>
             <tr><td>Funk</td><td data-spalte="Test">Ein Kanal, 5 feste Zeitfenster von je 4 Sekunden</td><td data-spalte="Betrieb">Offen: <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>, mehrere Kanäle oder längere Abstände</td></tr>
             <tr><td>Sicherheit</td><td data-spalte="Test">Eigener Schlüssel je Chip, abgeleitet aus einem Hauptschlüssel</td><td data-spalte="Betrieb">Entschieden: AES-CCM mit eigenem Schlüssel je Chip</td></tr>
-            <tr><td>Ausgabe der Chips</td><td data-spalte="Test">Von Hand auf der Ausgabe-Seite, der Automat läuft im Testgelände</td><td data-spalte="Betrieb">Automaten, rund um die Uhr, siehe <a href="kapitel-19.html">Kapitel 19</a></td></tr>
+            <tr><td>Ausgabe der Chips</td><td data-spalte="Test">Von Hand auf der Ausgabe-Seite, der Automat läuft im Testgelände</td><td data-spalte="Betrieb">Automaten, rund um die Uhr, siehe <a href="kapitel-20.html">Kapitel 20</a></td></tr>
             <tr><td>Laden</td><td data-spalte="Test">Eine Ladebox mit 6 Plätzen, für 5 Chips und einen Ersatz</td><td data-spalte="Betrieb">Induktive Lade-Schubladen</td></tr>
             <tr><td>Daten</td><td data-spalte="Test">Server löscht Spuren und Protokolle nach 7 Tagen, nach dem Test zusätzlich von Hand</td><td data-spalte="Betrieb">Offen: Fristen und automatisches Löschen</td></tr>
           </tbody>
@@ -136,7 +136,7 @@
         <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt. Zwei Heltec stehen so in der Übergabe, wie viele Gateways am Berg wirklich stehen, ist offen. Die Teile je Chip schätzt Maximilian im Werkstattbuch auf zusammen etwa 560 € für 5 Chips, eine Stückliste mit Einzelpreisen gibt es dort noch nicht. Geplant ist am Berg ein LoRa-Gateway statt des Heltec. Wird es das, kommen seine Preise aus der Liste unten dazu, und die Gateway-Software muss dafür angepasst werden.</p>
 
         <h2 id="einkauf-betrieb" data-kurz="Einzelpreise für den Betrieb">Einzelpreise für den Betrieb</h2>
-        <p>Für das ganze Skigebiet steht noch nicht fest, wie viele Gateways und Chips es braucht. Darum stehen hier nur Einzelpreise. Wie viele Gateways es werden könnten, schätzt <a href="kapitel-09.html">Kapitel 9</a>, was das Netz zusammen kosten könnte, rechnet <a href="kapitel-18.html#kosten">Kapitel 18</a>.</p>
+        <p>Für das ganze Skigebiet steht noch nicht fest, wie viele Gateways und Chips es braucht. Darum stehen hier nur Einzelpreise. Wie viele Gateways es werden könnten, schätzt <a href="kapitel-09.html">Kapitel 9</a>, was das Netz zusammen kosten könnte, rechnet <a href="kapitel-19.html#kosten">Kapitel 19</a>.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -151,7 +151,7 @@
             <tr><td>Server vor Ort, Beispiel: Mini-PC mit Intel N100, 16 GB, 512 GB</td><td data-spalte="Einzelpreis">rund 250 bis 280 €</td><td data-spalte="Wo kaufen"><a href="https://www.smartzone.de/geekom-mini-air-12-im-test/">Test mit Preis</a></td><td data-spalte="Hinweis">Nur ein Beispiel für die Größe, einer für das ganze Netz. Ob die IT von KitzSki selbst einen Server stellt, ist offen.</td></tr>
             <tr><td>Eigene Domain mit .at</td><td data-spalte="Einzelpreis">12,08 € im ersten Jahr, danach 13,48 € pro Jahr</td><td data-spalte="Wo kaufen"><a href="https://www.ovhcloud.com/de/domains/tld/at/">OVHcloud</a></td><td data-spalte="Hinweis">Für das HTTPS-Zertifikat, laufende Kosten.</td></tr>
             <tr><td>Chip, Teile für einen Prototyp</td><td data-spalte="Einzelpreis">etwa 105 bis 112 €</td><td data-spalte="Wo kaufen"><a href="https://ma-xi.github.io/SKI-TAG-Hardware/kapitel-06.html#h-prototyp">Werkstattbuch</a></td><td data-spalte="Hinweis">Schätzung von Maximilian für den Prototyp. Was ein Chip in Serie kostet, ist offen.</td></tr>
-            <tr class="zeile-offen"><td>Lade-Schubladen und Automaten für den Verleih</td><td data-spalte="Einzelpreis" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td><td data-spalte="Wo kaufen">Hardware von Maximilian, Zahlung von Tobias</td><td data-spalte="Hinweis">Die Software des Automaten ist geschrieben, siehe <a href="kapitel-19.html">Kapitel 19</a>. Die Hardware ist nicht Teil des Netzes, der Vollständigkeit halber hier.</td></tr>
+            <tr class="zeile-offen"><td>Lade-Schubladen und Automaten für den Verleih</td><td data-spalte="Einzelpreis" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td><td data-spalte="Wo kaufen">Hardware von Maximilian, Zahlung von Tobias</td><td data-spalte="Hinweis">Die Software des Automaten ist geschrieben, siehe <a href="kapitel-20.html">Kapitel 20</a>. Die Hardware ist nicht Teil des Netzes, der Vollständigkeit halber hier.</td></tr>
           </tbody>
         </table>
       </div>
@@ -171,7 +171,7 @@
           <li>Der Chip zeigt erst Hilfe an, wenn ein Mensch übernommen hat. Eine Empfangsbestätigung allein heißt nur, dass der Server den Notruf hat, siehe <a href="kapitel-01.html#schritt-server">Kapitel 1</a>.</li>
           <li>Gäste geben Rückmeldung, ob sie Chip und App verstehen.</li>
         </ul>
-        <p>Den Testtag beschreibt <a href="kapitel-17.html">Kapitel 17</a>.</p>
+        <p>Den Testtag beschreibt <a href="kapitel-18.html">Kapitel 18</a>.</p>
 
         <h2 id="fragen" data-kurz="Wo was geklärt wird">Wo die offenen Fragen geklärt werden</h2>
         <p>Sechs Fragen bestimmen das Buch. Jede hat ein eigenes Kapitel:</p>
