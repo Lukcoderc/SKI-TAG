@@ -12,7 +12,7 @@ Static HTML, CSS and a little JS without a build step, served by GitHub Pages fr
 
 ## Users
 
-The SkiTag team: Tobias (project, business, app) and Maximilian (hardware), plus Lukas as author. They use the book as the shared reference for everything between chip and app. Readers open it while working on their own part and need to find what touches them. The first chapters assume no networking knowledge.
+The SkiTag team: Tobias (project lead, business, app) and Maximilian (hardware), plus Lukas as author (network and all software, including the chip firmware since December 2026). They use the book as the shared reference for everything between chip and app. Readers open it while working on their own part and need to find what touches them. The first chapters assume no networking knowledge.
 
 ## Product Purpose
 

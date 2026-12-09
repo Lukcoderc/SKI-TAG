@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Funkprotokoll · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Wie Chip, Gateway und Server über Funk miteinander sprechen: Pakete, Zeitfenster und Schutz.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 <script src="assets/paket.js?v=48" defer></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Funkprotokoll</h1>
-      <p class="stand">Kapitel 4 · Stand 22. November 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 4 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-03.html">Kapitel 3, Warum LoRa</a></p>
     </div>
   </div>
@@ -59,8 +59,8 @@
           </ul>
           <p><strong>Offen:</strong> Für 5 Chips reicht das Protokoll, für hunderte Chips nicht.</p>
         </div>
-        <p>SkiTag nutzt heute LoRa direkt und kein <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>. Das Protokoll ist also selbst gebaut, gemeinsam mit Maximilian. Die Regel dazu ist einfach: Es gibt nur eine Wahrheit, nämlich <code>proto.h</code> im Chip und <code>proto.js</code> im Server. Ändert jemand etwas daran, ändern beide gleichzeitig. Das gilt für den Schultest. Ob das Protokoll auch mit dem LoRa-Gateway läuft, das am Berg geplant ist, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
-        <p>Dieses Kapitel gibt den Stand der <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober wieder. Der Code der Test-Version liegt vor, ausgeführt haben wir ihn nicht. Getestet ist alles bisher nur am PC.</p>
+        <p>SkiTag nutzt heute LoRa direkt und kein <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>. Das Protokoll ist also selbst gebaut. Seit Dezember 2026 schreibt Lukas beide Seiten, die Firmware des Chips und den Server. Die Regel dazu ist einfach: Es gibt nur eine Wahrheit, nämlich <code>proto.h</code> im Chip und <code>proto.js</code> im Server. Ändert jemand etwas daran, ändern beide gleichzeitig. Das gilt für den Schultest. Ob das Protokoll auch mit dem LoRa-Gateway läuft, das am Berg geplant ist, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
+        <p>Grundlage war die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober. Heute gilt der Code: Ein Abgleich-Test lässt Chip und Server dieselben Pakete bauen und vergleicht sie Byte für Byte, zuletzt mit 46 von 46 Treffern. Im Testgelände spricht die echte Chip-Firmware mit dem echten Server, siehe <a href="kapitel-16.html#testgelaende">Kapitel 16</a>. Über echten Funk lief das Protokoll noch nie.</p>
 
         <h2 id="einstellungen" data-kurz="Die Funkeinstellungen">Die Funkeinstellungen</h2>
         <p>Chip und Gateway müssen exakt gleich eingestellt sein, sonst hören sie einander nicht. Warum diese Werte gewählt sind, steht in <a href="kapitel-03.html#sf">Kapitel 3</a>.</p>
@@ -79,7 +79,7 @@
       </div>
 
       <div class="lesen">
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Dieses Kapitel beruht auf der Übergabe. <code>proto.h</code> und <code>proto.js</code> liegen als Test-Version vor und passen zu diesem Kapitel, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg><code>proto.h</code> im Chip und <code>proto.js</code> im Server passen zu diesem Kapitel und sind gegeneinander geprüft, am PC, nicht über Funk, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
 
         <h2 id="pakete" data-kurz="Wie ein Paket aussieht">Wie ein Paket aussieht</h2>
         <p>Es gibt zwei Arten von Paketen. Der Uplink geht vom Chip zum Server und ist immer 27 Byte groß. Der <a href="kapitel-anhang.html#g-downlink">Downlink</a> geht vom Server zu den Chips und ist höchstens 34 Byte groß. Klick auf ein Feld, um zu sehen, was darin steht.</p>
@@ -135,7 +135,7 @@
         <p>Der Server schickt einem Chip nur direkt nach einem Paket genau dieses Chips etwas zurück. Das Paket darf dabei höchstens 1 Sekunde alt sein, und das Gateway sendet die Antwort nur, wenn seit dem Empfang höchstens 1,4 Sekunden vergangen sind. So landet die Antwort noch im Fenster des Chips. Die Folge: Ein Gruppenruf kann bis zu 20 Sekunden brauchen.</p>
 
         <h2 id="wortschatz" data-kurz="Ereignisse und Befehle">Ereignisse und Befehle</h2>
-        <p>Der Wortschatz ist klein. Neue Einträge werden nur gemeinsam mit Maximilian eingeführt, die Nummern 2, 4 und 5 bei den Ereignissen und 3 und 4 bei den Befehlen sind noch frei.</p>
+        <p>Der Wortschatz ist klein. Neue Einträge kommen nur in <code>proto.h</code> und <code>proto.js</code> zugleich dazu, die Nummern 2, 4 und 5 bei den Ereignissen und 3 und 4 bei den Befehlen sind noch frei.</p>
       </div>
       <div class="tabelle">
         <table>
@@ -170,13 +170,13 @@
           <thead><tr><th scope="col">Grenze</th><th scope="col">Warum sie zählt</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr class="zeile-offen"><td>Das LoRa-Gateway am Berg ist nicht geprüft.</td><td>Dieses Protokoll ist für den Heltec geschrieben. Versteht ein gekauftes Gerät es nicht, muss sich das Protokoll, das Gerät oder die Wahl für den Test am Berg ändern.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Die Chip-Nummer ist nur 1 Byte groß.</td><td>Damit gibt es höchstens 256 Nummern, im Betrieb sind aber hunderte Chips geplant. Für mehr müsste das Paket geändert werden.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>Die Chip-Nummer ist nur 1 Byte groß.</td><td>Damit gibt es höchstens 255 Chips je Schlüssel-Bereich, im Betrieb sind aber mehr geplant. Entschieden am 4. Dezember 2026: Die Nummer wird für die Serie zusammen mit AES-CCM breiter, in einer einzigen Änderung am Paket. Bis dahin gelten 255.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>Ein Notruf sendet außerhalb seines Fensters.</td><td>Er kann mit dem Paket eines anderen Chips zusammenstoßen. Die Wiederholung fängt das ab, wie gut, zeigt erst der Test.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Alle Chips teilen sich einen Schlüssel.</td><td>Mietchips gehen durch viele Hände. Wer einen Chip ausliest, könnte alle lesen und fälschen. Seit dem 22. November 2026 kann der Server jedem Chip einen eigenen Schlüssel geben, abgeleitet aus einem Hauptschlüssel, den nur er kennt. Jeder Downlink geht dann an genau einen Chip. Einspielen muss Maximilian die Schlüssel noch. Für den Betrieb bleibt ein geprüftes Verfahren wie <a href="kapitel-anhang.html#g-aes-ccm">AES-CCM</a>, siehe <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Die Quittung <code>dlAck</code> ist nur 1 Byte groß.</td><td>Der Chip bestätigt einen Befehl mit nur 1 Byte. Solange der Downlink-Zähler mit der Uhr lief, hatte dieses Byte nur 16 verschiedene Werte, und ein verlorener Befehl galt nach höchstens 16 Versuchen als angekommen, auch die <a href="kapitel-anhang.html#g-uebernahme-meldung">Übernahme-Meldung</a> (HELP 1). Das hat die Sicherheitsprüfung vom 22. November 2026 gezeigt. Seitdem zählt der Server je Downlink um eins weiter und prüft die Quittung nur gegen die letzten 255 Downlinks. Für viele Chips braucht die Quittung 2 bis 4 Byte, das ändert das Paket.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>Alle Chips teilten sich einen Schlüssel.</td><td>Mietchips gehen durch viele Hände. Wer einen Chip ausliest, könnte alle lesen und fälschen. Seit dem 22. November 2026 kann der Server jedem Chip einen eigenen Schlüssel geben, abgeleitet aus einem Hauptschlüssel, den nur er kennt. Jeder Downlink geht dann an genau einen Chip. Die Chip-Firmware nimmt den eigenen Schlüssel beim Einrichten über das Kabel an, nie über Funk. Für den Betrieb bleibt ein geprüftes Verfahren wie <a href="kapitel-anhang.html#g-aes-ccm">AES-CCM</a>, siehe <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr class="zeile-offen"><td>Die Quittung <code>dlAck</code> ist nur 1 Byte groß.</td><td>Der Chip bestätigt einen Befehl mit nur 1 Byte. Solange der Downlink-Zähler mit der Uhr lief, hatte dieses Byte nur 16 verschiedene Werte, und ein verlorener Befehl galt nach höchstens 16 Versuchen als angekommen, auch die <a href="kapitel-anhang.html#g-uebernahme-meldung">Übernahme-Meldung</a> (HELP 1). Das hat die Sicherheitsprüfung vom 22. November 2026 gezeigt. Seitdem zählt der Server je Downlink um eins weiter und prüft die Quittung nur gegen die letzten 255 Downlinks. Für viele Chips braucht die Quittung 2 bis 4 Byte, das ändert das Paket. Vorschlag: 4 Byte, das Paket wird dann 30 Byte lang.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Das Gateway erkennt keinen Notruf.</td><td>Das Ereignis ist verschlüsselt. Das Gateway kann Notrufe deshalb nicht vorziehen. <a href="kapitel-07.html#puffer">Kapitel 7</a> schlägt eine lesbare, vom Prüfwert abgedeckte Kennung vor.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Der Prüfwert ist nur 32 Bit lang.</td><td>LoRaWAN nutzt ebenfalls 32 Bit. <a href="kapitel-anhang.html#g-nist">NIST</a> erlaubt so kurze Prüfwerte nur nach einer Risikoanalyse, siehe <a href="kapitel-15.html#serie-krypto">Kapitel 15</a>. Es hängt mit der Wahl der Verschlüsselung zusammen.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Ein neu aufgespielter Chip beginnt wieder bei Zähler 0.</td><td>Wird der <a href="kapitel-anhang.html#g-flash">Flash</a> gelöscht, hält der Server alle Pakete für alt. Vielleicht braucht die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a>, also die Webseite für den Verleih der Chips, eine Funktion zum Zurücksetzen.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>Ein neu aufgespielter Chip beginnt wieder bei Zähler 0.</td><td>Wird der <a href="kapitel-anhang.html#g-flash">Flash</a> gelöscht, hält der Server alle Pakete für alt. Die Firmware setzt Zähler selbst nie zurück, auch nicht beim Aufspielen neuer Software. Geht der Flash doch verloren, setzt das Team den Zähler auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> zurück. Für die Serie gilt Kapitel 15: neuer Schlüssel bei jedem Aufspielen.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>Es gibt nur 5 feste Fenster in einem Kanal.</td><td>Mehr Chips passen so nicht in den Takt. Die Rechnung dazu steht in <a href="kapitel-05.html#fenster">Kapitel 5</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
         </table>
@@ -185,7 +185,7 @@
       <div class="lesen">
         <h2 id="regeln" data-kurz="Regeln fürs Team">Regeln fürs Team</h2>
         <ul>
-          <li>Funk-Einstellungen, Paketformat, Anzahl der Chips und Zeitfenster werden nur gemeinsam mit Maximilian geändert.</li>
+          <li>Funk-Einstellungen, Paketformat, Anzahl der Chips und Zeitfenster ändern sich nur in Chip, Gateway und Server zugleich. Was Pins, Funkmodul oder Antenne berührt, nur gemeinsam mit Maximilian.</li>
           <li>Dieses Kapitel und das Hardware-Buch müssen in diesen Punkten genau gleich sein. Bei einem Widerspruch gilt der Code.</li>
           <li>Schlüssel und Passwörter gehören nie in ein öffentliches Repo.</li>
         </ul>

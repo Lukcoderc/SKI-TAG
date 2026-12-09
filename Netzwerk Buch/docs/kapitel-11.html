@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Der Server · SkiTag Netzwerk-Buch</title>
-<meta name="description" content="Was der SkiTag-Server macht, was er bei KitzSki braucht und wie er erreichbar wird.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<meta name="description" content="Was der SkiTag-Server macht, wie er speichert, wie viel er schafft und wie er erreichbar wird.">
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Der Server</h1>
-      <p class="stand">Kapitel 11 · Stand 22. November 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 11 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-04.html">Kapitel 4, Funkprotokoll</a> · <a href="kapitel-07.html">Kapitel 7, Die Gateways</a></p>
     </div>
   </div>
@@ -48,18 +48,18 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Der Server ist die Zentrale von SkiTag. Chips und Gateways liefern nur Daten, entschieden wird hier. Dieses Kapitel erklärt, was er tut, warum er bei KitzSki steht und trotzdem aus dem Internet erreichbar sein muss.</p>
+        <p class="einstieg">Der Server ist die Zentrale von SkiTag. Chips und Gateways liefern nur Daten, entschieden wird hier. Dieses Kapitel erklärt, was er tut, wie er speichert, wie viel er schafft und warum er bei KitzSki steht und trotzdem aus dem Internet erreichbar sein muss.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
-            <li>Der Server ist die Zentrale: Hier wird geprüft und entschieden.</li>
-            <li>Er steht vor Ort bei KitzSki, bleibt für die App aber über das Internet erreichbar.</li>
-            <li>Für Notrufe gilt die Forderung: erst speichern, dann bestätigen.</li>
+            <li>Der Server ist die Zentrale: Hier wird geprüft und entschieden. Seit Dezember 2026 speichert er in einer SQLite-Datenbank.</li>
+            <li>Erst speichern, dann bestätigen: Vor jeder Empfangsbestätigung (ACK) steht der Stand fest auf der Platte.</li>
+            <li>Im Lasttest schafft er rund 3.500 Pakete pro Sekunde. Die echte Grenze ist das Funkpaket mit 255 Chips je Schlüssel.</li>
           </ul>
-          <p><strong>Offen:</strong> Freigabe durch die IT, eigene Domain, Betreuung und Backup.</p>
+          <p><strong>Offen:</strong> Freigabe durch die IT, eigene Domain, Betreuung und Backup im Betrieb.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist ein eigener Server vor Ort in der IT-Abteilung von KitzSki, kein gemieteter in der Cloud. Für den Schultest läuft derselbe Aufbau auf einem NAS, siehe <a href="kapitel-16.html#nas">Kapitel 16</a>.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Die Server-Software liegt als Test-Version vor, nicht als finale Fassung. Wir haben sie gelesen, aber nicht ausgeführt. Das meiste hier stammt aus der <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> und ist laut ihr nur am PC getestet, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist ein eigener Server vor Ort in der IT-Abteilung von KitzSki, kein gemieteter in der Cloud. Für die Tests läuft derselbe Server auf einem NAS des Teams, siehe <a href="kapitel-16.html#nas">Kapitel 16</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Lukas schreibt den Server selbst. Der Code liegt in einem privaten Repository, nicht in diesem Buch, weil dort Einstellungen für echte Geräte stehen. Stand dieses Kapitels ist die Fassung 3 vom 4. Dezember 2026. Sie besteht ihren Selbsttest und einen Lasttest und läuft seit dem 5. Dezember im Testgelände am NAS. Mit echten Chips und Gateways lief sie noch nie, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
 
         <h2 id="aufgaben" data-kurz="Was er tut">Was er tut</h2>
       </div>
@@ -67,41 +67,78 @@
         <table class="stapel">
           <thead><tr><th scope="col">Aufgabe</th><th scope="col">So läuft es</th></tr></thead>
           <tbody>
-            <tr><td>Pakete prüfen</td><td data-spalte="Ablauf">Entschlüsselt jedes Paket, prüft den Prüfwert und verwirft Duplikate.</td></tr>
+            <tr><td>Pakete prüfen</td><td data-spalte="Ablauf">Entschlüsselt jedes Paket, prüft den Prüfwert und verwirft Duplikate über den Zähler.</td></tr>
             <tr><td>Ort bestimmen</td><td data-spalte="Ablauf">Sucht die nächste Strecke im Umkreis von 40 m aus der KitzSki-Karte. Lifte bevorzugt er bei 1,5 bis 9 m/s.</td></tr>
-            <tr><td>Notruf führen</td><td data-spalte="Ablauf">Bietet ihn dem nächsten freien Mitarbeiter an, nach 60 Sekunden dem nächsten. Der ganze Ablauf steht in <a href="kapitel-13.html#eskalation">Kapitel 13</a>.</td></tr>
+            <tr><td>Notruf führen</td><td data-spalte="Ablauf">Bietet ihn dem nächsten freien Mitarbeiter an, nach 60 Sekunden dem nächsten, nach 120 Sekunden allen. Der ganze Ablauf steht in <a href="kapitel-13.html#eskalation">Kapitel 13</a>.</td></tr>
             <tr><td>Position bewerten</td><td data-spalte="Ablauf">Älter als 2 Minuten gilt als „alt“. Ohne Position gilt die des Gateways, markiert als „ungefähr“.</td></tr>
-            <tr><td>Antworten senden</td><td data-spalte="Ablauf">Über das Gateway mit dem besten <a href="kapitel-anhang.html#g-rssi">RSSI</a> der letzten 15 Minuten.</td></tr>
-            <tr><td>App bedienen</td><td data-spalte="Ablauf">Anmeldung, Gruppen, Live-Positionen, Notrufe, Lifte, Treffpunkt.</td></tr>
-            <tr><td>Chips verleihen</td><td data-spalte="Ablauf">Am Verleih gibt ein Mitarbeiter einem Gast einen Chip. Auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> (<code>/ausgabe</code>, mit Passwort) teilt er ihn einer Gruppe zu und druckt den Mietbeleg mit dem Code für die App. Bei der Rückgabe nimmt er ihn dort zurück. Die Seite zeigt außerdem Akku und Funk aller Chips und bietet das Funk-Protokoll zum Download.</td></tr>
+            <tr><td>Antworten senden</td><td data-spalte="Ablauf">Nur auf ein Paket, das höchstens 1 Sekunde alt ist, und über das Gateway, das dieses Paket zuerst gemeldet hat. Höchstens ein Downlink je Chip und 8 je Antwort.</td></tr>
+            <tr><td>App bedienen</td><td data-spalte="Ablauf">Anmeldung, Gruppen, Live-Positionen, Notrufe, Lifte, Treffpunkt, Spur und „Mein Tag“, siehe <a href="kapitel-12.html">Kapitel 12</a>.</td></tr>
+            <tr><td>Chips verleihen</td><td data-spalte="Ablauf">Über den Automaten rund um die Uhr, siehe <a href="kapitel-19.html">Kapitel 19</a>, oder von Hand auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> (<code>/ausgabe</code>, mit Passwort). Dort sieht das Team auch Akku und Funk aller Chips und lädt das Funk-Protokoll herunter.</td></tr>
+            <tr><td>Skischulen führen</td><td data-spalte="Ablauf">Büro, Lehrer und Privatlehrer sehen ihre eigenen Schüler, Leihen werden zurückgefordert, siehe <a href="kapitel-20.html">Kapitel 20</a>.</td></tr>
+            <tr><td>Selbst überwachen</td><td data-spalte="Ablauf">Gateway nach 30 Sekunden ohne Meldung „weg“, Warnung, wenn keine Mitarbeiter-App verbunden ist, Warnung nach 5 Minuten ohne Funk, obwohl Chips ausgegeben sind.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="lesen">
         <h2 id="aufbau" data-kurz="Wie er aufgebaut ist">Wie er aufgebaut ist</h2>
-        <p>Der Server läuft in Docker auf einem Rechner mit Ubuntu 24.04, geschrieben in Node.js 22 ohne npm-Pakete. Davor steht Caddy, das HTTPS übernimmt und das Zertifikat besorgt. Der Start ist ein einziger Befehl, und die Einstellungen stehen in <code>config.json</code>.</p>
+        <p>Der Server ist in Node.js 22 geschrieben und braucht kein einziges Zusatzpaket aus npm. Auch die Datenbank ist eingebaut: SQLite über <code>node:sqlite</code>, eine einzige Datei <code>skitag.db</code>. Er läuft in Docker, ohne Administratorrechte und mit schreibgeschütztem Dateisystem. Nur der Ordner <code>daten/</code> mit Datenbank und Funk-Protokoll liegt außerhalb des Containers, damit ein Update ihn nicht löscht. Die Einstellungen stehen in <code>config.json</code>, die der Container nur lesen darf.</p>
+        <p>In der Datenbank liegen der laufende Zustand (Chips, Mieten, Gruppen, Notrufe, Befehle an die Chips), die Spur in einer eigenen Tabelle <code>positions</code> mit Chip und Zeit als Schlüssel, und ein Verlauf, wer welchen Chip wann hatte. Das Funk-Protokoll landet weiter pro Tag in einer eigenen Textdatei. Spuren und Protokolle löscht der Server nach 7 Tagen selbst, siehe <a href="kapitel-15.html#fristen">Kapitel 15</a>.</p>
+
         <h2 id="speichern" data-kurz="Erst speichern, dann bestätigen">Erst speichern, dann bestätigen</h2>
-        <p>Der Zustand liegt im Speicher und wird laut Übergabe alle 5 Sekunden nach <code>daten/state.json</code> geschrieben. Das Funk-Protokoll landet pro Tag in einer eigenen Datei. Für Positionen reicht das. Für Notrufe ist es gefährlich: Stürzt der Server ab, nachdem er eine <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) gesendet hat, aber bevor er gespeichert hat, ist der Notruf weg. Der Chip wiederholt ihn dann nicht mehr als Ereignis und warnt auch nicht.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>In der ersten Test-Version ging die Empfangsbestätigung noch vor dem Speichern raus. Der neue Server vom 22. November 2026 hält diese Reihenfolge ein, erprobt ist sie nur am PC:</p>
+        <p>Stürzt der Server ab, nachdem er eine <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) gesendet hat, aber bevor er gespeichert hat, ist der Notruf weg. Der Chip wiederholt ihn dann nicht mehr und warnt auch nicht. Darum gilt eine feste Reihenfolge:</p>
         <ol>
           <li>Paket prüfen und entschlüsseln.</li>
-          <li>Den Zustand samt Notruf und Zähler in eine Hilfsdatei schreiben, mit <code>fsync</code> wirklich auf den Datenträger bringen und dann umbenennen. So liegt nach einem Absturz immer ein vollständiger Stand da. Klappt das Speichern nicht, geht keine Empfangsbestätigung raus.</li>
-          <li>Erst dann die Empfangsbestätigung in die Antwort an das Gateway legen.</li>
-          <li>Beim Start zuerst dieses Protokoll einlesen und alle offenen Notrufe weiterführen, samt Zählern. Der Zeitpunkt des Speicherns bleibt erhalten, denn von ihm hängen die späteren Fristen ab. Im Buch heißt er <a href="kapitel-anhang.html#g-t0">T0</a>, der Zeitablauf dazu steht in <a href="kapitel-13.html#eskalation">Kapitel 13</a>.</li>
+          <li>Den laufenden Zustand hält der Server im Arbeitsspeicher. Geänderte Einträge schreibt er jede Sekunde gebündelt in einer Transaktion in die Datenbank.</li>
+          <li>Steckt in der Antwort an ein Gateway eine Empfangsbestätigung, schreibt er vorher sofort, mit <code>fsync</code> bis auf den Datenträger. Klappt das nicht, antwortet er mit einem Fehler und schickt keine Empfangsbestätigung.</li>
+          <li>Beim Start liest er die Datenbank und führt alle offenen Notrufe weiter, samt Zählern und dem Zeitpunkt des Speicherns. Im Buch heißt er <a href="kapitel-anhang.html#g-t0">T0</a>, der Zeitablauf dazu steht in <a href="kapitel-13.html#eskalation">Kapitel 13</a>.</li>
         </ol>
-        <p>Das muss schnell gehen, denn das Gateway sendet eine Antwort nur bis 1,4 Sekunden nach dem Empfang. Ein NAS oder Server mit Schreibcache braucht einen Datenträger, der <code>fsync</code> wirklich einhält, sonst ist die Zusage wertlos.</p>
-        <p>Eine zweite Sicherung ist in der Test-Version schon gebaut: Der Chip meldet in jedem Paket das Status-Bit „Notruf läuft“, auch nach der Empfangsbestätigung. Sieht der Server dieses Bit und kennt keinen offenen Notruf, legt er ihn neu an. Das klappt nur, solange der Chip ein Gateway erreicht, und der ursprüngliche Zeitpunkt T0 geht dabei verloren.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Datenbank läuft im WAL-Modus: Lesen und Schreiben blockieren sich nicht, und ein Absturz verliert höchstens die letzte, noch nicht bestätigte Transaktion. Das muss schnell gehen, denn das Gateway sendet eine Antwort nur bis 1,4 Sekunden nach dem Empfang. Ein NAS oder Server mit Schreibcache braucht einen Datenträger, der <code>fsync</code> wirklich einhält, sonst ist die Zusage wertlos.</p>
+        <p>Eine zweite Sicherung kommt vom Chip: Er meldet in jedem Paket das Status-Bit „Notruf läuft“, auch nach der Empfangsbestätigung. Sieht der Server dieses Bit und kennt keinen offenen Notruf, legt er ihn neu an. Das klappt nur, solange der Chip ein Gateway erreicht, und der ursprüngliche Zeitpunkt T0 geht dabei verloren.</p>
+
+        <h2 id="nummern" data-kurz="Wie die Nummern zusammenhängen">Wie die Nummern zusammenhängen</h2>
+        <p>Der Server vergibt viele Nummern: für Ausleihen, Gruppen, Skischulen, Schüler, Codes und Anmeldungen. In der Mitte steht immer der Chip. Er hat eine feste Nummer und gehört zu jedem Zeitpunkt höchstens einer Stelle: einem Gast, einer Skischule oder einem Privatlehrer, der ihn geliehen hat. Alles andere hängt sich an diese Nummer.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Im Funkpaket ist die Chip-Nummer 1 Byte groß, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>. Der Server nimmt deshalb je Schlüssel nur die Chips 1 bis 255 an. Derselbe Chip heißt in der App <code>CHIP-0007</code> und auf dem <a href="kapitel-anhang.html#g-mietbeleg">Mietbeleg</a> „Chip 07“. Gemeint ist immer dieselbe Zahl.</p>
+      </div>
+      <figure class="schema">
+        <div class="schema-rahmen" tabindex="0" role="group" aria-label="Nummern im Server: Links die Gäste mit Ausleihe, Gruppe und den Codes je Chip, rechts die Skischulen mit Lehrern, Gruppen, Schülern und Leihen. Beide zeigen auf den Chip in der Mitte. Darunter der Verlauf, wer den Chip wann hatte, und die Spur.">
+          <svg viewBox="0 0 960 440" role="img" aria-label="Nummern im Server: Links die Gäste mit Ausleihe, Gruppe und den Codes je Chip, rechts die Skischulen mit Lehrern, Gruppen, Schülern und Leihen. Beide zeigen auf den Chip in der Mitte. Darunter der Verlauf, wer den Chip wann hatte, und die Spur." data-schema="nummern"><rect class="sb-zone" x="16" y="16" width="280" height="408"/><text class="sb-zone-name" x="34" y="46">Gäste der Bergbahn</text><rect class="sb-box" x="34" y="66" width="244" height="84"/><text class="sb-titel" x="48" y="100">Ausleihe</text><text class="sb-text" x="48" y="128">R-0012, eine je Ausgabe</text><rect class="sb-box" x="34" y="166" width="244" height="84"/><text class="sb-titel" x="48" y="200">Gruppe</text><text class="sb-text" x="48" y="228">G-3F9A1C</text><rect class="sb-box" x="34" y="266" width="244" height="140"/><text class="sb-titel" x="48" y="300">Je Chip</text><text class="sb-text" x="48" y="328">Gast-Code 7KQ2MX</text><text class="sb-text" x="48" y="354">Freundes-Code 4821</text><text class="sb-text" x="48" y="380">Token nach Anmeldung</text><rect class="sb-zone" x="664" y="16" width="280" height="408"/><text class="sb-zone-name" x="682" y="46">Skischulen</text><rect class="sb-box" x="682" y="66" width="244" height="76"/><text class="sb-titel" x="696" y="98">Skischule</text><text class="sb-text" x="696" y="124">SS- normal, PS- privat</text><rect class="sb-box" x="682" y="154" width="244" height="76"/><text class="sb-titel" x="696" y="186">Lehrer und Gruppe</text><text class="sb-text" x="696" y="212">L- mit Code, G-</text><rect class="sb-box" x="682" y="242" width="244" height="76"/><text class="sb-titel" x="696" y="274">Schüler</text><text class="sb-text" x="696" y="300">S-, ohne App-Zugang</text><rect class="sb-box" x="682" y="330" width="244" height="76"/><text class="sb-titel" x="696" y="362">Leihe</text><text class="sb-text" x="696" y="388">LH-, für Privatlehrer</text><rect class="sb-box" x="360" y="66" width="240" height="124"/><text class="sb-titel" x="376" y="102">Chip 7</text><text class="sb-text" x="376" y="132">Funk: 1 Byte, 1 bis 255</text><text class="sb-text" x="376" y="160">App: CHIP-0007</text><rect class="sb-box" x="360" y="246" width="240" height="76"/><text class="sb-titel" x="376" y="278">Verlauf</text><text class="sb-text" x="376" y="304">wer hatte ihn wann</text><rect class="sb-box" x="360" y="330" width="240" height="76"/><text class="sb-titel" x="376" y="362">Spur</text><text class="sb-text" x="376" y="388">je Chip und Zeit</text><path class="sb-linie sb-pfeil" d="M278 108H358"/><path class="sb-linie sb-pfeil" d="M278 208H318V150H358"/><path class="sb-linie sb-pfeil" d="M278 336H332V172H358"/><path class="sb-linie sb-pfeil" d="M682 104H602"/><path class="sb-linie sb-pfeil" d="M682 192H642V140H602"/><path class="sb-linie sb-pfeil" d="M682 280H652V160H602"/><path class="sb-linie sb-pfeil" d="M682 368H662V178H602"/><path class="sb-linie sb-pfeil" d="M480 190V244"/></svg>
+        </div>
+        <figcaption>Jeder Pfeil zeigt auf den Chip, den die Stelle gerade hat. Der Server lässt nie zwei Stellen zugleich zu. Wer einen Chip wann hatte, bleibt im Verlauf stehen, auch nach der Rückgabe.<span class="schema-hinweis"> Zum Ansehen seitlich wischen.</span></figcaption>
+      </figure>
+      <div class="lesen">
+        <p class="nach-tabelle">Die meisten Nummern sind ein kurzes Kürzel und sechs zufällige Zeichen. Der Server prüft vor dem Vergeben, ob es die Nummer schon gibt. Was es gibt und wo es entsteht:</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Nummer</th><th scope="col">Aufbau</th><th scope="col">Entsteht</th></tr></thead>
+          <tbody>
+            <tr><td>Chip</td><td data-spalte="Aufbau">1 bis 255, in der App <code>CHIP-0007</code></td><td data-spalte="Entsteht">Beim Einrichten, so viele wie eingetragen</td></tr>
+            <tr><td>Ausleihe</td><td data-spalte="Aufbau"><code>R-0012</code>, laufend gezählt</td><td data-spalte="Entsteht">Bei jeder Ausgabe am Verleih oder am <a href="kapitel-19.html">Automaten</a>, eine für alle Chips dieser Ausgabe</td></tr>
+            <tr><td>Gruppe der Gäste</td><td data-spalte="Aufbau"><code>G-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Bei der Ausgabe, außer der Gast tritt mit einem Freundes-Code einer Gruppe bei. Am Automaten ist die Gruppe freiwillig.</td></tr>
+            <tr><td>Skischule</td><td data-spalte="Aufbau"><code>SS-</code> normal, <code>PS-</code> privat</td><td data-spalte="Entsteht">Die Bergbahn legt sie auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> an</td></tr>
+            <tr><td>Lehrer, Kursgruppe, Schüler</td><td data-spalte="Aufbau"><code>L-</code>, <code>G-</code>, <code>S-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Das Büro der Skischule legt sie an, siehe <a href="kapitel-20.html#rollen">Kapitel 20</a></td></tr>
+            <tr><td>Leihe</td><td data-spalte="Aufbau"><code>LH-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Ein Privatlehrer holt Chips, die er zurückgeben muss, siehe <a href="kapitel-20.html#leihe">Kapitel 20</a></td></tr>
+            <tr><td>Einsatz</td><td data-spalte="Aufbau"><code>SOS-</code> oder <code>SUCHE-</code> und 4 Zeichen</td><td data-spalte="Entsteht">Notruf vom Chip oder aus der App, Suche durch einen Mitarbeiter</td></tr>
+            <tr><td>Gateway, Automat, Mitarbeiter</td><td data-spalte="Aufbau">Frei gewählt, etwa <code>E1</code></td><td data-spalte="Entsteht">Von Hand in der Einstellungsdatei, jeweils mit eigenem Token oder Code</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alles, was ein Mensch eintippt, ist ein Code aus 6 Zeichen und dazu ein Vorname: der Code vom Mietbeleg und die Codes von Büro, Lehrern, Privatlehrern und Mitarbeitern. Schüler und ihre Eltern bekommen keinen Code und keinen Zugang zur App. Die Codes nutzen nur Zeichen, die man nicht verwechselt, also kein I, O, 0 oder 1. Der Server prüft einen neuen Code gegen alle anderen Arten, so ist er beim Anmelden immer eindeutig. Danach zählt nur noch ein zufälliges Token. Bei Gästen gilt es bis zum Ende der Ausleihe, bei allen anderen bis Mitternacht. Die Regeln gegen das Raten stehen in <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Eine eigene Tabelle hält fest, wer einen Chip wann hatte: ein Gast, eine Skischule, ein Schüler, ein Lehrer oder eine Leihe, jeweils von wann bis wann. Diese Zeilen werden nie überschrieben. Nach einem Einsatz lässt sich so auch Tage später sagen, wer den Chip zu einer Uhrzeit trug.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Für mehr als 255 Chips je Schlüssel braucht das Funkpaket mehr Platz für die Nummer. Das kommt zusammen mit der stärkeren Verschlüsselung für die Serie, als eine einzige Änderung am Paketformat, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>. Server und App sind schon vorbereitet: Die Datenbank speichert die Nummer als ganze Zahl, und die Schnittstelle zur App nimmt Chip-Nummern mit bis zu 6 Ziffern an.</p>
 
         <h2 id="standort" data-kurz="Warum vor Ort, warum Internet">Warum vor Ort und trotzdem im Internet</h2>
-        <p>Vor Ort heißt: eigene Kontrolle und keine laufende Miete. Es heißt nicht: unabhängig vom Internet. Die App läuft über Mobilfunk, sie erreicht den Server also von außen. Drei Gegenstellen brauchen ihn:</p>
+        <p>Vor Ort heißt: eigene Kontrolle und keine laufende Miete. Es heißt nicht: unabhängig vom Internet. Die App läuft über Mobilfunk, sie erreicht den Server also von außen. Vier Gegenstellen brauchen ihn:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
           <thead><tr><th scope="col">Wer</th><th scope="col">Von wo</th><th scope="col">Wozu</th></tr></thead>
           <tbody>
             <tr><td>Gateways</td><td data-spalte="Von wo">Über Kabel, im Test über WLAN</td><td data-spalte="Wozu">Pakete abliefern, Antworten holen</td></tr>
-            <tr><td>Apps von Gästen und Mitarbeitern</td><td data-spalte="Von wo">Über Mobilfunk aus dem Internet</td><td data-spalte="Wozu">Positionen sehen, Notrufe annehmen</td></tr>
+            <tr><td>Apps von Gästen, Mitarbeitern und Skischulen</td><td data-spalte="Von wo">Über Mobilfunk aus dem Internet</td><td data-spalte="Wozu">Positionen sehen, Notrufe annehmen</td></tr>
+            <tr><td>Automaten</td><td data-spalte="Von wo">Über das Netz der Station</td><td data-spalte="Wozu">Chips ausgeben und zurücknehmen</td></tr>
             <tr><td>Let's Encrypt</td><td data-spalte="Von wo">Aus dem Internet oder über <a href="kapitel-anhang.html#g-dns">DNS</a></td><td data-spalte="Wozu">Prüfen, dass die Domain uns gehört</td></tr>
           </tbody>
         </table>
@@ -111,36 +148,56 @@
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Netzwerkstruktur: Die Gateways hängen über Kabel am Netz, das zum Server bei der KitzSki-IT führt. Dort stehen Caddy, der Server und seine Daten. Über Port 443 erreichen die Apps den Server aus dem Internet, Let's Encrypt stellt das Zertifikat aus.">
-          <svg viewBox="0 0 960 470" role="img" aria-label="Netzwerkstruktur: Die Gateways hängen über Kabel am Netz, das zum Server bei der KitzSki-IT führt. Dort stehen Caddy, der Server und seine Daten. Über Port 443 erreichen die Apps den Server aus dem Internet, Let's Encrypt stellt das Zertifikat aus." data-schema="netzwerk"><defs><marker id="sb-spitze" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze" d="M0 0 10 5 0 10Z"/></marker><marker id="sb-spitze-licht" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze-licht" d="M0 0 10 5 0 10Z"/></marker></defs><rect class="sb-zone" x="16" y="16" width="216" height="438"/><text class="sb-zone-name" x="34" y="46">Stationen</text><rect class="sb-zone" x="248" y="16" width="200" height="438"/><text class="sb-zone-name" x="266" y="46">Netz</text><rect class="sb-zone" x="464" y="16" width="240" height="438"/><text class="sb-zone-name" x="482" y="46">KitzSki-IT</text><rect class="sb-zone" x="720" y="16" width="224" height="438"/><text class="sb-zone-name" x="738" y="46">Internet</text><rect class="sb-box" x="34" y="74" width="180" height="80"/><text class="sb-titel" x="48" y="109.5">Gateway E1</text><text class="sb-text" x="48" y="133.5">Bergstation</text><rect class="sb-box" x="34" y="298" width="180" height="80"/><text class="sb-titel" x="48" y="333.5">Gateway E2</text><text class="sb-text" x="48" y="357.5">Bergstation</text><path class="sb-linie sb-pfeil" d="M214 114H268V200"/><path class="sb-linie sb-pfeil" d="M214 338H268V272"/><rect class="sb-box" x="266" y="200" width="164" height="72"/><text class="sb-titel" x="280" y="243">Kabel</text><text class="sb-text" x="284" y="304">Im Test noch WLAN.</text><path class="sb-linie sb-pfeil" d="M430 236H482"/><rect class="sb-box" x="482" y="200" width="204" height="72"/><text class="sb-titel" x="496" y="231.5">Caddy</text><text class="sb-text" x="496" y="255.5">HTTPS, Zertifikat</text><path class="sb-linie sb-pfeil sb-beide" d="M584 200V154"/><rect class="sb-box" x="482" y="74" width="204" height="80"/><text class="sb-titel" x="496" y="109.5">Server</text><text class="sb-text" x="496" y="133.5">Node.js in Docker</text><path class="sb-linie sb-pfeil sb-beide" d="M584 272V318"/><rect class="sb-box" x="482" y="318" width="204" height="80"/><text class="sb-titel" x="496" y="353.5">Daten</text><text class="sb-text" x="496" y="377.5">state.json, Funk-Protokoll</text><path class="sb-linie sb-pfeil sb-beide" d="M686 236H738"/><text class="sb-titel" x="692" y="184">Port 443</text><use class="sb-offen" href="#mark-offen" x="766" y="169" width="16" height="16"/><rect class="sb-box" x="738" y="200" width="188" height="72"/><text class="sb-titel" x="752" y="243">Internet</text><path class="sb-linie sb-pfeil sb-beide" d="M832 200V154"/><rect class="sb-box" x="738" y="74" width="188" height="80"/><text class="sb-titel" x="752" y="109.5">Apps</text><text class="sb-text" x="752" y="133.5">Über Mobilfunk</text><path class="sb-linie sb-pfeil sb-gestrichelt" d="M832 272V318"/><rect class="sb-box" x="738" y="318" width="188" height="80"/><text class="sb-titel" x="752" y="353.5">Let's Encrypt</text><text class="sb-text" x="752" y="377.5">Prüft die Domain</text></svg>
+          <svg viewBox="0 0 960 470" role="img" aria-label="Netzwerkstruktur: Die Gateways hängen über Kabel am Netz, das zum Server bei der KitzSki-IT führt. Dort stehen Caddy, der Server und seine Daten. Über Port 443 erreichen die Apps den Server aus dem Internet, Let's Encrypt stellt das Zertifikat aus." data-schema="netzwerk"><defs><marker id="sb-spitze" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze" d="M0 0 10 5 0 10Z"/></marker><marker id="sb-spitze-licht" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze-licht" d="M0 0 10 5 0 10Z"/></marker></defs><rect class="sb-zone" x="16" y="16" width="216" height="438"/><text class="sb-zone-name" x="34" y="46">Stationen</text><rect class="sb-zone" x="248" y="16" width="200" height="438"/><text class="sb-zone-name" x="266" y="46">Netz</text><rect class="sb-zone" x="464" y="16" width="240" height="438"/><text class="sb-zone-name" x="482" y="46">KitzSki-IT</text><rect class="sb-zone" x="720" y="16" width="224" height="438"/><text class="sb-zone-name" x="738" y="46">Internet</text><rect class="sb-box" x="34" y="74" width="180" height="80"/><text class="sb-titel" x="48" y="109.5">Gateway E1</text><text class="sb-text" x="48" y="133.5">Bergstation</text><rect class="sb-box" x="34" y="298" width="180" height="80"/><text class="sb-titel" x="48" y="333.5">Gateway E2</text><text class="sb-text" x="48" y="357.5">Bergstation</text><path class="sb-linie sb-pfeil" d="M214 114H268V200"/><path class="sb-linie sb-pfeil" d="M214 338H268V272"/><rect class="sb-box" x="266" y="200" width="164" height="72"/><text class="sb-titel" x="280" y="243">Kabel</text><text class="sb-text" x="284" y="304">Im Test noch WLAN.</text><path class="sb-linie sb-pfeil" d="M430 236H482"/><rect class="sb-box" x="482" y="200" width="204" height="72"/><text class="sb-titel" x="496" y="231.5">Caddy</text><text class="sb-text" x="496" y="255.5">HTTPS, Zertifikat</text><path class="sb-linie sb-pfeil sb-beide" d="M584 200V154"/><rect class="sb-box" x="482" y="74" width="204" height="80"/><text class="sb-titel" x="496" y="109.5">Server</text><text class="sb-text" x="496" y="133.5">Node.js in Docker</text><path class="sb-linie sb-pfeil sb-beide" d="M584 272V318"/><rect class="sb-box" x="482" y="318" width="204" height="80"/><text class="sb-titel" x="496" y="353.5">Daten</text><text class="sb-text" x="496" y="377.5">SQLite, Funk-Protokoll</text><path class="sb-linie sb-pfeil sb-beide" d="M686 236H738"/><text class="sb-titel" x="692" y="184">Port 443</text><use class="sb-offen" href="#mark-offen" x="766" y="169" width="16" height="16"/><rect class="sb-box" x="738" y="200" width="188" height="72"/><text class="sb-titel" x="752" y="243">Internet</text><path class="sb-linie sb-pfeil sb-beide" d="M832 200V154"/><rect class="sb-box" x="738" y="74" width="188" height="80"/><text class="sb-titel" x="752" y="109.5">Apps</text><text class="sb-text" x="752" y="133.5">Über Mobilfunk</text><path class="sb-linie sb-pfeil sb-gestrichelt" d="M832 272V318"/><rect class="sb-box" x="738" y="318" width="188" height="80"/><text class="sb-titel" x="752" y="353.5">Let's Encrypt</text><text class="sb-text" x="752" y="377.5">Prüft die Domain</text></svg>
         </div>
         <figcaption>Vorschlag für den Betrieb. Die Freigabe von <a href="kapitel-anhang.html#g-port">Port</a> 443 und das Netz zu den Stationen sind mit der IT noch nicht geklärt.<span class="schema-hinweis"> Zum Ansehen seitlich wischen.</span></figcaption>
       </figure>
-
       <div class="lesen">
         <h2 id="erreichbar" data-kurz="Wie er erreichbar wird">Wie er erreichbar wird</h2>
-        <p>Die Domain braucht ein gültiges Zertifikat, denn das Gateway prüft es. DuckDNS war für einen Cloud-Server gedacht. Für den Betrieb empfehlen wir eine eigene Domain und diesen Aufbau:</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Im Test macht Tailscale Funnel den Server auf dem NAS erreichbar: eine öffentliche Adresse mit Let's-Encrypt-Zertifikat, ohne offene Ports am Router. Gateway und App erreichen ihn so von überall. Die Ausgabe-Seite liegt auf einem eigenen Port, den nur Geräte im internen Netz des Teams sehen. Mehr dazu in <a href="kapitel-16.html#nas">Kapitel 16</a>.</p>
+        <p>Für den Betrieb bei KitzSki braucht die Domain ebenfalls ein gültiges Zertifikat, denn das Gateway prüft es. Wir empfehlen eine eigene Domain und diesen Aufbau:</p>
         <ol>
           <li>KitzSki gibt Port 443 für den Server frei, am besten in einem abgetrennten Netzbereich.</li>
-          <li>Caddy holt das Zertifikat über Port 80 oder über einen DNS-Eintrag.</li>
-          <li>Im Netz der Bergbahn zeigt die Domain direkt auf die interne Adresse. Gateways erreichen den Server dann auch, wenn das Internet ausfällt.</li>
+          <li>Caddy steht vor dem Server, übernimmt HTTPS und holt das Zertifikat über Port 80 oder über einen DNS-Eintrag. Die Docker-Einstellungen dafür sind schon vorbereitet.</li>
+          <li>Im Netz der Bergbahn zeigt die Domain direkt auf die interne Adresse. Gateways und Automaten erreichen den Server dann auch, wenn das Internet ausfällt.</li>
         </ol>
         <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Ob die IT das so erlaubt, ist nicht geklärt. Das ist nur ein Vorschlag.</p>
-        <p>Das Docker-Setup der Test-Version startet den Dienst nach einem Absturz von selbst neu, und <code>daten/</code> und die Zertifikate liegen außerhalb der Container, damit ein Update sie nicht löscht. Seit dem neuen Server gibt es einen Gesundheitstest: <code>/health</code> antwortet nur, wenn der Takt des Servers wirklich läuft, und Docker startet ihn sonst neu. Der Server läuft ohne Administratorrechte, und die Ausgabe-Seite ist nur im internen Netz des Teams erreichbar, siehe <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
+        <p>Docker startet den Dienst nach einem Absturz von selbst neu. <code>/health</code> antwortet nur, wenn der Takt des Servers wirklich läuft, sonst startet Docker ihn neu. Die Ausgabe-Seite ist nur im internen Netz des Teams erreichbar, siehe <a href="kapitel-15.html">Kapitel 15</a>.</p>
 
-        <h2 id="groesse" data-kurz="Wie groß er sein muss">Wie groß er sein muss</h2>
-        <p>Die Datenmenge aus dem Funk ist klein. Die Rechnung für das Funk-Protokoll nimmt rund 200 Byte pro Zeile und 8 Stunden Betrieb an, beides geschätzt:</p>
+        <h2 id="groesse" data-kurz="Wie viel er schafft">Wie viel er schafft</h2>
+        <p>Am 4. Dezember 2026 lief ein Lasttest im Cloud-Container mit 4 Rechenkernen. Er schickt erfundene Pakete wie viele Gateways auf einmal und misst, wie schnell der Server sie prüft, speichert und beantwortet:</p>
       </div>
       <div class="tabelle">
         <table>
-          <thead><tr><th scope="col">Chips</th><th scope="col">Pakete pro Sekunde</th><th scope="col">Protokoll pro Tag</th></tr></thead>
+          <thead><tr><th scope="col">Messgröße</th><th scope="col">Ergebnis</th></tr></thead>
           <tbody>
-            <tr><td>5, Test</td><td data-spalte="Pakete pro Sekunde">0,25</td><td data-spalte="Protokoll pro Tag">rund 1,4 MB</td></tr>
-            <tr><td>500</td><td data-spalte="Pakete pro Sekunde">25</td><td data-spalte="Protokoll pro Tag">rund 144 MB</td></tr>
+            <tr><td>Neue Pakete pro Sekunde</td><td data-spalte="Ergebnis">rund 3.500, das reicht rechnerisch für rund 70.000 Chips mit einem Paket alle 20 Sekunden</td></tr>
+            <tr><td>Antwortzeit je Gateway-Meldung</td><td data-spalte="Ergebnis">Median 26 ms</td></tr>
+            <tr><td>Spur eines Chips abfragen</td><td data-spalte="Ergebnis">unter 1 ms, bei 2 Millionen gespeicherten Positionen</td></tr>
+            <tr><td>Platz je Position</td><td data-spalte="Ergebnis">rund 143 Byte in der Datenbank</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Die 25 Pakete sind eine Obergrenze, die ein Kanal gar nicht erreicht, siehe <a href="kapitel-07.html#puffer">Kapitel 7</a>. Nicht der Funk begrenzt den Server, sondern die offenen Live-Verbindungen der Apps. Jede App hält mindestens einen Stream offen. Ohne HTTP/2 erlaubt ein Browser nur 6 solcher Verbindungen. Wie viele Apps der Server gleichzeitig trägt, muss ein Lasttest zeigen.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das ist gemessen, aber nicht am NAS und nicht bei KitzSki. Wie viel ein Server dort schafft, hängt von seinem Datenträger ab. Daraus und aus rund 200 Byte je Zeile im Funk-Protokoll ergibt sich für 8 Stunden Betrieb:</p>
+      </div>
+      <div class="tabelle">
+        <table>
+          <thead><tr><th scope="col">Chips</th><th scope="col">Pakete pro Sekunde</th><th scope="col">Spur pro Tag</th><th scope="col">Protokoll pro Tag</th></tr></thead>
+          <tbody>
+            <tr><td>5, Test</td><td data-spalte="Pakete pro Sekunde">0,25</td><td data-spalte="Spur pro Tag">rund 1 MB</td><td data-spalte="Protokoll pro Tag">rund 1,4 MB</td></tr>
+            <tr><td>500</td><td data-spalte="Pakete pro Sekunde">25</td><td data-spalte="Spur pro Tag">rund 103 MB</td><td data-spalte="Protokoll pro Tag">rund 144 MB</td></tr>
+            <tr><td>10.000</td><td data-spalte="Pakete pro Sekunde">500</td><td data-spalte="Spur pro Tag">rund 2 GB</td><td data-spalte="Protokoll pro Tag">rund 2,9 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Der Server ist also nicht der Engpass. Die Grenzen liegen woanders:</p>
+        <ul>
+          <li><strong>Der Funkkanal.</strong> 25 Pakete pro Sekunde erreicht ein einzelner Kanal gar nicht, siehe <a href="kapitel-07.html#puffer">Kapitel 7</a>.</li>
+          <li><strong>Die Chip-Nummer im Funkpaket.</strong> Sie hat nur 1 Byte, also höchstens 255 Chips je Schlüssel-Bereich. <svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden am 4. Dezember 2026: Die Nummer wird für die Serie zusammen mit AES-CCM breiter, in einer einzigen Änderung am Paketformat, siehe <a href="kapitel-15.html">Kapitel 15</a>. Bis dahin gelten 255 Chips je Schlüssel.</li>
+          <li><strong>Die Live-Verbindungen der Apps.</strong> Jede App hält mindestens einen Stream offen. Ohne HTTP/2 erlaubt ein Browser nur 6 solcher Verbindungen. Wie viele Apps gleichzeitig gehen, hat der Lasttest nicht gemessen.</li>
+        </ul>
 
         <h2 id="betrieb" data-kurz="Was noch offen ist">Was noch offen ist</h2>
         <p>Ein Server für Notrufe braucht jemanden, der ihn betreut. Das ist noch nicht geregelt:</p>
@@ -151,7 +208,7 @@
           <tbody>
             <tr class="zeile-offen"><td>Platz, Strom und Anschluss bei der IT</td><td data-spalte="Warum">Ohne das steht nichts. Dazu gehört die Frage nach einer Notstromversorgung.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Wer ist zuständig</td><td data-spalte="Warum">Im Betrieb muss jemand erreichbar sein, wenn der Server ausfällt. Das Team kann das nicht rund um die Uhr leisten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Sicherung</td><td data-spalte="Warum"><code>state.json</code> und Protokolle brauchen ein Backup. Entschieden ist: verschlüsselt, und jedes verfällt nach wenigen Tagen, damit es zu den Löschfristen aus <a href="kapitel-15.html#fristen">Kapitel 15</a> passt. Wo es liegt und wie viele Tage, ist offen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Sicherung</td><td data-spalte="Warum">Die Datenbank und die Protokolle brauchen ein Backup. Im Test sichert das Update-Skript vor jedem Update Einstellungen und Daten am NAS. Für den Betrieb entschieden ist: verschlüsselt, und jedes Backup verfällt nach wenigen Tagen, damit es zu den Löschfristen aus <a href="kapitel-15.html#fristen">Kapitel 15</a> passt. Wo es liegt und wie viele Tage, ist offen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Aktualisierungen</td><td data-spalte="Warum">Wann darf der Server neu starten, ohne einen Notruf zu gefährden? Am ehesten außerhalb der Liftzeiten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Karten</td><td data-spalte="Warum">Laut Präsentation laufen die Karten schon auf eigenen Servern, in der App stehen aber noch fremde Kartenkacheln.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
@@ -161,15 +218,17 @@
       <div class="lesen">
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
-          <p><strong>Entschieden:</strong> Eigener Server vor Ort bei KitzSki, mit Docker und Caddy. Das Paket bleibt gleich, nur der Standort ändert sich.</p>
-          <p><strong>Geschätzt:</strong> Die Funkdaten sind klein: Bei 500 Chips sind es rund 25 Pakete pro Sekunde und rund 144 MB Protokoll am Tag.</p>
-          <p><strong>Entschieden:</strong> Erst speichern, dann bestätigen ist im neuen Server gebaut, am PC geprüft, auf echter Hardware noch nicht.</p>
-          <p><strong>Offen:</strong> Freigabe durch die IT, eigene Domain, Betreuung und Backup.</p>
+          <p><strong>Entschieden:</strong> Eigener Server vor Ort bei KitzSki, mit Docker und SQLite. Im Test läuft derselbe Server am NAS hinter Tailscale Funnel.</p>
+          <p><strong>Entschieden:</strong> Erst speichern, dann bestätigen ist gebaut: jede Sekunde gebündelt, vor jeder Empfangsbestätigung sofort mit fsync. Geprüft am PC und im Testgelände, mit echter Hardware noch nicht.</p>
+          <p><strong>Geschätzt:</strong> Der Server schafft im Lasttest rund 3.500 Pakete pro Sekunde. Die Grenze liegt beim Funk und bei 255 Chips je Schlüssel.</p>
+          <p><strong>Offen:</strong> Freigabe durch die IT, eigene Domain, Betreuung und Backup im Betrieb.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
         <ul class="quellen">
+          <li>Server-Code Fassung 3 und Lasttest vom 4. Dezember 2026, privates Repository des Teams</li>
           <li>Übergabe „SkiTag: Netzwerk und Server“ vom 29. Oktober 2026, internes Dokument</li>
+          <li><a href="https://www.sqlite.org/wal.html">SQLite: Write-Ahead Logging</a></li>
           <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventSource">MDN: EventSource</a>, Grenze ohne HTTP/2</li>
           <li><a href="https://letsencrypt.org/certificates/">ISRG-Stammzertifikate</a>, Let's Encrypt</li>
         </ul>

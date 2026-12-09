@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>SkiTag in 5 Minuten · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="SkiTag kurz erklärt: was es ist, wie ein Notruf ankommt, was steht und was noch fehlt.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>SkiTag in 5 Minuten</h1>
-      <p class="stand">Überblick · Stand 2. November 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Überblick · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
     </div>
   </div>
 </header>
@@ -81,11 +81,13 @@
           <thead><tr><th scope="col">Bereich</th><th scope="col">Heute</th><th scope="col">Fehlt noch</th></tr></thead>
           <tbody>
             <tr><td>Funk</td><td data-spalte="Heute">LoRa ist festgelegt, das eigene Protokoll ist für den ersten Test geschrieben</td><td data-spalte="Fehlt">Für hunderte Chips reicht es nicht</td></tr>
-            <tr><td>Gateways</td><td data-spalte="Heute">Software für den Heltec V3 ist geschrieben. Am Berg stehen sie an einer Gondelstation</td><td data-spalte="Fehlt">Gerät, Anzahl und welche Station</td></tr>
-            <tr><td>Server</td><td data-spalte="Heute">Test-Version ist geschrieben, Standort vor Ort bei KitzSki ist entschieden</td><td data-spalte="Fehlt">Noch nie auf echter Hardware gelaufen</td></tr>
-            <tr><td>App</td><td data-spalte="Heute">Sieht fertig aus, läuft aber mit Beispieldaten</td><td data-spalte="Fehlt">Alarm bei gesperrtem Handy</td></tr>
+            <tr><td>Chip-Firmware</td><td data-spalte="Heute">Geschrieben, läuft im Testgelände als Programm mit nachgestelltem Funk</td><td data-spalte="Fehlt">Auf dem echten Chip</td></tr>
+            <tr><td>Gateways</td><td data-spalte="Heute">Software für den Heltec V3 ist geschrieben und läuft im Testgelände. Am Berg stehen sie an einer Gondelstation</td><td data-spalte="Fehlt">Gerät, Anzahl und welche Station</td></tr>
+            <tr><td>Server</td><td data-spalte="Heute">Fassung 3 mit Datenbank, Skischulen und Automat läuft am NAS. Standort vor Ort bei KitzSki ist entschieden</td><td data-spalte="Fehlt">Noch nie mit echten Chips und Gateways gelaufen, Freigabe der IT</td></tr>
+            <tr><td>App</td><td data-spalte="Heute">Sieht fertig aus. Test-Codes zeigen Beispieldaten, echte Codes laufen gegen den Server im Testgelände</td><td data-spalte="Fehlt">Alarm bei gesperrtem Handy</td></tr>
             <tr><td>Reichweite</td><td data-spalte="Heute">Nur gerechnet, 5 bis 15 km bei freier Sicht geschätzt</td><td data-spalte="Fehlt">Jede Messung am Berg</td></tr>
             <tr><td>Sicherheit</td><td data-spalte="Heute">Selbst gebautes Verfahren nur für Prüf-Chips, kein Sicherheitsversprechen</td><td data-spalte="Fehlt">Geprüftes Verfahren und rechtliche Prüfung</td></tr>
+            <tr><td>Verleih</td><td data-spalte="Heute">Software des Automaten und Skischulen sind gebaut, Preise stehen fest</td><td data-spalte="Fehlt">Fächer, Kartenterminal</td></tr>
           </tbody>
         </table>
       </div>
@@ -102,7 +104,7 @@
         </ul>
 
         <h2 id="wer" data-kurz="Wer macht was">Wer macht was</h2>
-        <p>Maximilian ist für Hardware und Chip-Software zuständig, Lukas für Gateways und Server, Tobias für App und Wirtschaft.</p>
+        <p>Maximilian baut die Hardware, Lukas schreibt die Software für Chip, Gateway, Server und Automat, Tobias leitet das Projekt und macht die App.</p>
 
         <h2 id="zeitplan" data-kurz="Wie es weitergeht">Wie es weitergeht</h2>
         <p>Im Jänner 2027 sollen die Prototypen fertig sein, im Februar oder März folgt der Testtag am Berg. Danach geht es Schritt für Schritt bis zum Start im Skigebiet in der Saison 27/28.</p>

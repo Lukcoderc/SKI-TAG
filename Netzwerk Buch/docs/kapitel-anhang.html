@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Anhang · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Kosten, offene Punkte, Glossar und alle Quellen des SkiTag Netzwerk-Buchs.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Anhang</h1>
-      <p class="stand">Anhang · Stand 2. November 2026</p>
+      <p class="stand">Anhang · Stand 9. Dezember 2026</p>
     </div>
   </div>
 </header>
@@ -50,25 +50,26 @@
         <p class="einstieg">Hier steht zum Nachschlagen, was über das ganze Buch verteilt ist: die Kosten, die wichtigsten Begriffe und sämtliche Quellen. Die offenen Punkte stehen unter <a href="kapitel-entscheidungen.html">Entscheidungen und offene Punkte</a>.</p>
 
                 <h2 id="nachweis" data-kurz="Was geprüft ist">Was geprüft ist und was nicht</h2>
-        <p>Die Ordner <code>firmware/</code> und <code>server/</code>, <code>proto.h</code>, <code>proto.js</code> und <code>config.h</code> sind nicht in diesem Repository, sondern im Paket <code>skitag-test.zip</code>. Das Paket ist der Stand für den ersten Test, nicht die finale Firmware. Wir haben es gelesen, aber nichts daraus ausgeführt.</p>
+        <p>Der Code für Chip, Gateway, Server und Automat ist nicht in diesem Repository, sondern im privaten Repository des Teams, weil dort Einstellungen für echte Geräte stehen. Lukas schreibt ihn. Das erste Test-Paket vom Oktober 2026 ist überholt. Stand dieser Tabelle ist der 9. Dezember 2026.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
           <thead><tr><th scope="col">Bereich</th><th scope="col">Grundlage im Buch</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr><td>Rechner, Karte, Formeln dieses Buchs</td><td data-spalte="Grundlage">Vorhandener Code in <code>docs/assets/</code>, geprüft mit <code>tools/</code></td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-fest"/></svg>Fest</td></tr>
-            <tr><td>App und ihre Endpunkte</td><td data-spalte="Grundlage">Öffentliches App-Repo gelesen, Stand 29. Oktober 2026, nicht ausgeführt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
-            <tr class="zeile-offen"><td>Paketformat, Verschlüsselung, Zähler</td><td data-spalte="Grundlage">Test-Version gelesen, nicht ausgeführt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Gateway-Software, Bibliotheken, Puffer</td><td data-spalte="Grundlage">Test-Version gelesen, nicht ausgeführt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Server, Speicherung, Eskalation, Selbsttest mit 58 Prüfungen</td><td data-spalte="Grundlage">Test-Version gelesen, nicht ausgeführt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Docker, Caddy, Zertifikate</td><td data-spalte="Grundlage">Test-Version gelesen, nicht ausgeführt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Chip-Software und Hardware</td><td data-spalte="Grundlage">Test-Version gelesen, nicht ausgeführt</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr><td>App und ihre Endpunkte</td><td data-spalte="Grundlage">App-Repo von Tobias gelesen, gemischte Fassung läuft im Testgelände gegen den Server</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
+            <tr><td>Paketformat, Verschlüsselung, Zähler</td><td data-spalte="Grundlage">Chip und Server bauen dieselben Pakete, Abgleich Byte für Byte mit 46 von 46 Treffern, am PC</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
+            <tr><td>Gateway-Software, Puffer, Antworten</td><td data-spalte="Grundlage">Übersetzt, läuft im Testgelände als Linux-Programm mit nachgestelltem Funk und WLAN</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
+            <tr><td>Server, Datenbank, Eskalation, Skischulen, Automat</td><td data-spalte="Grundlage">Selbsttest und Lasttest bestanden, läuft seit 5. Dezember 2026 am NAS</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
+            <tr><td>Docker, Tailscale Funnel, Zertifikat</td><td data-spalte="Grundlage">Läuft am NAS, Zertifikatskette am PC geprüft, am Heltec nicht</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
+            <tr><td>Chip-Firmware</td><td data-spalte="Grundlage">Tests am PC bestanden (Protokoll und Speicher, ganzer Ablauf mit nachgestellter Zeit), läuft im Testgelände. Mit dem echten RUI3 nicht gebaut</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
+            <tr class="zeile-offen"><td>Alles auf echter Hardware und über echten Funk</td><td data-spalte="Grundlage">Noch nie gelaufen, das zeigt erst der Schultest</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr><td>Funk am Berg</td><td data-spalte="Grundlage">Nur gerechnet, nichts gemessen</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Für eine echte Prüfung fehlen der Test-Bauplan, die Hardware und ein Lauf des Codes. Bis dahin gelten die Angaben aus der Übergabe als nicht erprobt.</p>
+        <p class="nach-tabelle">Was im Testgelände läuft, ist am PC und am NAS geprüft, mit echtem Code, aber nachgestelltem Funk. Für eine echte Prüfung fehlen die Hardware und der Funk. Bis dahin gilt nichts davon als am Gerät erprobt.</p>
 
         <h2 id="kosten" data-kurz="Kosten">Kosten</h2>
         <p>Alle Beträge ohne Versand. Die Rechnung für den Schultest steht in <a href="kapitel-16.html#material">Kapitel 16</a>, die Einkaufsliste für den Test am Berg in <a href="kapitel-02.html#einkauf-test">Kapitel 2</a>, die für die Serie in <a href="kapitel-18.html#kosten">Kapitel 18</a>.</p>
@@ -102,6 +103,7 @@
             <tr id="g-aes-ccm"><td>AES-CCM</td><td data-spalte="Bedeutung">Standardverfahren, das mit AES verschlüsselt und einen Prüfwert erzeugt. Empfehlung für die Serie.</td></tr>
             <tr id="g-angabe"><td>Angabe</td><td data-spalte="Bedeutung">Aufgabenstellung für dieses Buch. Daher stammen die Fragen aus Kapitel 2.</td></tr>
             <tr id="g-ausgabe-seite"><td>Ausgabe-Seite</td><td data-spalte="Bedeutung">Webseite des Servers für den Verleih, mit Passwort. Dort gibt ein Mitarbeiter einem Gast einen Chip, teilt ihn einer Gruppe zu und druckt den Mietbeleg mit dem Code für die App. Bei der Rückgabe nimmt er ihn dort zurück. Außerdem zeigt sie Akku und Funk aller Chips und das Funk-Protokoll. Im Code heißt sie <code>/ausgabe</code>.</td></tr>
+            <tr id="g-automat"><td>Automat</td><td data-spalte="Bedeutung">Gerät, an dem Gäste den Chip rund um die Uhr mieten und zurückgeben. Spricht mit dem Server über eigene Wege unter <code>/kiosk</code>. Siehe <a href="kapitel-19.html">Kapitel 19</a>.</td></tr>
             <tr id="g-bauplan"><td>Bauplan</td><td data-spalte="Bedeutung">Test-Bauplan, die Anleitung des Teams für den Aufbau des Tests. Liegt diesem Buch nicht vor.</td></tr>
             <tr id="g-bearer"><td>Bearer</td><td data-spalte="Bedeutung">Art, ein Passwort oder Token im Kopf einer Anfrage mitzuschicken.</td></tr>
             <tr id="g-bereitschaft"><td>Bereitschaft</td><td data-spalte="Bedeutung">Vorschlag: eine erreichbare Person, die bei technischen Störungen benachrichtigt wird.</td></tr>
@@ -120,7 +122,7 @@
             <tr id="g-docker"><td>Docker</td><td data-spalte="Bedeutung">Verpackt den Server samt Umgebung, damit er überall gleich läuft.</td></tr>
             <tr id="g-downlink"><td>Downlink</td><td data-spalte="Bedeutung">Paket vom Server zu den Chips, das letzte Stück per Funk vom Gateway, bis 34 Byte. Das Gateway hört währenddessen nichts.</td></tr>
             <tr id="g-dsgvo"><td>DSGVO</td><td data-spalte="Bedeutung">Datenschutz-Grundverordnung der EU.</td></tr>
-            <tr id="g-duckdns"><td>DuckDNS</td><td data-spalte="Bedeutung">Kostenloser Dienst für einen Namen im Internet.</td></tr>
+            <tr id="g-duckdns"><td>DuckDNS</td><td data-spalte="Bedeutung">Kostenloser Dienst für einen Namen im Internet. War für den ersten Test geplant, ersetzt durch Tailscale Funnel.</td></tr>
             <tr id="g-duty-cycle"><td>Duty Cycle</td><td data-spalte="Bedeutung">Anteil der Zeit, in der ein Gerät senden darf. Unser Band erlaubt 10 % oder ein Verfahren mit Kanalprüfung, der Chip nutzt rund 1,1 %, das Gateway ist auf 8,3 % begrenzt.</td></tr>
             <tr id="g-eirp"><td>EIRP, ERP</td><td data-spalte="Bedeutung">Abgestrahlte Leistung: Sender plus Antennengewinn minus Kabelverlust. EIRP bezieht sich auf einen Kugelstrahler, ERP auf einen Dipol und liegt 2,15 dB darunter.</td></tr>
             <tr id="g-empfangsbestaetigung"><td>Empfangsbestätigung</td><td data-spalte="Bedeutung">Rückmeldung vom Server an den Chip: Der Notruf ist angekommen. Heißt nicht, dass ein Mensch ihn gesehen hat. Im Protokoll heißt sie ACK.</td></tr>
@@ -140,11 +142,12 @@
             <tr id="g-ladebox"><td>Ladebox</td><td data-spalte="Bedeutung">Box, in der die Chips geladen werden. Dort sendet ein Chip nur alle 60 Sekunden.</td></tr>
             <tr id="g-leitstand"><td>Leitstand</td><td data-spalte="Bedeutung">Vorschlag: eine ständig besetzte Stelle der Bergbahn für Notrufe. Noch nicht geplant oder vereinbart. Sie wird bei T0 + 120 s und bei Störungen sofort informiert.</td></tr>
             <tr id="g-let-s-encrypt"><td>Let's Encrypt</td><td data-spalte="Bedeutung">Kostenlose Stelle für Zertifikate, die das Gateway beim Server prüft.</td></tr>
+            <tr id="g-leihe"><td>Leihe</td><td data-spalte="Bedeutung">Ausgabe von Chips an einen Privatlehrer, ohne Zahlung, mit Rückgabe bis Liftschluss plus 30 Minuten. Siehe <a href="kapitel-20.html#leihe">Kapitel 20</a>.</td></tr>
             <tr id="g-lora"><td>LoRa</td><td data-spalte="Bedeutung">Funkverfahren mit großer Reichweite und wenig Daten.</td></tr>
             <tr id="g-lorawan"><td>LoRaWAN</td><td data-spalte="Bedeutung">Fertiges Netzprotokoll auf LoRa-Basis mit mehreren Kanälen und eigenen Schlüsseln pro Gerät. SkiTag nutzt im Schultest LoRa direkt, nicht LoRaWAN. Für den Test am Berg ist das offen.</td></tr>
             <tr id="g-mac"><td>MAC, Prüfwert</td><td data-spalte="Bedeutung">Kurzer Wert, der zeigt, dass ein Paket echt und unverändert ist.</td></tr>
-            <tr id="g-mietbeleg"><td>Mietbeleg</td><td data-spalte="Bedeutung">Beleg, den ein Gast beim Ausleihen eines Chips bekommt, mit dem Code für die App.</td></tr>
-            <tr id="g-nas"><td>NAS</td><td data-spalte="Bedeutung">Netzwerkspeicher. Im Schultest läuft darauf der Server.</td></tr>
+            <tr id="g-mietbeleg"><td>Mietbeleg</td><td data-spalte="Bedeutung">Beleg, den ein Gast beim Ausleihen eines Chips bekommt, am Automaten immer gedruckt, mit Code, Freundes-Code und QR-Code für die App.</td></tr>
+            <tr id="g-nas"><td>NAS</td><td data-spalte="Bedeutung">Netzwerkspeicher. Auf dem NAS des Teams laufen der Server und das Testgelände.</td></tr>
             <tr id="g-nist"><td>NIST</td><td data-spalte="Bedeutung">US-Normungsbehörde, deren Regeln für Verschlüsselung weit verbreitet sind.</td></tr>
             <tr id="g-nonce"><td>Nonce</td><td data-spalte="Bedeutung">Einmalwert für einen Schlüssel, bei AES-CCM 7 bis 13 Byte. Wiederholt er sich, bricht der Schutz.</td></tr>
             <tr id="g-pitch"><td>Pitch-Präsentation</td><td data-spalte="Bedeutung">Interne Vorstellung des Projekts mit 21 Folien.</td></tr>
@@ -153,7 +156,9 @@
             <tr id="g-praeambel"><td>Präambel</td><td data-spalte="Bedeutung">Vorlauf eines Funkpakets, an dem der Empfänger es erkennt.</td></tr>
             <tr id="g-proto"><td>proto.h, proto.js</td><td data-spalte="Bedeutung">Dateien, die das Funkprotokoll im Chip und im Server festlegen.</td></tr>
             <tr id="g-push"><td>Push</td><td data-spalte="Bedeutung">Nachricht aufs Handy, auch wenn die App geschlossen ist.</td></tr>
+            <tr id="g-request-id"><td>requestId</td><td data-spalte="Bedeutung">Eigene Nummer jeder schreibenden Anfrage des Automaten. Kommt dieselbe Nummer wieder, antwortet der Server mit dem ersten Ergebnis, damit nichts doppelt passiert.</td></tr>
             <tr id="g-replay"><td>Replay</td><td data-spalte="Bedeutung">Angriff, bei dem ein aufgezeichnetes Paket später noch einmal gesendet wird. Der Zähler soll das verhindern.</td></tr>
+            <tr id="g-rolle"><td>Rolle</td><td data-spalte="Bedeutung">Was jemand nach der Anmeldung sehen und tun darf: Gast, Bergbahn, Skischul-Büro, Lehrer, Privatlehrer. Siehe <a href="kapitel-20.html#rollen">Kapitel 20</a>.</td></tr>
             <tr id="g-rssi"><td>RSSI</td><td data-spalte="Bedeutung">Stärke eines empfangenen Signals in dBm. Gut ab −115 dBm, knapp ab −125 dBm.</td></tr>
             <tr id="g-rundstrahler"><td>Rundstrahler</td><td data-spalte="Bedeutung">Antenne, die waagrecht in alle Richtungen gleich strahlt, etwa ein senkrechter Stab. Nach oben und unten strahlt sie kaum. Das Gegenteil ist eine Richtantenne.</td></tr>
             <tr id="g-rx1"><td>RX1, RX2</td><td data-spalte="Bedeutung">Die beiden Antwortfenster eines LoRaWAN-Geräts. RX2 liegt in Europa auf 869,525 MHz, Standard ist dort SF12.</td></tr>
@@ -161,10 +166,13 @@
             <tr id="g-siphash"><td>SipHash</td><td data-spalte="Bedeutung">Hash-Funktion mit Schlüssel für kurze Eingaben. Keine Verschlüsselung, SkiTag baut daraus Prüfwert und Schlüsselstrom.</td></tr>
             <tr id="g-snr"><td>SNR</td><td data-spalte="Bedeutung">Abstand des Signals zum Rauschen. Je größer, desto sauberer der Empfang.</td></tr>
             <tr id="g-spreading-factor"><td>Spreading Factor</td><td data-spalte="Bedeutung">Regler zwischen Reichweite und Sendezeit: Höher reicht weiter, sendet aber länger.</td></tr>
+            <tr id="g-sqlite"><td>SQLite</td><td data-spalte="Bedeutung">Kleine Datenbank in einer einzigen Datei, in Node.js eingebaut. Darin speichert der Server seit Dezember 2026. Siehe <a href="kapitel-11.html#aufbau">Kapitel 11</a>.</td></tr>
             <tr id="g-sse"><td>SSE</td><td data-spalte="Bedeutung">Server-Sent Events, Live-Stream vom Server zur App.</td></tr>
             <tr id="g-stromchiffre"><td>Stromchiffre</td><td data-spalte="Bedeutung">Verschlüsselung, bei der ein Schlüsselstrom per XOR mit den Daten verknüpft wird.</td></tr>
             <tr id="g-sync-word"><td>Sync-Word</td><td data-spalte="Bedeutung">Kennung am Anfang eines Funkpakets, die fremde Netze ausblendet.</td></tr>
+            <tr id="g-tailscale-funnel"><td>Tailscale Funnel</td><td data-spalte="Bedeutung">Dienst, der einen Rechner im eigenen Netz über eine öffentliche HTTPS-Adresse mit Zertifikat erreichbar macht, ohne offene Ports am Router. So ist der Server am NAS im Test erreichbar.</td></tr>
             <tr id="g-t0"><td>T0</td><td data-spalte="Bedeutung">Zeitpunkt, an dem der Server einen Notruf dauerhaft gespeichert hat. Ab hier zählen Weitergabe und Leitstand.</td></tr>
+            <tr id="g-testgelaende"><td>Testgelände</td><td data-spalte="Bedeutung">Aufbau am NAS, in dem Server, Automat, Simulator, App und die echte Firmware von Chip und Gateway zusammenlaufen, mit nachgestelltem Funk. Siehe <a href="kapitel-16.html#testgelaende">Kapitel 16</a>.</td></tr>
             <tr id="g-tls"><td>TLS</td><td data-spalte="Bedeutung">Verschlüsselung, die hinter HTTPS steckt.</td></tr>
             <tr id="g-token"><td>Token</td><td data-spalte="Bedeutung">Zufälliger Zugangsnachweis, den eine App nach der Anmeldung mitschickt.</td></tr>
             <tr id="g-uebergabe"><td>Übergabe</td><td data-spalte="Bedeutung">Dokument „SkiTag: Netzwerk und Server“ vom 29. Oktober 2026 mit dem Stand des Projekts. Viele Aussagen im Buch stammen daraus.</td></tr>

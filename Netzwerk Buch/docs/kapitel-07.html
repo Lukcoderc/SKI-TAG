@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Die Gateways · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Welche Hardware die Gateways im Test nutzen, wie ihre Software aufgebaut ist und wie sie aufgestellt werden.">
-<link rel="stylesheet" href="assets/book.css?v=51">
-<link rel="stylesheet" href="assets/druck.css?v=51" media="print">
-<script src="assets/book.js?v=51" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=52">
+<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
+<script src="assets/book.js?v=52" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,7 +23,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Die Gateways</h1>
-      <p class="stand">Kapitel 7 · Stand 2. November 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 7 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-04.html">Kapitel 4, Funkprotokoll</a> · <a href="kapitel-05.html">Kapitel 5, Sendeintervall und Kapazität</a> · <a href="kapitel-06.html">Kapitel 6, Rückkanal zum Chip</a></p>
     </div>
   </div>
@@ -77,7 +77,7 @@
         <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest. Es ist ausdrücklich die Version V3, <strong>nicht V4</strong>: Die Gateway-Software ist für den V3-Chipsatz gebaut.</p>
 
         <h2 id="software" data-kurz="Wie die Software aufgebaut ist">Wie die Software aufgebaut ist</h2>
-        <p>Der folgende Abschnitt beschreibt die Software laut <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a>. Sie liegt nicht in diesem Repository. Wir haben die Test-Version gelesen, aber nicht ausgeführt, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>. Laut Übergabe liegt die Gateway-Software im Paket <code>skitag-test.zip</code> im Ordner <code>firmware/skitag_empfaenger</code>, kompiliert mit ESP32-Core 3.0.7 für das Board „Heltec WiFi LoRa 32(V3)“, mit den Bibliotheken RadioLib, ArduinoJson und U8g2. Eingestellt wird sie über <code>config.h</code>: ein Name (E1, E2), bis zu drei WLANs (etwa ein Hütten-WLAN und ein Handy-Hotspot als Rückfall), die Server-Adresse, ein eigenes Gateway-Passwort und die Funkeinstellungen, die exakt zu denen des Chips passen müssen.</p>
+        <p>Die Gateway-Software schreibt Lukas, Stand dieses Abschnitts ist die Fassung 2.1.0 vom 22. November 2026. Sie liegt im privaten Repository des Teams, nicht in diesem Buch. Gebaut wird sie mit PlatformIO für das Board „Heltec WiFi LoRa 32(V3)“, mit den Bibliotheken RadioLib, ArduinoJson und U8g2. Eingestellt wird sie über eine eigene Datei, die nie ins Repository geht, oder später über die serielle Konsole: ein Name (E1, E2), bis zu drei WLANs (etwa ein Hütten-WLAN und ein Handy-Hotspot als Rückfall), die Server-Adresse und ein eigenes <a href="kapitel-anhang.html#g-token">Token</a>. Die Funkeinstellungen stehen fest im Code und passen exakt zu denen des Chips.</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Aufbau der Gateway-Software: Der Funk läuft auf Kern 1 und gibt Pakete über eine Warteschlange an das Netz auf Kern 0. Das Netz schickt sie an den Server und puffert bis zu 60 Pakete.">
@@ -89,20 +89,23 @@
         <table class="stapel">
           <thead><tr><th scope="col">Teil der Software</th><th scope="col">Aufgabe</th></tr></thead>
           <tbody>
-            <tr><td data-spalte="Teil">Funk, auf Kern 1</td><td data-spalte="Aufgabe">nimmt nur echte SkiTag-Pakete an (0xA7, 27 Byte), reicht sie über eine Warteschlange weiter, muss nie auf das Netz warten</td></tr>
-            <tr><td data-spalte="Teil">Netz, auf Kern 0</td><td data-spalte="Aufgabe">schickt jedes Paket mit <a href="kapitel-anhang.html#g-rssi">RSSI</a>, SNR und Alter als <code>POST /gw/up</code> mit Bearer-Passwort an den Server; die Antwort enthält die Downlinks, die dann gesendet werden</td></tr>
+            <tr><td data-spalte="Teil">Funk, auf Kern 1</td><td data-spalte="Aufgabe">nimmt jedes Paket mit der SkiTag-Kennung 0xA7 an, die Länge prüft erst der Server. So übersteht das Gateway eine Änderung am Paket. Reicht die Pakete über eine Warteschlange weiter und muss nie auf das Netz warten.</td></tr>
+            <tr><td data-spalte="Teil">Netz, auf Kern 0</td><td data-spalte="Aufgabe">schickt jedes neue Paket sofort mit <a href="kapitel-anhang.html#g-rssi">RSSI</a>, SNR und Alter als <code>POST /gw/up</code> mit Token an den Server. Die Verbindung bleibt offen, damit die Antwort schnell genug zurück ist. Die Antwort enthält die Downlinks, je Downlink mit der Nummer des Chips.</td></tr>
             <tr><td data-spalte="Teil">Puffer</td><td data-spalte="Aufgabe">fällt das WLAN kurz aus, sammelt das Gateway bis zu 60 Pakete, statt sie zu verwerfen</td></tr>
+            <tr><td data-spalte="Teil">Antworten</td><td data-spalte="Aufgabe">sendet einen Downlink nur, wenn genau dieser Chip vor höchstens 1,4 Sekunden zu hören war, sonst verwirft es ihn. Nur Downlinks mit SkiTag-Kennung, höchstens 8 je Antwort.</td></tr>
+            <tr><td data-spalte="Teil">Sendezeit</td><td data-spalte="Aufgabe">höchstens 300 Sekunden pro gleitender Stunde, unter der Grenze des Bands von 360 Sekunden, siehe <a href="kapitel-06.html">Kapitel 6</a></td></tr>
+            <tr><td data-spalte="Teil">Störsender</td><td data-spalte="Aufgabe">misst jede Sekunde das Grundrauschen im Kanal und meldet es mit jedem Lebenszeichen</td></tr>
             <tr><td data-spalte="Teil">Lebenszeichen</td><td data-spalte="Aufgabe">kommen keine neuen Pakete, meldet sich das Gateway trotzdem alle 10 Sekunden am Server</td></tr>
-            <tr><td data-spalte="Teil">Bildschirm</td><td data-spalte="Aufgabe">zeigt WLAN-Status, Server ok oder Fehler, Paketzähler und den zuletzt gehörten Chip mit Signalstärke</td></tr>
+            <tr><td data-spalte="Teil">Bildschirm</td><td data-spalte="Aufgabe">zeigt WLAN-Status, Server ok mit Antwortzeit oder Fehler (etwa „TOKEN FALSCH“), Paketzähler, Puffer und den zuletzt gehörten Chip mit Signalstärke</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Die Verbindung zum Server ist verschlüsselt (<a href="kapitel-anhang.html#g-tls">TLS</a>). Damit das Gateway sicher ist, mit dem echten Server zu sprechen, prüft es dessen Zertifikat von Let's Encrypt. Hängt das Gateway 60 Sekunden lang, startet eine eingebaute Überwachung es neu, der <a href="kapitel-anhang.html#g-watchdog">Watchdog</a>.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden, aber am PC geschrieben. Laut Übergabe ist diese Software fertig, lief aber noch nie auf echter Hardware. Erst der Schultest mit dem Heltec zeigt, ob sie auf dem Board so läuft wie geplant.</p>
+        <p class="nach-tabelle">Die Verbindung zum Server ist verschlüsselt (<a href="kapitel-anhang.html#g-tls">TLS</a>). Damit das Gateway sicher ist, mit dem echten Server zu sprechen, prüft es dessen Zertifikat von Let's Encrypt und stellt dafür nach jedem WLAN-Aufbau seine Uhr. Es spricht nur <code>https://</code>, folgt keiner Weiterleitung und geht nie in ein offenes WLAN. Selbst nimmt es keine Verbindungen an: kein Webserver, kein Update über das Netz. Die Konsole ändert nichts ohne PIN. Hängt das Gateway 60 Sekunden lang, startet eine eingebaute Überwachung es neu, der <a href="kapitel-anhang.html#g-watchdog">Watchdog</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden und geschrieben. Die Software übersetzt ohne Fehler und läuft im <a href="kapitel-16.html#testgelaende">Testgelände</a> als Linux-Programm mit nachgestelltem Funk und WLAN. Auf dem Heltec selbst lief sie noch nie. Erst der Schultest zeigt, ob sie auf dem Board so läuft wie geplant.</p>
 
         <h2 id="puffer" data-kurz="Puffer und Vorrang">Puffer und Vorrang</h2>
-        <p>Ist das WLAN weg, hält das Gateway laut Übergabe bis zu 60 Pakete zurück, je Paket 27 Byte plus RSSI, SNR und Alter. Bei vollem Puffer fallen in der Test-Version die neuesten Pakete weg. Wie schnell er voll ist, hängt davon ab, wie viele Pakete ein Gateway überhaupt dekodieren kann:</p>
+        <p>Ist das WLAN weg, hält das Gateway bis zu 60 Pakete zurück, je Paket 27 Byte plus RSSI, SNR und Alter. Genau gleiche Pakete zählen nur einmal. Bei vollem Puffer fällt das älteste Paket der Chip-Nummer weg, die die meisten Plätze belegt. So verdrängt eine Flut unter einer Nummer die anderen Chips nicht. Wie schnell er voll ist, hängt davon ab, wie viele Pakete ein Gateway überhaupt dekodieren kann:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -146,17 +149,18 @@
         <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt. Diese Aufstellung ist ein erster Plan, nicht gemessen: Wärmeschutzglas kann Funk stark dämpfen, eine Antenne außerhalb des Fensters wäre besser. Ob das an den Bergstationen so möglich ist, klärt Kapitel 10.</p>
 
         <h2 id="mehrere-gateways" data-kurz="Wenn mehrere Gateways gleichzeitig hören">Wenn mehrere Gateways gleichzeitig hören</h2>
-        <p>Hören mehrere Gateways denselben Chip, verwirft der Server das doppelte Paket über den Zähler, siehe <a href="kapitel-04.html">Kapitel 4</a>. Für Befehle an den Chip merkt sich der Server, welches Gateway ihn in den letzten 15 Minuten am besten empfangen hat, und schickt den <a href="kapitel-anhang.html#g-downlink">Downlink</a> über genau dieses.</p>
+        <p>Hören mehrere Gateways denselben Chip, verwirft der Server das doppelte Paket über den Zähler, siehe <a href="kapitel-04.html">Kapitel 4</a>. Für Befehle an den Chip nimmt der Server das Gateway, dessen Meldung des neuesten Pakets zuerst ankommt, und schickt den <a href="kapitel-anhang.html#g-downlink">Downlink</a> nur über dieses. Das zweite Gateway sendet nichts, so stoßen die Antworten nicht zusammen. Früher galt das Gateway mit dem besten Empfang der letzten 15 Minuten. Das konnte eine Empfangsbestätigung bis zu 60 Sekunden aufhalten, wenn der Chip inzwischen nur noch ein anderes Gateway erreichte.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
           <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
-            <tr class="zeile-offen"><td data-spalte="Punkt">Welches Gateway kommt an den Berg?</td><td data-spalte="Warum">Geplant ist ein LoRa-Gateway. Die Software aus der Übergabe ist aber für den Heltec gebaut, und ob gekaufte Geräte unser Protokoll annehmen, ist nicht geprüft, siehe <a href="kapitel-10.html#geraete">Kapitel 10</a>.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td data-spalte="Punkt">Welches Gateway kommt an den Berg?</td><td data-spalte="Warum">Geplant ist ein LoRa-Gateway. Die Gateway-Software ist aber für den Heltec gebaut, und ob gekaufte Geräte unser Protokoll annehmen, ist nicht geprüft, siehe <a href="kapitel-10.html#geraete">Kapitel 10</a>.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td data-spalte="Punkt">Fällt ein Gateway aus, passiert nichts automatisch.</td><td data-spalte="Warum">Die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a>, die Webseite für den Verleih der Chips, zeigt es nach 30 Sekunden nur als „weg“. Soll jemand benachrichtigt werden, und überlappen sich die Gateways so, dass einer den anderen ersetzen kann?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td data-spalte="Punkt">Die Software lief noch nie auf echter Hardware.</td><td data-spalte="Warum">Erprobt sind nur Simulator und PC. Erst das Flashen und der Test mit Maximilians Muster-Chip zeigen, ob Funk, WLAN-Wechsel und Watchdog auf dem Board wie geplant arbeiten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td data-spalte="Punkt">Uhrzeit und Stammzertifikate im Gateway.</td><td data-spalte="Warum">Um ein Zertifikat zu prüfen, braucht das Gateway eine richtige Uhrzeit, und die Stammzertifikate stehen fest in <code>zertifikate.h</code>. Wechselt Let's Encrypt seine Stammzertifikate, braucht das Gateway neue Software. In der Test-Version stellt das Gateway keine Uhrzeit ein. Ob die Gültigkeit des Zertifikats dann geprüft wird, wissen wir nicht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td data-spalte="Punkt">Zertifikat für den eigenen Server bei KitzSki.</td><td data-spalte="Warum">DuckDNS war für den ursprünglich gemieteten Cloud-Server gedacht. Steht der Server stattdessen vor Ort bei KitzSki, braucht das Gateway eine Lösung für <a href="kapitel-anhang.html#g-dns">DNS</a> und Zertifikat, um sich sicher zu melden. Näher dazu in Kapitel 11.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td data-spalte="Punkt">Die Software lief noch nie auf echter Hardware.</td><td data-spalte="Warum">Erprobt sind nur PC und Testgelände. Erst das Aufspielen und der Test mit dem Muster-Chip zeigen, ob Funk, WLAN-Wechsel und Watchdog auf dem Board wie geplant arbeiten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td data-spalte="Punkt">Stammzertifikate im Gateway.</td><td data-spalte="Warum">Um ein Zertifikat zu prüfen, braucht das Gateway eine richtige Uhrzeit, und die Stammzertifikate stehen fest in <code>zertifikate.h</code>. Wechselt Let's Encrypt seine Stammzertifikate, braucht das Gateway neue Software. Die Uhr stellt das Gateway seit November 2026 nach jedem WLAN-Aufbau. Ob der Arduino-Kern die Gültigkeitsdaten des Zertifikats wirklich prüft, ist nicht geprüft.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td data-spalte="Punkt">Zertifikat für den eigenen Server bei KitzSki.</td><td data-spalte="Warum">Im Test löst Tailscale Funnel das am NAS. Steht der Server vor Ort bei KitzSki, braucht das Gateway eine Lösung für <a href="kapitel-anhang.html#g-dns">DNS</a> und Zertifikat, um sich sicher zu melden. Näher dazu in Kapitel 11.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td data-spalte="Punkt">Token und WLAN-Passwort im Flash.</td><td data-spalte="Warum">Sie liegen unverschlüsselt im Gateway. Wer es mitnimmt, kann sie mit einem USB-Kabel auslesen. Abhilfe wäre die Flash-Verschlüsselung des ESP32-S3, die sich nie mehr rückgängig machen lässt und erst für die Serie gedacht ist. Bis dahin: Gateway abschließen und bei Verlust das Token am Server sperren.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
         </table>
       </div>
@@ -166,12 +170,13 @@
         <div class="urteil">
           <p><strong>Entschieden:</strong> Im Schultest ist ein Heltec WiFi LoRa 32 V3 das Gateway. Beim Test am Berg stehen die Gateways an einer Gondelstation.</p>
           <p><strong>Offen:</strong> Welches Gateway am Berg zum Einsatz kommt. Geplant ist ein LoRa-Gateway, die Anzahl steht nicht fest.</p>
-          <p><strong>Entschieden:</strong> Die Software trennt Funk und Netz auf zwei Kernen, damit der Funk nie auf das Netz warten muss, und puffert bis zu 60 Pakete bei einem WLAN-Ausfall. Fertig geschrieben ist sie, geprüft nur am PC.</p>
-          <p><strong>Offen:</strong> Ob sie auf echter Hardware wie geplant läuft, was bei einem Gateway-Ausfall geschehen soll, und wie sich das Gateway beim eigenen Server statt in der Cloud sicher anmeldet.</p>
+          <p><strong>Entschieden:</strong> Die Software trennt Funk und Netz auf zwei Kernen, damit der Funk nie auf das Netz warten muss, und puffert bis zu 60 Pakete bei einem WLAN-Ausfall. Geschrieben ist sie, geprüft am PC und im Testgelände, nicht auf dem Heltec.</p>
+          <p><strong>Offen:</strong> Ob sie auf echter Hardware wie geplant läuft, was bei einem Gateway-Ausfall geschehen soll, und wie sich das Gateway beim eigenen Server bei KitzSki sicher anmeldet.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
         <ul class="quellen">
+          <li>Gateway-Software 2.1.0 und Anleitung, privates Repository des Teams</li>
           <li>Übergabe „SkiTag: Netzwerk und Server“ vom 29. Oktober 2026, internes Dokument</li>
           <li><a href="https://heltec.org/project/wifi-lora-32-v3/">Heltec WiFi LoRa 32(V3)</a>, Produktseite</li>
           <li><a href="https://github.com/jgromes/RadioLib">RadioLib</a> und <a href="https://github.com/olikraus/u8g2">U8g2</a>, verwendete Bibliotheken</li>
