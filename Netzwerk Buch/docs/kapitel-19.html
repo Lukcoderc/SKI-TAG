@@ -6,10 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Ausblick auf den Betrieb · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Was sich vom Test zum Betrieb mit hunderten Chips ändern muss und was das kostet.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
-<script src="assets/serienkosten.js?v=48" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -70,7 +69,7 @@
             <tr><td>Funk</td><td data-spalte="Heute">Ein Kanal, 5 feste Fenster</td><td data-spalte="Serie">Mehrere Kanäle, kürzere Sendezeit, Notruf auf einem eigenen Kanal im Band 869,40 bis 869,65 MHz</td><td data-spalte="Kapitel">5</td></tr>
             <tr><td>Protokoll</td><td data-spalte="Heute">Eigenes Protokoll, 256 Chip-Nummern</td><td data-spalte="Serie"><a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a> als erster Kandidat, oder eigenes Protokoll mit längerer Nummer</td><td data-spalte="Kapitel">3, 4</td></tr>
             <tr><td>Rückkanal</td><td data-spalte="Heute">Antwort direkt nach dem Paket</td><td data-spalte="Serie">Nur für Ereignisse, keine Bestätigung jeder Position</td><td data-spalte="Kapitel">6</td></tr>
-            <tr><td>Gateways</td><td data-spalte="Heute">Im Test an einer Gondelstation, geplant ist ein LoRa-Gateway</td><td data-spalte="Serie">Rund 4 bis 21 Geräte außen, mit Kabel und Blitzschutz</td><td data-spalte="Kapitel">9, 10</td></tr>
+            <tr><td>Gateways</td><td data-spalte="Heute">Im Test zwei Heltec V3 an einer Gondelstation</td><td data-spalte="Serie">Rund 4 bis 21 Geräte außen, mit Kabel und Blitzschutz</td><td data-spalte="Kapitel">9, 10</td></tr>
             <tr><td>Gateway-Puffer</td><td data-spalte="Heute">60 Pakete ohne Vorrang</td><td data-spalte="Serie">Drei Klassen, je Chip nur die neueste Position, lesbare Kennung im Kopf</td><td data-spalte="Kapitel">7</td></tr>
             <tr><td>Server</td><td data-spalte="Heute">Ein Rechner, Speicherung vor der <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) nicht belegt</td><td data-spalte="Serie">Erst speichern, dann bestätigen, zweiter Rechner oder schneller Ersatz, Überwachung, <a href="kapitel-anhang.html#g-bereitschaft">Bereitschaft</a></td><td data-spalte="Kapitel">11, 14</td></tr>
             <tr><td>Alarmierung</td><td data-spalte="Heute">Web-App ohne Push, keine Zustellung sichtbar</td><td data-spalte="Serie">Echte App mit Push, Rückmeldung der App, zweiter Weg über den Leitstand</td><td data-spalte="Kapitel">12</td></tr>
@@ -128,32 +127,7 @@
         <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Empfehlung für die Planung: LoRaWAN plus eigener Notruf-Kanal ist der am weitesten tragende Kandidat, entschieden ist nichts. Ob ein Gateway den zusätzlichen Kanal hört und wie schnell Notrufe so ankommen, muss ein Versuch nach dem Test zeigen. Ob die Geräte in Österreich so betrieben werden dürfen, ist für den konkreten Aufbau mit der Fernmeldebehörde zu klären.</p>
 
         <h2 id="kosten" data-kurz="Was das Netz kosten könnte">Was das Netz kosten könnte</h2>
-        <p>Für eine erste Größenordnung kannst du die Annahmen selbst einstellen. Der Gerätepreis ist ein Händlerpreis aus <a href="kapitel-10.html#geraete">Kapitel 10</a>. Zubehör, Montage und Server sind nur Annahmen ohne Angebot, darum stehen sie am Anfang auf 0 €.</p>
-      </div>
-      <section class="rechner" aria-label="Rechner für die Kosten des Netzes">
-        <div class="rechner-regler"><label for="ser-anzahl">Gateways: <output id="ser-anzahl-wert"></output></label><input id="ser-anzahl" type="range" min="2" max="30" step="1" value="12"></div>
-        <div class="rechner-regler"><label for="ser-preis">Preis je Gerät: <output id="ser-preis-wert"></output></label><input id="ser-preis" type="range" min="200" max="1000" step="10" value="540"></div>
-        <div class="rechner-regler"><label for="ser-zubehoer">Zubehör und Montage je Gateway, Annahme: <output id="ser-zubehoer-wert"></output></label><input id="ser-zubehoer" type="range" min="0" max="1000" step="50" value="0"></div>
-        <div class="rechner-regler"><label for="ser-server">Server einmalig, Annahme: <output id="ser-server-wert"></output></label><input id="ser-server" type="range" min="0" max="5000" step="100" value="0"></div>
-        <dl class="rechner-werte">
-          <div><dt>Gateways gesamt</dt><dd id="ser-gateways"></dd></div>
-          <div><dt>Netz gesamt</dt><dd id="ser-gesamt"></dd></div>
-        </dl>
-        <p class="rechner-text">Ohne laufende Kosten für Mobilfunk, Strom, Domain und Betreuung.</p>
-      </section>
-      <div class="tabelle nur-ohne-js">
-        <table>
-          <thead><tr><th scope="col">Gateways</th><th scope="col">Nur die Geräte, je rund 540 €</th></tr></thead>
-          <tbody>
-            <tr><td>4, jeder Punkt hört eines</td><td data-spalte="Nur die Geräte, je rund 540 €">rund 2 160 €</td></tr>
-            <tr><td>12, jeder Punkt hört zwei</td><td data-spalte="Nur die Geräte, je rund 540 €">rund 6 480 €</td></tr>
-            <tr><td>21, mit mehr Reserve</td><td data-spalte="Nur die Geräte, je rund 540 €">rund 11 340 €</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Die Anzahl stammt aus dem Modell in <a href="kapitel-09.html#wieviele">Kapitel 9</a>, nicht aus einer Messung. Die Kosten wandern in das Buch von Tobias, hier stehen sie nur als Rahmen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Nach dem Modell aus <a href="kapitel-09.html#wieviele">Kapitel 9</a> braucht das Gebiet 4 bis 21 Außen-Gateways. Nur die Geräte kosten dann rund 2&nbsp;000 bis 11&nbsp;000&nbsp;€. Den Rechner dazu und alle Einzelpreise gibt es in <a href="kapitel-22.html#serie">Kapitel 22</a>.</p>
 
         <h2 id="reihenfolge" data-kurz="In welcher Reihenfolge">In welcher Reihenfolge</h2>
         <ol>

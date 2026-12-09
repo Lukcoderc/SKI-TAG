@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Die Gateways · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Welche Hardware die Gateways im Test nutzen, wie ihre Software aufgebaut ist und wie sie aufgestellt werden.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -56,12 +56,12 @@
             <li>Im Schultest ist es ein Heltec V3. Am Berg stehen die Gateways an einer Gondelstation.</li>
             <li>Die Software trennt Funk und Netz und puffert bis zu 60 Pakete, wenn das WLAN ausfällt.</li>
           </ul>
-          <p><strong>Offen:</strong> Welches Gerät kommt an den Berg? Geplant ist ein LoRa-Gateway.</p>
+          <p><strong>Offen:</strong> Welche Geräte kommen im Betrieb an den Berg, und nehmen sie unser Protokoll an?</p>
         </div>
         <p>Wie viele Gateways ein ganzes Skigebiet braucht und wo genau sie stehen sollen, klären erst Kapitel 8 bis 10. Hier geht es nur um das einzelne Gerät.</p>
 
         <h2 id="hardware" data-kurz="Die Hardware im Test">Die Hardware im Test</h2>
-        <p>Im Schultest ist das Gateway ein kleines Funkboard, der Heltec V3. Beim Test am Berg stehen die Gateways an einer Gondelstation. Geplant ist dort ein LoRa-Gateway, Gerät und Anzahl stehen nicht fest. Ein Gateway auf Heltec-Basis braucht drei Teile, zusammen knapp 56€:</p>
+        <p>Im Schultest ist das Gateway ein kleines Funkboard, der Heltec V3. Auch beim Test am Berg stehen zwei Heltec V3, an einer Gondelstation. Sie sind nur für den Test, im Betrieb kommen gekaufte Außen-Gateways. Ein Gateway auf Heltec-Basis braucht drei Teile, zusammen rund 51 €, die Preise stehen in <a href="kapitel-22.html#test-berg">Kapitel 22</a>:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -155,7 +155,7 @@
         <table class="stapel">
           <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
-            <tr class="zeile-offen"><td data-spalte="Punkt">Welches Gateway kommt an den Berg?</td><td data-spalte="Warum">Geplant ist ein LoRa-Gateway. Die Gateway-Software ist aber für den Heltec gebaut, und ob gekaufte Geräte unser Protokoll annehmen, ist nicht geprüft, siehe <a href="kapitel-10.html#geraete">Kapitel 10</a>.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td data-spalte="Punkt">Welche Gateways kommen im Betrieb an den Berg?</td><td data-spalte="Warum">Im Test sind es zwei Heltec V3. Für den Betrieb kommen gekaufte Geräte, und ob sie unser Protokoll annehmen, ist nicht geprüft, siehe <a href="kapitel-10.html#geraete">Kapitel 10</a>.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td data-spalte="Punkt">Fällt ein Gateway aus, passiert nichts automatisch.</td><td data-spalte="Warum">Die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a>, die Webseite für den Verleih der Chips, zeigt es nach 30 Sekunden nur als „weg“. Soll jemand benachrichtigt werden, und überlappen sich die Gateways so, dass einer den anderen ersetzen kann?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td data-spalte="Punkt">Die Software lief noch nie auf echter Hardware.</td><td data-spalte="Warum">Erprobt sind nur PC und Testgelände. Erst das Aufspielen und der Test mit dem Muster-Chip zeigen, ob Funk, WLAN-Wechsel und Watchdog auf dem Board wie geplant arbeiten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td data-spalte="Punkt">Stammzertifikate im Gateway.</td><td data-spalte="Warum">Um ein Zertifikat zu prüfen, braucht das Gateway eine richtige Uhrzeit, und die Stammzertifikate stehen fest in <code>zertifikate.h</code>. Wechselt Let's Encrypt seine Stammzertifikate, braucht das Gateway neue Software. Die Uhr stellt das Gateway seit November 2026 nach jedem WLAN-Aufbau. Ob der Arduino-Kern die Gültigkeitsdaten des Zertifikats wirklich prüft, ist nicht geprüft.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
@@ -169,7 +169,7 @@
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
           <p><strong>Entschieden:</strong> Im Schultest ist ein Heltec WiFi LoRa 32 V3 das Gateway. Beim Test am Berg stehen die Gateways an einer Gondelstation.</p>
-          <p><strong>Offen:</strong> Welches Gateway am Berg zum Einsatz kommt. Geplant ist ein LoRa-Gateway, die Anzahl steht nicht fest.</p>
+          <p><strong>Offen:</strong> Welche Gateways im Betrieb am Berg stehen und wie viele. Im Test sind es zwei Heltec V3.</p>
           <p><strong>Entschieden:</strong> Die Software trennt Funk und Netz auf zwei Kernen, damit der Funk nie auf das Netz warten muss, und puffert bis zu 60 Pakete bei einem WLAN-Ausfall. Geschrieben ist sie, geprüft am PC und im Testgelände, nicht auf dem Heltec.</p>
           <p><strong>Offen:</strong> Ob sie auf echter Hardware wie geplant läuft, was bei einem Gateway-Ausfall geschehen soll, und wie sich das Gateway beim eigenen Server bei KitzSki sicher anmeldet.</p>
         </div>

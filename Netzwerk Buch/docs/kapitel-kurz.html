@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>SkiTag in 5 Minuten · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="SkiTag kurz erklärt: was es ist, wie ein Notruf ankommt, was steht und was noch fehlt.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -64,16 +64,8 @@
         <p>Das lässt sich in <a href="kapitel-01.html#signalweg">Kapitel 1</a> Schritt für Schritt ansehen.</p>
 
         <h2 id="system" data-kurz="Das System">Das System auf einen Blick</h2>
-        <p>Das Bild zeigt alle Teile und wo sie stehen, so wie es für den Betrieb geplant ist. Der Chip funkt zum Gateway am Berg, das Gateway reicht das Paket über Kabel an den Server bei KitzSki weiter, und der Server erreicht die Apps über Internet und Mobilfunk.</p>
-      </div>
-      <figure class="schema">
-        <div class="schema-rahmen" tabindex="0" role="group" aria-label="Gesamtbild von SkiTag im geplanten Betrieb: Der Chip funkt per LoRa zum Gateway am Berg. Nur auf diesem Stück wird gefunkt. Das Gateway ist über Kabel mit dem Server bei KitzSki verbunden, der Server erreicht die Apps über Internet und Mobilfunk. Der Weg eines Notrufs ist hervorgehoben.">
-          <svg viewBox="0 0 960 340" role="img" aria-label="Gesamtbild von SkiTag im geplanten Betrieb: Der Chip funkt per LoRa zum Gateway am Berg. Nur auf diesem Stück wird gefunkt. Das Gateway ist über Kabel mit dem Server bei KitzSki verbunden, der Server erreicht die Apps über Internet und Mobilfunk. Der Weg eines Notrufs ist hervorgehoben." data-schema="architektur"><defs><marker id="sb-spitze" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze" d="M0 0 10 5 0 10Z"/></marker><marker id="sb-spitze-licht" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze-licht" d="M0 0 10 5 0 10Z"/></marker></defs><rect class="sb-zone" x="16" y="16" width="440" height="308"/><text class="sb-zone-name" x="34" y="46">Am Berg</text><rect class="sb-zone" x="472" y="16" width="196" height="308"/><text class="sb-zone-name" x="490" y="46">Bei KitzSki</text><rect class="sb-zone" x="684" y="16" width="260" height="308"/><text class="sb-zone-name" x="702" y="46">Unterwegs</text><text class="sb-text" x="702" y="68">über Internet und Mobilfunk</text><rect class="sb-box" x="36" y="110" width="150" height="160"/><text class="sb-titel" x="52" y="152">Chip</text><text class="sb-text" x="52" y="182">Ohne SIM-Karte</text><text class="sb-text" x="52" y="206">GPS und ein Knopf</text><text class="sb-text" x="52" y="230">Sendet alle 20 s</text><rect class="sb-box" x="296" y="110" width="150" height="160"/><text class="sb-titel" x="312" y="152">Gateway</text><text class="sb-text" x="312" y="182">Hört den Chip</text><text class="sb-text" x="312" y="206">Liest nichts mit</text><text class="sb-text" x="312" y="230">Reicht nur weiter</text><rect class="sb-box" x="502" y="110" width="146" height="160"/><text class="sb-titel" x="518" y="152">Server</text><text class="sb-text" x="518" y="182">Prüft das Paket</text><text class="sb-text" x="518" y="206">Wählt, wer hilft</text><text class="sb-text" x="518" y="230">Steht bei KitzSki</text><rect class="sb-box" x="704" y="86" width="220" height="92"/><text class="sb-titel" x="718" y="127.5">App für Gäste</text><text class="sb-text" x="718" y="151.5">Gruppe, Karte, Treffpunkt</text><rect class="sb-box" x="704" y="206" width="220" height="92"/><text class="sb-titel" x="718" y="247.5">App für Mitarbeiter</text><text class="sb-text" x="718" y="271.5">Notruf sehen, annehmen</text><path class="sb-linie sb-licht sb-beide" d="M186 190H296"/><text class="sb-text" x="204" y="178">LoRa-Funk</text><text class="sb-text" x="204" y="214">869,525 MHz</text><path class="sb-linie sb-licht sb-beide" d="M446 190H502"/><text class="sb-text" x="454" y="178">Kabel</text><path class="sb-linie sb-licht sb-beide" d="M648 190H676V252H704"/><path class="sb-linie sb-pfeil" d="M676 190V132H704"/></svg>
-        </div>
-        <figcaption>So ist der Betrieb geplant: Gefunkt wird nur zwischen Chip und Gateway. Vom Gateway zum Server geht es über Kabel, vom Server zu den Apps über Internet und Mobilfunk. Im Test läuft das Stück vom Gateway zum Server noch über WLAN. Hervorgehoben ist der Weg eines Notrufs, in beide Richtungen.<span class="schema-hinweis"> Zum Ansehen seitlich wischen.</span></figcaption>
-      </figure>
+        <p>Der Chip funkt zum Gateway am Berg, das Gateway reicht das Paket über Kabel an den Server bei KitzSki weiter, und der Server erreicht die Apps über Internet und Mobilfunk. Gefunkt wird nur zwischen Chip und Gateway. Das Bild mit allen Teilen steht in <a href="kapitel-01.html#system">Kapitel 1</a>.</p>
 
-      <div class="lesen">
         <h2 id="stand-heute" data-kurz="Was steht, was fehlt">Was steht und was fehlt</h2>
       </div>
       <div class="tabelle">
@@ -82,7 +74,7 @@
           <tbody>
             <tr><td>Funk</td><td data-spalte="Heute">LoRa ist festgelegt, das eigene Protokoll ist für den ersten Test geschrieben</td><td data-spalte="Fehlt">Für hunderte Chips reicht es nicht</td></tr>
             <tr><td>Chip-Firmware</td><td data-spalte="Heute">Geschrieben, läuft im Testgelände als Programm mit nachgestelltem Funk</td><td data-spalte="Fehlt">Auf dem echten Chip</td></tr>
-            <tr><td>Gateways</td><td data-spalte="Heute">Software für den Heltec V3 ist geschrieben und läuft im Testgelände. Am Berg stehen sie an einer Gondelstation</td><td data-spalte="Fehlt">Gerät, Anzahl und welche Station</td></tr>
+            <tr><td>Gateways</td><td data-spalte="Heute">Software für den Heltec V3 ist geschrieben und läuft im Testgelände. Beim Test am Berg stehen zwei an einer Gondelstation, nur für den Test</td><td data-spalte="Fehlt">Geräte für den Betrieb, welche Station</td></tr>
             <tr><td>Server</td><td data-spalte="Heute">Fassung 3 mit Datenbank, Skischulen und Automat läuft am NAS. Standort vor Ort bei KitzSki ist entschieden</td><td data-spalte="Fehlt">Noch nie mit echten Chips und Gateways gelaufen, Freigabe der IT</td></tr>
             <tr><td>App</td><td data-spalte="Heute">Sieht fertig aus. Test-Codes zeigen Beispieldaten, echte Codes laufen gegen den Server im Testgelände</td><td data-spalte="Fehlt">Alarm bei gesperrtem Handy</td></tr>
             <tr><td>Reichweite</td><td data-spalte="Heute">Nur gerechnet, 5 bis 15 km bei freier Sicht geschätzt</td><td data-spalte="Fehlt">Jede Messung am Berg</td></tr>

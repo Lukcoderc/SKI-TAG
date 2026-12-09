@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Testplan Februar 2027 · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Was vor dem Testtag fertig sein muss, was geprüft wird und wann ein Test bestanden ist.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -68,7 +68,7 @@
           <thead><tr><th scope="col">Schritt</th><th scope="col">Wer</th><th scope="col">Fertig, wenn</th></tr></thead>
           <tbody>
             <tr><td>1. Schultest</td><td data-spalte="Wer">Lukas</td><td data-spalte="Fertig">1 Heltec V3 ist da, Checkliste aus <a href="kapitel-17.html#checkliste">Kapitel 17</a> abgehakt</td></tr>
-            <tr><td>2. Gateways für den Berg</td><td data-spalte="Wer">Lukas</td><td data-spalte="Fertig">Gerät ist gewählt und da, geplant ist ein LoRa-Gateway</td></tr>
+            <tr><td>2. Gateways für den Berg</td><td data-spalte="Wer">Lukas</td><td data-spalte="Fertig">2 Heltec V3 mit Antenne und Netzteil sind da</td></tr>
             <tr><td>3. Server bei KitzSki</td><td data-spalte="Wer">Lukas mit der IT</td><td data-spalte="Fertig">Server läuft dort, Testgelände mit echter Firmware läuft gegen ihn</td></tr>
             <tr><td>4. App gegen den Server</td><td data-spalte="Wer">Tobias und Lukas</td><td data-spalte="Fertig">App mit echten Codes am Server, Notruf läuft durch</td></tr>
             <tr><td>5. Prototypen und <a href="kapitel-anhang.html#g-ladebox">Ladebox</a></td><td data-spalte="Wer">Maximilian, Firmware Lukas</td><td data-spalte="Fertig">5 Chips mit eigener Firmware und eigenem Schlüssel je Chip, Ladebox mit 6 Plätzen, für 5 Chips und einen Ersatz</td></tr>
@@ -107,7 +107,7 @@
         <table class="stapel">
           <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
-            <tr class="zeile-offen"><td>Gateways am Berg</td><td data-spalte="Warum">Sie stehen an einer Gondelstation. Geplant ist ein LoRa-Gateway. Ob es wirklich so kommt oder doch ein Heltec, wie viele es werden und welche Station es ist, ist nicht entschieden.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Gateways am Berg</td><td data-spalte="Warum">Zwei Heltec V3 an einer Gondelstation, nur für den Test. Welche Station es ist, ist nicht entschieden.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Datum, Ort und Piste</td><td data-spalte="Warum">Davon hängen Standorte und Reichweiten-Test ab.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Zusage der Bergbahn</td><td data-spalte="Warum">Ohne sie gibt es weder Strom, WLAN noch Mitarbeiter für den Test.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Dürfen die Prototypen funken?</td><td data-spalte="Warum">Die Funkanlagen-Richtlinie erlaubt das Vorführen nicht konformer Geräte auf Messen unter Auflagen. Ob ein Testtag darunter fällt, wissen wir nicht. Das sollte vorher die Fernmeldebehörde beantworten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
@@ -122,7 +122,7 @@
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
           <p><strong>Fest:</strong> 5 Chips, eine Ladebox, die echte App und die Gateways an einer Gondelstation, im Februar oder März 2027.</p>
-          <p><strong>Offen:</strong> Termin, Ort, Gerät und Anzahl der Gateways, Zusage der Bergbahn und die Frage, ob die Prototypen funken dürfen.</p>
+          <p><strong>Offen:</strong> Termin, Ort, die Station der Gateways, Zusage der Bergbahn und die Frage, ob die Prototypen funken dürfen.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>

@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Testgelände und Schultest · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Das Testgelände am NAS und der Schultest mit echter Hardware: Aufbau, Kosten, Ablauf und Checkliste.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 <script src="assets/checkliste.js?v=48" defer></script>
 </head>
 <body>
@@ -98,7 +98,7 @@
         <p>Die App von Tobias läuft außerdem auf GitHub Pages in einer gemischten Form: Die Test-Codes aus der Vorführung zeigen Beispieldaten, jeder andere Code meldet sich am Server im Testgelände an.</p>
 
         <h2 id="gateway" data-kurz="Welches Gateway">Welches Gateway wir brauchen</h2>
-        <p><strong>Wir brauchen einen Heltec WiFi LoRa 32 V3 für 868 MHz, mit der beigelegten Antenne.</strong> Das ist das Gateway aus <a href="kapitel-07.html">Kapitel 7</a>. Die Gateway-Software ist genau für dieses Board geschrieben, nicht für V4. Eines reicht. Ob der Heltec auch am Berg zum Einsatz kommt, ist offen, geplant ist dort ein LoRa-Gateway.</p>
+        <p><strong>Wir brauchen einen Heltec WiFi LoRa 32 V3 für 868 MHz, mit der beigelegten Antenne.</strong> Das ist das Gateway aus <a href="kapitel-07.html">Kapitel 7</a>. Die Gateway-Software ist genau für dieses Board geschrieben, nicht für V4. Eines reicht. Beim Test am Berg stehen dann zwei davon, für den Betrieb kommen gekaufte Geräte.</p>
         <p>Ohne Gateway geht es nicht: Leuchtdiode und Vibrieren zeigen nur, dass die Software des Chips läuft. Ob er wirklich funkt, zeigt nur ein Gerät, das sein Paket empfängt.</p>
         <p>Günstigere Alternativen lohnen sich nicht:</p>
       </div>
@@ -114,25 +114,8 @@
       </div>
       <div class="lesen">
         <p class="nach-tabelle">Der Heltec reicht für den Test, weil alle Chips auf einer Frequenz mit <a href="kapitel-anhang.html#g-sf9">SF9</a> senden. Sein Funkchip hört nur einen Kanal. Ob für hunderte Chips gekaufte Gateways nötig sind, ist offen, siehe <a href="kapitel-19.html#lorawan">Kapitel 19</a>.</p>
-        <h2 id="material" data-kurz="Was wir brauchen">Was wir brauchen und was es kostet</h2>
-      </div>
-      <div class="tabelle">
-        <table class="stapel">
-          <thead><tr><th scope="col">Teil</th><th scope="col">Preis</th><th scope="col">Hinweis</th></tr></thead>
-          <tbody>
-            <tr><td>Heltec WiFi LoRa 32 V3, 868 MHz</td><td data-spalte="Preis">24,10 bis 39,95 €</td><td data-spalte="Hinweis">Nicht V4. Eine LoRa-Antenne liegt bei. Das Board nie ohne Antenne senden lassen.</td></tr>
-            <tr><td>USB-C-Datenkabel</td><td data-spalte="Preis">0 €, vorhanden</td><td data-spalte="Hinweis">Zum Aufspielen und für den Strom vom Laptop.</td></tr>
-            <tr><td>NAS mit Docker</td><td data-spalte="Preis">0 €, vorhanden</td><td data-spalte="Hinweis">Darauf läuft der Server, erreichbar über Tailscale Funnel.</td></tr>
-            <tr><td>Laptop oder PC</td><td data-spalte="Preis">0 €, vorhanden</td><td data-spalte="Hinweis">Für Selbsttest, Schlüssel und Aufspielen.</td></tr>
-            <tr><td>Software für Chip, Gateway, Server und Automat</td><td data-spalte="Preis">0 €</td><td data-spalte="Hinweis">Schreibt Lukas, liegt im privaten Repository des Teams.</td></tr>
-            <tr><td>Kleiner WLAN-Router</td><td data-spalte="Preis">0 € mit altem Gerät</td><td data-spalte="Hinweis">Nur nötig, wenn das WLAN der Schule nicht geht. Ein neuer ist nicht eingerechnet.</td></tr>
-            <tr class="zeile-offen"><td>Muster-Chip und Programmier-Brett</td><td data-spalte="Preis" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td><td data-spalte="Hinweis">Hardware von Maximilian. Der Preis steht im Werkstattbuch und ist nicht im Gesamtpreis.</td></tr>
-            <tr><td><strong>Gesamt</strong></td><td data-spalte="Preis"><strong>24 bis 40 €</strong></td><td data-spalte="Hinweis">Dazu kommt der Versand.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Die Spanne kommt vom Heltec: 39,95 € stehen in der Übergabe vom Oktober 2026, 24,10 € verlangte ein Händler am 1. November 2026 als Vorbestellung mit 10 bis 20 Tagen Lieferzeit. Stabantenne und Netzteil für je 8 € braucht es erst, wenn das Gateway fern vom Laptop stehen soll.</p>
+        <h2 id="material" data-kurz="Was es kostet">Was es kostet</h2>
+        <p>Für den Schultest kostet nur der Heltec Geld, rund 21 €. NAS, Laptop, Kabel und Software sind vorhanden. Die ganze Liste steht in <a href="kapitel-22.html#schultest">Kapitel 22</a>.</p>
 
         <h2 id="nas" data-kurz="Das NAS als Server">Das NAS als Server</h2>
         <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Für alle Tests läuft der Server auf einem NAS des Teams, in Docker. Am Berg bleibt es beim eigenen Server bei der KitzSki-IT. So ist das NAS aufgestellt:</p>

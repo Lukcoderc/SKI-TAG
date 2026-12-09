@@ -24,6 +24,7 @@ const KAPITEL = [
   { teil: "Test und Serie", nr: 19, titel: "Ausblick auf den Betrieb", datei: "kapitel-19.html" },
   { teil: "Verleih und Skischulen", nr: 20, titel: "Der Automat", datei: "kapitel-20.html" },
   { teil: "Verleih und Skischulen", nr: 21, titel: "Skischulen und Rollen", datei: "kapitel-21.html" },
+  { teil: "Kosten", nr: 22, titel: "Was es kostet", datei: "kapitel-22.html" },
   { teil: "Nachschlagen", nr: "", titel: "Entscheidungen und offene Punkte", datei: "kapitel-entscheidungen.html" },
   { teil: "Nachschlagen", nr: "", titel: "Anhang", datei: "kapitel-anhang.html" },
 ];
