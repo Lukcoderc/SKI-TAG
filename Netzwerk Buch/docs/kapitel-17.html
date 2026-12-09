@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
-<title>Testplan Februar 2027 · SkiTag Netzwerk-Buch</title>
-<meta name="description" content="Was vor dem Testtag fertig sein muss, was geprüft wird und wann ein Test bestanden ist.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<title>Testgelände und Schultest · SkiTag Netzwerk-Buch</title>
+<meta name="description" content="Das Testgelände am NAS und der Schultest mit echter Hardware: Aufbau, Kosten, Ablauf und Checkliste.">
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
+<script src="assets/checkliste.js?v=48" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -22,9 +23,9 @@
   <div class="kopf-innen">
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
-      <h1>Testplan Februar 2027</h1>
+      <h1>Testgelände und Schultest</h1>
       <p class="stand">Kapitel 17 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
-      <p class="vorwissen">Baut auf: <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a> · <a href="kapitel-15.html">Kapitel 15, Sicherheit und Datenschutz</a> · <a href="kapitel-16.html">Kapitel 16, Testgelände und Schultest</a></p>
+      <p class="vorwissen">Baut auf: <a href="kapitel-07.html">Kapitel 7, Die Gateways</a> · <a href="kapitel-11.html">Kapitel 11, Der Server</a> · <a href="kapitel-12.html">Kapitel 12, Schnittstelle zur App</a></p>
     </div>
   </div>
 </header>
@@ -48,94 +49,219 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Der Schultest prüft das Zusammenspiel im Kleinen. Im Februar oder März 2027 kommt alles zum ersten Mal am Berg zusammen: 5 Chips, Server und echte App an einer Bergbahn. Dieses Kapitel legt fest, was vorher stehen muss und was am Testtag gilt.</p>
+        <p class="einstieg">Bis hier ist vieles Plan und Rechnung. Geprüft wird der ganze Weg in zwei Schritten: Zuerst im Testgelände am NAS, wo die echte Software von Chip, Gateway, Server, Automat und App zusammenläuft und nur der Funk nachgestellt ist. Danach in der Schule, mit echtem Chip, echtem Gateway und echtem Funk. Dieses Kapitel sagt, was dafür steht, was es kostet und wie der Test abläuft.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
-            <li>Im Februar oder März 2027 kommt alles zum ersten Mal am Berg zusammen.</li>
-            <li>Dabei sind 5 Chips, eine Ladebox, die echte App und Gateways an einer Gondelstation.</li>
-            <li>Der Test ersetzt keinen Notruf: Im Ernstfall gilt 140.</li>
+            <li>Seit dem 5. Dezember 2026 läuft am NAS ein Testgelände: Server, Automat, Simulator, App und die echte Firmware von Chip und Gateway, mit nachgestelltem Funk.</li>
+            <li>Der Schultest prüft danach den ganzen Weg mit echter Hardware: Chip, 1 Heltec V3, NAS und App. Das Material kostet 24 bis 40 €.</li>
+            <li>Er zeigt das Zusammenspiel, aber wenig über die Reichweite am Berg.</li>
           </ul>
-          <p><strong>Offen:</strong> Termin, Ort, Gerät, Zusage der Bergbahn und ob die Prototypen funken dürfen.</p>
+          <p><strong>Offen:</strong> Kein Teil lief bisher auf echter Hardware oder über echten Funk.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Datum, Ort und Piste stehen noch nicht fest, und die Bergbahn hat dem Test laut unseren Unterlagen noch nicht zugesagt.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Software für Chip, Gateway, Server und Automat schreibt Lukas, die App Tobias, die Hardware des Chips baut Maximilian. Der Code liegt in privaten Repositorys, Schlüssel und Passwörter nie in einem Repository. Diese Anleitung beschreibt den Stand vom 9. Dezember 2026.</p>
 
-        <h2 id="vorher" data-kurz="Was vorher stehen muss">Was vorher stehen muss</h2>
-        <p>Die Prototypen sollen im Jänner 2027 fertig sein. Diese Reihenfolge schlagen wir vor, jeder Schritt baut auf dem vorigen auf:</p>
+        <h2 id="aufbau" data-kurz="Der Aufbau">Der Aufbau</h2>
+        <p>Beim Schultest stehen alle Geräte im selben Raum oder im selben Gebäude:</p>
+        <ol>
+          <li><strong>Chip:</strong> Die Hardware kommt von Maximilian, die Firmware von Lukas. Er sendet alle 20 Sekunden seine Position und bei Knopfdruck einen Notruf.</li>
+          <li><strong>Gateway:</strong> Ein Heltec V3 hört den Chip per Funk und schickt die Pakete über WLAN weiter.</li>
+          <li><strong>Server:</strong> Das NAS prüft die Pakete und entscheidet, was geschieht.</li>
+          <li><strong>App:</strong> Sie zeigt den Notruf, und dort wird er übernommen.</li>
+        </ol>
+      </div>
+      <figure class="schema">
+        <div class="schema-rahmen" tabindex="0" role="group" aria-label="Aufbau des Schultests: Der Chip funkt zum Heltec V3, der Heltec schickt die Pakete über WLAN an das NAS mit dem Server in Docker. Die App auf dem Handy spricht ebenfalls mit dem NAS. Internet braucht das NAS für Tailscale Funnel.">
+          <svg viewBox="0 0 960 270" role="img" aria-label="Aufbau des Schultests: Der Chip funkt zum Heltec V3, der Heltec schickt die Pakete über WLAN an das NAS mit dem Server in Docker. Die App auf dem Handy spricht ebenfalls mit dem NAS. Internet braucht das NAS für Tailscale Funnel."><defs><marker id="sb-spitze" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze" d="M0 0 10 5 0 10Z"/></marker><marker id="sb-spitze-licht" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="sb-spitze-licht" d="M0 0 10 5 0 10Z"/></marker></defs><rect class="sb-box" x="20" y="90" width="170" height="92"/><text class="sb-titel" x="32" y="120">Chip</text><text class="sb-text" x="32" y="144">Muster-Chip</text><rect class="sb-box" x="260" y="90" width="170" height="92"/><text class="sb-titel" x="272" y="120">Gateway</text><text class="sb-text" x="272" y="144">1 Heltec V3</text><rect class="sb-box" x="500" y="90" width="190" height="92"/><text class="sb-titel" x="512" y="120">NAS</text><text class="sb-text" x="512" y="144">Server in Docker</text><rect class="sb-box" x="760" y="90" width="180" height="92"/><text class="sb-titel" x="772" y="120">Handy</text><text class="sb-text" x="772" y="144">App</text><path class="sb-linie sb-licht sb-pfeil" d="M190 136H260"/><text class="sb-text" x="204" y="126">LoRa</text><path class="sb-linie sb-licht sb-pfeil" d="M430 136H500"/><text class="sb-text" x="444" y="126">WLAN</text><path class="sb-linie sb-licht sb-beide" d="M690 136H760"/><path class="sb-linie sb-gestrichelt sb-pfeil" d="M595 182V222"/><text class="sb-text" x="450" y="246">Internet über Tailscale Funnel</text></svg>
+        </div>
+        <figcaption>Alle Geräte stehen im selben Raum oder Gebäude.<span class="schema-hinweis"> Zum Ansehen seitlich wischen.</span></figcaption>
+      </figure>
+      <div class="lesen">
+        <h2 id="testgelaende" data-kurz="Das Testgelände">Das Testgelände am NAS</h2>
+        <p>Bevor es echte Chips gibt, läuft der ganze Weg schon am NAS. Eine Startseite mit Passwort führt zu vier Teilen, alle an einer Adresse:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
-          <thead><tr><th scope="col">Schritt</th><th scope="col">Wer</th><th scope="col">Fertig, wenn</th></tr></thead>
+          <thead><tr><th scope="col">Teil</th><th scope="col">Was er zeigt</th></tr></thead>
           <tbody>
-            <tr><td>1. Schultest</td><td data-spalte="Wer">Lukas</td><td data-spalte="Fertig">1 Heltec V3 ist da, Checkliste aus <a href="kapitel-16.html#checkliste">Kapitel 16</a> abgehakt</td></tr>
-            <tr><td>2. Gateways für den Berg</td><td data-spalte="Wer">Lukas</td><td data-spalte="Fertig">Gerät ist gewählt und da, geplant ist ein LoRa-Gateway</td></tr>
-            <tr><td>3. Server bei KitzSki</td><td data-spalte="Wer">Lukas mit der IT</td><td data-spalte="Fertig">Server läuft dort, Testgelände mit echter Firmware läuft gegen ihn</td></tr>
-            <tr><td>4. App gegen den Server</td><td data-spalte="Wer">Tobias und Lukas</td><td data-spalte="Fertig">App mit echten Codes am Server, Notruf läuft durch</td></tr>
-            <tr><td>5. Prototypen und <a href="kapitel-anhang.html#g-ladebox">Ladebox</a></td><td data-spalte="Wer">Maximilian, Firmware Lukas</td><td data-spalte="Fertig">5 Chips mit eigener Firmware und eigenem Schlüssel je Chip, Ladebox mit 6 Plätzen, für 5 Chips und einen Ersatz</td></tr>
-            <tr><td>6. Station klären</td><td data-spalte="Wer">Lukas mit KitzSki</td><td data-spalte="Fertig">Gondelstation, Strom und WLAN sind zugesagt</td></tr>
-            <tr><td>7. Reichweite vorab messen</td><td data-spalte="Wer">Lukas</td><td data-spalte="Fertig">Teststrecke gefahren, Protokoll gespeichert</td></tr>
-            <tr><td>8. Einwilligungen</td><td data-spalte="Wer">Tobias</td><td data-spalte="Fertig">Vorlage geprüft, Ablauf am Stand klar</td></tr>
+            <tr><td>Automat</td><td data-spalte="Was er zeigt">Die Oberfläche des echten Automaten aus <a href="kapitel-20.html">Kapitel 20</a>. Er läuft im Server mit und spricht wie ein echter über die Automaten-Schnittstelle. Eine Werkstatt-Seite spielt die Hände des Gasts: Chip aus dem Fach nehmen, Drucker stören.</td></tr>
+            <tr><td>Simulator</td><td data-spalte="Was er zeigt">Die Pistenkarte mit allen ausgegebenen Chips. Man zieht Chips über die Karte, lässt sie selbst über Pisten und Lifte fahren, drückt den Knopf, schaltet GPS, Funk oder WLAN des Gateways ab.</td></tr>
+            <tr><td>App</td><td data-spalte="Was er zeigt">Die App von Tobias, auf diesen Server gestellt. Wer einen Chip am Automaten mietet, meldet sich mit dem Code vom Beleg an und sieht ihn fahren.</td></tr>
+            <tr><td>Echte Firmware</td><td data-spalte="Was er zeigt">Jeder ausgegebene Chip läuft als eigenes Programm aus dem echten Chip-Code, dazu ein Gateway aus dem echten Gateway-Code.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Die echte Firmware ist der wichtigste Teil. Für den Chip gibt es keinen Emulator: Das Funkmodul RAK3172 läuft mit dem geschlossenen Paket RUI3, und QEMU kann den Funkchip nicht nachbilden. Darum werden dieselben Quelltexte für Linux übersetzt, und nur die Hardware wird ersetzt. Knopf, LED und Motor werden zu Zeilen auf einem Kanal, der Flash zu einer Datei, GPS zu echten NMEA-Sätzen aus der Position auf der Karte. Notruf-Ablauf, Abbruch-Zeit, Zähler, Verschlüsselung, Wiederholungen, Puffer und Watchdog sind der Code, der später auf die Geräte kommt.</p>
+        <p>Den Funk dazwischen spielt ein Programm namens Funkluft. Es rechnet die Sendezeit nach der Semtech-Formel aus <a href="kapitel-05.html">Kapitel 5</a>, die Signalstärke aus der Entfernung zum Gateway (−40 dBm minus 20 × log₁₀ der Entfernung in Metern), lässt Pakete unter −129 dBm verschwinden und zwei gleichzeitige Pakete kollidieren, wenn sie weniger als 6 dB auseinanderliegen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das ist ein Modell, keine Messung. Das Testgelände zeigt, dass Chip, Gateway, Server, Automat und App dieselbe Sprache sprechen und dass die Abläufe stimmen. Es zeigt nicht, dass die Firmware mit dem echten RUI3 übersetzt, dass Funk, GPS und Akku am Gerät so reagieren und dass die Zeiten auf dem echten Chip gleich sind. Dafür braucht es den Schultest.</p>
+        <p>Die App von Tobias läuft außerdem auf GitHub Pages in einer gemischten Form: Die Test-Codes aus der Vorführung zeigen Beispieldaten, jeder andere Code meldet sich am Server im Testgelände an.</p>
+
+        <h2 id="gateway" data-kurz="Welches Gateway">Welches Gateway wir brauchen</h2>
+        <p><strong>Wir brauchen einen Heltec WiFi LoRa 32 V3 für 868 MHz, mit der beigelegten Antenne.</strong> Das ist das Gateway aus <a href="kapitel-07.html">Kapitel 7</a>. Die Gateway-Software ist genau für dieses Board geschrieben, nicht für V4. Eines reicht. Beim Test am Berg stehen dann zwei davon, für den Betrieb kommen gekaufte Geräte.</p>
+        <p>Ohne Gateway geht es nicht: Leuchtdiode und Vibrieren zeigen nur, dass die Software des Chips läuft. Ob er wirklich funkt, zeigt nur ein Gerät, das sein Paket empfängt.</p>
+        <p>Günstigere Alternativen lohnen sich nicht:</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Möglichkeit</th><th scope="col">Kosten</th><th scope="col">Warum nicht</th></tr></thead>
+          <tbody>
+            <tr><td>XIAO ESP32-S3 mit Wio-SX1262</td><td data-spalte="Kosten">rund 23 €</td><td data-spalte="Warum nicht">Fast derselbe Preis, kein Bildschirm, die Software müsste umgeschrieben werden.</td></tr>
+            <tr><td>Zweites RAK3272S-Board am Laptop</td><td data-spalte="Kosten">rund 15 $ plus USB-Adapter</td><td data-spalte="Warum nicht">Zeigt nur, ob der Chip sendet. Nichts kommt zum Server.</td></tr>
+            <tr><td>RTL-SDR-Stick</td><td data-spalte="Kosten">rund 45 $ mit Antenne</td><td data-spalte="Warum nicht">Teurer, kann nur mithören und nichts weiterleiten.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Der Heltec reicht für den Test, weil alle Chips auf einer Frequenz mit <a href="kapitel-anhang.html#g-sf9">SF9</a> senden. Sein Funkchip hört nur einen Kanal. Ob für hunderte Chips gekaufte Gateways nötig sind, ist offen, siehe <a href="kapitel-19.html#lorawan">Kapitel 19</a>.</p>
+        <h2 id="material" data-kurz="Was es kostet">Was es kostet</h2>
+        <p>Für den Schultest kostet nur der Heltec Geld, rund 21 €. NAS, Laptop, Kabel und Software sind vorhanden. Die ganze Liste steht in <a href="kapitel-22.html#schultest">Kapitel 22</a>.</p>
+
+        <h2 id="nas" data-kurz="Das NAS als Server">Das NAS als Server</h2>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Für alle Tests läuft der Server auf einem NAS des Teams, in Docker. Am Berg bleibt es beim eigenen Server bei der KitzSki-IT. So ist das NAS aufgestellt:</p>
+        <ul>
+          <li><strong>Erreichbar über Tailscale Funnel:</strong> eine öffentliche Adresse mit Let's-Encrypt-Zertifikat, ohne offene Ports am Router. Der Server hängt am Port 8443. Gateway und App erreichen ihn von überall, auch aus dem Schulnetz, solange dort Internet geht.</li>
+          <li><strong>Ausgabe-Seite nur intern:</strong> Sie liegt auf einem eigenen Port, den nur Geräte im internen Netz des Teams (Tailnet) sehen, nie über Funnel.</li>
+          <li><strong>Nur HTTPS:</strong> Der Server nimmt kein unverschlüsseltes HTTP an, auch nicht im eigenen Netz. Das Gateway verlangt ohnehin ein gültiges Zertifikat.</li>
+          <li><strong>Update mit Sicherung:</strong> Ein Skript bringt eine neue Fassung aufs NAS. Es hält den Server an, sichert Einstellungen und Daten, kopiert Server, Automat, App und Firmware, baut neu und wartet, bis der Server gesund ist. Ein zweiter Aufruf holt die Sicherung zurück.</li>
+        </ul>
+        <p>Funnel erlaubt nur die Ports 443, 8443 und 10000, und alle drei sind am NAS belegt. Auf 10000 liegt eine Testkopie der Website. Ein weiterer öffentlicher Dienst braucht also einen Weg über einen der vorhandenen Ports. Im eigenen Netz löst ein Pi-hole am NAS den Namen <code>skitag.at</code> auf die Testkopie der Website auf. Das Feedback-Formular der Website läuft nicht über das NAS, sondern über einen eigenen kleinen Dienst bei Cloudflare.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Mit echtem Gateway ist der Weg über Funnel noch nicht ausprobiert. Die Zertifikatskette hat Lukas am PC geprüft, am Heltec noch nicht.</p>
+
+        <h2 id="ablauf" data-kurz="So läuft der Test">So läuft der Schultest</h2>
+        <h3>1. Schlüssel vorbereiten</h3>
+        <p>Jeder Chip bekommt seinen eigenen Schlüssel, abgeleitet aus einem Hauptschlüssel, den nur der Server kennt, siehe <a href="kapitel-15.html">Kapitel 15</a>. Dafür steht der Server auf <code>"keyMode": "perChip"</code>. Ein Werkzeug am Server zeigt die Schlüssel je Chip und erzeugt Tokens für Gateways:</p>
+        <pre class="befehl"><code>node tools/neuer-schluessel.js --chips</code></pre>
+        <p>Schlüssel, Tokens und Passwörter gehören nie in ein Repository, einen Chat oder ein Ticket.</p>
+
+        <h3>2. Server prüfen und aufs NAS bringen</h3>
+        <pre class="befehl"><code>cd server
+node tools/test.js
+bash tools/aufs-nas.sh</code></pre>
+        <p>Der Selbsttest braucht nichts außer Node.js 22. Danach zeigt die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> alle Chips mit Akku und Funk. Das Testgelände wird für den Schultest nicht abgeschaltet, echte und nachgespielte Chips haben aber getrennte Nummern.</p>
+
+        <h3>3. Gateway einrichten</h3>
+        <ol>
+          <li>Die Gateway-Software wird mit PlatformIO gebaut, mit den Bibliotheken RadioLib, ArduinoJson und U8g2.</li>
+          <li>Name (E1), WLAN, Server-Adresse und <a href="kapitel-anhang.html#g-token">Token</a> kommen in eine eigene Einstellungsdatei, die nie ins Repository geht. Ändern lassen sie sich auch später über die serielle Konsole, geschützt mit einer PIN.</li>
+          <li>Antenne anschrauben, dann die Software aufspielen.</li>
+          <li>Der Bildschirm zeigt WLAN, ob der Server antwortet (oder „TOKEN FALSCH“), den Paketzähler und den zuletzt gehörten Chip.</li>
+        </ol>
+
+        <h3>4. Chip einrichten</h3>
+        <ol>
+          <li>Im Chip gibt es keinen Programmier-Stecker. Das Funkmodul wird herausgezogen und auf das Programmier-Brett gesteckt, mit einem USB-Seriell-Adapter auf 3,3 V, nie 5 V.</li>
+          <li>Die Firmware wird mit dem Arduino-Paket RUI3 von RAKwireless gebaut und aufgespielt.</li>
+          <li>In den ersten 2 Minuten nach dem Start, nur über das Kabel: <code>chip 3</code>, dann <code>schluessel …</code> mit dem Schlüssel aus Schritt 1, dann <code>status</code>. Ein Chip ohne Nummer oder Schlüssel leuchtet dauernd rot.</li>
+          <li>Danach den Ausleseschutz einschalten, damit niemand den Schlüssel aus dem Flash liest. Zurück geht das nur, indem der ganze Flash gelöscht wird.</li>
+        </ol>
+
+        <h3>5. App verbinden</h3>
+        <p>Der Chip wird auf der Ausgabe-Seite oder am Automaten im Testgelände ausgegeben. Mit dem Code vom Beleg meldet man sich in der App an. Halte die App offen und das Display an, denn von selbst alarmiert sie nicht, siehe <a href="kapitel-14.html#alarm">Kapitel 14</a>.</p>
+
+        <h3>6. Chip einschalten und testen</h3>
+        <p>Leg den Muster-Chip ans Fenster, damit er GPS bekommt, und prüfe dann der Reihe nach. Im Testgelände laufen dieselben Schritte schon mit nachgestelltem Funk:</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Was wir tun</th><th scope="col">Das muss geschehen</th></tr></thead>
+          <tbody>
+            <tr><td>Chip einschalten</td><td data-spalte="Ergebnis">Der Paketzähler am Heltec steigt alle 20 Sekunden, die Ausgabe-Seite zeigt den Chip.</td></tr>
+            <tr><td>Knopf kurz drücken</td><td data-spalte="Ergebnis">Gruppenruf, kein Notruf.</td></tr>
+            <tr><td>Knopf 3 Sekunden halten und in den 5 Sekunden durch einen weiteren Druck abbrechen</td><td data-spalte="Ergebnis">Es entsteht kein Notruf.</td></tr>
+            <tr><td>Knopf 3 Sekunden halten und warten</td><td data-spalte="Ergebnis">Der Notruf erscheint in der App. Solange niemand übernimmt, zeigt der Chip keine Hilfe an.</td></tr>
+            <tr><td>In der App annehmen</td><td data-spalte="Ergebnis">Der Chip vibriert zweimal lang.</td></tr>
+            <tr><td>Niemand übernimmt</td><td data-spalte="Ergebnis">Nach 60 Sekunden geht der Notruf an den nächsten Mitarbeiter, nach 120 Sekunden an alle.</td></tr>
+            <tr><td>Gateway ausschalten, dann Notruf auslösen</td><td data-spalte="Ergebnis">Nach 90 Sekunden ohne <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) warnt der Chip. Die Ausgabe-Seite zeigt das Gateway nach 30 Sekunden als „weg“.</td></tr>
+            <tr><td>WLAN des Gateways kurz trennen</td><td data-spalte="Ergebnis">Das Gateway puffert die Pakete und schickt sie nach, sobald das WLAN wieder da ist.</td></tr>
+            <tr><td>Server direkt nach einem Notruf hart beenden und neu starten</td><td data-spalte="Ergebnis">Der Notruf ist danach wieder offen.</td></tr>
+            <tr><td>Mit dem Chip in der Jacke durch das Gebäude gehen</td><td data-spalte="Ergebnis">Im Funk-Protokoll der Ausgabe-Seite steht die Signalstärke. Gut ist sie ab −115 <a href="kapitel-anhang.html#g-db">dBm</a>, knapp ab −125 dBm.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle"><strong>Das ist ein Prüf-Notruf.</strong> Er geht nur an eingeweihte Personen, nie an die Rettung. Ein Schulgebäude ist außerdem kein Berg: Der Test zeigt, ob alles zusammenspielt, aber wenig über die Reichweite im Gelände, siehe <a href="kapitel-08.html">Kapitel 8</a>. Den Test am Berg beschreibt <a href="kapitel-18.html">Kapitel 18</a>.</p>
+        <h2 id="stolpersteine" data-kurz="Stolpersteine">Stolpersteine</h2>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Problem</th><th scope="col">Mögliche Ursache</th><th scope="col">Was hilft</th></tr></thead>
+          <tbody>
+            <tr><td>Gateway kommt nicht ins WLAN</td><td data-spalte="Ursache">Schulnetze haben oft Anmeldeseiten oder sperren Geräte. Das Gateway geht außerdem nie in ein offenes WLAN.</td><td data-spalte="Lösung">Eigenen Router mit Internet aufstellen oder einen Handy-Hotspot mit Passwort nehmen. Funnel braucht am Gateway nur Internet.</td></tr>
+            <tr><td>Bildschirm zeigt „TOKEN FALSCH“</td><td data-spalte="Ursache">Name und Token passen nicht zu den Einstellungen am Server.</td><td data-spalte="Lösung">Beides über die Konsole des Gateways neu setzen.</td></tr>
+            <tr><td>Bildschirm zeigt einen anderen Server-Fehler</td><td data-spalte="Ursache">Adresse oder Zertifikat stimmen nicht, oder die Uhrzeit fehlt.</td><td data-spalte="Lösung">Adresse mit <code>https://</code> und Port prüfen. Das Gateway stellt seine Uhr nach jedem WLAN-Aufbau.</td></tr>
+            <tr><td>Paketzähler bleibt stehen</td><td data-spalte="Ursache">Funk-Einstellungen oder <a href="kapitel-anhang.html#g-sync-word">Sync-Word</a> sind ungleich.</td><td data-spalte="Lösung">Mit <a href="kapitel-04.html#einstellungen">Kapitel 4</a> vergleichen.</td></tr>
+            <tr><td>Chip leuchtet dauernd rot</td><td data-spalte="Ursache">Chip-Nummer oder Schlüssel fehlen.</td><td data-spalte="Lösung">Neu starten und in den ersten 2 Minuten einrichten, siehe Schritt 4.</td></tr>
+            <tr><td>Chip hat keine Position</td><td data-spalte="Ursache">Drinnen gibt es kaum GPS. Der Chip blinkt dann zweimal kurz grün.</td><td data-spalte="Lösung">Ans Fenster legen oder ins Freie gehen.</td></tr>
+            <tr><td>Server verwirft alle Pakete</td><td data-spalte="Ursache">Der Flash wurde gelöscht, der Zähler beginnt wieder unten.</td><td data-spalte="Lösung">Auf der Ausgabe-Seite den Zähler dieses Chips zurücksetzen, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>.</td></tr>
+            <tr><td>Heltec-Software läuft nicht</td><td data-spalte="Ursache">Falsches Board, zum Beispiel V4.</td><td data-spalte="Lösung">V3 verwenden, Board-Einstellung prüfen.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="lesen">
-        <h2 id="sicherheit" data-kurz="Sicherheit am Testtag">Sicherheit am Testtag</h2>
-        <p><strong>Der Test ersetzt keinen Notruf.</strong> Alle mit einem Chip erfahren vorher: Bei einem echten Notfall gilt 140. Das sollte auch auf dem Beleg stehen. Kein Test darf einen echten Rettungsablauf beeinträchtigen.</p>
-        <ul>
-          <li>Prüf-Notrufe sind vorher mit der Bergbahn abgesprochen, klar als Test gekennzeichnet und gehen nur an eingeweihte Mitarbeiter, nie an die Rettung.</li>
-          <li>Einen Chip trägt nur, wer mindestens 14 ist und vorher selbst eingewilligt hat, siehe <a href="kapitel-15.html#test">Kapitel 15</a>.</li>
-          <li>Bei einem echten Notfall im Gebiet stoppen alle Tests sofort.</li>
-          <li>Ein Mitglied des Teams ist den ganzen Tag über für die Bergbahn erreichbar.</li>
-          <li>Die Mitarbeiter halten die App offen, weil es noch kein Push gibt, siehe <a href="kapitel-12.html#alarm">Kapitel 12</a>.</li>
-          <li>Der Ablauf bei schlechtem Wetter und ein Ersatztermin stehen vorher fest.</li>
-        </ul>
-
-        <h2 id="daten" data-kurz="Was wir festhalten">Was wir festhalten</h2>
-        <p>Am Ende muss jede Anforderung aus <a href="kapitel-02.html#belegen">Kapitel 2</a> eine Messung haben. Dafür sichern wir:</p>
-        <ul>
-          <li>Funk-Protokoll der Gateways mit RSSI, herunterzuladen auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> für den Verleih.</li>
-          <li>Die Zeit jedes Prüf-Notrufs vom Knopf bis zur Übernahme, für einen ersten Zielwert.</li>
-          <li>Eine Liste aller Ausfälle und was man dabei gesehen hat.</li>
-          <li>Antworten der Gäste.</li>
-        </ul>
-        <p>Danach kommen die Ergebnisse ins Buch: Aus Geschätzt wird Gemessen. Die Daten mit Positionen werden gelöscht, siehe <a href="kapitel-15.html#test">Kapitel 15</a>.</p>
-
-        <h2 id="offen" data-kurz="Was noch offen ist">Was noch offen ist</h2>
+        <h2 id="checkliste" data-kurz="Checkliste">Checkliste</h2>
+        <p>Hak ab, was erledigt ist. Der Stand bleibt in diesem Browser gespeichert.</p>
       </div>
-      <div class="tabelle">
-        <table class="stapel">
-          <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
-          <tbody>
-            <tr class="zeile-offen"><td>Gateways am Berg</td><td data-spalte="Warum">Sie stehen an einer Gondelstation. Geplant ist ein LoRa-Gateway. Ob es wirklich so kommt oder doch ein Heltec, wie viele es werden und welche Station es ist, ist nicht entschieden.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Datum, Ort und Piste</td><td data-spalte="Warum">Davon hängen Standorte und Reichweiten-Test ab.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Zusage der Bergbahn</td><td data-spalte="Warum">Ohne sie gibt es weder Strom, WLAN noch Mitarbeiter für den Test.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Dürfen die Prototypen funken?</td><td data-spalte="Warum">Die Funkanlagen-Richtlinie erlaubt das Vorführen nicht konformer Geräte auf Messen unter Auflagen. Ob ein Testtag darunter fällt, wissen wir nicht. Das sollte vorher die Fernmeldebehörde beantworten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Wer spielt die Mitarbeiter?</td><td data-spalte="Warum">Echtes Personal der Bergbahn oder das Team?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Haftung</td><td data-spalte="Warum">Was gilt, wenn sich jemand am Testtag auf den Chip verlässt?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Zielzeit für den Notruf</td><td data-spalte="Warum">Tobias soll sie festlegen, sonst lassen sich die gemessenen Zeiten nicht bewerten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <section class="rechner checkliste-feld" aria-label="Checkliste für den Schultest">
+        <p class="checkliste-stand" id="liste-stand"></p>
+        <h3>Vor dem Test</h3>
+        <ul class="checkliste">
+          <li><label><input type="checkbox" id="c21">Testgelände: ganzer Ablauf mit echter Firmware und nachgestelltem Funk durchgespielt</label></li>
+          <li><label><input type="checkbox" id="c1">Muster-Chip und Programmier-Brett von Maximilian bekommen</label></li>
+          <li><label><input type="checkbox" id="c2">Mit der Schule geklärt: Raum, Strom, WLAN und ob wir funken dürfen</label></li>
+          <li><label><input type="checkbox" id="c20">1 Heltec V3 mit 868 MHz bestellt</label></li>
+          <li><label><input type="checkbox" id="c4">Schlüssel je Chip und Token fürs Gateway erzeugt</label></li>
+          <li><label><input type="checkbox" id="c5">Selbsttest des Servers bestanden</label></li>
+          <li><label><input type="checkbox" id="c6">Server läuft am NAS, Ausgabe-Seite geht auf</label></li>
+          <li><label><input type="checkbox" id="c11">Heltec bespielt, Bildschirm zeigt Server ok</label></li>
+          <li><label><input type="checkbox" id="c22">Chip bespielt, eingerichtet, Ausleseschutz an</label></li>
+          <li><label><input type="checkbox" id="c3">App mit dem Code vom Beleg angemeldet</label></li>
+        </ul>
+        <h3>Beim Test</h3>
+        <ul class="checkliste">
+          <li><label><input type="checkbox" id="c12">Chip erscheint auf der Ausgabe-Seite</label></li>
+          <li><label><input type="checkbox" id="c8">Gruppenruf kommt an</label></li>
+          <li><label><input type="checkbox" id="c13">Notruf am echten Knopf, Chip vibriert bei Übernahme</label></li>
+          <li><label><input type="checkbox" id="c15">Gateway ausgeschaltet, Chip warnt nach 90 Sekunden</label></li>
+          <li><label><input type="checkbox" id="c9">Server neu gestartet, Notruf ist wieder offen</label></li>
+          <li><label><input type="checkbox" id="c14">Funk-Protokoll gespeichert</label></li>
+        </ul>
+        <h3>Danach</h3>
+        <ul class="checkliste">
+          <li><label><input type="checkbox" id="c16">Daten gelöscht: <code>daten/skitag.db</code> und <code>daten/log-*.ndjson</code></label></li>
+          <li><label><input type="checkbox" id="c17">Ergebnisse ins Team gegeben</label></li>
+        </ul>
+        <button class="knopf" type="button" id="liste-reset">Liste zurücksetzen</button>
+      </section>
 
       <div class="lesen">
+        <p class="nach-tabelle">Der Server speichert Positionen und ein Funk-Protokoll. Löscht beides nach dem Test, und holt euch das Einverständnis aller, die einen Chip tragen. Mitmachen darf nur, wer mindestens 14 ist und selbst einwilligt. Die Verschlüsselung gilt nicht als sicher, siehe die Grenzen in <a href="kapitel-15.html#siphash">Kapitel 15</a>.</p>
+
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
-          <p><strong>Fest:</strong> 5 Chips, eine Ladebox, die echte App und die Gateways an einer Gondelstation, im Februar oder März 2027.</p>
-          <p><strong>Offen:</strong> Termin, Ort, Gerät und Anzahl der Gateways, Zusage der Bergbahn und die Frage, ob die Prototypen funken dürfen.</p>
+          <p><strong>Fest:</strong> Das Testgelände am NAS läuft seit dem 5. Dezember 2026, mit der echten Firmware von Chip und Gateway und nachgestelltem Funk.</p>
+          <p><strong>Entschieden:</strong> Der Schultest läuft mit 1 Heltec V3 und dem Server auf dem NAS, erreichbar über Tailscale Funnel.</p>
+          <p><strong>Geschätzt:</strong> Das Material kostet 24 bis 40 €, ohne Versand. Der Funk im Testgelände ist ein Modell.</p>
+          <p><strong>Offen:</strong> Ob Firmware, Gateway und Funnel auf echter Hardware so laufen wie im Testgelände.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
         <ul class="quellen">
+          <li>Code und Anleitungen für Server, Gateway, Chip, Automat und Testgelände, Stand 7. Dezember 2026, privates Repository des Teams</li>
           <li>Übergabe „SkiTag: Netzwerk und Server“ vom 29. Oktober 2026, internes Dokument</li>
-          <li>Pitch-Präsentation SkiTag, internes Dokument</li>
-          <li><a href="https://www.legislation.gov.uk/eudr/2014/53/article/9">Richtlinie 2014/53/EU, Art. 9</a>, Funkanlagen auf Messen</li>
+          <li><a href="https://openelab.io/de/products/heltec-wifi-lora-esp32-v3">Heltec WiFi LoRa 32 V3 bei OpenELAB</a> und <a href="https://openelab.io/a/s/products/seeed-studio-xiao-esp32s3-wio">XIAO ESP32-S3 mit Wio-SX1262</a>, Preise am 1. November 2026</li>
+          <li><a href="https://news.rakwireless.com/things-to-consider-when-picking-a-lorawan-gateway/">RAK: Worauf es bei einem LoRaWAN-Gateway ankommt</a> und <a href="https://thethingsnetwork.org/docs/lorawan/concentrators">The Things Network zu Konzentratoren</a></li>
+          <li><a href="https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/">Seeed Wiki zum XIAO-Kit</a></li>
+          <li><a href="https://store.rakwireless.com/products/wisduo-breakout-board-rak3272s">RAK3272S im RAK-Shop</a>, <a href="https://forum.rakwireless.com/t/trouble-with-rak3272s/11916">RAK-Forum zu AT+PRECV</a></li>
+          <li><a href="https://www.rtl-sdr.com/rtl-sdr-blog-black-friday-sale-discounts-on-rtl-sdr-v3-youloop-qo-100-bullseye-flightaware-ads-b-lna-rsp-enclosure/">RTL-SDR Blog</a>, Preis ohne Datum, und <a href="https://github.com/rpp0/gr-lora">gr-lora</a></li>
+          <li><a href="https://tailscale.com/kb/1223/funnel">Tailscale Funnel</a>, erlaubte Ports</li>
         </ul>
       </div>
 
       <div class="blaettern">
-        <a href="kapitel-16.html">Zurück: Kapitel 16, Testgelände und Schultest</a>
-        <a href="kapitel-18.html">Weiter: Kapitel 18, Ausblick auf den Betrieb</a>
+        <a href="kapitel-16.html">Zurück: Kapitel 16, Datenschutz</a>
+        <a href="kapitel-18.html">Weiter: Kapitel 18, Testplan Februar 2027</a>
       </div>
     </article>
   </main>

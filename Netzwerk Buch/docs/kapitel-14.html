@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Ausfallsicherheit und Betrieb · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Was passiert, wenn Teile des Netzes ausfallen, und wie der Betrieb überwacht wird.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 <script src="assets/ausfall.js?v=48" defer></script>
 </head>
 <body>
@@ -57,9 +57,9 @@
             <li>Am gefährlichsten ist falsche Sicherheit: Der Server bestätigt, aber kein Mensch hat den Notruf.</li>
             <li>Fast nie merkt jemand von selbst, dass etwas kaputt ist.</li>
           </ul>
-          <p><strong>Offen:</strong> Wer wird bei einem Ausfall benachrichtigt?</p>
+          <p><strong>Offen:</strong> Wer wird bei einem Ausfall benachrichtigt, und wie erreicht ein Alarm einen Menschen, wenn das Handy gesperrt ist?</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Die Tabelle ist mit dem Code von Server, Gateway und Chip vom Dezember 2026 abgeglichen. Einige Ausfälle lassen sich im <a href="kapitel-16.html#testgelaende">Testgelände</a> nachspielen, etwa ein Gateway ohne WLAN. Auf echter Hardware ausprobiert ist noch keiner.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Die Tabelle ist mit dem Code von Server, Gateway und Chip vom Dezember 2026 abgeglichen. Einige Ausfälle lassen sich im <a href="kapitel-17.html#testgelaende">Testgelände</a> nachspielen, etwa ein Gateway ohne WLAN. Auf echter Hardware ausprobiert ist noch keiner.</p>
 
         <h2 id="ausfaelle" data-kurz="Was fällt aus?">Was fällt aus?</h2>
         <p>Wähle einen Ausfall und sieh nach, was mit einem Notruf geschieht.</p>
@@ -102,7 +102,7 @@
         <p class="nach-tabelle">Zwei Dinge fallen auf. Der Chip warnt, wenn keine Empfangsbestätigung kommt, aber nicht mehr danach. Und es merkt fast nie jemand von selbst, dass etwas kaputt ist.</p>
 
         <h2 id="ack" data-kurz="Die gefährlichste Lücke">Die gefährlichste Lücke</h2>
-        <p>Der schlimmste Fall ist nicht das Schweigen, sondern die falsche Sicherheit: Der Server bestätigt, aber kein Mensch hat den Notruf. Das System darf nie so tun, als wäre jemand alarmiert. Wir schlagen dafür vier Regeln vor:</p>
+        <p>Der schlimmste Fall ist nicht das Schweigen, sondern die falsche Sicherheit: Der Server bestätigt, aber kein Mensch hat den Notruf. Das System darf nie so tun, als wäre jemand alarmiert. Dagegen gelten vier Regeln:</p>
         <ol>
           <li><strong>Am Chip zählt nur die Übernahme-Meldung.</strong> Eine Empfangsbestätigung stoppt die schnellen Wiederholungen, zeigt aber nie „Hilfe kommt“.</li>
           <li><strong>Eine zweite Frist am Chip.</strong> Fehlt die Übernahme-Meldung noch 180 Sekunden nach dem ersten Senden, warnt der Chip, auch wenn eine Empfangsbestätigung kam. Nur die Übernahme-Meldung beendet eine Warnung, siehe <a href="kapitel-13.html#eskalation">Zeitablauf in Kapitel 13</a>.</li>
@@ -110,6 +110,27 @@
           <li><strong>Erst speichern, dann bestätigen.</strong> Siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</li>
         </ol>
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alle vier Regeln sind gebaut. Regel 1 und 2 stecken in der Chip-Firmware (Stand 4. Dezember 2026), Regel 3 und 4 im Server: Er warnt auf der Ausgabe-Seite, wenn keine Mitarbeiter-App verbunden ist, und speichert vor jeder Empfangsbestätigung. Geprüft ist das am PC und im Testgelände, auf echter Hardware noch nicht. Heute ändert eine Empfangsbestätigung am Chip nichts Sichtbares: Die LED bleibt rot, erst die Übernahme-Meldung lässt sie blinken.</p>
+
+        <h2 id="alarm" data-kurz="Erreicht der Alarm das Handy?">Erreicht der Alarm einen Menschen?</h2>
+        <p>Das ist die wichtigste offene Frage für den Betrieb. Notrufe kommen über einen Live-Stream, und der läuft nur, solange die App offen ist. Liegt das Handy gesperrt in der Tasche, kommt nach heutigem Stand nichts an. Die Weitergabe nach 60 Sekunden hilft dann auch nicht, wenn es allen Mitarbeitern so geht.</p>
+        <p>Dazu kommt: Der Server sieht nur, dass er einen Notruf angeboten hat. Er erfährt nicht, ob er ankam, und erst recht nicht, ob ihn jemand gelesen hat. Dass eine App einen Alarm angezeigt hat, heißt im Buch <a href="kapitel-anhang.html#g-zustellung">Zustellung</a>. Auch das ist noch keine Kenntnisnahme. Erst der Tipp auf „Annehmen“ beweist, dass ein Mensch Bescheid weiß.</p>
+        <p>Für eine verlässliche Alarmierung braucht es deshalb mehr als einen Stream:</p>
+      </div>
+      <div class="tabelle">
+        <table class="stapel">
+          <thead><tr><th scope="col">Baustein</th><th scope="col">Wozu</th><th scope="col">Stand</th></tr></thead>
+          <tbody>
+            <tr class="zeile-offen"><td>Echte App mit Push</td><td data-spalte="Wozu">Alarm auch bei gesperrtem Handy. Laut App-Repo später mit Capacitor geplant. Auf dem iPhone gibt es Web-Push ab iOS 16.4 nur vom Home-Bildschirm.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Lauter Alarm</td><td data-spalte="Wozu">Ton und Vibration, bis jemand reagiert. Push allein kann stumm oder verspätet ankommen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Rückmeldung der App</td><td data-spalte="Wozu">Macht die Stufe Zustellung sichtbar. Sie zählt erst, wenn der Alarm angezeigt wird, und muss binnen 15 s beim Server sein.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Anwesenheit</td><td data-spalte="Wozu">Die App meldet sich regelmäßig. Der Server bietet Notrufe nur Erreichbaren an. Ist niemand erreichbar, springt er sofort zur Alarmierung aller. Dazu gehört auch der <a href="kapitel-anhang.html#g-leitstand">Leitstand</a>, eine vorgeschlagene ständig besetzte Stelle der Bergbahn.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Neuer Abgleich</td><td data-spalte="Wozu">Nach einer Unterbrechung holt die App alle offenen Notrufe, sonst gehen Meldungen in der Lücke verloren.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Zweiter Weg ohne App</td><td data-spalte="Wozu">Leitstand, Telefon oder Betriebsfunk. Push hängt an fremden Diensten und am Mobilfunk.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <p class="nach-tabelle">Für den Testtag gilt eine Behelfsregel: Die Mitarbeiter halten die App offen und das Display an. Für den Betrieb reicht das nicht. Bis die Bausteine stehen, darf sich niemand auf die App allein verlassen.</p>
 
         <h2 id="ohne-internet" data-kurz="Was heißt ohne Internet?">Was heißt „ohne Internet“?</h2>
         <p>Laut Geschäftsmodell soll SkiTag ohne Internet funktionieren. Das kann dreierlei bedeuten. Seit dem 9. Dezember 2026 ist entschieden, welche Bedeutung gilt:</p>
@@ -128,7 +149,7 @@
         <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>„Ohne Internet“ gilt nur für die Person am Chip: Sie braucht weder Handy noch Netz. Gateway, Server und App hängen am Netz, und wer die App nutzt, braucht dafür Internet. Fällt das Internet aus, ist das eine Störung wie jede andere in diesem Kapitel: Der Chip wiederholt den Notruf und warnt, und die Regeln im nächsten Abschnitt sollen den Ausfall sofort melden. Ein Notfall-Empfänger bei der Pistenrettung, der Notrufe ganz ohne Server anzeigt, war als Vorschlag im Gespräch und wird nicht gebaut. Entschieden von Lukas am 9. Dezember 2026.</p>
 
         <h2 id="infrastruktur" data-kurz="Störungen der Alarmierung">Störungen der Alarmierung</h2>
-        <p>Es gibt zwei getrennte Regeln. Der <a href="kapitel-13.html#eskalation">Zeitablauf in Kapitel 13</a> gilt für einen einzelnen Notruf, und dort erfährt der Leitstand nach 120 Sekunden davon. Die Regeln hier gelten für Störungen der Technik selbst. Sie laufen unabhängig von jedem Notruf und melden sofort, damit niemand erst beim nächsten Unfall merkt, dass etwas fehlt. Alles ist ein Vorschlag. Im neuen Server gebaut sind die Meldungen auf der Ausgabe-Seite für ein Gateway, das 30 Sekunden schweigt, für fehlende Mitarbeiter-Apps und für 5 Minuten ohne Funk. Benachrichtigt wird noch niemand.</p>
+        <p>Es gibt zwei getrennte Regeln. Der <a href="kapitel-13.html#eskalation">Zeitablauf in Kapitel 13</a> gilt für einen einzelnen Notruf, und dort erfährt der Leitstand nach 120 Sekunden davon. Die Regeln hier gelten für Störungen der Technik selbst. Sie laufen unabhängig von jedem Notruf und melden sofort, damit niemand erst beim nächsten Unfall merkt, dass etwas fehlt. Die Regeln sind ein Vorschlag. Im Server gebaut sind die Meldungen auf der Ausgabe-Seite für ein Gateway, das 30 Sekunden schweigt, für fehlende Mitarbeiter-Apps und für 5 Minuten ohne Funk. Benachrichtigt wird noch niemand.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -145,7 +166,7 @@
       </div>
       <div class="lesen">
         <h2 id="rettung" data-kurz="Was für den Rettungsablauf fehlt">Was für den Rettungsablauf fehlt</h2>
-        <p>Selbst wenn der Testtag aus <a href="kapitel-17.html">Kapitel 17</a> gelingt, ist nur belegt, dass die Technik funktioniert. Ein einsatzbereiter Rettungsablauf braucht mehr, und das kann keine Software liefern:</p>
+        <p>Selbst wenn der Testtag aus <a href="kapitel-18.html">Kapitel 18</a> gelingt, ist nur belegt, dass die Technik funktioniert. Ein einsatzbereiter Rettungsablauf braucht mehr, und das kann keine Software liefern:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -203,7 +224,7 @@
 
       <div class="blaettern">
         <a href="kapitel-13.html">Zurück: Kapitel 13, SOS: Vorrang und Fehlalarme</a>
-        <a href="kapitel-15.html">Weiter: Kapitel 15, Sicherheit und Datenschutz</a>
+        <a href="kapitel-15.html">Weiter: Kapitel 15, Sicherheit</a>
       </div>
     </article>
   </main>

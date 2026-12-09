@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Schnittstelle zur App · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Wie App und Server zusammenspielen, welche Endpunkte es gibt und wo es noch hakt.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -58,7 +58,7 @@
           </ul>
           <p><strong>Offen:</strong> Wie erreicht ein Alarm einen Menschen, wenn das Handy gesperrt ist?</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Grundlage ist die Datei <code>js/services/api.js</code> aus dem App-Repo von Tobias. Seit Dezember 2026 gibt es eine gemischte Fassung für das Testgelände: Die Test-Codes aus der Vorführung zeigen weiter Beispieldaten, jeder andere Code meldet sich am echten Server am NAS an. Dort läuft die App gegen den Server, mit nachgestelltem Funk, siehe <a href="kapitel-16.html#testgelaende">Kapitel 16</a>. Mit echten Chips lief sie noch nie.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Grundlage ist die Datei <code>js/services/api.js</code> aus dem App-Repo von Tobias. Seit Dezember 2026 gibt es eine gemischte Fassung für das Testgelände: Die Test-Codes aus der Vorführung zeigen weiter Beispieldaten, jeder andere Code meldet sich am echten Server am NAS an. Dort läuft die App gegen den Server, mit nachgestelltem Funk, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Mit echten Chips lief sie noch nie.</p>
 
         <h2 id="regel" data-kurz="api.js verbindet App und Server"><code>api.js</code> verbindet App und Server</h2>
         <p>In der App kennt nur <code>api.js</code> den Server. Ändert sich etwas an der Schnittstelle, wird nur diese Datei angepasst. Der Server muss dazu passen, nicht umgekehrt. Das steht so auch in der <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a>.</p>
@@ -73,7 +73,7 @@
             <tr><td>Datenquelle</td><td data-spalte="Stand">Gemischt: Test-Codes zeigen Beispieldaten, andere Codes gehen an den Server im Testgelände.</td><td data-spalte="Folge">Mit einem Code vom Automaten im Testgelände läuft die App gegen den echten Server.</td></tr>
             <tr><td>Notrufe bei der Bergbahn</td><td data-spalte="Stand">Mit Test-Codes simuliert, Kollegen übernehmen dort von selbst. Mit einem Mitarbeiter-Code im Testgelände kommen sie vom Server.</td><td data-spalte="Folge">Nur ein Durchlauf gegen den Server zählt.</td></tr>
             <tr><td>Live-Streams</td><td data-spalte="Stand">Die App öffnet sie mit einem Ticket, das 5 Minuten gilt.</td><td data-spalte="Folge">Im Testgelände gegen den Server geprüft.</td></tr>
-            <tr><td>Anmeldung</td><td data-spalte="Stand">Code und Vorname, der Server gibt ein <a href="kapitel-anhang.html#g-token">Token</a> und eine Rolle zurück: Gast, Bergbahn, Skischul-Büro, Lehrer oder Privatlehrer.</td><td data-spalte="Folge">Welche Rolle was sieht, steht in <a href="kapitel-20.html#rollen">Kapitel 20</a>.</td></tr>
+            <tr><td>Anmeldung</td><td data-spalte="Stand">Code und Vorname, der Server gibt ein <a href="kapitel-anhang.html#g-token">Token</a> und eine Rolle zurück: Gast, Bergbahn, Skischul-Büro, Lehrer oder Privatlehrer.</td><td data-spalte="Folge">Welche Rolle was sieht, steht in <a href="kapitel-21.html#rollen">Kapitel 21</a>.</td></tr>
             <tr><td>Push, Benachrichtigung, Ton, Vibration, Bildschirm wach halten</td><td data-spalte="Stand">Im Code nicht gefunden. <code>service-worker.js</code> und <code>manifest.json</code> sind leer.</td><td data-spalte="Folge">Eine Mitarbeiter-App kann heute nicht von selbst alarmieren.</td></tr>
             <tr><td>Kein Mitarbeiter mehr frei</td><td data-spalte="Stand">In der Simulation bleibt der Alarm ohne Zuständigen stehen. Der Server beginnt eine neue Runde und gibt den Notruf nach 120 Sekunden allen.</td><td data-spalte="Folge">Die Eskalation steht in <a href="kapitel-13.html#eskalation">Kapitel 13</a>, ein Leitstand fehlt.</td></tr>
             <tr><td>Text „Hilfe ist unterwegs“</td><td data-spalte="Stand">Der Text existiert, die Anzeige dazu liegt nicht im öffentlichen Code.</td><td data-spalte="Folge">Er darf erst ab der <a href="kapitel-anhang.html#g-uebernahme-meldung">Übernahme-Meldung</a> (HELP 1) erscheinen.</td></tr>
@@ -97,7 +97,7 @@
             <tr><td>Mitarbeiter</td><td data-spalte="Endpunkte"><code>GET /staff</code>, <code>PUT /staff/{id}/state</code></td><td data-spalte="Im Server">Ja</td></tr>
             <tr><td>Freunde</td><td data-spalte="Endpunkte"><code>/chips/{id}/friend-code</code>, <code>POST /groups/{id}/members</code></td><td data-spalte="Im Server">Ja</td></tr>
             <tr><td>Pisten</td><td data-spalte="Endpunkte"><code>GET /pistes</code></td><td data-spalte="Im Server">Liefert nur eine leere Liste</td></tr>
-            <tr><td>Skischule</td><td data-spalte="Endpunkte"><code>/schools/...</code>, <code>POST /chips/signal</code>, <code>POST /alarms</code> für Suchaufträge</td><td data-spalte="Im Server">Ja, seit Dezember 2026, siehe <a href="kapitel-20.html">Kapitel 20</a></td></tr>
+            <tr><td>Skischule</td><td data-spalte="Endpunkte"><code>/schools/...</code>, <code>POST /chips/signal</code>, <code>POST /alarms</code> für Suchaufträge</td><td data-spalte="Im Server">Ja, seit Dezember 2026, siehe <a href="kapitel-21.html">Kapitel 21</a></td></tr>
             <tr><td>Spur und Tag</td><td data-spalte="Endpunkte"><code>/chips/{id}/track</code>, <code>/chips/{id}/day</code>, <code>/groups/{id}/days</code></td><td data-spalte="Im Server">Ja. Der Server rechnet „Mein Tag“ genau wie die App: Abfahrten, Höhenmeter, Lifte, Abzeichen.</td></tr>
           </tbody>
         </table>
@@ -149,26 +149,7 @@
       <div class="lesen">
         <p class="nach-tabelle">Ein Notruf kann aus zwei Quellen kommen: vom Knopf am Chip oder aus der Gäste-App über <code>POST /sos</code>. Über die App lässt er sich auch zurücknehmen („Mir geht's gut“). Am Chip gibt es dafür nur die 5 Sekunden Abbruch-Zeit vor dem Senden.</p>
 
-        <h2 id="alarm" data-kurz="Erreicht der Alarm das Handy?">Erreicht der Alarm einen Menschen?</h2>
-        <p>Das ist die wichtigste offene Frage dieses Kapitels. Notrufe kommen über einen Live-Stream, und der läuft nur, solange die App offen ist. Liegt das Handy gesperrt in der Tasche, kommt nach heutigem Stand nichts an. Die Weitergabe nach 60 Sekunden hilft dann auch nicht, wenn es allen Mitarbeitern so geht.</p>
-        <p>Dazu kommt: Der Server sieht nur, dass er einen Notruf angeboten hat. Er erfährt nicht, ob er ankam, und erst recht nicht, ob ihn jemand gelesen hat. Dass eine App einen Alarm angezeigt hat, heißt im Buch <a href="kapitel-anhang.html#g-zustellung">Zustellung</a>. Auch das ist noch keine Kenntnisnahme. Erst der Tipp auf „Annehmen“ beweist, dass ein Mensch Bescheid weiß.</p>
-        <p>Für eine verlässliche Alarmierung braucht es deshalb mehr als einen Stream:</p>
-      </div>
-      <div class="tabelle">
-        <table class="stapel">
-          <thead><tr><th scope="col">Baustein</th><th scope="col">Wozu</th><th scope="col">Stand</th></tr></thead>
-          <tbody>
-            <tr class="zeile-offen"><td>Echte App mit Push</td><td data-spalte="Wozu">Alarm auch bei gesperrtem Handy. Laut App-Repo später mit Capacitor geplant. Auf dem iPhone gibt es Web-Push ab iOS 16.4 nur vom Home-Bildschirm.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Lauter Alarm</td><td data-spalte="Wozu">Ton und Vibration, bis jemand reagiert. Push allein kann stumm oder verspätet ankommen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Rückmeldung der App</td><td data-spalte="Wozu">Macht die Stufe Zustellung sichtbar. Sie zählt erst, wenn der Alarm angezeigt wird, und muss binnen 15 s beim Server sein.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Anwesenheit</td><td data-spalte="Wozu">Die App meldet sich regelmäßig. Der Server bietet Notrufe nur Erreichbaren an. Ist niemand erreichbar, springt er sofort zur Alarmierung aller. Dazu gehört auch der <a href="kapitel-anhang.html#g-leitstand">Leitstand</a>, eine vorgeschlagene ständig besetzte Stelle der Bergbahn.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Neuer Abgleich</td><td data-spalte="Wozu">Nach einer Unterbrechung holt die App alle offenen Notrufe, sonst gehen Meldungen in der Lücke verloren.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Zweiter Weg ohne App</td><td data-spalte="Wozu">Leitstand, Telefon oder Betriebsfunk. Push hängt an fremden Diensten und am Mobilfunk.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="lesen">
-        <p class="nach-tabelle">Für den Testtag gilt eine Behelfsregel: Die Mitarbeiter halten die App offen und das Display an. Für den Betrieb reicht das nicht. Bis die Bausteine stehen, darf sich niemand auf die App allein verlassen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Notrufe kommen bei den Mitarbeitern über einen Live-Stream an, und der läuft nur, solange die App offen ist. Ob ein Alarm auch bei gesperrtem Handy einen Menschen erreicht und welche Bausteine dafür fehlen, steht gesammelt in <a href="kapitel-14.html#alarm">Kapitel 14</a>.</p>
 
         <h2 id="technik" data-kurz="Was noch offen ist">Was noch offen ist</h2>
       </div>
@@ -177,11 +158,11 @@
           <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr><td>Anmeldung an Streams</td><td data-spalte="Warum">Die App bekommt Live-Daten über einen Baustein des Browsers namens <code>EventSource</code>. Er kann das <a href="kapitel-anhang.html#g-token">Token</a>, also den Zugangsnachweis, nicht wie sonst üblich mitschicken. Die App schreibt es deshalb in die Adresse. Dort landet es leicht in Protokollen, und wer diese liest, hätte den Zugang. Der Server gibt dafür ein Ticket aus, das nur 5 Minuten gilt. Die Fassung der App für das Testgelände nutzt es.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr><td>Code und Name</td><td data-spalte="Warum">Der Code hat 6 Zeichen aus Buchstaben und Zahlen. Der neue Server prüft Code und Name gegen den <a href="kapitel-anhang.html#g-mietbeleg">Mietbeleg</a>, und der Zugang endet um Mitternacht, wie es auf dem Beleg steht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Code und Name</td><td data-spalte="Warum">Der Code hat 6 Zeichen aus Buchstaben und Zahlen. Der Server prüft Code und Name gegen den <a href="kapitel-anhang.html#g-mietbeleg">Mietbeleg</a>, und der Zugang endet um Mitternacht am letzten Miettag, wie es auf dem Beleg steht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Andere Domain</td><td data-spalte="Warum">Die Einstellung <code>appOrigin</code> legt fest, welche Adresse der App erlaubt ist. Ohne Eintrag gilt jede, darum muss sie gesetzt werden.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr><td>Chip-Nummer</td><td data-spalte="Warum">Das Funkpaket hat Platz für 255 Chips je Schlüssel, die App zählt vierstellig. Die Nummer wird für die Serie breiter, siehe <a href="kapitel-11.html#groesse">Kapitel 11</a>.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>„Alt“ und „ungefähr“</td><td data-spalte="Warum">Der Server liefert beides. Ob die App es zeigt, ist offen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr><td>Notruf aus der App</td><td data-spalte="Warum">Löst jemand in der App einen Notruf aus, während derselbe Chip sendet, entstanden im ersten Test-Paket zwei getrennte Notrufe. Der Server führt beide zu einem zusammen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Notruf aus der App</td><td data-spalte="Warum">Löst jemand in der App einen Notruf aus, während derselbe Chip sendet, führt der Server beide zu einem Notruf zusammen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
           </tbody>
         </table>
       </div>
@@ -192,18 +173,18 @@
       </div>
       <div class="tabelle">
         <table class="stapel">
-          <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
+          <thead><tr><th scope="col">Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr><td>Notruf für fremde Chips</td><td data-spalte="Warum">Der Server prüft das: Gäste dürfen nur für den eigenen Chip und die eigene Gruppe auslösen, Skischulen nur für ihre eigenen Schüler.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr><td>Notruf beenden</td><td data-spalte="Warum">Im ersten Test-Paket konnte jedes Gruppenmitglied auch einen Notruf vom Chip beenden. Heute beendet ihn nur das Personal. Gäste können nur einen Notruf zurücknehmen, den sie selbst in der App ausgelöst haben, so steht es auch im Werkstattbuch.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr><td>Daten anderer</td><td data-spalte="Warum">Gäste sehen nur die eigene Gruppe, Streams aller Chips nur das Personal. Der Freundescode hat 4 Ziffern. Im neuen Server gilt er nur einmal, nach 5 falschen Codes ist 10 Minuten Pause, und ein Freund sieht die Spur erst ab dem Beitritt. Eine Zustimmung des anderen fehlt noch, die App kennt sie nicht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
-            <tr><td>Einsätze steuern</td><td data-spalte="Warum">Nur Personal darf Einsätze steuern. Im neuen Server kann ein Notruf nur einmal angenommen werden, und „vor Ort“ meldet nur, wer übernommen hat. Wer abschließt, steht im Verlauf.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Notruf beenden</td><td data-spalte="Warum">Einen Notruf vom Chip beendet nur das Personal. Gäste können nur einen Notruf zurücknehmen, den sie selbst in der App ausgelöst haben, so steht es auch im Werkstattbuch.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Daten anderer</td><td data-spalte="Warum">Gäste sehen nur die eigene Gruppe, Streams aller Chips nur das Personal. Der Freundescode hat 4 Ziffern. Im Server gilt er nur einmal, nach 5 falschen Codes ist 10 Minuten Pause, und ein Freund sieht die Spur erst ab dem Beitritt. Eine Zustimmung des anderen fehlt noch, die App kennt sie nicht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Einsätze steuern</td><td data-spalte="Warum">Nur Personal darf Einsätze steuern. Im Server kann ein Notruf nur einmal angenommen werden, und „vor Ort“ meldet nur, wer übernommen hat. Wer abschließt, steht im Verlauf.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
         <h2 id="radius" data-kurz="Der Reichweiten-Alarm">Der Reichweiten-Alarm</h2>
-        <p>Verlässt ein Kind den eingestellten Radius, soll nur die Person vibrieren, die aufpasst. Heute ruft die App dafür die Gruppe mit dem eigenen Chip. Das erste Test-Paket schickte an alle außer diesem Chip, also vibrierte das Kind. Der Server lässt genau den Chip vibrieren, den die App nennt, also den eigenen. Gerechnet wird aber weiter nur bei offener App.</p>
+        <p>Verlässt ein Kind den eingestellten Radius, soll nur die Person vibrieren, die aufpasst. Heute ruft die App dafür die Gruppe mit dem eigenen Chip. Der Server lässt genau den Chip vibrieren, den die App nennt, also den eigenen. Gerechnet wird aber weiter nur bei offener App.</p>
         <p>Unser Vorschlag: Der Server prüft den Abstand selbst und ruft nur den Chip der aufpassenden Person. Das geht ohne neuen Funkbefehl, denn es vibriert wie ein normaler Gruppenruf. Die App muss dem Server nur Radius und Aufpasser mitteilen, dafür fehlt noch ein Endpunkt. Wie Eltern den Radius eingeben, bleibt Sache von Tobias.</p>
 
         <h2 id="regeln" data-kurz="Regeln fürs Team">Regeln fürs Team</h2>

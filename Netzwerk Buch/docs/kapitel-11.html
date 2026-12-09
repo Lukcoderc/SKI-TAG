@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Der Server · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Was der SkiTag-Server macht, wie er speichert, wie viel er schafft und wie er erreichbar wird.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -58,7 +58,7 @@
           </ul>
           <p><strong>Offen:</strong> Freigabe durch die IT, eigene Domain, Betreuung und Backup im Betrieb.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist ein eigener Server vor Ort in der IT-Abteilung von KitzSki, kein gemieteter in der Cloud. Für die Tests läuft derselbe Server auf einem NAS des Teams, siehe <a href="kapitel-16.html#nas">Kapitel 16</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist ein eigener Server vor Ort in der IT-Abteilung von KitzSki, kein gemieteter in der Cloud. Für die Tests läuft derselbe Server auf einem NAS des Teams, siehe <a href="kapitel-17.html#nas">Kapitel 17</a>.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Lukas schreibt den Server selbst. Der Code liegt in einem privaten Repository, nicht in diesem Buch, weil dort Einstellungen für echte Geräte stehen. Stand dieses Kapitels ist die Fassung 3 vom 4. Dezember 2026. Sie besteht ihren Selbsttest und einen Lasttest und läuft seit dem 5. Dezember im Testgelände am NAS. Mit echten Chips und Gateways lief sie noch nie, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
 
         <h2 id="aufgaben" data-kurz="Was er tut">Was er tut</h2>
@@ -73,8 +73,8 @@
             <tr><td>Position bewerten</td><td data-spalte="Ablauf">Älter als 2 Minuten gilt als „alt“. Ohne Position gilt die des Gateways, markiert als „ungefähr“.</td></tr>
             <tr><td>Antworten senden</td><td data-spalte="Ablauf">Nur auf ein Paket, das höchstens 1 Sekunde alt ist, und über das Gateway, das dieses Paket zuerst gemeldet hat. Höchstens ein Downlink je Chip und 8 je Antwort.</td></tr>
             <tr><td>App bedienen</td><td data-spalte="Ablauf">Anmeldung, Gruppen, Live-Positionen, Notrufe, Lifte, Treffpunkt, Spur und „Mein Tag“, siehe <a href="kapitel-12.html">Kapitel 12</a>.</td></tr>
-            <tr><td>Chips verleihen</td><td data-spalte="Ablauf">Über den Automaten rund um die Uhr, siehe <a href="kapitel-19.html">Kapitel 19</a>, oder von Hand auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> (<code>/ausgabe</code>, mit Passwort). Dort sieht das Team auch Akku und Funk aller Chips und lädt das Funk-Protokoll herunter.</td></tr>
-            <tr><td>Skischulen führen</td><td data-spalte="Ablauf">Büro, Lehrer und Privatlehrer sehen ihre eigenen Schüler, Leihen werden zurückgefordert, siehe <a href="kapitel-20.html">Kapitel 20</a>.</td></tr>
+            <tr><td>Chips verleihen</td><td data-spalte="Ablauf">Über den Automaten rund um die Uhr, siehe <a href="kapitel-20.html">Kapitel 20</a>, oder von Hand auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> (<code>/ausgabe</code>, mit Passwort). Dort sieht das Team auch Akku und Funk aller Chips und lädt das Funk-Protokoll herunter.</td></tr>
+            <tr><td>Skischulen führen</td><td data-spalte="Ablauf">Büro, Lehrer und Privatlehrer sehen ihre eigenen Schüler, Leihen werden zurückgefordert, siehe <a href="kapitel-21.html">Kapitel 21</a>.</td></tr>
             <tr><td>Selbst überwachen</td><td data-spalte="Ablauf">Gateway nach 30 Sekunden ohne Meldung „weg“, Warnung, wenn keine Mitarbeiter-App verbunden ist, Warnung nach 5 Minuten ohne Funk, obwohl Chips ausgegeben sind.</td></tr>
           </tbody>
         </table>
@@ -83,7 +83,7 @@
       <div class="lesen">
         <h2 id="aufbau" data-kurz="Wie er aufgebaut ist">Wie er aufgebaut ist</h2>
         <p>Der Server ist in Node.js 22 geschrieben und braucht kein einziges Zusatzpaket aus npm. Auch die Datenbank ist eingebaut: SQLite über <code>node:sqlite</code>, eine einzige Datei <code>skitag.db</code>. Er läuft in Docker, ohne Administratorrechte und mit schreibgeschütztem Dateisystem. Nur der Ordner <code>daten/</code> mit Datenbank und Funk-Protokoll liegt außerhalb des Containers, damit ein Update ihn nicht löscht. Die Einstellungen stehen in <code>config.json</code>, die der Container nur lesen darf.</p>
-        <p>In der Datenbank liegen der laufende Zustand (Chips, Mieten, Gruppen, Notrufe, Befehle an die Chips), die Spur in einer eigenen Tabelle <code>positions</code> mit Chip und Zeit als Schlüssel, und ein Verlauf, wer welchen Chip wann hatte. Das Funk-Protokoll landet weiter pro Tag in einer eigenen Textdatei. Spuren und Protokolle löscht der Server nach 7 Tagen selbst, siehe <a href="kapitel-15.html#fristen">Kapitel 15</a>.</p>
+        <p>In der Datenbank liegen der laufende Zustand (Chips, Mieten, Gruppen, Notrufe, Befehle an die Chips), die Spur in einer eigenen Tabelle <code>positions</code> mit Chip und Zeit als Schlüssel, und ein Verlauf, wer welchen Chip wann hatte. Das Funk-Protokoll landet weiter pro Tag in einer eigenen Textdatei. Spuren und Protokolle löscht der Server nach 7 Tagen selbst, siehe <a href="kapitel-16.html#fristen">Kapitel 16</a>.</p>
 
         <h2 id="speichern" data-kurz="Erst speichern, dann bestätigen">Erst speichern, dann bestätigen</h2>
         <p>Stürzt der Server ab, nachdem er eine <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) gesendet hat, aber bevor er gespeichert hat, ist der Notruf weg. Der Chip wiederholt ihn dann nicht mehr und warnt auch nicht. Darum gilt eine feste Reihenfolge:</p>
@@ -114,18 +114,18 @@
           <thead><tr><th scope="col">Nummer</th><th scope="col">Aufbau</th><th scope="col">Entsteht</th></tr></thead>
           <tbody>
             <tr><td>Chip</td><td data-spalte="Aufbau">1 bis 255, in der App <code>CHIP-0007</code></td><td data-spalte="Entsteht">Beim Einrichten, so viele wie eingetragen</td></tr>
-            <tr><td>Ausleihe</td><td data-spalte="Aufbau"><code>R-0012</code>, laufend gezählt</td><td data-spalte="Entsteht">Bei jeder Ausgabe am Verleih oder am <a href="kapitel-19.html">Automaten</a>, eine für alle Chips dieser Ausgabe</td></tr>
+            <tr><td>Ausleihe</td><td data-spalte="Aufbau"><code>R-0012</code>, laufend gezählt</td><td data-spalte="Entsteht">Bei jeder Ausgabe am Verleih oder am <a href="kapitel-20.html">Automaten</a>, eine für alle Chips dieser Ausgabe</td></tr>
             <tr><td>Gruppe der Gäste</td><td data-spalte="Aufbau"><code>G-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Bei der Ausgabe, außer der Gast tritt mit einem Freundes-Code einer Gruppe bei. Am Automaten ist die Gruppe freiwillig.</td></tr>
             <tr><td>Skischule</td><td data-spalte="Aufbau"><code>SS-</code> normal, <code>PS-</code> privat</td><td data-spalte="Entsteht">Die Bergbahn legt sie auf der <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> an</td></tr>
-            <tr><td>Lehrer, Kursgruppe, Schüler</td><td data-spalte="Aufbau"><code>L-</code>, <code>G-</code>, <code>S-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Das Büro der Skischule legt sie an, siehe <a href="kapitel-20.html#rollen">Kapitel 20</a></td></tr>
-            <tr><td>Leihe</td><td data-spalte="Aufbau"><code>LH-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Ein Privatlehrer holt Chips, die er zurückgeben muss, siehe <a href="kapitel-20.html#leihe">Kapitel 20</a></td></tr>
+            <tr><td>Lehrer, Kursgruppe, Schüler</td><td data-spalte="Aufbau"><code>L-</code>, <code>G-</code>, <code>S-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Das Büro der Skischule legt sie an, siehe <a href="kapitel-21.html#rollen">Kapitel 21</a></td></tr>
+            <tr><td>Leihe</td><td data-spalte="Aufbau"><code>LH-</code> und 6 Zeichen</td><td data-spalte="Entsteht">Ein Privatlehrer holt Chips, die er zurückgeben muss, siehe <a href="kapitel-21.html#leihe">Kapitel 21</a></td></tr>
             <tr><td>Einsatz</td><td data-spalte="Aufbau"><code>SOS-</code> oder <code>SUCHE-</code> und 4 Zeichen</td><td data-spalte="Entsteht">Notruf vom Chip oder aus der App, Suche durch einen Mitarbeiter</td></tr>
             <tr><td>Gateway, Automat, Mitarbeiter</td><td data-spalte="Aufbau">Frei gewählt, etwa <code>E1</code></td><td data-spalte="Entsteht">Von Hand in der Einstellungsdatei, jeweils mit eigenem Token oder Code</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alles, was ein Mensch eintippt, ist ein Code aus 6 Zeichen und dazu ein Vorname: der Code vom Mietbeleg und die Codes von Büro, Lehrern, Privatlehrern und Mitarbeitern. Schüler und ihre Eltern bekommen keinen Code und keinen Zugang zur App. Die Codes nutzen nur Zeichen, die man nicht verwechselt, also kein I, O, 0 oder 1. Der Server prüft einen neuen Code gegen alle anderen Arten, so ist er beim Anmelden immer eindeutig. Danach zählt nur noch ein zufälliges Token. Bei Gästen gilt es bis zum Ende der Ausleihe, bei allen anderen bis Mitternacht. Die Regeln gegen das Raten stehen in <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alles, was ein Mensch eintippt, ist ein Code aus 6 Zeichen und dazu ein Vorname: der Code vom Mietbeleg und die Codes von Büro, Lehrern, Privatlehrern und Mitarbeitern. Schüler und ihre Eltern bekommen keinen Code und keinen Zugang zur App. Die Codes nutzen nur Zeichen, die man nicht verwechselt, also kein I, O, 0 oder 1. Der Server prüft einen neuen Code gegen alle anderen Arten, so ist er beim Anmelden immer eindeutig. Danach zählt nur noch ein zufälliges Token. Bei Gästen gilt es bis Mitternacht am letzten Miettag, bei allen anderen bis Mitternacht desselben Tages. Die Regeln gegen das Raten stehen in <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Eine eigene Tabelle hält fest, wer einen Chip wann hatte: ein Gast, eine Skischule, ein Schüler, ein Lehrer oder eine Leihe, jeweils von wann bis wann. Diese Zeilen werden nie überschrieben. Nach einem Einsatz lässt sich so auch Tage später sagen, wer den Chip zu einer Uhrzeit trug.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Für mehr als 255 Chips je Schlüssel braucht das Funkpaket mehr Platz für die Nummer. Das kommt zusammen mit der stärkeren Verschlüsselung für die Serie, als eine einzige Änderung am Paketformat, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>. Server und App sind schon vorbereitet: Die Datenbank speichert die Nummer als ganze Zahl, und die Schnittstelle zur App nimmt Chip-Nummern mit bis zu 6 Ziffern an.</p>
 
@@ -154,7 +154,7 @@
       </figure>
       <div class="lesen">
         <h2 id="erreichbar" data-kurz="Wie er erreichbar wird">Wie er erreichbar wird</h2>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Im Test macht Tailscale Funnel den Server auf dem NAS erreichbar: eine öffentliche Adresse mit Let's-Encrypt-Zertifikat, ohne offene Ports am Router. Gateway und App erreichen ihn so von überall. Die Ausgabe-Seite liegt auf einem eigenen Port, den nur Geräte im internen Netz des Teams sehen. Mehr dazu in <a href="kapitel-16.html#nas">Kapitel 16</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Im Test macht Tailscale Funnel den Server auf dem NAS erreichbar: eine öffentliche Adresse mit Let's-Encrypt-Zertifikat, ohne offene Ports am Router. Gateway und App erreichen ihn so von überall. Die Ausgabe-Seite liegt auf einem eigenen Port, den nur Geräte im internen Netz des Teams sehen. Mehr dazu in <a href="kapitel-17.html#nas">Kapitel 17</a>.</p>
         <p>Für den Betrieb bei KitzSki braucht die Domain ebenfalls ein gültiges Zertifikat, denn das Gateway prüft es. Wir empfehlen eine eigene Domain und diesen Aufbau:</p>
         <ol>
           <li>KitzSki gibt Port 443 für den Server frei, am besten in einem abgetrennten Netzbereich.</li>
@@ -208,7 +208,7 @@
           <tbody>
             <tr class="zeile-offen"><td>Platz, Strom und Anschluss bei der IT</td><td data-spalte="Warum">Ohne das steht nichts. Dazu gehört die Frage nach einer Notstromversorgung.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Wer ist zuständig</td><td data-spalte="Warum">Im Betrieb muss jemand erreichbar sein, wenn der Server ausfällt. Das Team kann das nicht rund um die Uhr leisten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr class="zeile-offen"><td>Sicherung</td><td data-spalte="Warum">Die Datenbank und die Protokolle brauchen ein Backup. Im Test sichert das Update-Skript vor jedem Update Einstellungen und Daten am NAS. Für den Betrieb entschieden ist: verschlüsselt, und jedes Backup verfällt nach wenigen Tagen, damit es zu den Löschfristen aus <a href="kapitel-15.html#fristen">Kapitel 15</a> passt. Wo es liegt und wie viele Tage, ist offen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Sicherung</td><td data-spalte="Warum">Die Datenbank und die Protokolle brauchen ein Backup. Im Test sichert das Update-Skript vor jedem Update Einstellungen und Daten am NAS. Für den Betrieb entschieden ist: verschlüsselt, und jedes Backup verfällt nach wenigen Tagen, damit es zu den Löschfristen aus <a href="kapitel-16.html#fristen">Kapitel 16</a> passt. Wo es liegt und wie viele Tage, ist offen.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Aktualisierungen</td><td data-spalte="Warum">Wann darf der Server neu starten, ohne einen Notruf zu gefährden? Am ehesten außerhalb der Liftzeiten.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr class="zeile-offen"><td>Karten</td><td data-spalte="Warum">Laut Präsentation laufen die Karten schon auf eigenen Servern, in der App stehen aber noch fremde Kartenkacheln.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>

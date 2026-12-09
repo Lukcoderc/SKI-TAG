@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>SOS: Vorrang und Fehlalarme · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Wie ein Notruf vor Fehlalarmen geschützt ist und warum ihn fast nichts aufhalten kann.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -124,11 +124,11 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Eine Lücke besteht. Die Stufe Zustellung gibt es heute nicht: Der Server sieht nur „angeboten“, nicht „angekommen“. Sie muss vor dem Testtag geklärt sein. Die zweite Lücke aus dem ersten Test-Paket ist geschlossen: Der Server speichert vor jeder Empfangsbestätigung, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Eine Lücke besteht. Die Stufe Zustellung gibt es heute nicht: Der Server sieht nur „angeboten“, nicht „angekommen“. Sie muss vor dem Testtag geklärt sein. Eine zweite Lücke ist geschlossen: Der Server speichert vor jeder Empfangsbestätigung, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
 
         <h2 id="eskalation" data-kurz="Der Zeitablauf">Der Zeitablauf eines Notrufs</h2>
         <p>Für einen Notruf gilt genau dieser eine Ablauf, und alle Kapitel verwenden ihn. Es gibt zwei Uhren: Die <strong>Chip-Uhr</strong> beginnt beim ersten Senden, die <strong>Server-Uhr T0</strong> beim dauerhaften Speichern. T0 liegt also immer später. Das ist gewollt: Der Chip warnt im Zweifel früher.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Gebaut sind die 90 s in Z2 im Chip, in der neuen Chip-Software (Stand 4. Dezember 2026, bisher nur am PC getestet) auch die 180 s in Z7, und im neuen Server vom 22. November 2026 die 60 s in Z5 und die 120 s in Z6: Danach gilt der Notruf für alle im Dienst. Ist niemand frei, gilt er sofort für alle. Die Übernahme-Meldung schickt der Server, bis der Chip sie quittiert, ohne Grenze. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Alles andere ist unser Vorschlag und nicht abgestimmt, auch die Zustellung. Das gilt ebenso für den <a href="kapitel-anhang.html#g-leitstand">Leitstand</a>, eine ständig besetzte Stelle der Bergbahn, die es bisher nur als Idee gibt. Wer im Leitstand handelt, muss die Bergbahn festlegen, nicht die Software.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Gebaut sind die 90 s in Z2 im Chip, in der neuen Chip-Software (Stand 4. Dezember 2026, bisher nur am PC getestet) auch die 180 s in Z7, und im Server die 60 s in Z5 und die 120 s in Z6: Danach gilt der Notruf für alle im Dienst. Ist niemand frei, gilt er sofort für alle. Die Übernahme-Meldung schickt der Server, bis der Chip sie quittiert, ohne Grenze. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Alles andere ist unser Vorschlag und nicht abgestimmt, auch die Zustellung. Das gilt ebenso für den <a href="kapitel-anhang.html#g-leitstand">Leitstand</a>, eine ständig besetzte Stelle der Bergbahn, die es bisher nur als Idee gibt. Wer im Leitstand handelt, muss die Bergbahn festlegen, nicht die Software.</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Zeitleiste eines Notrufs von 0 bis 200 Sekunden mit den Spuren Chip, Server, App und Leitstand. Gebaut sind die Warnungen nach 90 und 180 Sekunden im Chip und die Weitergabe nach 60 Sekunden, alles andere ist ein Vorschlag.">
@@ -167,7 +167,7 @@
           <div><dt>Zeitmesser startet</dt><dd>Server-Uhr T0: Notruf dauerhaft gespeichert</dd></div>
           <div><dt>Frist</dt><dd>Keine</dd></div>
           <div><dt>Server</dt><dd>Speichert, sendet dann die Empfangsbestätigung. Weitere Kopien bestätigt er erneut, T0 bleibt.</dd></div>
-          <div><dt>Chip</dt><dd>Beendet die schnellen Wiederholungen, meldet aber weiter die Position mit „Notruf läuft“. Eine Warnung bleibt stehen. Im ersten Test-Paket beendete die Empfangsbestätigung sie noch, die Chip-Firmware lässt sie heute stehen.</dd></div>
+          <div><dt>Chip</dt><dd>Beendet die schnellen Wiederholungen, meldet aber weiter die Position mit „Notruf läuft“. Eine Warnung bleibt stehen.</dd></div>
           <div><dt>Mitarbeiter-App</dt><dd>Nichts.</dd></div>
           <div><dt>Leitstand</dt><dd>Nichts.</dd></div>
           <div><dt>Wenn etwas verloren geht</dt><dd>Geht die Empfangsbestätigung verloren, wiederholt der Chip, und der Server bestätigt noch einmal.</dd></div>
@@ -287,7 +287,7 @@
           <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr class="zeile-offen"><td data-spalte="Punkt">Senden außerhalb des eigenen Fensters kann mit dem Paket eines anderen Chips zusammenstoßen.</td><td data-spalte="Warum">Bei 5 Testchips unwahrscheinlich, bei hunderten im Betrieb unklar. Reicht die Wiederholung, um das auszugleichen?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr><td data-spalte="Punkt">Nach dem letzten Mitarbeiter blieb der Notruf liegen.</td><td data-spalte="Warum">Im ersten Test-Paket fand der Server nach dem letzten Angebot niemanden mehr. Heute beginnt der Server dann eine neue Runde, und der Notruf gilt für alle. Ein Leitstand fehlt weiter.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td data-spalte="Punkt">Was passiert nach dem letzten Mitarbeiter?</td><td data-spalte="Warum">Der Server beginnt eine neue Runde, und der Notruf gilt für alle. Ein Leitstand fehlt weiter.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td data-spalte="Punkt">Es gibt keinen Zielwert, wie schnell ein Notruf beim Mitarbeiter sein muss, siehe <a href="kapitel-02.html#muss">Kapitel 2</a>.</td><td data-spalte="Warum">Ohne Zielwert lässt sich beim Test nicht sagen, ob der Vorrang in der Praxis ausreicht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
         </table>

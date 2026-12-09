@@ -6,9 +6,9 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
 <title>Funkprotokoll · SkiTag Netzwerk-Buch</title>
 <meta name="description" content="Wie Chip, Gateway und Server über Funk miteinander sprechen: Pakete, Zeitfenster und Schutz.">
-<link rel="stylesheet" href="assets/book.css?v=52">
-<link rel="stylesheet" href="assets/druck.css?v=52" media="print">
-<script src="assets/book.js?v=52" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=53">
+<link rel="stylesheet" href="assets/druck.css?v=53" media="print">
+<script src="assets/book.js?v=53" defer></script>
 <script src="assets/paket.js?v=48" defer></script>
 </head>
 <body>
@@ -59,8 +59,8 @@
           </ul>
           <p><strong>Offen:</strong> Für 5 Chips reicht das Protokoll, für hunderte Chips nicht.</p>
         </div>
-        <p>SkiTag nutzt heute LoRa direkt und kein <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>. Das Protokoll ist also selbst gebaut. Seit Dezember 2026 schreibt Lukas beide Seiten, die Firmware des Chips und den Server. Die Regel dazu ist einfach: Es gibt nur eine Wahrheit, nämlich <code>proto.h</code> im Chip und <code>proto.js</code> im Server. Ändert jemand etwas daran, ändern beide gleichzeitig. Das gilt für den Schultest. Ob das Protokoll auch mit dem LoRa-Gateway läuft, das am Berg geplant ist, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
-        <p>Grundlage war die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober. Heute gilt der Code: Ein Abgleich-Test lässt Chip und Server dieselben Pakete bauen und vergleicht sie Byte für Byte, zuletzt mit 46 von 46 Treffern. Im Testgelände spricht die echte Chip-Firmware mit dem echten Server, siehe <a href="kapitel-16.html#testgelaende">Kapitel 16</a>. Über echten Funk lief das Protokoll noch nie.</p>
+        <p>SkiTag nutzt heute LoRa direkt und kein <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>. Das Protokoll ist also selbst gebaut. Seit Dezember 2026 schreibt Lukas beide Seiten, die Firmware des Chips und den Server. Die Regel dazu ist einfach: Es gibt nur eine Wahrheit, nämlich <code>proto.h</code> im Chip und <code>proto.js</code> im Server. Ändert jemand etwas daran, ändern beide gleichzeitig. Das gilt für den Schultest und den Test am Berg, beide mit dem Heltec. Ob das Protokoll im Betrieb mit gekauften Gateways läuft, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
+        <p>Grundlage war die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober. Heute gilt der Code: Ein Abgleich-Test lässt Chip und Server dieselben Pakete bauen und vergleicht sie Byte für Byte, zuletzt mit 46 von 46 Treffern. Im Testgelände spricht die echte Chip-Firmware mit dem echten Server, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Über echten Funk lief das Protokoll noch nie.</p>
 
         <h2 id="einstellungen" data-kurz="Die Funkeinstellungen">Die Funkeinstellungen</h2>
         <p>Chip und Gateway müssen exakt gleich eingestellt sein, sonst hören sie einander nicht. Warum diese Werte gewählt sind, steht in <a href="kapitel-03.html#sf">Kapitel 3</a>.</p>
@@ -157,10 +157,10 @@
         <p>Der Server versucht einen Gruppenruf bis zu sechsmal, Meldungen zum Notruf so lange, bis der Chip sie quittiert. Ob ein Befehl ankam, sieht er am letzten Byte im Uplink: Dort meldet der Chip den Zähler seines letzten Downlinks. Hören zwei Gateways dasselbe Paket, verwirft der Server das Duplikat an seinem Zähler. Was Empfangsbestätigung (ACK) und die Meldungen an den Chip (HELP) genau bedeuten, legt <a href="kapitel-13.html#stufen">Kapitel 13</a> fest.</p>
 
         <h2 id="schutz" data-kurz="Wie Pakete geschützt sind">Wie Pakete geschützt sind</h2>
-        <p>Der Inhalt jedes Pakets ist verschlüsselt, und jedes Paket trägt einen Prüfwert, beides mit einem gemeinsamen Schlüssel von 128 Bit. Grundlage ist SipHash-2-4. SipHash selbst verschlüsselt aber nichts: Es ist eine Hash-Funktion mit Schlüssel, gedacht für Prüfwerte. Für die Verschlüsselung erzeugt es einen Schlüsselstrom, der per XOR mit dem Inhalt verknüpft wird. Das ist eine selbst gebaute <a href="kapitel-anhang.html#g-stromchiffre">Stromchiffre</a>.</p>
+        <p>Der Inhalt jedes Pakets ist verschlüsselt, und jedes Paket trägt einen Prüfwert, beides mit einem Schlüssel von 128 Bit. Seit dem 22. November 2026 hat jeder Chip seinen eigenen, abgeleitet aus einem Hauptschlüssel, den nur der Server kennt. Grundlage ist SipHash-2-4. SipHash selbst verschlüsselt aber nichts: Es ist eine Hash-Funktion mit Schlüssel, gedacht für Prüfwerte. Für die Verschlüsselung erzeugt es einen Schlüsselstrom, der per XOR mit dem Inhalt verknüpft wird. Das ist eine selbst gebaute <a href="kapitel-anhang.html#g-stromchiffre">Stromchiffre</a>.</p>
         <p>Ohne den Schlüssel sollen Positionen nicht lesbar sein, und ein gefälschtes Paket soll am Prüfwert scheitern. Geprüft hat diesen Aufbau bisher niemand, siehe <a href="kapitel-15.html#siphash">Kapitel 15</a>.</p>
         <p>Der Zähler schützt gegen alte Pakete: Wer ein aufgezeichnetes Paket später noch einmal sendet, kommt nicht durch, weil der Server jeden Zähler verwirft, der nicht größer ist als der letzte. Der Chip reserviert seinen Zähler dafür im Flash-Speicher in 1000er-Schritten, damit er nach einem Neustart nie zurückspringt.</p>
-        <p>Der Schlüssel steht im Chip und auf dem Server, aber nie in diesem Buch oder im Repo. Vor dem Test wird ein neuer erzeugt, weil der Beispiel-Schlüssel bekannt ist.</p>
+        <p>Der Schlüssel eines Chips kommt nur über Kabel in den Chip, in den ersten 2 Minuten nach einem Neustart. Er steht nie in diesem Buch oder im Repo. Der Beispiel-Schlüssel aus dem ersten Test-Paket ist bekannt und gilt nicht mehr, siehe <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
 
         <h2 id="grenzen" data-kurz="Was noch offen ist">Was noch offen ist</h2>
         <p>Für 5 Chips im Schultest reicht das Protokoll. Für den Betrieb reicht es so noch nicht:</p>
@@ -169,7 +169,7 @@
         <table class="stapel">
           <thead><tr><th scope="col">Grenze</th><th scope="col">Warum sie zählt</th><th scope="col">Stand</th></tr></thead>
           <tbody>
-            <tr class="zeile-offen"><td>Das LoRa-Gateway am Berg ist nicht geprüft.</td><td>Dieses Protokoll ist für den Heltec geschrieben. Versteht ein gekauftes Gerät es nicht, muss sich das Protokoll, das Gerät oder die Wahl für den Test am Berg ändern.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+            <tr class="zeile-offen"><td>Gekaufte Gateways für den Betrieb sind nicht geprüft.</td><td>Dieses Protokoll ist für den Heltec geschrieben, der im Test auch am Berg steht. Versteht ein gekauftes Gerät es nicht, muss sich für den Betrieb das Protokoll oder das Gerät ändern.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr><td>Die Chip-Nummer ist nur 1 Byte groß.</td><td>Damit gibt es höchstens 255 Chips je Schlüssel-Bereich, im Betrieb sind aber mehr geplant. Entschieden am 4. Dezember 2026: Die Nummer wird für die Serie zusammen mit AES-CCM breiter, in einer einzigen Änderung am Paket. Bis dahin gelten 255.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td>Ein Notruf sendet außerhalb seines Fensters.</td><td>Er kann mit dem Paket eines anderen Chips zusammenstoßen. Die Wiederholung fängt das ab, wie gut, zeigt erst der Test.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
             <tr><td>Alle Chips teilten sich einen Schlüssel.</td><td>Mietchips gehen durch viele Hände. Wer einen Chip ausliest, könnte alle lesen und fälschen. Seit dem 22. November 2026 kann der Server jedem Chip einen eigenen Schlüssel geben, abgeleitet aus einem Hauptschlüssel, den nur er kennt. Jeder Downlink geht dann an genau einen Chip. Die Chip-Firmware nimmt den eigenen Schlüssel beim Einrichten über das Kabel an, nie über Funk. Für den Betrieb bleibt ein geprüftes Verfahren wie <a href="kapitel-anhang.html#g-aes-ccm">AES-CCM</a>, siehe <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
@@ -193,7 +193,7 @@
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
           <p><strong>Entschieden:</strong> Das eigene Protokoll gilt für den Schultest: 27 Byte vom Chip, bis 34 Byte zum Chip, 5 Zeitfenster in einem Kanal.</p>
-          <p><strong>Offen:</strong> Für den Betrieb reicht es nicht, und ob es mit dem LoRa-Gateway am Berg läuft, ist nicht geprüft.</p>
+          <p><strong>Offen:</strong> Für den Betrieb reicht es nicht, und ob es mit gekauften Gateways für den Betrieb läuft, ist nicht geprüft.</p>
         </div>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
