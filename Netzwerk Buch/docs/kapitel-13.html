@@ -124,7 +124,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Eine Lücke besteht. Die Stufe Zustellung gibt es heute nicht: Der Server sieht nur „angeboten“, nicht „angekommen“. Sie muss vor dem Testtag geklärt sein. Die zweite Lücke aus dem ersten Test-Paket ist geschlossen: Der Server speichert vor jeder Empfangsbestätigung, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Eine Lücke besteht. Die Stufe Zustellung gibt es heute nicht: Der Server sieht nur „angeboten“, nicht „angekommen“. Sie muss vor dem Testtag geklärt sein. Eine zweite Lücke ist geschlossen: Der Server speichert vor jeder Empfangsbestätigung, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
 
         <h2 id="eskalation" data-kurz="Der Zeitablauf">Der Zeitablauf eines Notrufs</h2>
         <p>Für einen Notruf gilt genau dieser eine Ablauf, und alle Kapitel verwenden ihn. Es gibt zwei Uhren: Die <strong>Chip-Uhr</strong> beginnt beim ersten Senden, die <strong>Server-Uhr T0</strong> beim dauerhaften Speichern. T0 liegt also immer später. Das ist gewollt: Der Chip warnt im Zweifel früher.</p>
@@ -167,7 +167,7 @@
           <div><dt>Zeitmesser startet</dt><dd>Server-Uhr T0: Notruf dauerhaft gespeichert</dd></div>
           <div><dt>Frist</dt><dd>Keine</dd></div>
           <div><dt>Server</dt><dd>Speichert, sendet dann die Empfangsbestätigung. Weitere Kopien bestätigt er erneut, T0 bleibt.</dd></div>
-          <div><dt>Chip</dt><dd>Beendet die schnellen Wiederholungen, meldet aber weiter die Position mit „Notruf läuft“. Eine Warnung bleibt stehen. Im ersten Test-Paket beendete die Empfangsbestätigung sie noch, die Chip-Firmware lässt sie heute stehen.</dd></div>
+          <div><dt>Chip</dt><dd>Beendet die schnellen Wiederholungen, meldet aber weiter die Position mit „Notruf läuft“. Eine Warnung bleibt stehen.</dd></div>
           <div><dt>Mitarbeiter-App</dt><dd>Nichts.</dd></div>
           <div><dt>Leitstand</dt><dd>Nichts.</dd></div>
           <div><dt>Wenn etwas verloren geht</dt><dd>Geht die Empfangsbestätigung verloren, wiederholt der Chip, und der Server bestätigt noch einmal.</dd></div>
@@ -287,7 +287,7 @@
           <thead><tr><th scope="col">Offener Punkt</th><th scope="col">Warum er wichtig ist</th><th scope="col">Stand</th></tr></thead>
           <tbody>
             <tr class="zeile-offen"><td data-spalte="Punkt">Senden außerhalb des eigenen Fensters kann mit dem Paket eines anderen Chips zusammenstoßen.</td><td data-spalte="Warum">Bei 5 Testchips unwahrscheinlich, bei hunderten im Betrieb unklar. Reicht die Wiederholung, um das auszugleichen?</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
-            <tr><td data-spalte="Punkt">Nach dem letzten Mitarbeiter blieb der Notruf liegen.</td><td data-spalte="Warum">Im ersten Test-Paket fand der Server nach dem letzten Angebot niemanden mehr. Heute beginnt der Server dann eine neue Runde, und der Notruf gilt für alle. Ein Leitstand fehlt weiter.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td data-spalte="Punkt">Was passiert nach dem letzten Mitarbeiter?</td><td data-spalte="Warum">Der Server beginnt eine neue Runde, und der Notruf gilt für alle. Ein Leitstand fehlt weiter.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
             <tr class="zeile-offen"><td data-spalte="Punkt">Es gibt keinen Zielwert, wie schnell ein Notruf beim Mitarbeiter sein muss, siehe <a href="kapitel-02.html#muss">Kapitel 2</a>.</td><td data-spalte="Warum">Ohne Zielwert lässt sich beim Test nicht sagen, ob der Vorrang in der Praxis ausreicht.</td><td data-spalte="Stand" class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
           </tbody>
         </table>
