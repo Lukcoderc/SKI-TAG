@@ -16,6 +16,14 @@ const PAKETE = {
     { name: "dlAck", byte: 1, geheim: true, text: "Quittung: das unterste Byte des Zählers vom letzten Downlink an diesen Chip. So weiß der Server, ob sein Befehl ankam." },
     { name: "Prüfwert", byte: 4, text: "Der MAC. Stimmt er nicht, verwirft der Server das Paket." },
   ],
+  strecke: [
+    { name: "Kennung", byte: 1, text: "Immer 0xA9. Daran erkennt der Server den Uplink mit Strecke. Der Chip schickt ihn nur als Positionsmeldung in Fahrt, mit GPS-Fix und außerhalb der Ladebox." },
+    { name: "Chip-Nr.", byte: 1, text: "Welcher Chip sendet, lesbar wie beim kurzen Uplink." },
+    { name: "Zähler", byte: 4, text: "Derselbe Zähler wie beim kurzen Uplink. Er steigt über beide Arten hinweg." },
+    { name: "Inhalt", byte: 17, geheim: true, text: "Genau dieselben 17 Byte wie im kurzen Uplink: Ereignis, Status, Position, Höhe, Tempo, Akku und Quittung. Das ist der Punkt P0, also jetzt." },
+    { name: "Strecke", byte: 18, geheim: true, text: "9 Zwischenpunkte zu je 2 Byte, P1 2 Sekunden vor P0 bis P9 18 Sekunden davor. Jeder Punkt ist ein Schritt nach Norden und Osten in Hunderttausendstel Grad, gerechnet vom vorigen Punkt. −128 heißt: kein Punkt." },
+    { name: "Prüfwert", byte: 4, text: "Der MAC über alles davor. Stimmt er nicht, verwirft der Server das Paket." },
+  ],
   downlink: [
     { name: "Kennung", byte: 1, text: "Immer 0xA8. Daran erkennt der Chip einen Downlink." },
     { name: "Zähler", byte: 4, text: "Läuft mit der Uhr des Servers mit, 16 pro Sekunde, und wird nie kleiner. Der Chip merkt sich den letzten Wert im Flash." },

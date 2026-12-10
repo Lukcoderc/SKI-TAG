@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/book.css?v=53">
 <link rel="stylesheet" href="assets/druck.css?v=53" media="print">
 <script src="assets/book.js?v=53" defer></script>
-<script src="assets/paket.js?v=48" defer></script>
+<script src="assets/paket.js?v=49" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,7 +24,7 @@
     <a class="buch-marke" href="index.html">SkiTag Netzwerk-Buch</a>
     <div class="kopf-titel">
       <h1>Funkprotokoll</h1>
-      <p class="stand">Kapitel 4 · Stand 9. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="stand">Kapitel 4 · Stand 10. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
       <p class="vorwissen">Baut auf: <a href="kapitel-03.html">Kapitel 3, Warum LoRa</a></p>
     </div>
   </div>
@@ -53,14 +53,14 @@
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
-            <li>Ein Paket vom Chip ist 27 Byte groß, eines zum Chip höchstens 34 Byte.</li>
+            <li>Ein Paket vom Chip ist 27 Byte groß, in Fahrt mit Strecke 45 Byte. Eines zum Chip ist höchstens 34 Byte groß.</li>
             <li>Jeder Chip hat ein Zeitfenster von 4 Sekunden im Takt von 20 Sekunden. Ein Notruf wartet nicht darauf.</li>
             <li>Der Inhalt ist mit einer selbst gebauten Stromchiffre verschlüsselt, jedes Paket trägt einen Prüfwert.</li>
           </ul>
           <p><strong>Offen:</strong> Für 5 Chips reicht das Protokoll, für hunderte Chips nicht.</p>
         </div>
         <p>SkiTag nutzt heute LoRa direkt und kein <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>. Das Protokoll ist also selbst gebaut. Seit Dezember 2026 schreibt Lukas beide Seiten, die Firmware des Chips und den Server. Die Regel dazu ist einfach: Es gibt nur eine Wahrheit, nämlich <code>proto.h</code> im Chip und <code>proto.js</code> im Server. Ändert jemand etwas daran, ändern beide gleichzeitig. Das gilt für den Schultest und den Test am Berg, beide mit dem Heltec. Ob das Protokoll im Betrieb mit gekauften Gateways läuft, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
-        <p>Grundlage war die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober. Heute gilt der Code: Ein Abgleich-Test lässt Chip und Server dieselben Pakete bauen und vergleicht sie Byte für Byte, zuletzt mit 46 von 46 Treffern. Im Testgelände spricht die echte Chip-Firmware mit dem echten Server, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Über echten Funk lief das Protokoll noch nie.</p>
+        <p>Grundlage war die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober. Heute gilt der Code: Ein Abgleich-Test lässt Chip und Server dieselben Pakete bauen und vergleicht sie Byte für Byte, zuletzt mit 76 von 76 Treffern. Im Testgelände spricht die echte Chip-Firmware mit dem echten Server, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Über echten Funk lief das Protokoll noch nie.</p>
 
         <h2 id="einstellungen" data-kurz="Die Funkeinstellungen">Die Funkeinstellungen</h2>
         <p>Chip und Gateway müssen exakt gleich eingestellt sein, sonst hören sie einander nicht. Warum diese Werte gewählt sind, steht in <a href="kapitel-03.html#sf">Kapitel 3</a>.</p>
@@ -82,12 +82,13 @@
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg><code>proto.h</code> im Chip und <code>proto.js</code> im Server passen zu diesem Kapitel und sind gegeneinander geprüft, am PC, nicht über Funk, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
 
         <h2 id="pakete" data-kurz="Wie ein Paket aussieht">Wie ein Paket aussieht</h2>
-        <p>Es gibt zwei Arten von Paketen. Der Uplink geht vom Chip zum Server und ist immer 27 Byte groß. Der <a href="kapitel-anhang.html#g-downlink">Downlink</a> geht vom Server zu den Chips und ist höchstens 34 Byte groß. Klick auf ein Feld, um zu sehen, was darin steht.</p>
+        <p>Es gibt drei Arten von Paketen. Der Uplink geht vom Chip zum Server und ist 27 Byte groß. Fährt der Chip, schickt er seine Positionsmeldung als Uplink mit Strecke, 45 Byte groß. Der <a href="kapitel-anhang.html#g-downlink">Downlink</a> geht vom Server zu den Chips und ist höchstens 34 Byte groß. Klick auf ein Feld, um zu sehen, was darin steht.</p>
       </div>
 
       <section class="bauplan" aria-label="Bauplan der Funkpakete">
         <div class="bauplan-wahl">
           <button class="knopf" type="button" data-paket="uplink">Uplink, Chip zum Server</button>
+          <button class="knopf" type="button" data-paket="strecke">Uplink mit Strecke</button>
           <button class="knopf" type="button" data-paket="downlink">Downlink, Server zu den Chips</button>
         </div>
         <div class="bauplan-felder" id="paket-felder"></div>
@@ -103,6 +104,7 @@
           <tbody>
             <tr><td><a href="kapitel-anhang.html#g-uplink">Uplink</a>, 27 Byte</td><td>Kennung 0xA7 (1), Chip-Nummer (1), Zähler (4), verschlüsselter Inhalt (17), Prüfwert (4)</td></tr>
             <tr><td>Inhalt, 17 Byte</td><td>Ereignis (1), Ereignis-Nummer (1), Ereignis-Wert (1), Status (1), Breite (4), Länge (4), Höhe (2), Tempo (1), Akku (1), Downlink-Quittung (1)</td></tr>
+            <tr><td>Uplink mit Strecke, 45 Byte</td><td>Kennung 0xA9 (1), Chip-Nummer (1), Zähler (4), verschlüsselt: dieselben 17 Byte wie oben und 9 Zwischenpunkte zu je 2 Byte (18), Prüfwert (4)</td></tr>
             <tr><td>Downlink, bis 34 Byte</td><td>Kennung 0xA8 (1), Zähler (4), verschlüsselt: Anzahl (1) und bis zu 8 Befehle zu je 3 Byte, Prüfwert (4)</td></tr>
           </tbody>
         </table>
@@ -110,6 +112,11 @@
 
       <div class="lesen">
         <p class="nach-tabelle">Das Gateway kann den Inhalt nicht lesen. Es prüft nur Kennung und Länge und reicht das Paket als Bytes weiter. Entschlüsselt wird erst im Server.</p>
+        <h3 id="strecke">Uplink mit Strecke</h3>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alle 20 Sekunden eine Position heißt bei 30 bis 60 km/h 170 bis 330 Meter zwischen zwei Punkten. Im Tagesbericht der App werden Kurven so zu geraden Strichen. Darum merkt sich der Chip seit dem 10. Dezember 2026 jede GPS-Position der letzten 24 Sekunden und schickt mit der Positionsmeldung 9 Zwischenpunkte mit: P1 liegt 2 Sekunden vor der Position im Paket, P9 18 Sekunden davor. Das GPS ist ohnehin dauernd an, das Sammeln kostet keinen Strom. Der Vorschlag kam von Maximilian.</p>
+        <p>Jeder Zwischenpunkt ist 2 Byte groß: der Schritt nach Norden und nach Osten in Hunderttausendstel Grad, rund 1,1 Meter nach Norden und 0,75 Meter nach Osten. Ein Schritt reicht bis ±127, also rund 140 Meter in 2 Sekunden. Der Chip rechnet jeden Schritt vom schon gerundeten vorigen Punkt aus, genau so, wie der Server zurückrechnet. So summieren sich Rundungsfehler nicht auf, jeder Punkt liegt höchstens einen halben Schritt daneben. Fehlt ein Punkt oder ist ein Sprung größer, steht dort −128, und der nächste Punkt rechnet vom letzten vorhandenen aus. Die Höhe kommt nur mit der Position im Paket, also alle 20 Sekunden. Der Server legt jeden Punkt mit der Empfangszeit minus 2 Sekunden mal seiner Nummer in die Spur.</p>
+        <p>Das kurze Paket bleibt, wenn der Chip steht (Liftschlange, Hütte), keinen GPS-Fix hat oder in der Ladebox ist, und für alle Ereignisse: Gruppenruf, Notruf und Start bleiben 27 Byte groß. Ein kürzeres Paket kommt eher durch, und ein Notruf soll nicht wegen der Strecke länger werden.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das kostet Funkzeit: 308 statt 226 Millisekunden je Positionsmeldung in Fahrt. Die Sendezeit des Chips steigt von rund 1,1 auf rund 1,5 %, erlaubt sind 10 %, siehe <a href="kapitel-03.html#frequenz">Kapitel 3</a>. Der Akku hält rund 10 Minuten weniger. In einen Takt von 20 Sekunden passen ideal statt 88 nur noch 64 Pakete, im Stand werden die Pakete wieder kurz. Was das für viele Chips heißt, rechnet <a href="kapitel-05.html#fenster">Kapitel 5</a>.</p>
 
         <h2 id="zeitfenster" data-kurz="Wann gesendet wird">Wann gesendet wird</h2>
         <p>Alle Chips teilen sich einen Kanal. Sendeten zwei gleichzeitig, wäre oft keines der Pakete lesbar. Darum hat jeder Chip sein eigenes Zeitfenster von 4 Sekunden in einem Takt von 20 Sekunden. Die Uhrzeit dafür kommt vom GPS.</p>
@@ -192,7 +199,7 @@
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
-          <p><strong>Entschieden:</strong> Das eigene Protokoll gilt für den Schultest: 27 Byte vom Chip, bis 34 Byte zum Chip, 5 Zeitfenster in einem Kanal.</p>
+          <p><strong>Entschieden:</strong> Das eigene Protokoll gilt für den Schultest: 27 Byte vom Chip, in Fahrt 45 Byte mit Strecke, bis 34 Byte zum Chip, 5 Zeitfenster in einem Kanal.</p>
           <p><strong>Offen:</strong> Für den Betrieb reicht es nicht, und ob es mit gekauften Gateways für den Betrieb läuft, ist nicht geprüft.</p>
         </div>
 
