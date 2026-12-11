@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Dateien und Begriffe · SkiTag Software-Buch</title>
+<meta name="description" content="Jede wichtige Datei der SkiTag-Software mit dem Kapitel, das sie erklärt, und die Begriffe aus dem Code.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <h1>Dateien und Begriffe</h1>
+        <p class="stand">Stand 11. Dezember 2026</p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Wer im Code eine Datei findet und wissen will, wo sie erklärt ist, sucht sie hier. Darunter stehen die Begriffe, die im Code und in diesem Buch vorkommen. Begriffe des Netzes erklärt das Glossar im Netzwerk-Buch.</p></div>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Begriffe wie Gateway, Spreizfaktor oder Empfangsbestätigung stehen im <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-anhang.html#glossar">Glossar des Netzwerk-Buchs</a>.</p></div></div></div>
+      <div class="lesen"><h2 id="dateien">Dateien</h2></div>
+      <div class="tabelle"><table><thead><tr><th>Datei</th><th>Inhalt</th><th>Kapitel</th></tr></thead><tbody><tr><td><code class="ort">chip/skitag_chip/skitag_chip.ino</code></td><td>Hauptschleife, Knopf, Notruf, Senden, Empfangen, Konsole</td><td>3, 4, 5</td></tr><tr><td><code class="ort">chip/skitag_chip/config.h</code></td><td>Pins, Funk, Zeiten, kein Schlüssel</td><td>3</td></tr><tr><td><code class="ort">chip/skitag_chip/proto.h</code></td><td>Funkprotokoll und SipHash</td><td>2</td></tr><tr><td><code class="ort">chip/skitag_chip/speicher.h</code></td><td>Flash: Zähler, Ereignisse, Schlüssel</td><td>6</td></tr><tr><td><code class="ort">chip/skitag_chip/anzeige.h</code></td><td>LED und Vibration</td><td>4</td></tr><tr><td><code class="ort">chip/skitag_chip/funk.h</code></td><td>Einstellungen des Funks</td><td>5</td></tr><tr><td><code class="ort">chip/skitag_chip/gps.h</code></td><td>NMEA vom GPS mit Prüfsumme</td><td>5</td></tr><tr><td><code class="ort">chip/skitag_chip/strecke.h</code></td><td>Punkte für das Paket mit Strecke</td><td>5</td></tr><tr><td><code class="ort">chip/skitag_chip/sensoren.h</code></td><td>Akku und Bewegung</td><td>3</td></tr><tr><td><code class="ort">chip/skitag_chip/wachhund.h</code></td><td>Watchdog</td><td>3</td></tr><tr><td><code class="ort">chip/test/</code></td><td>Selbsttests und Abgleich</td><td>13</td></tr><tr><td><code class="ort">gateway/src/main.cpp</code></td><td>die ganze Gateway-Firmware</td><td>7</td></tr><tr><td><code class="ort">gateway/platformio.ini</code></td><td>Bau mit festen Versionen</td><td>15</td></tr><tr><td><code class="ort">server/server.js</code></td><td>Start und Ende</td><td>8</td></tr><tr><td><code class="ort">server/src/config.js</code></td><td>Konfiguration prüfen</td><td>8</td></tr><tr><td><code class="ort">server/src/app.js</code></td><td>HTTP-Wege, Rechte, Streams</td><td>8, 11</td></tr><tr><td><code class="ort">server/src/core.js</code></td><td>Pakete, Befehle, Verleih, Einsätze, Takt</td><td>9</td></tr><tr><td><code class="ort">server/src/proto.js</code></td><td>Funkprotokoll, Gegenstück zu proto.h</td><td>2</td></tr><tr><td><code class="ort">server/src/store.js</code></td><td>Zustand und Speichern</td><td>10</td></tr><tr><td><code class="ort">server/src/db.js</code></td><td>Tabellen der Datenbank</td><td>10</td></tr><tr><td><code class="ort">server/src/track.js</code></td><td>Spur</td><td>10</td></tr><tr><td><code class="ort">server/src/day.js</code></td><td>„Mein Tag“</td><td>10</td></tr><tr><td><code class="ort">server/src/school.js</code></td><td>Skischulen und Leihen</td><td>11</td></tr><tr><td><code class="ort">server/src/kiosk.js</code></td><td>Wege für den Automaten</td><td>11, 12</td></tr><tr><td><code class="ort">server/src/demo.js</code></td><td>Testgelände</td><td>14</td></tr><tr><td><code class="ort">server/public/simulator.js</code></td><td>Simulator im Browser</td><td>14</td></tr><tr><td><code class="ort">server/tools/test.js</code></td><td>Selbsttest des Servers</td><td>13</td></tr><tr><td><code class="ort">server/tools/lasttest.js</code></td><td>Lasttest</td><td>10</td></tr><tr><td><code class="ort">server/tools/aufs-nas.sh</code></td><td>Update am NAS mit Rückweg</td><td>15</td></tr><tr><td><code class="ort">server/API.md</code></td><td>alle Wege der Schnittstelle</td><td>11</td></tr><tr><td><code class="ort">automat/automat.js</code></td><td>Dienst des Automaten</td><td>12</td></tr><tr><td><code class="ort">automat/src/ablauf.js</code></td><td>Mieten, Rückgabe, Warteschlange</td><td>12</td></tr><tr><td><code class="ort">automat/src/hardware-echt.js</code></td><td>Treiber für echte Fächer</td><td>12</td></tr><tr><td><code class="ort">automat/public/</code></td><td>Touch-Oberfläche und Werkstatt</td><td>12</td></tr><tr><td><code class="ort">automat/einrichten/</code></td><td>Einrichtung am Raspberry Pi</td><td>12, 15</td></tr><tr><td><code class="ort">echt/funkluft.js</code></td><td>Modell der Funkluft</td><td>14</td></tr><tr><td><code class="ort">echt/linux/</code></td><td>Ersatz der Hardware für Linux</td><td>14</td></tr></tbody></table></div>
+      <div class="lesen"><h2 id="begriffe">Begriffe</h2></div>
+      <div class="tabelle"><table><thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead><tbody><tr><td>Ausgabe-Seite</td><td>Seite für Kasse und Technik am Server, auf eigenem Port und mit Passwort.</td></tr><tr><td>Ereignis</td><td>Was der Chip dem Server meldet: Ruf, Notruf, Neustart. Es hat eine eigene Nummer und wird wiederholt, bis es bestätigt ist.</td></tr><tr><td>Befehl</td><td>Was der Server dem Chip schickt: Empfangsbestätigung, Ruf, Meldung zum Notruf.</td></tr><tr><td>fsync</td><td>Anweisung an das Betriebssystem, Daten wirklich auf die Platte zu schreiben, bevor es weitergeht.</td></tr><tr><td>Funkluft</td><td>Das Modell im Testgelände, das Funk zwischen Chip-Programmen und Gateway nachstellt.</td></tr><tr><td>Herzschlag</td><td>Meldung des Automaten an den Server alle 30 s, mit allen Fächern und der Warteschlange.</td></tr><tr><td>Leihe</td><td>Chips, die ein Privat-Skilehrer für seine Stunde holt und zurückgeben muss.</td></tr><tr><td>Programmier-Brett</td><td>Platine, auf die das Funkmodul zum Beschreiben gesteckt wird. Teil von der Hardware von Maximilian.</td></tr><tr><td>Prüfziffer</td><td>16-Bit-Wert aus dem Schlüssel, der zeigt, ob zwei Chips denselben Schlüssel haben, ohne ihn zu verraten.</td></tr><tr><td>RUI3</td><td>Software-Paket von RAKwireless für das Funkmodul des Chips. Es ist nicht offen.</td></tr><tr><td>Rückstau</td><td>Pakete, die ein Gateway ohne Netz aufgehoben hat und später nachschickt.</td></tr><tr><td>SipHash-2-4</td><td>Schnelle Hash-Funktion mit Schlüssel, hier für Schlüsselstrom und Prüfwert.</td></tr><tr><td>Stream</td><td>Offene Verbindung, über die der Server Neuigkeiten an App oder Ausgabe-Seite schickt (Server-Sent Events).</td></tr><tr><td>Takt</td><td>Der Teil des Servers, der jede Sekunde speichert und zeitabhängige Aufgaben erledigt.</td></tr><tr><td>Testgelände</td><td>Der Server am NAS mit Automat, Werkstatt, Simulator und App zum Ausprobieren.</td></tr><tr><td>Token</td><td>Geheime Zeichenfolge, mit der sich ein Gerät oder eine angemeldete Person ausweist.</td></tr><tr><td>WAL-Modus</td><td>Schreibweise von SQLite, bei der Lesen und Schreiben sich nicht blockieren.</td></tr><tr><td>Werkstatt</td><td>Seite im Testgelände, auf der man an Stelle des Gasts in die Fächer greift.</td></tr><tr><td>Zähler</td><td>Nummer jedes Pakets eines Chips. Sie springt nie zurück und macht jedes Paket einmalig.</td></tr></tbody></table></div>
+      <div class="blaettern"><a href="kapitel-entscheidungen.html">Zurück: Entscheidungen und offene Punkte</a><a href="kapitel-muster.html">Weiter: Musterseite</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Bauen, Aufspielen, Ausrollen · SkiTag Software-Buch</title>
+<meta name="description" content="Wie die Software auf die Geräte kommt: Chip-Firmware mit der Arduino-IDE, Gateway mit PlatformIO, Server aufs NAS mit Sicherung und Rückweg, Automat auf den Raspberry Pi, und was für eine ganze Flotte noch fehlt.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">15</p>
+        <h1>Bauen, Aufspielen, Ausrollen</h1>
+        <p class="stand">Kapitel 15, Stand 11. Dezember 2026</p>
+        <p class="baut-auf">Baut auf: <a href="kapitel-06.html">Kapitel 6, Speicher, Schlüssel und Einrichten</a>, <a href="kapitel-08.html">Kapitel 8, Aufbau des Servers</a>, <a href="kapitel-14.html">Kapitel 14, Testgelände und Simulator</a></p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Jeder Teil kommt auf einem anderen Weg auf sein Gerät. Die Firmware des Chips wird mit der Arduino-IDE übersetzt und über ein Programmier-Brett aufgespielt, das Gateway mit PlatformIO über USB. Der Server kommt mit einem Skript aufs NAS, der Automat mit einem Skript auf den Raspberry Pi. Dieses Kapitel zeigt die Wege und was sie absichert.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Schlüssel, Tokens und Passwörter stehen nie im Quelltext. Sie kommen über die Konsole in den Chip und das Gateway und über die Konfiguration in den Server.</li><li>Das Skript für das NAS sichert vor jedem Update Konfiguration und Daten und hebt das alte Bild auf. Ein Befehl holt beides zurück.</li><li>Für viele Chips und Gateways auf einmal gibt es noch keinen Weg. Updates der Flotte sind bewusst offen.</li></ul><p class="frage"><strong>Offen:</strong> Wie Firmware-Updates an Chips und Gateways kommen, wenn es hunderte davon gibt.</p></div></div>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Welche Geräte im Betrieb gekauft werden und wer was betreut, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-19.html">Kapitel 19 des Netzwerk-Buchs</a>. Das Programmier-Brett und den Zusammenbau des Chips beschreibt das Werkstattbuch von Maximilian.</p></div></div></div>
+      <div class="lesen"><h2 id="chip" data-kurz="Chip">Die Firmware des Chips</h2></div>
+      <ol class="ablauf" aria-label="Chip bauen und aufspielen"><li><span class="wo">Werkzeug</span><p>Arduino-IDE mit dem Paket „RAKwireless RUI STM32 Boards“ ab Version 4.1, Board RAK3172.</p></li><li><span class="wo">Übersetzen</span><p>Den Sketch <code class="ort">chip/skitag_chip/</code> öffnen und übersetzen. Ein Schlüssel steht darin nicht.</p></li><li><span class="wo">Aufspielen</span><p>Im Chip gibt es keinen Programmier-Stecker. Das Funkmodul wird herausgezogen und auf das Programmier-Brett gesteckt, dann über einen USB-Seriell-Adapter mit 3,3 V beschrieben.</p></li><li><span class="wo">Einrichten</span><p>In den ersten 2 Minuten nach dem Neustart über die Konsole Chip-Nummer und Schlüssel setzen, mit „status“ die Prüfziffer kontrollieren (Kapitel 6).</p></li><li><span class="wo">Schützen</span><p>Ausleseschutz mit dem STM32CubeProgrammer einschalten. Danach lässt sich der Schlüssel nicht mehr auslesen.</p></li><li><span class="wo">Zurück</span><p>Funkmodul in derselben Lage zurück in die Platine des Chips.</p></li></ol>
+      <div class="lesen"><p>Den Schlüssel je Chip rechnet der Server aus seinem Hauptschlüssel. Ein Werkzeug im Server-Ordner gibt die Zeilen zum Einfügen aus. Den Schlüssel kopiert niemand in einen Chat, ein Ticket oder ein Repository. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Mit dem echten RUI3 übersetzt wurde die Firmware bisher nicht, nur gegen den Ersatz am PC. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="gateway">Das Gateway</h2><p>Das Gateway wird mit PlatformIO gebaut, mit festen Versionen von Plattform und Bibliotheken. Die Einstellungen kommen aus einer eigenen Datei, die nicht im Repository liegt. Aufgespielt wird über USB, und nur nach Absprache, weil die Geräte für den Test am Berg vorbereitet sind.</p><p>Name, Server-Adresse, Token und zwei WLANs lassen sich auch ohne neues Aufspielen über die serielle Konsole setzen. Sie werden im Flash gespeichert und gelten vor der Datei. Die Konsole ändert nichts ohne PIN, nach drei falschen PINs ist sie 5 min gesperrt. Das Token steht weiter unverschlüsselt im Flash. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="server" data-kurz="Server">Der Server aufs NAS</h2></div>
+      <ol class="ablauf" aria-label="Update des Servers am NAS"><li><span class="wo">App holen</span><p>Das Skript holt die App von Tobias für die Kopie im Testgelände.</p></li><li><span class="wo">Sichern</span><p>Server anhalten, Konfiguration und Daten in einen Ordner mit Datum und Uhrzeit sichern, das laufende Docker-Bild als „vorher“ aufheben.</p></li><li><span class="wo">Kopieren</span><p>Server, Automat, App und die Quelltexte der Firmware kopieren. Konfiguration und Daten am NAS bleiben, wie sie sind.</p></li><li><span class="wo">Einrichten</span><p>Testgelände in der Konfiguration einschalten: Gateways für Simulator und echte Firmware, Automat, Adresse der App.</p></li><li><span class="wo">Bauen</span><p>Docker-Bild neu bauen, dabei die Firmware für Linux übersetzen, und starten.</p></li><li><span class="wo">Warten</span><p>Erst wenn der Server gesund meldet, ist das Update fertig.</p></li></ol>
+      <div class="lesen"><p>Das NAS kommt nicht an GitHub, darum kopiert das Skript per SSH vom Rechner aus, auf dem das Repository liegt. Geht etwas schief, holt <code class="ort">aufs-nas.sh zurueck</code> das alte Bild und die alten Daten zurück. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p><p>Beim ersten Start einer neuen Fassung übernimmt der Server ältere Daten von selbst, etwa den Zustand und die Spur aus der Zeit vor der Datenbank. Die alten Dateien bekommen danach einen neuen Namen und bleiben liegen.</p></div>
+      <div class="lesen"><h2 id="automat">Der Automat</h2><p>Auf den Raspberry Pi kommt der Ordner des Automaten, dann richtet <code class="ort">einrichten/installieren.sh</code> alles ein (Kapitel 12). Ein Update ist derselbe Weg noch einmal. Konfiguration und Daten bleiben dabei. Am echten Pi ist das Skript nicht gelaufen. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="versionen">Versionen</h2><p>Das Gateway schickt seine Fassung bei jedem Aufruf an den Server mit, die Ausgabe-Seite zeigt sie je Gateway. Der Chip nennt seine Fassung beim Start und in der Konsole. Im Funkpaket steht sie nicht, der Server kennt sie darum nicht. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="flotte" data-kurz="Flotte">Was für eine Flotte fehlt</h2><p>Heute wird jeder Chip einzeln über das Programmier-Brett beschrieben und jedes Gateway einzeln über USB. Für einige Chips im Test reicht das. Für hunderte Chips braucht es einen anderen Weg, etwa Updates über Funk oder eine Station, die viele Chips auf einmal beschreibt. Das ist bewusst offen gelassen. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Entschieden:</strong>&nbsp;Geheimnisse nie im Quelltext, Chip über Programmier-Brett und Konsole, Gateway über PlatformIO und Konsole mit PIN, Server mit Sicherung und Rückweg, Automat per Skript.</p><p><strong class="offen">Offen:</strong>&nbsp;Übersetzen mit dem echten RUI3, verschlüsseltes Token im Gateway, Version des Chips am Server, Updates für eine ganze Flotte.</p></div>
+      <div class="blaettern"><a href="kapitel-14.html">Zurück: Kapitel 14, Testgelände und Simulator</a><a href="kapitel-entscheidungen.html">Weiter: Entscheidungen und offene Punkte</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

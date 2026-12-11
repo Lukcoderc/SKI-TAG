@@ -3,7 +3,7 @@
 Zweites Buch neben dem Netzwerk-Buch. Es beschreibt den Aufbau der Software von Chip, Gateway, Server und Automat.
 Veröffentlicht unter https://lukcoderc.github.io/SKI-TAG/software/ (Workflow `.github/workflows/pages.yml`).
 
-Stand 11.12.2026: nur die Hülle (Startseite mit vorgeschlagener Gliederung und eine Musterseite). Noch kein Kapitel geschrieben.
+Stand 11.12.2026: alle 15 Kapitel, Kurzfassung, Entscheidungen und offene Punkte, Dateien und Begriffe sind geschrieben. Die Seiten entstehen aus kleinen Python-Skripten außerhalb des Repositorys; geändert wird heute direkt im HTML.
 
 ## Regeln
 

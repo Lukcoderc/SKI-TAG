@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Ein Protokoll, zwei Sprachen · SkiTag Software-Buch</title>
+<meta name="description" content="Wie das Funkprotokoll in der Software steckt: einmal in C im Chip, einmal in JavaScript im Server, mit gleichen Kennungen, SipHash als Schlüsselstrom und Prüfwert und einem Abgleich, der beide Seiten Byte für Byte vergleicht.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">2</p>
+        <h1>Ein Protokoll, zwei Sprachen</h1>
+        <p class="stand">Kapitel 2, Stand 11. Dezember 2026</p>
+        <p class="baut-auf">Baut auf: <a href="kapitel-01.html">Kapitel 1, Die Bausteine</a></p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Chip und Server müssen jedes Byte eines Pakets gleich verstehen. Das Protokoll steht darum zweimal im Code: in C in der Datei proto.h im Chip und in JavaScript in proto.js im Server. Dieses Kapitel zeigt, wie die beiden aufgebaut sind und wie sie gleich bleiben.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Es gibt drei Pakete: 0xA7 vom Chip (27 Byte), 0xA9 vom Chip mit Strecke (45 Byte) und 0xA8 vom Server an den Chip.</li><li>Verschlüsselt und geprüft wird mit SipHash-2-4. Beide Seiten haben ihre eigene Umsetzung, geprüft gegen die Testvektoren der Erfinder.</li><li>Ein Abgleich lässt beide Seiten Pakete bauen und lesen und vergleicht sie. Wer eine Seite ändert, muss die andere mitändern.</li></ul><p class="frage"><strong>Offen:</strong> Der Wechsel auf AES-CCM mit breiterer Chip-Nummer für die Serie. Er ist beschlossen, aber nicht gebaut.</p></div></div>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Welche Felder ein Paket hat und warum, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-04.html">Kapitel 4 des Netzwerk-Buchs</a>. Warum SipHash und welche Angriffe es abwehrt, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-15.html">Kapitel 15</a>.</p></div></div></div>
+      <div class="lesen"><h2 id="dateien" data-kurz="Zwei Dateien">Zwei Dateien, eine Wahrheit</h2><p>Im Chip steht das Protokoll in <code class="ort">chip/skitag_chip/proto.h</code>. Die Datei ist reines C ohne Arduino, damit sie am PC mit einem normalen Compiler getestet werden kann. Im Server steht es in <code class="ort">server/src/proto.js</code>. Beide tragen oben denselben Hinweis: Wer hier etwas ändert, ändert es dort auch. Neue Nummern für Ereignisse und Befehle vergeben Lukas und Maximilian gemeinsam. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p><p>Der Simulator im Browser hat eine dritte Fassung, <code class="ort">server/public/sim-proto.js</code>. Der Selbsttest des Servers prüft sie gegen <code class="ort">proto.js</code>.</p></div>
+      <div class="lesen"><h2 id="kennungen">Kennungen</h2></div>
+      <div class="tabelle"><table><thead><tr><th>Was</th><th>Werte</th></tr></thead><tbody><tr><td>Paket-Typen</td><td>0xA7 Chip an Server, 0xA9 Chip an Server mit Strecke, 0xA8 Server an Chip</td></tr><tr><td>Ereignisse vom Chip</td><td>1 Ruf an die Gruppe, 3 Notruf, 6 Neustart. 2, 4 und 5 sind frei.</td></tr><tr><td>Befehle an den Chip</td><td>1 Empfangsbestätigung (ACK), 2 Ruf, 5 Meldung zum Notruf (HELP mit Stufe). 3 und 4 sind frei.</td></tr><tr><td>Zustand im Paket</td><td>GPS-Fix, Strom, lädt, bewegt sich, Akku schwach, Notruf offen, leer</td></tr></tbody></table></div>
+      <div class="lesen"><p>Die freien Nummern gehörten früher zu Funktionen, die wieder entfernt wurden. Sie bleiben frei, damit ein alter Chip eine neue Bedeutung nicht falsch versteht.</p></div>
+      <div class="lesen"><h2 id="siphash" data-kurz="SipHash">SipHash in zwei Rollen</h2><p>Beide Seiten nutzen SipHash-2-4 für zwei Aufgaben. Als Schlüsselstrom: SipHash über Paket-Typ, Chip-Nummer, Zähler und Blocknummer ergibt je Block 8 Byte, die mit dem Inhalt verknüpft werden. Weil sich der Zähler nie wiederholt (Kapitel 6), ist jede Eingabe einmalig. Als Prüfwert: SipHash mit einem eigenen, aus dem Schlüssel abgeleiteten Prüfschlüssel über Kopf und verschlüsselten Inhalt, gekürzt auf 32 Bit. Erst wird verschlüsselt, dann geprüft. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p><p>Im Paket an den Chip steht statt der Chip-Nummer immer 0. Die Chips sind dort über ihren eigenen Schlüssel getrennt: Ein Chip kann ein Paket für einen anderen nicht lesen und verwirft es still.</p><p>Im Chip rechnet SipHash mit 64-Bit-Zahlen in C. Im Server mit BigInt in JavaScript, weil normale Zahlen in JavaScript keine 64 Bit fassen. Beide Seiten prüfen ihre Umsetzung gegen die Testvektoren aus dem Papier der Erfinder. Vergleiche des Prüfwerts laufen auf beiden Seiten ohne Zeit-Leck.</p></div>
+      <div class="lesen"><h2 id="schluessel" data-kurz="Schlüssel">Schlüssel je Chip</h2><p>Der Server leitet aus seinem Hauptschlüssel für jede Chip-Nummer einen eigenen Schlüssel ab. Der Chip kennt nur seinen eigenen. Wird ein Chip geöffnet und ausgelesen, ist nur dieser eine betroffen. Einen gemeinsamen Schlüssel für alle Chips nimmt der Server noch an, warnt aber beim Start. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Wie der Schlüssel in den Chip kommt, steht in Kapitel 6.</p></div>
+      <div class="lesen"><h2 id="abgleich">Der Abgleich</h2><p><code class="ort">chip/test/abgleich.mjs</code> übersetzt ein kleines C-Programm mit <code class="ort">proto.h</code> und lädt <code class="ort">proto.js</code>. Dann bauen beide Seiten dieselben Pakete und lesen die der anderen Seite: mit und ohne Strecke, mit Lücken in der Strecke, Befehle an den Chip, Schlüssel je Chip, und ein fremder Schlüssel muss scheitern. Beim letzten Lauf waren es 76 Prüfungen ohne Fehler. <svg class="mark" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest</p></div>
+      <div class="lesen"><h2 id="serie" data-kurz="Für die Serie">Was sich für die Serie ändert</h2><p>Die Chip-Nummer ist im Paket ein Byte, ein Schlüssel reicht so für 255 Chips. Für die Serie soll sie breiter werden, zusammen mit dem Wechsel auf AES-CCM. Beides ändert das Paketformat, darum soll es auf einmal geschehen. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Gebaut ist davon nichts, Zeitpunkt und genaues Format sind offen. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Entschieden:</strong>&nbsp;Protokoll in proto.h und proto.js, SipHash-2-4 als Schlüsselstrom und 32-Bit-Prüfwert, eigener Schlüssel je Chip, Abgleich beider Seiten.</p><p><strong class="offen">Offen:</strong>&nbsp;Format und Zeitpunkt für AES-CCM und die breitere Chip-Nummer.</p></div>
+      <div class="blaettern"><a href="kapitel-01.html">Zurück: Kapitel 1, Die Bausteine und wo sie laufen</a><a href="kapitel-03.html">Weiter: Kapitel 3, Aufbau der Firmware</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

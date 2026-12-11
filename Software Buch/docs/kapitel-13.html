@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Tests am PC · SkiTag Software-Buch</title>
+<meta name="description" content="Welche Selbsttests es für Chip-Firmware, Server und Automat gibt, was jeder prüft, wie viele Prüfungen er hat und was diese Tests nicht beweisen.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">13</p>
+        <h1>Tests am PC</h1>
+        <p class="stand">Kapitel 13, Stand 11. Dezember 2026</p>
+        <p class="baut-auf">Baut auf: <a href="kapitel-02.html">Kapitel 2, Ein Protokoll, zwei Sprachen</a>, <a href="kapitel-03.html">Kapitel 3, Aufbau der Firmware</a>, <a href="kapitel-08.html">Kapitel 8, Aufbau des Servers</a></p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Bevor Software auf ein Gerät oder ans NAS kommt, läuft sie am PC gegen ihre Selbsttests. Jeder Teil hat seinen eigenen, und keiner braucht Hardware, Netz oder eine Konfiguration. Dieses Kapitel zeigt, was die Tests prüfen. Die Zahlen sind von einem Lauf am 11. Dezember 2026.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Der Server hat 274 Prüfungen, die Firmware des Chips 3.592 für Protokoll und Speicher und 242 für den Ablauf, der Automat 61 und 20 für den Treiber.</li><li>Ein eigener Abgleich prüft, dass Chip und Server Byte für Byte dasselbe Protokoll sprechen.</li><li>Die Tests prüfen Logik und Sicherheitsregeln. Funk, Strom, Antenne und Gehäuse prüfen sie nicht.</li></ul><p class="frage"><strong>Offen:</strong> Wann es die ersten Messungen an echter Hardware gibt, gegen die sich die Annahmen der Tests prüfen lassen.</p></div></div>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Den Plan für die Tests am Berg mit echten Chips und Gateways beschreibt <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-18.html">Kapitel 18 des Netzwerk-Buchs</a>.</p></div></div></div>
+      <div class="lesen"><h2 id="uebersicht" data-kurz="Überblick">Die Tests im Überblick</h2></div>
+      <div class="tabelle"><table><thead><tr><th>Test</th><th>Was er prüft</th><th>Prüfungen</th></tr></thead><tbody><tr><td><code class="ort">chip/test/chip_test.c</code></td><td>SipHash gegen die Testvektoren seiner Erfinder, Pakete hin und zurück, Fälschungen, Zähler im Flash mit Fehlern und Stromausfällen</td><td>3.592</td></tr><tr><td><code class="ort">chip/test/ablauf_test.cpp</code></td><td>die echte Firmware mit nachgestellter Zeit, Knopf und Funk: Bedienung und Sicherheitsregeln</td><td>242</td></tr><tr><td><code class="ort">chip/test/abgleich.mjs</code></td><td>Chip und Server bauen und lesen dieselben Pakete</td><td>76</td></tr><tr><td><code class="ort">server/tools/test.js</code></td><td>Gateways, Chips, App, Skischulen, Automat und Ausgabe-Seite gegen den echten Server</td><td>274</td></tr><tr><td><code class="ort">automat/tools/test.js</code></td><td>alle Abläufe des Automaten gegen einen Nachbau der Server-Wege</td><td>61</td></tr><tr><td><code class="ort">automat/tools/test-hardware.js</code></td><td>der Treiber für echte Fächer gegen einen Nachbau der Steuerplatine</td><td>20</td></tr><tr><td><code class="ort">echt/test.mjs</code></td><td>echter Chip und echtes Gateway als Linux-Programme gegen den echten Server</td><td>21</td></tr><tr><td><code class="ort">server/tools/lasttest.js</code></td><td>Durchsatz und Antwortzeit unter Last</td><td>Messung</td></tr></tbody></table></div>
+      <div class="lesen"><p>Die Zahl beim Abgleich ist vom letzten vollständigen Lauf, die beim Test der echten Firmware steht in dessen Beschreibung. Alle anderen liefen für dieses Kapitel. <svg class="mark" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest</p></div>
+      <div class="lesen"><h2 id="chip" data-kurz="Chip">Die Firmware des Chips</h2><p><code class="ort">chip_test.c</code> ist reines C und braucht nur einen C-Compiler. Er prüft die Bausteine, die ohne Hardware auskommen: Verschlüsselung, Paketformat und den Speicher. Für den Speicher nimmt er einen falschen Flash, der Schreibfehler und Stromausfälle mitten im Schreiben nachstellt. Am Ende druckt er Testvektoren für den Abgleich mit dem Server.</p><p><code class="ort">ablauf_test.cpp</code> übersetzt die ganze Firmware gegen einen Ersatz für Arduino und RUI3. Zeit, Knopf und Funk sind nachgestellt. Der Test drückt den Knopf, lässt Zeit vergehen, liest die gesendeten Pakete mit dem Protokoll des Chips und schickt Antworten wie ein Server. So prüft er etwa, dass ein Notruf nach der Abbruch-Zeit wirklich hinausgeht und dass eine alte Antwort nichts auslöst.</p><p>Wichtig ist, was das nicht prüft: ob die Firmware mit dem echten RUI3-Paket übersetzt, wie der Funk sich am Berg verhält und ob die Zeiten auf dem STM32 dieselben sind. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="abgleich" data-kurz="Abgleich">Der Abgleich zwischen Chip und Server</h2><p>Der Chip spricht das Protokoll in C, der Server in JavaScript (Kapitel 2). <code class="ort">abgleich.mjs</code> lässt ein kleines C-Programm mit dem Protokoll des Chips Pakete bauen und prüft sie mit dem Code des Servers, und umgekehrt. Geprüft werden der Schlüssel je Chip, Pakete mit und ohne Strecke, Zwischenpunkte mit Lücke und Sprung, Befehle an den Chip und dass ein fremder Schlüssel scheitert. Ändert jemand eine Seite des Protokolls und vergisst die andere, schlägt der Abgleich an.</p></div>
+      <div class="lesen"><h2 id="server">Der Server</h2><p>Der Selbsttest des Servers startet den echten Server in einem leeren Ordner auf einem freien Port, mit einer vorgespulten Uhr. Dann spielt er Gateways, Chips, App, Skischulen, Automat und Ausgabe-Seite über HTTP durch. Er braucht keine Konfiguration und kein Netz.</p><ul><li>Pakete mit falschem Schlüssel, altem Zähler und von zwei Gateways gleichzeitig.</li><li>Erst speichern, dann bestätigen, auch wenn das Speichern scheitert.</li><li>Notruf, Weitergabe nach 60 s, an alle nach 120 s, Übernahme, Vor-Ort und Erledigt.</li><li>Anmelden, Bremsen und Sperren, Rechte jeder Rolle, Streams, die sich nach der Rückgabe schließen.</li><li>Skischulen mit Gruppenwechsel und Leihen, Automat mit doppelter Anfrage und falschem Preis.</li><li>Die Funde der Sicherheitsprüfung vom November 2026.</li></ul><p>Der Lasttest misst den Durchsatz. Seine Zahlen stehen in Kapitel 10.</p></div>
+      <div class="lesen"><h2 id="automat">Der Automat</h2><p>Der Test des Automaten startet einen Nachbau der Server-Wege und spielt Mieten, Rückgabe, Privat-Skilehrer, Hilfe und Service durch, dazu Fehler: Karte abgelehnt, Server weg nach der Zahlung, Chip nicht genommen, Rückgabe ohne Netz. Derselbe Ablauf läuft mit <code class="ort">test-echt.js</code> auch gegen den echten Server. Der Test des Treibers prüft Ausgabe, Rückgabe, Beleg mit Umlauten und QR-Code, ein klemmendes Schloss, eine fehlende Platine und den Betrieb ohne Terminal.</p></div>
+      <div class="lesen"><h2 id="grenzen" data-kurz="Grenzen">Was die Tests nicht beweisen</h2><p>Alle Tests laufen am PC. Sie zeigen, dass die Logik tut, was sie soll, und dass Chip und Server dieselbe Sprache sprechen. Sie zeigen nicht, wie weit der Funk reicht, wie lange der Akku hält, ob das GPS im Wald einen Fix bekommt oder ob das Gehäuse dicht ist. Keine Zeile dieser Software lief bisher auf echter Hardware. <svg class="mark" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest</p></div>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Fest:</strong>&nbsp;Alle Selbsttests laufen ohne Fehler, Stand 11. Dezember 2026.</p><p><strong class="offen">Offen:</strong>&nbsp;Übersetzen mit dem echten RUI3, Zeiten auf dem STM32, Funk und Akku am Gerät.</p></div>
+      <div class="blaettern"><a href="kapitel-12.html">Zurück: Kapitel 12, Die Automat-Software</a><a href="kapitel-14.html">Weiter: Kapitel 14, Testgelände und Simulator</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

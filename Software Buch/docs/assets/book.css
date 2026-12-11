@@ -309,3 +309,5 @@ td { padding: 12px 16px 12px 0; vertical-align: top; border-bottom: 1px solid va
   h2 { break-after: avoid; }
   .tabelle, .urteil, .ablauf li, .bausteine li { break-inside: avoid; }
 }
+.linienplan ol li a { color: inherit; text-decoration: none; }
+.linienplan ol li a:hover, .linienplan ol li a:focus-visible { color: var(--liftlinie); text-decoration: underline; text-underline-offset: 3px; }

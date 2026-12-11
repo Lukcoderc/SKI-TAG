@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Die Software in 5 Minuten · SkiTag Software-Buch</title>
+<meta name="description" content="Kurzfassung des SkiTag Software-Buchs: was jeder Teil der Software tut, wie weit er geprüft ist und was offen ist.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <h1>Die Software in 5 Minuten</h1>
+        <p class="stand">Stand 11. Dezember 2026</p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Diese Seite fasst das Buch zusammen. Wer nur wissen will, was es an Software gibt, wie sie zusammenhängt und wie weit sie ist, kann hier aufhören. Jeder Absatz verweist auf das Kapitel mit den Einzelheiten.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Vier Teile schreibt Lukas: Firmware im Chip, Firmware im Gateway, Server und Automat. Die App schreibt Tobias.</li><li>Alles läuft am PC gegen Selbsttests und im Testgelände am NAS, dort auch die echte Firmware. Auf echter Hardware lief noch nichts.</li><li>Der wichtigste Grundsatz: Der Server bestätigt einen Notruf erst, wenn er sicher auf der Platte steht.</li></ul><p class="frage"><strong>Offen:</strong> Updates für eine ganze Flotte von Chips und Gateways.</p></div></div>
+      <div class="lesen"><h2 id="chip">Der Chip</h2><p>Die Firmware läuft auf dem Funkmodul RAK3172 und ist mit Arduino und RUI3 geschrieben. Eine Hauptschleife liest den Knopf, sendet alle 20 s ein Paket mit Position und hört danach 3 s auf eine Antwort. Kurz drücken ruft die Gruppe, 3 s halten löst nach einer Abbruch-Zeit einen Notruf aus. Ein Ereignis wird wiederholt, bis der Server es bestätigt. Zähler und offene Ereignisse stehen im Flash und überstehen jeden Neustart. Jeder Chip hat einen eigenen Schlüssel. Mehr dazu in <a href="kapitel-03.html">Kapitel 3 bis 6</a>.</p></div>
+      <div class="lesen"><h2 id="gateway">Das Gateway</h2><p>Ein Heltec V3 hört die Chips und reicht jedes Paket sofort per WLAN an den Server weiter. Ein Kern macht Funk, der andere Netz. Ohne Netz hebt das Gateway bis zu 60 Pakete auf. Antworten sendet es nur, solange der Chip noch zuhört, und nie mehr, als die Funkregeln erlauben. Mehr dazu in <a href="kapitel-07.html">Kapitel 7</a>.</p></div>
+      <div class="lesen"><h2 id="server">Der Server</h2><p>Ein Node-Programm ohne Zusatzpakete, mit SQLite für die Daten, in Docker am NAS. Es prüft und entschlüsselt die Pakete, speichert mit fsync, bevor es bestätigt, und gibt einen Notruf an den nächsten freien Mitarbeiter, nach 60 s an den nächsten, nach 120 s an alle. Es kennt acht Rollen von Gast bis Automat. Die Spur liegt nach Chip und Zeit sortiert in der Datenbank und wird nach 7 Tagen gelöscht. Mehr dazu in <a href="kapitel-08.html">Kapitel 8 bis 11</a>.</p></div>
+      <div class="lesen"><h2 id="automat">Der Automat</h2><p>Ein Dienst steuert Fächer, Drucker und Terminal, eine Oberfläche im Browser führt den Gast durch Mieten und Rückgabe. Erst wird bezahlt, dann legt der Server die Miete an, dann öffnet sich das Fach. Rückgaben gehen auch ohne Netz. Ein Treiber für echte Fächer ist fertig, aber nie an echten Schlössern gelaufen. Mehr dazu in <a href="kapitel-12.html">Kapitel 12</a>.</p></div>
+      <div class="lesen"><h2 id="pruefen" data-kurz="Prüfen">Prüfen und Ausrollen</h2><p>Server, Chip, Abgleich und Automat haben zusammen über 4.000 Prüfungen, alle ohne Fehler. Im Testgelände läuft jeder ausgegebene Chip als Programm aus dem echten Quelltext, mit einem Modell der Funkluft dazwischen. Der Server kommt mit einem Skript aufs NAS, das vorher sichert und einen Rückweg hat. Mehr dazu in <a href="kapitel-13.html">Kapitel 13 bis 15</a>.</p></div>
+      <div class="lesen"><h2 id="offen">Was offen ist</h2><p>Die Firmware wurde nie mit dem echten RUI3 übersetzt und lief nie auf einem Chip. Offen sind außerdem Updates für eine ganze Flotte, der Wechsel auf AES-CCM mit breiterer Chip-Nummer, Erkennung des Chips im Automatenfach und das Kartenterminal. Die vollständige Liste steht unter <a href="kapitel-entscheidungen.html">Entscheidungen und offene Punkte</a>.</p></div>
+      <div class="blaettern"><a href="index.html">Zurück: Startseite</a><a href="kapitel-01.html">Weiter: Kapitel 1, Die Bausteine und wo sie laufen</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>
