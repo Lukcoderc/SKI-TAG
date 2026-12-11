@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: light)").matches?"hell":"dunkel")}catch(e){}</script>
+<title>Musterseite · SkiTag Software-Buch</title>
+<meta name="description" content="Alle Bausteine des Software-Buchs auf einer Seite, als Vorlage für die Kapitel.">
+<link rel="stylesheet" href="assets/book.css?v=1">
+<link rel="stylesheet" href="assets/druck.css?v=1" media="print">
+<script src="assets/book.js?v=1" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="buch-marke" href="index.html">SkiTag Software-Buch</a>
+    <div class="kopf-titel">
+      <h1>Musterseite</h1>
+      <p class="stand">Vorlage · Stand 11. Dezember 2026 · <a href="index.html#stand">Marken erklärt</a></p>
+      <p class="vorwissen">Baut auf: <a href="index.html">Übersicht</a> · Im Netzwerk-Buch: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-11.html">Kapitel 11, Der Server</a></p>
+    </div>
+  </div>
+</header>
+
+<div class="buch">
+  <nav class="kapitel-nav" aria-label="Kapitel">
+    <details open>
+      <summary>Inhalt</summary>
+      <ol></ol>
+      <div class="seite-mobil">
+        <p>Auf dieser Seite</p>
+        <ol></ol>
+      </div>
+    </details>
+  </nav>
+
+  <main>
+    <details class="seite-klein">
+      <summary>Auf dieser Seite</summary>
+      <ol></ol>
+    </details>
+    <article>
+      <div class="lesen">
+        <p class="einstieg">So wird jedes Kapitel aussehen. Die Beispiele kommen aus dem Server, damit man sieht, wie sich echter Inhalt in den Bausteinen liest. Geprüft und vollständig ist hier noch nichts, das kommt mit den Kapiteln.</p>
+        <div class="kurz">
+          <p class="kurz-titel">Kurz gesagt</p>
+          <ul>
+            <li>Oben ein Einstieg und dieser Kasten mit höchstens drei Punkten.</li>
+            <li>Gleich danach der Prüfstand: wie weit der Baustein geprüft ist.</li>
+            <li>Dateien stehen als Pfad, nie als Code.</li>
+          </ul>
+          <p><strong>Offen:</strong> Hier steht in jedem Kapitel die wichtigste offene Frage.</p>
+        </div>
+      </div>
+
+      <p class="pruefstand-name">Prüfstand: Server</p>
+      <ol class="pruefstand" aria-label="Prüfstand des Servers">
+        <li class="ja"><span class="stufe">Geschrieben</span>ja</li>
+        <li class="ja"><span class="stufe">Am PC geprüft</span>ja, mit Lasttest</li>
+        <li class="ja"><span class="stufe">Im Testgelände</span>ja, am NAS</li>
+        <li class="nein"><span class="stufe">Mit echter Hardware</span>noch nicht</li>
+      </ol>
+
+      <div class="lesen">
+        <h2 id="verweis" data-kurz="Verweis">Verweis ins Netzwerk-Buch</h2>
+        <p>Was das Netzwerk-Buch schon erklärt, wird hier nicht wiederholt. Ein Kasten mit türkisem Punkt sagt, wo es steht, und das Kapitel macht dort weiter, wo das Netzwerk-Buch aufhört.</p>
+      </div>
+      <div class="netzbuch">
+        <p class="netzbuch-titel">Im Netzwerk-Buch</p>
+        <p>Warum der Server erst speichert und dann bestätigt, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-11.html">Kapitel 11, Der Server</a>. Hier geht es darum, an welcher Stelle im Code das passiert.</p>
+      </div>
+
+      <div class="lesen">
+        <h2 id="bausteine">Bausteine im Code</h2>
+        <p>Eine Karte je Datei oder Ordner: der Pfad, die Aufgabe in einem Satz und der Umfang. Im Text steht ein Pfad so: <code class="ort">server/src/store.js</code>.</p>
+      </div>
+      <div class="bausteine">
+        <div class="baustein"><code class="ort">server/src/app.js</code><p>Die HTTP-Wege: Gateways, App und Ausgabe-Seite.</p><span class="baustein-umfang">563 Zeilen</span></div>
+        <div class="baustein"><code class="ort">server/src/core.js</code><p>Die Logik ohne HTTP: Funkpakete, Befehle an die Chips, Verleih, Gruppen, Einsätze.</p><span class="baustein-umfang">1.096 Zeilen</span></div>
+        <div class="baustein"><code class="ort">server/src/store.js</code><p>Der Zustand im Arbeitsspeicher und wann er dauerhaft geschrieben wird.</p><span class="baustein-umfang">198 Zeilen</span></div>
+        <div class="baustein"><code class="ort">server/src/proto.js</code><p>Das Funkprotokoll, Gegenstück zur Firmware im Chip.</p><span class="baustein-umfang">178 Zeilen</span></div>
+      </div>
+
+      <div class="lesen">
+        <h2 id="ablauf">Ablauf durch den Code</h2>
+        <p>Wo ein Ereignis durch mehrere Teile läuft, zeigt eine nummerierte Liste jeden Schritt mit dem Gerät oder der Datei, in der er passiert. So folgt das Buch dem Weg des Signals statt einer Liste von Dateien.</p>
+      </div>
+      <ol class="ablauf" aria-label="Beispiel: ein Paket am Server">
+        <li><span class="ablauf-wo">Gateway</span><p>Meldet das Paket mit seinem Token an den Server.</p></li>
+        <li><span class="ablauf-wo">Server</span><p>Nimmt die Meldung an: <code class="ort">server/src/app.js</code></p></li>
+        <li><span class="ablauf-wo">Server</span><p>Prüft und entschlüsselt das Paket: <code class="ort">server/src/proto.js</code></p></li>
+        <li><span class="ablauf-wo">Server</span><p>Schreibt dauerhaft, bevor die Antwort rausgeht: <code class="ort">server/src/store.js</code></p></li>
+        <li><span class="ablauf-wo">Chip</span><p>Bekommt die Antwort über dasselbe Gateway.</p></li>
+      </ol>
+
+      <div class="lesen">
+        <h2 id="tabelle">Tabelle und Urteil</h2>
+        <p>Tabellen und das Urteil am Ende eines Abschnitts sehen aus wie im Netzwerk-Buch. Aussagen tragen ihre Marke <svg class="mark mark-im-text" aria-label="Entschieden" role="img"><use href="#mark-entschieden"/></svg>Entschieden auch mitten im Text.</p>
+      </div>
+      <div class="tabelle">
+        <table>
+          <thead><tr><th>Teil</th><th>Ordner</th><th>Stand</th></tr></thead>
+          <tbody>
+            <tr><td>Chip</td><td><code class="ort">chip/</code></td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr><td>Gateway</td><td><code class="ort">gateway/</code></td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</td></tr>
+            <tr class="zeile-offen"><td>Beispiel für eine offene Zeile</td><td>–</td><td class="stand-zelle"><svg class="mark mark-klein" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lesen">
+        <div class="urteil">
+          <p><strong>Entschieden:</strong> So steht am Ende jedes Abschnitts, was gebaut ist.</p>
+          <p><strong>Offen:</strong> Und was noch fehlt.</p>
+        </div>
+      </div>
+
+      <div class="blaettern">
+        <a href="index.html">Zurück: Übersicht</a>
+        <span>Weiter: Kapitel 1 (noch nicht geschrieben)</span>
+      </div>
+    </article>
+  </main>
+
+  <nav class="seiten-nav" aria-label="Auf dieser Seite">
+    <h2>Auf dieser Seite</h2>
+    <ol></ol>
+  </nav>
+</div>
+</body>
+</html>

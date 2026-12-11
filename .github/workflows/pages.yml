@@ -3,7 +3,7 @@ name: Netzwerk-Buch und Website veröffentlichen
 on:
   push:
     branches: [main]
-    paths: ["Netzwerk Buch/docs/**", "Website/site/**", ".github/workflows/pages.yml"]
+    paths: ["Netzwerk Buch/docs/**", "Software Buch/docs/**", "Website/site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -22,13 +22,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Buch an der bisherigen Adresse, Website darunter unter /website/
+      # Netzwerk-Buch an der bisherigen Adresse, Website unter /website/, Software-Buch unter /software/
       - name: Seiten zusammenstellen
         run: |
           mkdir -p _site
           cp -r "Netzwerk Buch/docs/." _site/
           mkdir -p _site/website
           cp -r "Website/site/." _site/website/
+          mkdir -p _site/software
+          cp -r "Software Buch/docs/." _site/software/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
