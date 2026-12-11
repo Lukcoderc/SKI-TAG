@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>SkiTag Software-Buch</title>
+<meta name="description" content="Die Software von SkiTag: Chip-Firmware, Gateway, Server und Automat, wie sie aufgebaut sind und wie weit sie geprüft sind.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=2">
+<script src="assets/book.js?v=2" defer></script>
+</head>
+<body class="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <main>
+    <div class="start-kopf"><a class="marke" href="index.html" aria-current="page">SkiTag <span>Software-Buch</span></a></div>
+    <header class="titelblatt">
+      <h1>Software-<br>Buch</h1>
+      <p class="einstieg">Dieses Buch beschreibt, wie die Software von SkiTag gebaut ist: die Firmware im Chip, das Gateway, den Server und den Automaten. Es folgt dem Signal vom Knopf am Chip bis zur App.</p>
+      <p class="stand">Stand 11. Dezember 2026. Die Gliederung steht zur Abstimmung, noch ist kein Kapitel geschrieben.</p>
+    </header>
+    <ol class="linienplan" aria-label="Die Teile des Buchs">
+      <li><span class="station"><a href="#einstieg">Einstieg</a></span><ol><li>Die Software in 5 Minuten</li></ol></li>
+      <li><span class="station"><a href="#grundlagen">Grundlagen</a></span><ol><li><span class="nr">1</span>Die Bausteine und wo sie laufen</li><li><span class="nr">2</span>Ein Protokoll, zwei Sprachen</li></ol></li>
+      <li><span class="station"><a href="#chip">Chip</a></span><ol><li><span class="nr">3</span>Aufbau der Firmware</li><li><span class="nr">4</span>Knopf, Notruf und Anzeige</li><li><span class="nr">5</span>Funk, GPS und Strecke</li><li><span class="nr">6</span>Speicher, Schlüssel und Einrichten</li></ol></li>
+      <li><span class="station"><a href="#gateway">Gateway</a></span><ol><li><span class="nr">7</span>Die Gateway-Firmware</li></ol></li>
+      <li><span class="station"><a href="#server">Server</a></span><ol><li><span class="nr">8</span>Aufbau des Servers</li><li><span class="nr">9</span>Vom Paket zum Alarm</li><li><span class="nr">10</span>Datenbank und Spur</li><li><span class="nr">11</span>Rollen und Schnittstellen</li></ol></li>
+      <li><span class="station"><a href="#automat">Automat</a></span><ol><li><span class="nr">12</span>Die Automat-Software</li></ol></li>
+      <li><span class="station"><a href="#pruefen">Prüfen</a></span><ol><li><span class="nr">13</span>Tests am PC</li><li><span class="nr">14</span>Testgelände und Simulator</li></ol></li>
+      <li><span class="station"><a href="#betrieb">Betrieb</a></span><ol><li><span class="nr">15</span>Bauen, Aufspielen, Ausrollen</li></ol></li>
+    </ol>
+
+    <section class="start-abschnitt">
+      <div class="lesen">
+        <div class="kurz">
+          <p class="kurz-titel">Kurz gesagt</p>
+          <ul>
+            <li>Die ganze Software schreibt Lukas. Sie liegt in einem privaten Repository, dieses Buch beschreibt ihren Aufbau, nie den Code selbst.</li>
+            <li>Was im Netzwerk-Buch steht, steht hier nicht noch einmal. Ein türkiser Doppelring führt dorthin.</li>
+            <li>Die Software läuft am PC und im Testgelände. Auf echter Hardware ist noch nichts gelaufen.</li>
+          </ul>
+          <p class="frage"><strong>Offen:</strong> Diese Gliederung ist ein Vorschlag. Geschrieben wird erst, wenn sie passt.</p>
+        </div>
+        <div class="umstieg">
+          <div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Was das Netz können muss und warum es so gebaut ist, erklärt das <a href="https://lukcoderc.github.io/SKI-TAG/">Netzwerk-Buch</a>. Hier steht, wie der Code das umsetzt und in welcher Datei.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="start-abschnitt">
+      <div class="lesen">
+        <h2 id="system">Wo die Software läuft</h2>
+        <p>Die Software läuft auf vier Geräten und liegt in einem gemeinsamen Repository. Die App gehört nicht dazu. Sie ist das Projekt von Tobias, dieses Buch beschreibt nur, was der Server ihr anbietet.</p>
+      </div>
+      <ol class="wo-laeuft">
+        <li><span class="teil">Chip</span><span class="geraet">RAK3172 mit STM32WLE5 im Mietchip, Arduino mit RUI3, C und C++</span><code class="ort">chip/</code></li>
+        <li><span class="teil">Gateway</span><span class="geraet">Heltec WiFi LoRa 32 V3 für den Test am Berg, ESP32-S3, C++</span><code class="ort">gateway/</code></li>
+        <li><span class="teil">Server</span><span class="geraet">Docker am NAS, später ein eigener Server, Node mit SQLite</span><code class="ort">server/</code></li>
+        <li><span class="teil">Automat</span><span class="geraet">kleiner Linux-Rechner im Automaten, Node</span><code class="ort">automat/</code></li>
+      </ol>
+    </section>
+
+    <section class="start-abschnitt">
+      <div class="lesen">
+        <h2 id="stand">Wie sicher eine Aussage ist</h2>
+        <p>Jede Aussage trägt dieselben Marken wie im Netzwerk-Buch. Die Form sagt, wie sicher sie ist.</p>
+      </div>
+      <dl class="legende">
+        <div><dt><svg class="mark" aria-hidden="true"><use href="#mark-fest"/></svg>Fest</dt><dd>Steht unverrückbar, etwa durch die Hardware oder das Funkband.</dd></div>
+        <div><dt><svg class="mark" aria-hidden="true"><use href="#mark-entschieden"/></svg>Entschieden</dt><dd>So ist es gebaut. Belegt ist es erst durch den Test.</dd></div>
+        <div><dt><svg class="mark" aria-hidden="true"><use href="#mark-geschaetzt"/></svg>Geschätzt</dt><dd>Gerechnet oder nachgestellt, nicht gemessen.</dd></div>
+        <div><dt class="offen"><svg class="mark offen" aria-hidden="true"><use href="#mark-offen"/></svg>Offen</dt><dd>Noch nicht gebaut oder nicht geklärt.</dd></div>
+      </dl>
+      <div class="lesen"><p class="nach-legende">Dazu zeigt jedes Kapitel oben seinen Prüfstand: wie weit der Baustein gekommen ist, vom geschriebenen Code bis zur echten Hardware. Hier für die Chip-Firmware:</p></div>
+      <ol class="pruefstand" aria-label="Prüfstand der Chip-Firmware">
+        <li class="ja"><span class="stufe">Geschrieben</span>ja</li>
+        <li class="ja"><span class="stufe">Am PC geprüft</span>ja, mit nachgestellter Hardware</li>
+        <li class="ja"><span class="stufe">Im Testgelände</span>ja, für Linux übersetzt</li>
+        <li class="nein"><span class="stufe">Auf echter Hardware</span>noch nicht</li>
+      </ol>
+    </section>
+
+    <section class="start-abschnitt">
+      <div class="lesen"><h2 id="kapitel">Die Kapitel</h2></div>
+      <div class="teil-block">
+        <div><h3 id="einstieg">Einstieg</h3><p class="teil-satz">Für alle, die wissen wollen, was wo läuft, ohne das ganze Buch zu lesen.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr"></span><div><p class="titel">Die Software in 5 Minuten</p><p>Was auf welchem Gerät läuft, in welcher Sprache, wie weit es geprüft ist und wo man im Code anfängt.</p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="grundlagen">Grundlagen</h3><p class="teil-satz">Die Teile im Überblick und das, was sie verbindet.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr">1</span><div><p class="titel">Die Bausteine und wo sie laufen</p><p>Chip, Gateway, Server, Automat und Testgelände: Gerät, Sprache, Ordner im Repository und wer was schreibt. Warum der Server ohne Zusatzpakete auskommt und das Repository privat bleibt.</p><p class="bezug">Gesamtbild des Systems: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-01.html#system">Netzwerk-Buch Kapitel 1</a></p></div></li>
+          <li><span class="nr">2</span><div><p class="titel">Ein Protokoll, zwei Sprachen</p><p>Wie dasselbe Funkpaket in C auf dem Chip und in JavaScript am Server entsteht, und wie ein Test beide Seiten Byte für Byte abgleicht.</p><p class="bezug">Paketformat: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-04.html">Netzwerk-Buch Kapitel 4</a>, Schutz: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-15.html">Kapitel 15</a></p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="chip">Chip</h3><p class="teil-satz">Was im Chip läuft, von außen nach innen: Aufbau, Bedienung, Funk, Speicher.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr">3</span><div><p class="titel">Aufbau der Firmware</p><p>Sketch und Module, die Hauptschleife, die Zustände des Chips (Ladebox, Stand, unterwegs), Watchdog und die Konsole am Kabel.</p><p class="bezug">Hardware und Pins: Werkstattbuch von Maximilian</p></div></li>
+          <li><span class="nr">4</span><div><p class="titel">Knopf, Notruf und Anzeige</p><p>Die Gesten am Knopf als Zustandsmaschine: Gruppenruf, Notruf mit Abbruch-Zeit, Warnungen ohne Antwort, Muster für LED und Vibration.</p><p class="bezug">Warum der Notruf so abläuft: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-13.html">Netzwerk-Buch Kapitel 13</a></p></div></li>
+          <li><span class="nr">5</span><div><p class="titel">Funk, GPS und Strecke</p><p>Senden im eigenen Zeitfenster, Empfangen nur kurz nach dem eigenen Paket, GPS lesen und die Strecke mit Zwischenpunkten fürs lange Paket.</p><p class="bezug">Funk und Zeitfenster: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-04.html">Netzwerk-Buch Kapitel 4</a>, <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-05.html">5</a> und <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-06.html">6</a></p></div></li>
+          <li><span class="nr">6</span><div><p class="titel">Speicher, Schlüssel und Einrichten</p><p>Zähler und Ereignis-Nummern im Flash über Neustarts hinweg, zwei Speicherplätze mit Prüfsumme, ein Schlüssel je Chip übers Kabel, Ausleseschutz.</p><p class="bezug">Angriffe und Prüfbericht: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-15.html">Netzwerk-Buch Kapitel 15</a></p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="gateway">Gateway</h3><p class="teil-satz">Das Gateway reicht Pakete zwischen Funk und Internet hin und her.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr">7</span><div><p class="titel">Die Gateway-Firmware</p><p>Zwei Kerne für Funk und Netz, Puffer ohne Internet, Antwort nur an einen gerade gehörten Chip, Grenze der Sendezeit, TLS, Bildschirm und Watchdog.</p><p class="bezug">Gerät und Aufstellung: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-07.html">Netzwerk-Buch Kapitel 7</a>, Anbindung: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-10.html">Kapitel 10</a></p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="server">Server</h3><p class="teil-satz">Der Server wertet jedes Paket aus und entscheidet, was passiert. Die Kapitel gehen vom Aufbau über den Weg eines Notrufs bis zu Speicher und Schnittstellen.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr">8</span><div><p class="titel">Aufbau des Servers</p><p>Vom Start bis zur Antwort: Konfiguration, HTTP-Wege, die Logik ohne HTTP, der Speicher, und wie der Server im Container am NAS läuft.</p><p class="bezug">Aufgaben und Standort: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-11.html">Netzwerk-Buch Kapitel 11</a></p></div></li>
+          <li><span class="nr">9</span><div><p class="titel">Vom Paket zum Alarm</p><p>Ein Notruf durch den Code: Das Gateway meldet, das Paket wird geprüft und entschlüsselt, doppelte Meldungen fallen weg, erst speichern, dann Empfangsbestätigung, dann sieht ihn die App.</p><p class="bezug">Stufen eines Notrufs: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-13.html#stufen">Netzwerk-Buch Kapitel 13</a>, Ausfälle: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-14.html">Kapitel 14</a></p></div></li>
+          <li><span class="nr">10</span><div><p class="titel">Datenbank und Spur</p><p>SQLite ohne Zusatzpaket, Zustand im Arbeitsspeicher und jede Sekunde gebündelt geschrieben, die Tabelle der Positionen, die Auswertung des Skitags und der Lasttest.</p><p class="bezug">Wer welche Daten sieht und wann sie gelöscht werden: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-16.html">Netzwerk-Buch Kapitel 16</a></p></div></li>
+          <li><span class="nr">11</span><div><p class="titel">Rollen und Schnittstellen</p><p>Anmelden, die Rollen von Gast bis Automat, die Wege für App, Bergbahn, Skischulen und Automat, Schutz gegen Raten und Überlast.</p><p class="bezug">Was die App damit macht: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-12.html">Netzwerk-Buch Kapitel 12</a>, Skischulen: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-21.html">Kapitel 21</a></p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="automat">Automat</h3><p class="teil-satz">Der Automat gibt Chips aus, nimmt sie zurück und kassiert. Neben den Gateways ist er das zweite Gerät, das mit dem Server spricht.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr">12</span><div><p class="titel">Die Automat-Software</p><p>Dienst, Touch-Oberfläche und Ablauf von Miete und Rückgabe, ein Treiber für den Simulator und einer für echte Fächer, Drucker und Terminal, Einrichtung auf einem kleinen Linux-Rechner.</p><p class="bezug">Ablauf für den Gast: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-20.html">Netzwerk-Buch Kapitel 20</a>, Preise: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-22.html">Kapitel 22</a></p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="pruefen">Prüfen</h3><p class="teil-satz">Wie der Code geprüft wird und was diese Prüfungen nicht abdecken.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr">13</span><div><p class="titel">Tests am PC</p><p>Welche Tests es gibt und was jeder zeigt: Protokoll und Speicher des Chips, die ganze Firmware gegen nachgestellte Zeit, Abgleich mit dem Server, Automat und Lasttest, und was diese Tests nicht zeigen können.</p></div></li>
+          <li><span class="nr">14</span><div><p class="titel">Testgelände und Simulator</p><p>Die echte Firmware für Linux übersetzt, die nachgestellte Funkluft dazwischen, der Simulator im Browser und die Vorführung am NAS.</p><p class="bezug">Was das Testgelände für den Test heißt: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-17.html">Netzwerk-Buch Kapitel 17</a></p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="betrieb">Betrieb</h3><p class="teil-satz">Vom Repository auf die Geräte.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr">15</span><div><p class="titel">Bauen, Aufspielen, Ausrollen</p><p>Firmware bauen und auf Chip und Gateway bringen, den Server aufs NAS mit Sicherung und Weg zurück, Geheimnisse außerhalb des Repositorys.</p><p class="bezug">Betrieb im Winter: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-19.html">Netzwerk-Buch Kapitel 19</a></p></div></li>
+        </ol>
+      </div>
+      <div class="teil-block">
+        <div><h3 id="nachschlagen">Nachschlagen</h3><p class="teil-satz">Listen und Vorlagen zum Nachschlagen.</p></div>
+        <ol class="kapitel-liste">
+          <li><span class="nr"></span><div><p class="titel">Entscheidungen und offene Punkte</p><p>Nur was allein die Software betrifft. Offene Punkte des Netzes bleiben im Netzwerk-Buch und werden verlinkt.</p></div></li>
+          <li><span class="nr"></span><div><p class="titel">Dateien und Begriffe</p><p>Jede Datei im Repository mit dem Kapitel, das sie erklärt, und die Begriffe aus dem Code.</p><p class="bezug">Begriffe des Netzes: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-anhang.html#glossar">Glossar im Netzwerk-Buch</a></p></div></li>
+          <li><span class="nr"></span><div><p class="titel"><a href="kapitel-muster.html">Musterseite</a></p><p>Alle Bausteine des Designs auf einer Seite, ohne Inhalt.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="start-abschnitt">
+      <div class="lesen">
+        <h2 id="nicht-hier">Was nicht in dieses Buch kommt</h2>
+        <ul>
+          <li>Funkformat, Reichweite, Standorte der Gateways, Sicherheit des Netzes und alle Preise: im <a href="https://lukcoderc.github.io/SKI-TAG/">Netzwerk-Buch</a>.</li>
+          <li>Die App: Sie ist das Projekt von Tobias. Hier steht nur, was der Server ihr anbietet.</li>
+          <li>Platine, Akku und Gehäuse: im Werkstattbuch von Maximilian.</li>
+          <li>Der Code selbst, Schlüssel, Passwörter und Adressen: Sie bleiben im privaten Repository.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,311 @@
+/* SkiTag Software-Buch: „Liftplan“.
+   Das Buch ist eine Linie wie auf einem Pistenplan: Teile sind Stationen, Kapitel sind Halte, geschriebene Strecke
+   ist durchgezogen, geplante gestrichelt. Heller Schnee am Morgen als Grund, Kobaltblau als Linie (die blaue Piste:
+   der leichte Einstieg), Türkis nur für den Umstieg ins Netzwerk-Buch, Rot nur für Notfall und Offen.
+   Eigenes Design, unabhängig vom Netzwerk-Buch. Beschreibung in ../LIESMICH.md. */
+
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 200 900; font-display: swap; src: url("fonts/literata.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
+
+/* Morgenpiste (hell) */
+:root {
+  color-scheme: light;
+  --papier: #f3f6f8;
+  --blatt: #ffffff;
+  --blatt-2: #e7edf1;
+  --tinte: #132230;
+  --grau: #56636f;
+  --linie: #d3dbe1;
+  --liftlinie: #2346c9;
+  --liftlinie-hell: #dfe6fb;
+  --umstieg: #0b7a71;
+  --notruf: #c42b39;
+  --auf-linie: #ffffff;
+
+  --schrift-kopf: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --schrift-text: "Literata", Georgia, "Times New Roman", serif;
+  --schrift-pfad: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --gr-klein: 15px;
+  --gr-text: 18.5px;
+  --gr-h3: 23px;
+  --gr-h2: 31px;
+  --gr-h1: clamp(40px, 6vw, 68px);
+  --gr-riesig: clamp(56px, 11vw, 132px);
+
+  --ecke: 14px;
+  --strich: 3px;
+  --nav-breite: 290px;
+  --spalte: 66ch;
+  --breit: 940px;
+}
+/* Nachtpiste (dunkel) */
+[data-thema="dunkel"] {
+  color-scheme: dark;
+  --papier: #0c141d;
+  --blatt: #132030;
+  --blatt-2: #1b2b3d;
+  --tinte: #e9eef3;
+  --grau: #9caab7;
+  --linie: #24364a;
+  --liftlinie: #84a2ff;
+  --liftlinie-hell: #1c2c58;
+  --umstieg: #45d0c0;
+  --notruf: #ff6f7c;
+  --auf-linie: #0c141d;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { background: var(--papier); color: var(--tinte); font: 400 var(--gr-text)/1.72 var(--schrift-text); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--liftlinie); color: var(--auf-linie); }
+:focus-visible { outline: 2px solid var(--liftlinie); outline-offset: 3px; border-radius: 3px; }
+a { color: var(--liftlinie); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a.netz, .umstieg a, a[href^="https://lukcoderc.github.io/SKI-TAG/"] { color: var(--umstieg); }
+.nach-legende { margin-top: 28px; }
+h1, h2, h3, .kopf-schrift { font-family: var(--schrift-kopf); font-optical-sizing: auto; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: var(--gr-h2); line-height: 1.12; font-weight: 700; margin: 76px 0 14px; scroll-margin-top: 24px; }
+h3 { font-size: var(--gr-h3); line-height: 1.2; font-weight: 650; margin: 36px 0 8px; }
+p + p, p + ul, ul + p { margin-top: 14px; }
+ul, ol { padding-left: 22px; }
+li + li { margin-top: 5px; }
+strong { font-weight: 650; }
+
+/* ===== Gerüst: Liftplan links, Lesefläche rechts ===== */
+.seite { display: grid; grid-template-columns: var(--nav-breite) minmax(0, 1fr); min-height: 100vh; }
+.liftplan { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 30px 26px 40px 32px; border-right: 1px solid var(--linie); font-family: var(--schrift-kopf); }
+.liftplan summary { display: none; }
+.marke { display: block; font: 750 21px/1.1 var(--schrift-kopf); letter-spacing: -.02em; color: var(--tinte); text-decoration: none; }
+.marke span { display: block; font-weight: 450; color: var(--grau); }
+.thema { display: inline-flex; align-items: center; gap: 7px; margin: 16px 0 30px; padding: 5px 11px 5px 9px; font: 550 14px/1.2 var(--schrift-kopf); color: var(--grau); background: none; border: 1px solid var(--linie); border-radius: 999px; cursor: pointer; }
+.thema:hover { color: var(--tinte); border-color: var(--grau); }
+.thema svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Die Linie: jede Zeile trägt ihr Stück Strecke selbst (::before) und ihren Halt (::after). */
+.linie { list-style: none; padding: 0; }
+.linie li { position: relative; margin: 0; padding: 5px 0 5px 30px; font-size: 15.5px; line-height: 1.3; color: var(--grau); }
+.linie li::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: var(--strich); background: var(--liftlinie); }
+.linie li.geplant::before, .linie li.teil.geplant::before { background: repeating-linear-gradient(to bottom, var(--linie) 0 5px, transparent 5px 9px); }
+.linie li:first-child::before { top: 15px; }
+.linie li:last-child::before { bottom: calc(100% - 15px); }
+.linie li::after { content: ""; position: absolute; left: 5px; top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--papier); box-shadow: inset 0 0 0 2px var(--liftlinie); }
+.linie li.geplant::after { box-shadow: inset 0 0 0 2px var(--linie); }
+.linie li.teil { padding-top: 18px; font-weight: 700; font-size: 16.5px; color: var(--tinte); }
+.linie li.teil:first-child { padding-top: 5px; }
+.linie li.teil::after { left: 1px; top: 22px; width: 17px; height: 17px; box-shadow: inset 0 0 0 3.5px var(--liftlinie); }
+.linie li.teil:first-child::after { top: 9px; }
+.linie li.teil.geplant::after { box-shadow: inset 0 0 0 3.5px var(--grau); }
+.linie li.teil:first-child::before { top: 18px; }
+.linie .nr { display: inline-block; min-width: 22px; font-variant-numeric: tabular-nums; }
+.linie a { color: var(--tinte); text-decoration: none; }
+.linie a:hover { color: var(--liftlinie); }
+.linie li.aktiv { color: var(--liftlinie); font-weight: 700; }
+.linie li.aktiv a { color: inherit; }
+.linie li.aktiv::after { left: 2px; top: 8px; width: 15px; height: 15px; background: var(--liftlinie); box-shadow: 0 0 0 4px var(--liftlinie-hell); }
+.liftplan-legende { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--linie); font-size: 13.5px; line-height: 1.4; color: var(--grau); }
+.liftplan-legende span { display: inline-flex; align-items: center; gap: 8px; }
+.liftplan-legende span + span { margin-top: 6px; }
+.liftplan-legende i { width: 22px; height: var(--strich); background: var(--liftlinie); }
+.liftplan-legende i.gestrichelt { background: repeating-linear-gradient(to right, var(--grau) 0 5px, transparent 5px 9px); }
+
+main { min-width: 0; padding: 0 clamp(24px, 5vw, 80px) 120px; }
+
+/* ===== Kopf eines Kapitels ===== */
+.kopf { position: relative; max-width: var(--breit); padding: 64px 0 34px; border-bottom: 1px solid var(--linie); }
+.kapitel-nr { font: 800 var(--gr-riesig)/.82 var(--schrift-kopf); letter-spacing: -.05em; color: var(--liftlinie); font-variant-numeric: tabular-nums; }
+.kapitel-nr + h1 { margin-top: 14px; }
+.kopf h1 { font-size: var(--gr-h1); line-height: 1.02; font-weight: 750; letter-spacing: -.03em; max-width: 16ch; }
+.stand, .baut-auf { font: 450 16px/1.45 var(--schrift-kopf); color: var(--grau); }
+.stand { margin-top: 20px; }
+.baut-auf { margin-top: 2px; }
+.auf-der-seite { margin-top: 26px; }
+.auf-der-seite ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.auf-der-seite li { margin: 0; }
+.auf-der-seite a { display: block; padding: 5px 13px; font: 550 15px/1.25 var(--schrift-kopf); color: var(--tinte); text-decoration: none; background: var(--blatt); border: 1px solid var(--linie); border-radius: 999px; }
+.auf-der-seite a:hover { border-color: var(--liftlinie); color: var(--liftlinie); }
+.auf-der-seite a.aktiv { background: var(--liftlinie); border-color: var(--liftlinie); color: var(--auf-linie); }
+
+article { max-width: var(--breit); padding-top: 44px; }
+.lesen { max-width: var(--spalte); }
+.einstieg { font-size: 22px; line-height: 1.6; }
+
+/* Kurz gesagt: ein ruhiges Blatt, kein Rahmen. */
+.kurz { margin-top: 30px; padding: 24px 28px 26px; background: var(--blatt); border-radius: var(--ecke); }
+.kurz-titel { font: 700 19px/1.2 var(--schrift-kopf); margin-bottom: 10px; }
+.kurz ul { padding-left: 20px; }
+.kurz li::marker { color: var(--liftlinie); }
+.kurz .frage { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linie); }
+.kurz .frage strong { color: var(--notruf); }
+
+/* ===== Status-Marken: Form trägt die Bedeutung, immer mit Wort ===== */
+.mark { flex: none; display: inline-block; width: 16px; height: 16px; vertical-align: -2px; margin-right: 6px; color: var(--tinte); }
+.mark-offen-farbe, .offen { color: var(--notruf); }
+.legende { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 18px; max-width: var(--breit); }
+.legende div { padding: 12px 0; border-top: 1px solid var(--linie); }
+.legende dt { display: flex; align-items: center; font: 700 17px/1.3 var(--schrift-kopf); }
+.legende dd { margin-top: 2px; font-size: 16.5px; line-height: 1.5; color: var(--grau); }
+
+/* ===== Prüfstand: vier Halte auf einer kurzen Linie ===== */
+.pruefstand { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin-top: 36px; max-width: var(--breit); }
+.pruefstand li { position: relative; margin: 0; padding: 30px 14px 0 0; font: 450 15px/1.4 var(--schrift-kopf); color: var(--grau); }
+.pruefstand li::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: var(--strich); background: var(--liftlinie); }
+.pruefstand li.nein::before, .pruefstand li.ja:has(+ .nein)::before { background: repeating-linear-gradient(to right, var(--linie) 0 6px, transparent 6px 11px); }
+.pruefstand li:last-child::before { right: auto; width: 20px; }
+.pruefstand li::after { content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--liftlinie); box-shadow: 0 0 0 4px var(--papier); }
+.pruefstand li.nein::after { background: var(--papier); box-shadow: inset 0 0 0 3px var(--grau), 0 0 0 4px var(--papier); }
+.pruefstand .stufe { display: block; font: 700 17px/1.25 var(--schrift-kopf); color: var(--tinte); }
+.pruefstand .nein .stufe { color: var(--grau); }
+.pruefstand-titel { margin-top: 36px; font: 650 15px/1.3 var(--schrift-kopf); color: var(--grau); }
+.pruefstand-titel + .pruefstand { margin-top: 12px; }
+
+/* ===== Umstieg ins Netzwerk-Buch: ein Doppelring wie ein Umsteigebahnhof ===== */
+.umstieg { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 14px; max-width: var(--spalte); margin-top: 26px; font-size: 17px; line-height: 1.55; }
+.umstieg::before { content: ""; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; border: 3px solid var(--umstieg); box-shadow: inset 0 0 0 3px var(--papier), inset 0 0 0 7px var(--umstieg); }
+.umstieg-titel { font: 700 16px/1.4 var(--schrift-kopf); color: var(--umstieg); }
+
+/* Pfad im Code: der einzige Ort für die Schrift mit fester Breite. */
+.ort { font: 500 .82em/1.3 var(--schrift-pfad); padding: 2px 7px; color: var(--tinte); background: var(--blatt-2); border-radius: 6px; white-space: nowrap; }
+
+/* ===== Bausteine: Zeilen wie ein Inhaltsverzeichnis des Codes, keine Kartenwand ===== */
+.bausteine { list-style: none; padding: 0; margin-top: 22px; max-width: var(--breit); border-top: 2px solid var(--tinte); }
+.bausteine li { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--linie); }
+.bausteine .ort { justify-self: start; background: none; padding: 0; font-size: 15px; color: var(--liftlinie); }
+.bausteine p { font-size: 16.5px; line-height: 1.5; }
+.bausteine .umfang { font: 450 14.5px/1.3 var(--schrift-kopf); color: var(--grau); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ===== Ablauf: eine senkrechte Linie, jeder Halt ein Schritt ===== */
+.ablauf { list-style: none; padding: 0; margin-top: 24px; max-width: var(--spalte); counter-reset: halt; }
+.ablauf li { position: relative; counter-increment: halt; margin: 0; padding: 0 0 22px 52px; }
+.ablauf li::before { content: ""; position: absolute; left: 14px; top: 8px; bottom: -8px; width: var(--strich); background: var(--liftlinie); }
+.ablauf li:last-child::before { display: none; }
+.ablauf li::after { content: counter(halt); position: absolute; left: 0; top: 0; width: 31px; height: 31px; display: grid; place-items: center; font: 750 15px/1 var(--schrift-kopf); color: var(--auf-linie); background: var(--liftlinie); border-radius: 50%; font-variant-numeric: tabular-nums; }
+.ablauf .wo { display: block; font: 700 16.5px/1.35 var(--schrift-kopf); padding-top: 3px; }
+.ablauf p { font-size: 17px; line-height: 1.55; color: var(--tinte); }
+
+/* ===== Tabellen und Urteil ===== */
+.tabelle { overflow-x: auto; margin-top: 22px; max-width: var(--breit); }
+table { width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.45; }
+th { text-align: left; font: 650 14.5px/1.3 var(--schrift-kopf); color: var(--grau); padding: 0 16px 10px 0; border-bottom: 2px solid var(--tinte); }
+td { padding: 12px 16px 12px 0; vertical-align: top; border-bottom: 1px solid var(--linie); }
+.stand-zelle { white-space: nowrap; font: 600 15px/1.4 var(--schrift-kopf); }
+.zeile-offen .stand-zelle, .zeile-offen .stand-zelle .mark { color: var(--notruf); }
+.urteil { max-width: var(--spalte); margin-top: 26px; padding: 22px 26px; background: var(--blatt); border-radius: var(--ecke); }
+.urteil p { display: flex; gap: 2px; }
+.urteil p + p { margin-top: 10px; }
+
+/* ===== Startseite ===== */
+.start .seite { display: block; }
+.start main { padding-top: 0; }
+.start-kopf { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0; }
+.start-kopf .thema { margin: 0; }
+.titelblatt { padding: 48px 0 0; max-width: 1180px; }
+.titelblatt h1 { font: 800 var(--gr-riesig)/.88 var(--schrift-kopf); letter-spacing: -.05em; }
+.titelblatt h1 span { display: block; color: var(--grau); font-weight: 300; letter-spacing: -.04em; }
+.titelblatt .einstieg { max-width: 40ch; margin-top: 28px; }
+.titelblatt .stand { margin-top: 14px; }
+
+/* Der ganze Liftplan quer: Teile sind Stationen, die Kapitel stehen darunter. */
+.linienplan { position: relative; display: grid; grid-template-columns: repeat(var(--teile, 8), minmax(0, 1fr)); list-style: none; padding: 0; margin: 64px 0 0; max-width: 1180px; }
+.linienplan > li { position: relative; margin: 0; padding: 40px 18px 0 0; }
+.linienplan > li::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 6px; background: repeating-linear-gradient(to right, var(--liftlinie) 0 10px, transparent 10px 17px); }
+.linienplan > li.gebaut::before { background: var(--liftlinie); }
+.linienplan > li:last-child::before { right: auto; width: 26px; }
+.linienplan > li::after { content: ""; position: absolute; left: 0; top: 0; width: 27px; height: 27px; border-radius: 50%; background: var(--papier); box-shadow: inset 0 0 0 5px var(--tinte); }
+.linienplan .station { display: block; font: 750 19px/1.15 var(--schrift-kopf); letter-spacing: -.01em; }
+.linienplan .station a { color: inherit; text-decoration: none; }
+.linienplan ol { list-style: none; padding: 0; margin-top: 8px; }
+.linienplan ol li { margin: 0; padding: 3px 0; font: 450 14.5px/1.3 var(--schrift-kopf); color: var(--grau); }
+.linienplan ol .nr { display: inline-block; min-width: 26px; font-weight: 700; color: var(--tinte); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .linienplan > li::before { transform-origin: left; animation: strecke .5s cubic-bezier(.3, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+  .linienplan > li::after { animation: halt .35s ease-out both; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
+}
+@keyframes strecke { from { transform: scaleX(0); } }
+@keyframes halt { from { transform: scale(.4); opacity: 0; } }
+
+/* Kapitel-Liste der Startseite, nach Teilen. */
+.teil-block { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 40px; max-width: 1180px; padding: 30px 0; border-top: 1px solid var(--linie); }
+.teil-block:first-of-type { margin-top: 80px; }
+.teil-block h3 { margin: 0; font-size: 26px; font-weight: 700; scroll-margin-top: 24px; }
+.teil-block .teil-satz { margin-top: 6px; font: 450 15.5px/1.45 var(--schrift-kopf); color: var(--grau); }
+.kapitel-liste { list-style: none; padding: 0; }
+.kapitel-liste li { display: grid; grid-template-columns: 44px minmax(0, 1fr); margin: 0; padding: 0 0 20px; }
+.kapitel-liste li:last-child { padding-bottom: 0; }
+.kapitel-liste .nr { font: 800 22px/1.25 var(--schrift-kopf); color: var(--liftlinie); font-variant-numeric: tabular-nums; }
+.kapitel-liste .titel { font: 700 21px/1.25 var(--schrift-kopf); letter-spacing: -.01em; }
+.kapitel-liste .titel a { color: var(--tinte); }
+.kapitel-liste p { margin-top: 4px; font-size: 16.5px; line-height: 1.55; }
+.kapitel-liste .bezug { margin-top: 4px; font: 450 14.5px/1.4 var(--schrift-kopf); color: var(--grau); }
+.kapitel-liste .bezug a { color: var(--umstieg); }
+.start-abschnitt { max-width: 1180px; margin-top: 90px; }
+.start-abschnitt > h2 { margin-top: 0; }
+.start-abschnitt .lesen > p { color: var(--tinte); }
+.wo-laeuft { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; list-style: none; padding: 0; margin-top: 26px; border-top: 2px solid var(--tinte); }
+.wo-laeuft li { margin: 0; padding: 16px 20px 18px 0; }
+.wo-laeuft li + li { padding-left: 20px; border-left: 1px solid var(--linie); }
+.wo-laeuft .teil { display: block; font: 750 22px/1.15 var(--schrift-kopf); }
+.wo-laeuft .geraet { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--grau); }
+.wo-laeuft .ort { display: inline-block; margin-top: 10px; }
+
+/* ===== Blättern ===== */
+.blaettern { display: flex; justify-content: space-between; gap: 20px; max-width: var(--breit); margin-top: 90px; padding-top: 22px; border-top: 2px solid var(--tinte); font: 600 17px/1.35 var(--schrift-kopf); color: var(--grau); }
+.blaettern a { color: var(--tinte); text-decoration: none; }
+.blaettern a:hover { color: var(--liftlinie); }
+
+/* ===== Schmale Bildschirme ===== */
+@media (max-width: 1100px) {
+  .linienplan { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 34px; }
+  .linienplan > li:nth-child(4n)::before { right: auto; width: 26px; }
+}
+@media (max-width: 900px) {
+  :root { --gr-text: 17.5px; }
+  .seite { display: block; }
+  .liftplan { position: static; height: auto; padding: 18px 20px; border-right: 0; border-bottom: 1px solid var(--linie); }
+  .liftplan details > summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; font: 650 16px/1.3 var(--schrift-kopf); margin-top: 12px; padding: 9px 14px; background: var(--blatt); border-radius: 10px; }
+  .liftplan details > summary::-webkit-details-marker { display: none; }
+  .liftplan details > summary::after { content: ""; width: 8px; height: 8px; border: solid var(--grau); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .liftplan details[open] > summary::after { transform: rotate(-135deg); }
+  .liftplan details > .linie { margin-top: 18px; }
+  .liftplan-oben { display: flex; justify-content: space-between; align-items: center; }
+  .liftplan .thema { margin: 0; }
+  .liftplan-legende { display: none; }
+  main { padding: 0 20px 90px; }
+  .kopf { padding-top: 40px; }
+  .teil-block { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .legende { grid-template-columns: minmax(0, 1fr); }
+  .wo-laeuft { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wo-laeuft li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .wo-laeuft li:nth-child(n+3) { border-top: 1px solid var(--linie); }
+  .bausteine li { grid-template-columns: minmax(0, 1fr) auto; }
+  .bausteine li p { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .linienplan { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .linienplan > li { padding: 0 0 26px 46px; }
+  .linienplan > li::before, .linienplan > li:nth-child(4n)::before { left: 11px; right: auto; top: 0; bottom: 0; width: 6px; height: auto; background: repeating-linear-gradient(to bottom, var(--liftlinie) 0 10px, transparent 10px 17px); animation: none; }
+  .linienplan > li:last-child::before { display: none; }
+  .pruefstand { grid-template-columns: minmax(0, 1fr); }
+  .pruefstand li { padding: 0 0 18px 34px; }
+  .pruefstand li::before, .pruefstand li:last-child::before { left: 8px; right: auto; top: 0; bottom: 0; width: var(--strich); height: auto; }
+  .pruefstand li.nein::before, .pruefstand li.ja:has(+ .nein)::before { background: repeating-linear-gradient(to bottom, var(--linie) 0 6px, transparent 6px 11px); }
+  .pruefstand li:last-child::before { display: none; }
+  .wo-laeuft { grid-template-columns: minmax(0, 1fr); }
+  .wo-laeuft li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--linie); }
+  .blaettern { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ===== Druck: hell, ohne Bedienung ===== */
+@media print {
+  :root, [data-thema="dunkel"] { color-scheme: light; --papier: #fff; --blatt: #f2f4f6; --tinte: #111; --grau: #444; --linie: #ccc; --liftlinie: #1d3aa8; --umstieg: #0a6a62; }
+  .liftplan, .thema, .auf-der-seite, .blaettern { display: none !important; }
+  .seite { display: block; }
+  main { padding: 0; }
+  body { font-size: 11pt; }
+  h2 { break-after: avoid; }
+  .tabelle, .urteil, .ablauf li, .bausteine li { break-inside: avoid; }
+}

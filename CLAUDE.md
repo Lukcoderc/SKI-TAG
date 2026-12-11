@@ -10,6 +10,7 @@ The SkiTag "Netzwerk-Buch" (network book): a static HTML/CSS/JS reference book d
 - **Hosting:** GitHub Pages, published from `Netzwerk Buch/docs/` on `main` by `.github/workflows/pages.yml`. The same workflow also publishes the company website from `Website/site/` under `/website/` (https://lukcoderc.github.io/SKI-TAG/website/). The website has its own `Website/PRODUCT.md` and `Website/DESIGN.md`; the root files describe only the book.
 - **Content language:** German. All book text, headings and commit-visible content must stay German; this file and `PRODUCT.md`/`DESIGN.md` are English.
 - **Live URL:** https://lukcoderc.github.io/SKI-TAG/
+- **Software-Buch (since 2026-12-11):** a second book in `Software Buch/docs/`, published under `/software/`, describing the software of chip, gateway, server and Automat (architecture only, never code from the private `skitag-software` repo). It has its own design „Liftplan“ (Luki wanted it clearly different from the Netzwerk-Buch): light ground, cobalt line, Bricolage Grotesque + Literata + JetBrains Mono, chapter list drawn as a lift line, with its own `assets/book.css`/`book.js` and independent `?v=N`. See `Software Buch/LIESMICH.md`. It never repeats Netzwerk-Buch content; it links there with absolute URLs (shown in turquoise, `.umstieg`).
 
 ## Commands
 
