@@ -1,14 +1,13 @@
-// Kapitelliste und Seitennavigation für alle Seiten.
-// Software-Buch. Reihenfolge wie im Netzwerk-Buch nach dem Weg des Signals: Chip, Gateway, Server, Automat.
-// Kapitel ohne datei sind geplant, aber noch nicht geschrieben.
+// Software-Buch: Liftplan (Kapitelliste als Linie), Abschnitte im Kopf, helle und dunkle Ansicht.
+// Reihenfolge nach dem Weg des Signals: Chip, Gateway, Server, Automat. Kapitel ohne datei sind geplant.
 const KAPITEL = [
   { teil: "Einstieg", nr: "", titel: "Die Software in 5 Minuten" },
   { teil: "Grundlagen", nr: 1, titel: "Die Bausteine und wo sie laufen" },
   { teil: "Grundlagen", nr: 2, titel: "Ein Protokoll, zwei Sprachen" },
-  { teil: "Chip-Firmware", nr: 3, titel: "Aufbau der Firmware" },
-  { teil: "Chip-Firmware", nr: 4, titel: "Knopf, Notruf und Anzeige" },
-  { teil: "Chip-Firmware", nr: 5, titel: "Funk, GPS und Strecke" },
-  { teil: "Chip-Firmware", nr: 6, titel: "Speicher, Schlüssel und Einrichten" },
+  { teil: "Chip", nr: 3, titel: "Aufbau der Firmware" },
+  { teil: "Chip", nr: 4, titel: "Knopf, Notruf und Anzeige" },
+  { teil: "Chip", nr: 5, titel: "Funk, GPS und Strecke" },
+  { teil: "Chip", nr: 6, titel: "Speicher, Schlüssel und Einrichten" },
   { teil: "Gateway", nr: 7, titel: "Die Gateway-Firmware" },
   { teil: "Server", nr: 8, titel: "Aufbau des Servers" },
   { teil: "Server", nr: 9, titel: "Vom Paket zum Alarm" },
@@ -22,97 +21,85 @@ const KAPITEL = [
   { teil: "Nachschlagen", nr: "", titel: "Dateien und Begriffe" },
   { teil: "Nachschlagen", nr: "", titel: "Musterseite", datei: "kapitel-muster.html" },
 ];
-// schmal nur hier, SVG_NS und ohneBewegung nutzen auch die Kapitel-Skripte.
+// Für spätere Kapitel-Skripte, wie im Netzwerk-Buch.
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ohneBewegung = matchMedia("(prefers-reduced-motion: reduce)");
-const schmal = matchMedia("(max-width: 820px)");
+const schmal = matchMedia("(max-width: 900px)");
+const seite = location.pathname.split("/").pop() || "index.html";
 
-function baueKapitelEintrag(k, seite) {
-  const li = document.createElement("li");
-  if (k.nr) {
-    const nr = document.createElement("span");
-    nr.textContent = k.nr;
-    li.append(nr);
-  } else {
-    li.classList.add("ohne-nr");
-  }
-  if (k.datei) {
-    const a = document.createElement("a");
-    a.href = k.datei;
-    a.textContent = k.titel;
-    if (k.datei === seite) {
-      li.classList.add("aktiv");
-      a.setAttribute("aria-current", "page");
-    }
-    li.append(a);
-  } else {
-    const titel = document.createElement("span");
-    titel.textContent = k.titel;
-    li.classList.add("kommt");
-    li.title = "Noch nicht geschrieben";
-    li.append(titel);
-  }
-  return li;
-}
-
-// Helle und dunkle Ansicht. Die Wahl setzt ein kleines Skript im Kopf jeder Seite schon vor dem Zeichnen.
 const SONNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';
-function baueThemaKnopf(nach) {
+
+function baueThemaKnopf(ziel) {
+  if (!ziel) return;
   const knopf = document.createElement("button");
   knopf.type = "button";
   knopf.className = "thema";
   const zeige = () => {
-    const hell = document.documentElement.dataset.thema === "hell";
-    knopf.innerHTML = hell ? MOND + "<span>Dunkel</span>" : SONNE + "<span>Hell</span>";
-    knopf.setAttribute("aria-label", hell ? "Dunkle Ansicht einschalten" : "Helle Ansicht einschalten");
+    const dunkel = document.documentElement.dataset.thema === "dunkel";
+    knopf.innerHTML = dunkel ? SONNE + "<span>Hell</span>" : MOND + "<span>Dunkel</span>";
+    knopf.setAttribute("aria-label", dunkel ? "Helle Ansicht einschalten" : "Dunkle Ansicht einschalten");
   };
   knopf.addEventListener("click", () => {
-    const neu = document.documentElement.dataset.thema === "hell" ? "dunkel" : "hell";
+    const neu = document.documentElement.dataset.thema === "dunkel" ? "hell" : "dunkel";
     document.documentElement.dataset.thema = neu;
     try { localStorage.setItem("thema", neu); } catch {}
     zeige();
   });
   zeige();
-  nach.after(knopf);
+  ziel.append(knopf);
 }
 
-function baueKapitelNav() {
-  const ol = document.querySelector(".kapitel-nav ol");
-  const details = document.querySelector(".kapitel-nav details");
+// Ein Teil ist gebaut, sobald eines seiner Kapitel geschrieben ist.
+const teile = [];
+for (const k of KAPITEL) {
+  let t = teile.find((x) => x.name === k.teil);
+  if (!t) teile.push((t = { name: k.teil, kapitel: [] }));
+  t.kapitel.push(k);
+}
+const gebaut = (t) => t.kapitel.some((k) => k.datei);
+
+function baueLiftplan() {
+  const ol = document.querySelector(".liftplan .linie");
+  if (!ol) return;
+  const details = document.querySelector(".liftplan details");
   const passeAn = () => { details.open = !schmal.matches; };
   passeAn();
   schmal.addEventListener("change", passeAn);
-  const seite = location.pathname.split("/").pop() || "index.html";
-  if (seite === "index.html") document.querySelector(".buch-marke").setAttribute("aria-current", "page");
-  // Rundumlicht im Kopf: zeigt, in welchem Teil des Buchs die Seite steht.
-  const bake = document.createElement("p");
-  bake.className = "bake";
-  const hier = KAPITEL.find((k) => k.datei === seite);
-  bake.textContent = hier ? hier.teil : "Übersicht";
-  document.querySelector(".buch-marke").after(bake);
-  baueThemaKnopf(bake);
-  let liste;
-  let teil;
-  for (const k of KAPITEL) {
-    if (k.teil !== teil) {
-      teil = k.teil;
-      const gruppe = document.createElement("li");
-      gruppe.className = "teil";
-      const name = document.createElement("span");
-      name.className = "teil-name";
-      name.textContent = teil;
-      liste = document.createElement("ol");
-      gruppe.append(name, liste);
-      ol.append(gruppe);
+  for (const t of teile) {
+    const li = document.createElement("li");
+    li.className = "teil" + (gebaut(t) ? "" : " geplant");
+    li.textContent = t.name;
+    ol.append(li);
+    for (const k of t.kapitel) {
+      const kli = document.createElement("li");
+      if (!k.datei) kli.classList.add("geplant");
+      if (k.nr) {
+        const nr = document.createElement("span");
+        nr.className = "nr";
+        nr.textContent = k.nr;
+        kli.append(nr);
+      }
+      if (k.datei) {
+        const a = document.createElement("a");
+        a.href = k.datei;
+        a.textContent = k.titel;
+        if (k.datei === seite) { kli.classList.add("aktiv"); a.setAttribute("aria-current", "page"); }
+        kli.append(a);
+      } else {
+        kli.append(k.titel);
+        kli.title = "Noch nicht geschrieben";
+      }
+      ol.append(kli);
     }
-    liste.append(baueKapitelEintrag(k, seite));
   }
 }
 
-function baueSeitenNav() {
-  const abschnitte = [...document.querySelectorAll("main h2[id]")];
-  const baueListe = (ol) => abschnitte.map((h) => {
+function baueAbschnitte() {
+  const ol = document.querySelector(".auf-der-seite ol");
+  if (!ol) return;
+  const abschnitte = [...document.querySelectorAll("article h2[id]")];
+  const links = abschnitte.map((h) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = "#" + h.id;
@@ -121,73 +108,25 @@ function baueSeitenNav() {
     ol.append(li);
     return a;
   });
-  const links = baueListe(document.querySelector(".seiten-nav ol"));
-  baueListe(document.querySelector(".seite-klein ol"));
-  baueListe(document.querySelector(".seite-mobil ol"));
   const markiere = () => {
-    const linie = 120;
     let aktiv = -1;
-    abschnitte.forEach((h, i) => {
-      if (h.getBoundingClientRect().top < linie) aktiv = i;
-    });
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) aktiv = abschnitte.length - 1;
+    abschnitte.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) aktiv = i; });
     links.forEach((a, i) => a.classList.toggle("aktiv", i === aktiv));
   };
   addEventListener("scroll", markiere, { passive: true });
   markiere();
 }
 
-// Suche: Daten und Logik laden erst, wenn jemand ins Feld klickt.
-function baueSuche() {
-  const details = document.querySelector(".kapitel-nav details");
-  const form = document.createElement("form");
-  form.className = "suche";
-  form.setAttribute("role", "search");
-  const feld = document.createElement("input");
-  feld.type = "search";
-  feld.placeholder = "Im Buch suchen";
-  feld.setAttribute("aria-label", "Im Buch suchen");
-  form.append(feld);
-  details.querySelector("summary").after(form);
-  form.addEventListener("submit", (e) => e.preventDefault());
-  const v = [...document.scripts].find((s) => /book\.js/.test(s.src))?.src.split("?")[1] ?? "";
-  feld.addEventListener("focus", () => {
-    if (window.Suche || document.querySelector("#suche-skript")) return;
-    const daten = document.createElement("script");
-    daten.src = "assets/suche-daten.js?" + v;
-    daten.onload = () => {
-      const logik = document.createElement("script");
-      logik.id = "suche-skript";
-      logik.src = "assets/suche.js?" + v;
-      document.head.append(logik);
-    };
-    document.head.append(daten);
-  });
-}
-
-// Am Handy: Blättern auch oben und ein Knopf zurück zum Inhalt.
-function baueHandyHilfen() {
-  const unten = document.querySelector(".blaettern");
-  const artikel = document.querySelector("main article");
-  if (unten && artikel) {
-    const oben = unten.cloneNode(true);
-    oben.classList.add("blaettern-oben");
-    artikel.prepend(oben);
-  }
-  const knopf = document.createElement("a");
-  knopf.className = "zum-inhalt";
-  knopf.href = "#";
-  knopf.textContent = "Inhalt";
-  knopf.addEventListener("click", (e) => {
-    e.preventDefault();
-    document.querySelector(".kapitel-nav details").open = true;
-    scrollTo({ top: 0, behavior: ohneBewegung.matches ? "auto" : "smooth" });
-  });
-  document.body.append(knopf);
+// Startseite: Teile durchzählen, damit die Linie Station für Station erscheint.
+function zaehleStationen() {
+  const plan = document.querySelector(".linienplan");
+  if (!plan) return;
+  [...plan.children].forEach((li, i) => li.style.setProperty("--i", i));
+  plan.style.setProperty("--teile", plan.children.length);
 }
 
 document.documentElement.classList.add("js");
-baueKapitelNav();
-baueSeitenNav();
-// baueSuche(); kommt, sobald Kapitel geschrieben sind (suche-daten.js fehlt noch).
-baueHandyHilfen();
+baueLiftplan();
+baueThemaKnopf(document.querySelector(".liftplan-oben") || document.querySelector(".start-kopf"));
+baueAbschnitte();
+zaehleStationen();
