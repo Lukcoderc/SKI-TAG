@@ -7,8 +7,8 @@
 <title>Vom Paket zum Alarm · SkiTag Software-Buch</title>
 <meta name="description" content="Was der Server mit einem Funkpaket tut: prüfen, entschlüsseln, Position und Ereignisse auswerten, speichern, bestätigen und einen Notruf an die Bergbahn weitergeben.">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/book.css?v=4">
-<script src="assets/book.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=5">
+<script src="assets/book.js?v=5" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -51,7 +51,7 @@
       <div class="lesen"><h2 id="gruppenruf">Gruppenruf und Suche</h2><p>Drückt ein Gast kurz den Knopf, ruft er seine Gruppe: Der Server legt für jeden anderen Chip der Gruppe einen Befehl zum Vibrieren an. Bei Skischulen ruft ein Schüler damit seinen Lehrer und ein Lehrer seine Gruppe. Aus der App heraus geht dasselbe über <code class="ort">/groups/:id/signal</code>.</p><p>Mitarbeiter, Büro und Lehrer können außerdem einen Suchauftrag für einen Chip anlegen. Er läuft wie ein Einsatz, nur ohne Meldungen an den Chip.</p></div>
       <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
       <div class="urteil"><p><strong>Entschieden:</strong>&nbsp;Prüfen, Zähler, Auswerten, Speichern mit fsync vor jeder Empfangsbestätigung, 503 bei Speicherfehler, ein Befehl je Chip an das Gateway mit dem neuesten Paket.</p><p><strong>Entschieden:</strong>&nbsp;Notruf zuerst an den nächsten freien Mitarbeiter, nach 60 s an den nächsten, nach 120 s an alle.</p><p><strong>Geschätzt:</strong>&nbsp;Ankunftszeit aus 120 s Vorlauf und 5,5 m/s.</p><p><strong class="offen">Offen:</strong>&nbsp;Ob diese Zeiten im echten Betrieb passen.</p></div>
-      <div class="blaettern"><a href="kapitel-08.html">Zurück: Kapitel 8, Aufbau des Servers</a><a href="kapitel-10.html">Weiter: Kapitel 10, Datenbank und Spur</a></div>
+      <div class="blaettern"><a href="kapitel-08.html">Zurück: Kapitel 8, Aufbau des Servers</a><a href="kapitel-10.html">Weiter: Kapitel 10, Die Datenbank</a></div>
     </article>
   </main>
 </div>
