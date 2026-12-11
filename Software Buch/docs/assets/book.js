@@ -11,7 +11,7 @@ const KAPITEL = [
   { teil: "Gateway", nr: 7, titel: "Die Gateway-Firmware", datei: "kapitel-07.html" },
   { teil: "Server", nr: 8, titel: "Aufbau des Servers", datei: "kapitel-08.html" },
   { teil: "Server", nr: 9, titel: "Vom Paket zum Alarm", datei: "kapitel-09.html" },
-  { teil: "Server", nr: 10, titel: "Datenbank und Spur", datei: "kapitel-10.html" },
+  { teil: "Server", nr: 10, titel: "Die Datenbank", datei: "kapitel-10.html" },
   { teil: "Server", nr: 11, titel: "Rollen und Schnittstellen", datei: "kapitel-11.html" },
   { teil: "Automat", nr: 12, titel: "Die Automat-Software", datei: "kapitel-12.html" },
   { teil: "Prüfen", nr: 13, titel: "Tests am PC", datei: "kapitel-13.html" },

@@ -7,8 +7,8 @@
 <title>SkiTag Software-Buch</title>
 <meta name="description" content="Die Software von SkiTag: Chip-Firmware, Gateway, Server und Automat, wie sie aufgebaut sind und wie weit sie geprüft sind.">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/book.css?v=4">
-<script src="assets/book.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/book.css?v=5">
+<script src="assets/book.js?v=5" defer></script>
 </head>
 <body class="start">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -30,7 +30,7 @@
       <li class="gebaut"><span class="station"><a href="#grundlagen">Grundlagen</a></span><ol><li><a href="kapitel-01.html"><span class="nr">1</span>Die Bausteine und wo sie laufen</a></li><li><a href="kapitel-02.html"><span class="nr">2</span>Ein Protokoll, zwei Sprachen</a></li></ol></li>
       <li class="gebaut"><span class="station"><a href="#chip">Chip</a></span><ol><li><a href="kapitel-03.html"><span class="nr">3</span>Aufbau der Firmware</a></li><li><a href="kapitel-04.html"><span class="nr">4</span>Knopf, Notruf und Anzeige</a></li><li><a href="kapitel-05.html"><span class="nr">5</span>Funk, GPS und Strecke</a></li><li><a href="kapitel-06.html"><span class="nr">6</span>Speicher, Schlüssel und Einrichten</a></li></ol></li>
       <li class="gebaut"><span class="station"><a href="#gateway">Gateway</a></span><ol><li><a href="kapitel-07.html"><span class="nr">7</span>Die Gateway-Firmware</a></li></ol></li>
-      <li class="gebaut"><span class="station"><a href="#server">Server</a></span><ol><li><a href="kapitel-08.html"><span class="nr">8</span>Aufbau des Servers</a></li><li><a href="kapitel-09.html"><span class="nr">9</span>Vom Paket zum Alarm</a></li><li><a href="kapitel-10.html"><span class="nr">10</span>Datenbank und Spur</a></li><li><a href="kapitel-11.html"><span class="nr">11</span>Rollen und Schnittstellen</a></li></ol></li>
+      <li class="gebaut"><span class="station"><a href="#server">Server</a></span><ol><li><a href="kapitel-08.html"><span class="nr">8</span>Aufbau des Servers</a></li><li><a href="kapitel-09.html"><span class="nr">9</span>Vom Paket zum Alarm</a></li><li><a href="kapitel-10.html"><span class="nr">10</span>Die Datenbank</a></li><li><a href="kapitel-11.html"><span class="nr">11</span>Rollen und Schnittstellen</a></li></ol></li>
       <li class="gebaut"><span class="station"><a href="#automat">Automat</a></span><ol><li><a href="kapitel-12.html"><span class="nr">12</span>Die Automat-Software</a></li></ol></li>
       <li class="gebaut"><span class="station"><a href="#pruefen">Prüfen</a></span><ol><li><a href="kapitel-13.html"><span class="nr">13</span>Tests am PC</a></li><li><a href="kapitel-14.html"><span class="nr">14</span>Testgelände und Simulator</a></li></ol></li>
       <li class="gebaut"><span class="station"><a href="#betrieb">Betrieb</a></span><ol><li><a href="kapitel-15.html"><span class="nr">15</span>Bauen, Aufspielen, Ausrollen</a></li></ol></li>
@@ -122,7 +122,7 @@
         <ol class="kapitel-liste">
           <li><span class="nr">8</span><div><p class="titel"><a href="kapitel-08.html">Aufbau des Servers</a></p><p>Vom Start bis zur Antwort: Konfiguration, HTTP-Wege, die Logik ohne HTTP, der Speicher, und wie der Server im Container am NAS läuft.</p><p class="bezug">Aufgaben und Standort: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-11.html">Netzwerk-Buch Kapitel 11</a></p></div></li>
           <li><span class="nr">9</span><div><p class="titel"><a href="kapitel-09.html">Vom Paket zum Alarm</a></p><p>Ein Notruf durch den Code: Das Gateway meldet, das Paket wird geprüft und entschlüsselt, doppelte Meldungen fallen weg, erst speichern, dann Empfangsbestätigung, dann sieht ihn die App.</p><p class="bezug">Stufen eines Notrufs: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-13.html#stufen">Netzwerk-Buch Kapitel 13</a>, Ausfälle: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-14.html">Kapitel 14</a></p></div></li>
-          <li><span class="nr">10</span><div><p class="titel"><a href="kapitel-10.html">Datenbank und Spur</a></p><p>SQLite ohne Zusatzpaket, Zustand im Arbeitsspeicher und jede Sekunde gebündelt geschrieben, die Tabelle der Positionen, die Auswertung des Skitags und der Lasttest.</p><p class="bezug">Wer welche Daten sieht und wann sie gelöscht werden: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-16.html">Netzwerk-Buch Kapitel 16</a></p></div></li>
+          <li><span class="nr">10</span><div><p class="titel"><a href="kapitel-10.html">Die Datenbank</a></p><p>SQLite ohne Zusatzpaket, Zustand im Arbeitsspeicher und jede Sekunde gebündelt geschrieben, die Tabelle der Positionen, die Auswertung des Skitags und der Lasttest.</p><p class="bezug">Wer welche Daten sieht und wann sie gelöscht werden: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-16.html">Netzwerk-Buch Kapitel 16</a></p></div></li>
           <li><span class="nr">11</span><div><p class="titel"><a href="kapitel-11.html">Rollen und Schnittstellen</a></p><p>Anmelden, die Rollen von Gast bis Automat, die Wege für App, Bergbahn, Skischulen und Automat, Schutz gegen Raten und Überlast.</p><p class="bezug">Was die App damit macht: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-12.html">Netzwerk-Buch Kapitel 12</a>, Skischulen: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-21.html">Kapitel 21</a></p></div></li>
         </ol>
       </div>
