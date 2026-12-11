@@ -311,3 +311,47 @@ td { padding: 12px 16px 12px 0; vertical-align: top; border-bottom: 1px solid va
 }
 .linienplan ol li a { color: inherit; text-decoration: none; }
 .linienplan ol li a:hover, .linienplan ol li a:focus-visible { color: var(--liftlinie); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Grafiken: SVG im Text, Farben aus den Tokens, auf dem Handy seitlich verschiebbar */
+.grafik { margin: 30px 0 34px; max-width: var(--breit); }
+.grafik-flaeche { overflow-x: auto; background: var(--blatt); border: 1px solid var(--linie); border-radius: var(--ecke); padding: 18px; }
+.grafik svg { display: block; width: 100%; height: auto; }
+.grafik figcaption { margin-top: 10px; font: 450 var(--gr-klein)/1.45 var(--schrift-kopf); color: var(--grau); max-width: var(--spalte); }
+.grafik text { font-family: var(--schrift-kopf); fill: var(--tinte); }
+.grafik .g-titel { font-size: 17px; font-weight: 700; }
+.grafik .g-text { font-size: 15px; }
+.grafik .g-klein { font-size: 13.5px; fill: var(--grau); }
+.grafik .g-pfad, .grafik .g-feld, .grafik .g-ziel { font-family: var(--schrift-pfad); font-size: 12.5px; }
+.grafik .g-pfad { fill: var(--liftlinie); }
+.grafik .g-ziel { fill: var(--grau); }
+.grafik .g-tname { font-family: var(--schrift-pfad); font-size: 14px; font-weight: 700; fill: var(--auf-linie); }
+.grafik .g-tkopf { fill: var(--liftlinie); }
+.grafik .g-kasten { fill: var(--papier); stroke: var(--linie); stroke-width: 1.5; }
+.grafik .g-kasten.akzent { stroke: var(--liftlinie); stroke-width: 2.5; }
+.grafik .g-kasten.notruf { stroke: var(--notruf); stroke-width: 2.5; }
+.grafik .g-kasten.umstieg { stroke: var(--umstieg); stroke-width: 2.5; }
+.grafik .g-kasten.voll { fill: var(--liftlinie-hell); stroke: var(--liftlinie); }
+.grafik .g-rahmen { fill: none; stroke: var(--linie); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.grafik .g-rahmen-titel { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; fill: var(--grau); }
+.grafik .g-schluessel { fill: var(--liftlinie); }
+.grafik path.g-pfeil, .grafik path.g-pfeil-grau, .grafik path.g-pfeil-rot, .grafik path.g-pfeil-tuerkis, .grafik path.g-bezug { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.grafik .g-pfeil { stroke: var(--liftlinie); }
+.grafik .g-pfeil-grau { stroke: var(--grau); stroke-dasharray: 5 5; }
+.grafik .g-pfeil-rot { stroke: var(--notruf); }
+.grafik .g-pfeil-tuerkis { stroke: var(--umstieg); }
+.grafik .g-bezug { stroke: var(--grau); stroke-width: 1.6; opacity: .75; }
+.grafik .g-pfeil-spitze { fill: var(--liftlinie); }
+.grafik .g-pfeil-grau-spitze, .grafik .g-bezug-spitze { fill: var(--grau); }
+.grafik .g-pfeil-rot-spitze { fill: var(--notruf); }
+.grafik .g-pfeil-tuerkis-spitze { fill: var(--umstieg); }
+.grafik .g-etikett-grund { fill: var(--blatt); stroke: var(--linie); }
+.grafik .g-etikett { font-size: 12.5px; font-weight: 600; fill: var(--tinte); }
+.grafik .g-rot { fill: var(--notruf); }
+.grafik .g-blau { fill: var(--liftlinie); }
+.grafik .g-tuerkis { fill: var(--umstieg); }
+.grafik .g-band { fill: var(--liftlinie-hell); }
+.grafik .g-band-rot { fill: var(--notruf); opacity: .16; }
+.grafik .g-halo { paint-order: stroke; stroke: var(--blatt); stroke-width: 5px; stroke-linejoin: round; }
+.grafik .g-achse { stroke: var(--grau); stroke-width: 1.5; }
+@media (max-width: 700px) { .grafik-flaeche { padding: 12px; } .grafik { margin-left: -4px; margin-right: -4px; } }
+@media print { .grafik { break-inside: avoid; } .grafik-flaeche { overflow: visible; } .grafik svg { min-width: 0 !important; } }
