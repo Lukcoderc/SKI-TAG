@@ -22,7 +22,7 @@
     <div class="start-kopf"><a class="marke" href="index.html" aria-current="page">SkiTag <span>Software-Buch</span></a></div>
     <header class="titelblatt">
       <h1>Software-<br>Buch</h1>
-      <p class="einstieg">Wie die Software von SkiTag gebaut ist: die Firmware im Chip, das Gateway, der Server und der Automat. Dem Weg des Signals entlang, vom Knopf bis zur App.</p>
+      <p class="einstieg">Dieses Buch beschreibt, wie die Software von SkiTag gebaut ist: die Firmware im Chip, das Gateway, den Server und den Automaten. Es folgt dem Signal vom Knopf am Chip bis zur App.</p>
       <p class="stand">Stand 11. Dezember 2026. Die Gliederung steht zur Abstimmung, noch ist kein Kapitel geschrieben.</p>
     </header>
     <ol class="linienplan" aria-label="Die Teile des Buchs">
@@ -48,7 +48,7 @@
           <p class="frage"><strong>Offen:</strong> Diese Gliederung ist ein Vorschlag. Geschrieben wird erst, wenn sie passt.</p>
         </div>
         <div class="umstieg">
-          <div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Was das Netz können muss und warum es so gebaut ist, erklärt das <a href="https://lukcoderc.github.io/SKI-TAG/">Netzwerk-Buch</a>. Dieses Buch fängt dort an, wo es aufhört: im Code.</p></div>
+          <div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Was das Netz können muss und warum es so gebaut ist, erklärt das <a href="https://lukcoderc.github.io/SKI-TAG/">Netzwerk-Buch</a>. Hier steht, wie der Code das umsetzt und in welcher Datei.</p></div>
         </div>
       </div>
     </section>
@@ -56,7 +56,7 @@
     <section class="start-abschnitt">
       <div class="lesen">
         <h2 id="system">Wo die Software läuft</h2>
-        <p>Vier Geräte, drei Sprachen, ein Repository. Die App gehört nicht dazu: Sie ist das Projekt von Tobias, hier steht nur, was der Server ihr anbietet.</p>
+        <p>Die Software läuft auf vier Geräten und liegt in einem gemeinsamen Repository. Die App gehört nicht dazu. Sie ist das Projekt von Tobias, dieses Buch beschreibt nur, was der Server ihr anbietet.</p>
       </div>
       <ol class="wo-laeuft">
         <li><span class="teil">Chip</span><span class="geraet">RAK3172 mit STM32WLE5 im Mietchip, Arduino mit RUI3, C und C++</span><code class="ort">chip/</code></li>
@@ -89,7 +89,7 @@
     <section class="start-abschnitt">
       <div class="lesen"><h2 id="kapitel">Die Kapitel</h2></div>
       <div class="teil-block">
-        <div><h3 id="einstieg">Einstieg</h3><p class="teil-satz">Für alle, die nur wissen wollen, was wo läuft.</p></div>
+        <div><h3 id="einstieg">Einstieg</h3><p class="teil-satz">Für alle, die wissen wollen, was wo läuft, ohne das ganze Buch zu lesen.</p></div>
         <ol class="kapitel-liste">
           <li><span class="nr"></span><div><p class="titel">Die Software in 5 Minuten</p><p>Was auf welchem Gerät läuft, in welcher Sprache, wie weit es geprüft ist und wo man im Code anfängt.</p></div></li>
         </ol>
@@ -111,13 +111,13 @@
         </ol>
       </div>
       <div class="teil-block">
-        <div><h3 id="gateway">Gateway</h3><p class="teil-satz">Das Gerät zwischen Funk und Internet.</p></div>
+        <div><h3 id="gateway">Gateway</h3><p class="teil-satz">Das Gateway reicht Pakete zwischen Funk und Internet hin und her.</p></div>
         <ol class="kapitel-liste">
           <li><span class="nr">7</span><div><p class="titel">Die Gateway-Firmware</p><p>Zwei Kerne für Funk und Netz, Puffer ohne Internet, Antwort nur an einen gerade gehörten Chip, Grenze der Sendezeit, TLS, Bildschirm und Watchdog.</p><p class="bezug">Gerät und Aufstellung: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-07.html">Netzwerk-Buch Kapitel 7</a>, Anbindung: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-10.html">Kapitel 10</a></p></div></li>
         </ol>
       </div>
       <div class="teil-block">
-        <div><h3 id="server">Server</h3><p class="teil-satz">Wo entschieden wird. Erst der Aufbau, dann der Weg eines Notrufs, dann Speicher und Schnittstellen.</p></div>
+        <div><h3 id="server">Server</h3><p class="teil-satz">Der Server wertet jedes Paket aus und entscheidet, was passiert. Die Kapitel gehen vom Aufbau über den Weg eines Notrufs bis zu Speicher und Schnittstellen.</p></div>
         <ol class="kapitel-liste">
           <li><span class="nr">8</span><div><p class="titel">Aufbau des Servers</p><p>Vom Start bis zur Antwort: Konfiguration, HTTP-Wege, die Logik ohne HTTP, der Speicher, und wie der Server im Container am NAS läuft.</p><p class="bezug">Aufgaben und Standort: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-11.html">Netzwerk-Buch Kapitel 11</a></p></div></li>
           <li><span class="nr">9</span><div><p class="titel">Vom Paket zum Alarm</p><p>Ein Notruf durch den Code: Das Gateway meldet, das Paket wird geprüft und entschlüsselt, doppelte Meldungen fallen weg, erst speichern, dann Empfangsbestätigung, dann sieht ihn die App.</p><p class="bezug">Stufen eines Notrufs: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-13.html#stufen">Netzwerk-Buch Kapitel 13</a>, Ausfälle: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-14.html">Kapitel 14</a></p></div></li>
@@ -126,15 +126,15 @@
         </ol>
       </div>
       <div class="teil-block">
-        <div><h3 id="automat">Automat</h3><p class="teil-satz">Die zweite Gegenstelle des Servers, an der Geld fließt und Fächer aufgehen.</p></div>
+        <div><h3 id="automat">Automat</h3><p class="teil-satz">Der Automat gibt Chips aus, nimmt sie zurück und kassiert. Neben den Gateways ist er das zweite Gerät, das mit dem Server spricht.</p></div>
         <ol class="kapitel-liste">
           <li><span class="nr">12</span><div><p class="titel">Die Automat-Software</p><p>Dienst, Touch-Oberfläche und Ablauf von Miete und Rückgabe, ein Treiber für den Simulator und einer für echte Fächer, Drucker und Terminal, Einrichtung auf einem kleinen Linux-Rechner.</p><p class="bezug">Ablauf für den Gast: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-20.html">Netzwerk-Buch Kapitel 20</a>, Preise: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-22.html">Kapitel 22</a></p></div></li>
         </ol>
       </div>
       <div class="teil-block">
-        <div><h3 id="pruefen">Prüfen</h3><p class="teil-satz">Woher wir wissen, dass der Code tut, was dieses Buch sagt, und wo dieses Wissen endet.</p></div>
+        <div><h3 id="pruefen">Prüfen</h3><p class="teil-satz">Wie der Code geprüft wird und was diese Prüfungen nicht abdecken.</p></div>
         <ol class="kapitel-liste">
-          <li><span class="nr">13</span><div><p class="titel">Tests am PC</p><p>Welche Tests es gibt und was jeder zeigt: Protokoll und Speicher des Chips, die ganze Firmware gegen nachgestellte Zeit, Abgleich mit dem Server, Automat, Lasttest. Und was sie nicht zeigen können.</p></div></li>
+          <li><span class="nr">13</span><div><p class="titel">Tests am PC</p><p>Welche Tests es gibt und was jeder zeigt: Protokoll und Speicher des Chips, die ganze Firmware gegen nachgestellte Zeit, Abgleich mit dem Server, Automat und Lasttest, und was diese Tests nicht zeigen können.</p></div></li>
           <li><span class="nr">14</span><div><p class="titel">Testgelände und Simulator</p><p>Die echte Firmware für Linux übersetzt, die nachgestellte Funkluft dazwischen, der Simulator im Browser und die Vorführung am NAS.</p><p class="bezug">Was das Testgelände für den Test heißt: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-17.html">Netzwerk-Buch Kapitel 17</a></p></div></li>
         </ol>
       </div>
@@ -145,7 +145,7 @@
         </ol>
       </div>
       <div class="teil-block">
-        <div><h3 id="nachschlagen">Nachschlagen</h3><p class="teil-satz">Zum Nachsehen, nicht zum Durchlesen.</p></div>
+        <div><h3 id="nachschlagen">Nachschlagen</h3><p class="teil-satz">Listen und Vorlagen zum Nachschlagen.</p></div>
         <ol class="kapitel-liste">
           <li><span class="nr"></span><div><p class="titel">Entscheidungen und offene Punkte</p><p>Nur was allein die Software betrifft. Offene Punkte des Netzes bleiben im Netzwerk-Buch und werden verlinkt.</p></div></li>
           <li><span class="nr"></span><div><p class="titel">Dateien und Begriffe</p><p>Jede Datei im Repository mit dem Kapitel, das sie erklärt, und die Begriffe aus dem Code.</p><p class="bezug">Begriffe des Netzes: <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-anhang.html#glossar">Glossar im Netzwerk-Buch</a></p></div></li>
