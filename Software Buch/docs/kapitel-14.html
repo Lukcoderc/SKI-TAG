@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Testgelände und Simulator · SkiTag Software-Buch</title>
+<meta name="description" content="Wie das Testgelände am NAS aufgebaut ist: Startseite, Automat, Werkstatt, Simulator und App unter einer Adresse, der Chip-Simulator im Browser und die echte Firmware mit nachgestellter Funkluft.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">14</p>
+        <h1>Testgelände und Simulator</h1>
+        <p class="stand">Kapitel 14, Stand 11. Dezember 2026</p>
+        <p class="baut-auf">Baut auf: <a href="kapitel-08.html">Kapitel 8, Aufbau des Servers</a>, <a href="kapitel-12.html">Kapitel 12, Die Automat-Software</a>, <a href="kapitel-13.html">Kapitel 13, Tests am PC</a></p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Das Testgelände ist der Server am NAS mit allem, was man zum Vorführen und Ausprobieren braucht: einem Automaten, Chips am Berg und der App. Man kann dort einen Chip mieten, ihn über die Piste fahren lassen, einen Notruf auslösen und in der App sehen, wie die Bergbahn ihn übernimmt. Seit Dezember läuft dabei für jeden Chip die echte Firmware.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Eine Einstellung in der Konfiguration schaltet das Testgelände ein. Im Betrieb bleibt es aus, dann hängt kein Automat im Server und kein Schlüssel geht an einen Browser.</li><li>Jeder ausgegebene Chip läuft als eigenes Programm aus dem echten Quelltext der Firmware, dazu ein echtes Gateway. Nur Funk, GPS, Akku und Pins sind nachgestellt.</li><li>Die Funkluft ist ein Modell: Sendezeit, Signalstärke aus der Entfernung, Funklöcher und Kollisionen. Gemessen ist davon nichts.</li></ul><p class="frage"><strong>Offen:</strong> Wie gut das Modell der Funkluft zum echten Funk am Berg passt.</p></div></div>
+      <p class="pruefstand-titel">Prüfstand: Testgelände</p>
+<ol class="pruefstand" aria-label="Prüfstand: Testgelände"><li class="ja"><span class="stufe">Geschrieben</span>ja</li><li class="ja"><span class="stufe">Am PC geprüft</span>ja, 21 Prüfungen für die echte Firmware</li><li class="ja"><span class="stufe">Im Testgelände</span>läuft am NAS</li><li class="nein"><span class="stufe">Auf echter Hardware</span>ersetzt keinen Test mit echter Hardware</li></ol>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Wofür das Testgelände im Projekt da ist und wie der Schultest abläuft, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-17.html">Kapitel 17 des Netzwerk-Buchs</a>. Den Test am Berg plant <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-18.html">Kapitel 18</a>.</p></div></div></div>
+      <div class="lesen"><h2 id="aufbau">Was dazugehört</h2><p>Mit <code class="ort">"demo": true</code> in der Konfiguration hängt <code class="ort">src/demo.js</code> weitere Seiten in den Server. Die Startseite und alles außer der App liegen hinter einem Passwort. Wer es einmal eingegeben hat, bleibt 30 Tage angemeldet.</p></div>
+      <ul class="bausteine"><li><code class="ort">/</code><p>Startseite mit Live-Zahlen und Links, QR-Code zur App.</p><span class="umfang">Start</span></li><li><code class="ort">/automat/</code><p>Der Automat aus Kapitel 12. Er läuft im Server mit, spricht aber wie ein echter über /kiosk und mit eigenem Token.</p><span class="umfang">Automat</span></li><li><code class="ort">/automat/werkstatt</code><p>Die Hände des Gasts: Chips aus dem Fach nehmen, zurücklegen, Automat auffüllen.</p><span class="umfang">Werkstatt</span></li><li><code class="ort">/simulator</code><p>Die Chips am Berg, auf der Pistenkarte.</p><span class="umfang">Simulator</span></li><li><code class="ort">/app/</code><p>Die App von Tobias, auf diesen Server gestellt, ohne Passwort wie für Gäste.</p><span class="umfang">App</span></li></ul>
+      <div class="lesen"><p>Ein Skript richtet beim Aufspielen alles Nötige in der Konfiguration ein: das Gateway des Simulators, das Gateway der echten Firmware, den Automaten und die Adresse der App (Kapitel 15).</p></div>
+      <div class="lesen"><h2 id="simulator">Der Simulator</h2><p>Auf <code class="ort">/simulator</code> stehen alle ausgegebenen Chips auf der Pistenkarte. Man zieht sie mit der Maus, lässt sie zu einem Punkt fahren oder selbst über Pisten und Lifte fahren. Man kann den Knopf kurz drücken, einen Notruf halten, den Chip in die Ladebox legen, das GPS wegnehmen, ein Funkloch setzen oder den Akku leeren.</p><p>Der Simulator hat zwei Arten. In der ersten baut die Seite die Pakete selbst, mit einem Nachbau des Protokolls in JavaScript. Er ist im Selbsttest des Servers Byte für Byte gegen das Protokoll des Servers geprüft. Die Seite tritt dabei selbst als Gateway auf. In der zweiten Art, „echte Firmware“, bewegt die Seite nur noch die Positionen. Knopf, LED und Motor gehören dann der echten Firmware.</p></div>
+      <div class="lesen"><h2 id="echt" data-kurz="Echte Firmware">Echte Firmware mit nachgestellter Funkluft</h2><p>Für die zweite Art übersetzt der Server beim Bauen den Quelltext von Chip und Gateway für Linux. Einen Emulator gibt es nicht: Für den Funkchip des Chips mit dem geschlossenen RUI3 gibt es keinen, und ein Emulator des Gateways bildet Funk und WLAN nicht nach. Der Code bleibt darum derselbe, nur die Hardware darunter ist ersetzt. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p></div>
+      <div class="tabelle"><table><thead><tr><th>Teil</th><th>Am Gerät</th><th>Im Testgelände</th></tr></thead><tbody><tr><td>Knopf, LED, Motor</td><td>Pins des Chips</td><td>Textzeilen zwischen Programm und Server</td></tr><tr><td>Flash</td><td>Flash des STM32WL</td><td>eine Datei je Chip</td></tr><tr><td>Funk</td><td>Funkmodul im Chip und im Gateway</td><td>das Modell der Funkluft</td></tr><tr><td>GPS</td><td>NMEA vom GPS-Modul</td><td>NMEA-Sätze mit Prüfsumme aus der Position auf der Karte</td></tr><tr><td>Akku, Bewegung</td><td>Sensoren über I2C</td><td>Ersatz der Register</td></tr><tr><td>WLAN, Server</td><td>WLAN des Gateways</td><td>echte HTTP-Anfragen im selben Container</td></tr><tr><td>Kerne</td><td>zwei Kerne mit FreeRTOS</td><td>zwei Fäden mit Warteschlangen und Watchdog</td></tr></tbody></table></div>
+      <div class="lesen"><p><code class="ort">echt/funkluft.js</code> startet für jeden ausgegebenen Chip ein Programm und ein Gateway namens ECHT. Sendet ein Chip, rechnet die Funkluft die Sendezeit nach der Formel von Semtech, die Signalstärke aus der Entfernung zum Gateway und ob das Gateway das Paket hört. Unter etwa -129 dBm hört es nichts. Sendet ein anderer Chip zur selben Zeit und ist er beim Gateway nicht mindestens 6 dB schwächer, gehen beide verloren. <svg class="mark" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt</p><p>Auf der Seite ist das Bild des Chips sein Knopf. Drücken und Halten geht direkt an den Pin, die Firmware misst die Zeit selbst. Neben der LED steht in Worten, was ihr Muster bedeutet. Über eine Konsole erreicht man die serielle Schnittstelle des Chips, den Schlüssel gibt sie aber nicht heraus. Nimmt man dem Gateway das WLAN, sammeln sich die Pakete in seinem Puffer und gehen nach, wenn es zurückkommt.</p></div>
+      <div class="lesen"><h2 id="schluessel" data-kurz="Schlüssel">Schlüssel im Browser</h2><p>Der Simulator der ersten Art braucht Schlüssel, um Pakete zu bauen. Der Browser bekommt nur die Schlüssel der Chips, die der Simulator selbst spielt. Die Schlüssel der Chips mit echter Firmware bleiben im Server. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Im Betrieb ist das Testgelände aus, dann geht kein Schlüssel an einen Browser.</p></div>
+      <div class="lesen"><h2 id="beweist" data-kurz="Was es zeigt">Was das Testgelände zeigt</h2><p>Das Testgelände zeigt, dass Automat, Server, App und die echte Firmware zusammenspielen, vom Mieten über den Notruf bis zur Rückgabe. Es zeigt nicht, dass die Firmware mit dem echten RUI3 übersetzt, und nicht, wie sich Funk, GPS und Akku am Berg verhalten. Das Modell der Funkluft ist ein Modell. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Entschieden:</strong>&nbsp;Testgelände nur mit der Einstellung demo, echte Firmware für Linux übersetzt, Schlüssel der echten Chips bleiben im Server.</p><p><strong>Geschätzt:</strong>&nbsp;Funkluft mit Sendezeit nach Semtech, Signalstärke aus der Entfernung, Grenze bei -129 dBm, Kollision unter 6 dB Abstand.</p><p><strong class="offen">Offen:</strong>&nbsp;Wie gut das Modell zur Wirklichkeit passt. Das zeigt erst der Test am Berg.</p></div>
+      <div class="blaettern"><a href="kapitel-13.html">Zurück: Kapitel 13, Tests am PC</a><a href="kapitel-15.html">Weiter: Kapitel 15, Bauen, Aufspielen, Ausrollen</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

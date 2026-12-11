@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Die Gateway-Firmware · SkiTag Software-Buch</title>
+<meta name="description" content="Wie die Firmware des Test-Gateways Funk und Netz auf zwei Kernen trennt, Pakete puffert, Antworten zur rechten Zeit sendet und sich gegen Fehler und Angriffe schützt.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">7</p>
+        <h1>Die Gateway-Firmware</h1>
+        <p class="stand">Kapitel 7, Stand 11. Dezember 2026</p>
+        <p class="baut-auf">Baut auf: <a href="kapitel-02.html">Kapitel 2, Ein Protokoll, zwei Sprachen</a>, <a href="kapitel-05.html">Kapitel 5, Funk, GPS und Strecke</a></p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Das Gateway hört die Chips und reicht jedes Paket über WLAN an den Server weiter. Antwortet der Server, sendet es die Antwort zurück an den Chip. Lesen kann es die Pakete nicht, denn es bekommt nie einen Funkschlüssel. Für den Test am Berg läuft diese Firmware auf zwei Heltec WiFi LoRa 32 V3. Im Betrieb kommen gekaufte Gateways, die eine eigene Software brauchen.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Ein Kern kümmert sich nur um den Funk, der andere nur um das Netz. Zwei Warteschlangen verbinden sie.</li><li>Eine Antwort geht nur raus, wenn genau dieser Chip vor höchstens 1,4 s zu hören war. Sonst wäre sein Empfänger schon wieder aus.</li><li>Fehlt das Netz, puffert das Gateway bis zu 60 Pakete und schickt sie nach.</li></ul><p class="frage"><strong>Offen:</strong> Token und WLAN-Passwort liegen unverschlüsselt im Flash. Abhilfe brennt Sicherungen im Chip, die sich nie rückgängig machen lassen, und ist erst für die Serie gedacht.</p></div></div>
+      <p class="pruefstand-titel">Prüfstand: Gateway-Firmware</p>
+<ol class="pruefstand" aria-label="Prüfstand: Gateway-Firmware"><li class="ja"><span class="stufe">Geschrieben</span>ja, Version 2.1.0-test</li><li class="ja"><span class="stufe">Am PC geprüft</span>ja, übersetzt, Verbindung zum Server am PC</li><li class="ja"><span class="stufe">Im Testgelände</span>ja, für Linux übersetzt</li><li class="nein"><span class="stufe">Auf echter Hardware</span>noch nicht</li></ol>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Welche Gateways es gibt, wo sie stehen und wie sie Strom und Netz bekommen, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-07.html">Kapitel 7</a> und <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-10.html">Kapitel 10</a> des Netzwerk-Buchs.</p></div></div></div>
+      <div class="lesen"><h2 id="dateien">Die Dateien</h2><p>Die Firmware wird mit PlatformIO gebaut und nutzt drei Bibliotheken: RadioLib für den Funkchip SX1262, ArduinoJson für die Nachrichten an den Server und U8g2 für den kleinen Bildschirm.</p></div>
+      <ul class="bausteine"><li><code class="ort">gateway/src/main.cpp</code><p>Die ganze Firmware: Funk, Netz, Puffer, Sendezeit, Bildschirm, Konsole.</p><span class="umfang">687 Zeilen</span></li><li><code class="ort">gateway/src/gateway_config.example.h</code><p>Vorlage für Name, Adresse des Servers, Token und WLAN. Die ausgefüllte Datei steht nie im Repository.</p><span class="umfang">Vorlage</span></li><li><code class="ort">gateway/src/zertifikate.h</code><p>Die Wurzelzertifikate von Let's Encrypt, denen das Gateway beim Server vertraut.</p><span class="umfang">Daten</span></li><li><code class="ort">gateway/platformio.ini</code><p>Plattform, Board und Bibliotheken mit festen Versionen.</p><span class="umfang">Bauen</span></li></ul>
+      <div class="lesen"><h2 id="kerne">Zwei Kerne, zwei Aufgaben</h2><p>Der ESP32-S3 hat zwei Kerne. Auf Kern 1 läuft die Hauptschleife mit dem Funk, auf Kern 0 eine eigene Aufgabe für WLAN und Server. Zwischen beiden liegen zwei Warteschlangen: Pakete der Chips gehen nach oben zum Netz, Antworten des Servers nach unten zum Funk. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Hängt das WLAN oder antwortet der Server langsam, hört der Funk trotzdem weiter.</p><p>Auf Funk nimmt das Gateway jedes Paket an, das mit der Kennung des kurzen oder des langen Uplinks beginnt und mindestens 10 Byte lang ist. Die genaue Länge prüft erst der Server. So übersteht das Gateway eine Änderung am Paket, etwa einen längeren Prüfwert, ohne neue Firmware. Zu jeder Chip-Nummer merkt es sich, wann sie zuletzt zu hören war. Die Chip-Nummer steht unverschlüsselt im zweiten Byte.</p></div>
+      <div class="lesen"><h2 id="weg">Der Weg eines Pakets</h2><p>Neue Pakete gehen sofort an den Server, ohne zu sammeln. Der Server lässt das Gateway antworten, das ein Paket zuerst gemeldet hat. Die Verbindung bleibt offen, damit eine Antwort die 1,4 s schafft.</p></div>
+      <ol class="ablauf" aria-label="Ein Paket durch das Gateway"><li><span class="wo">Funk</span><p>Der SX1262 meldet ein Paket. Kennung und Länge passen, das Gateway notiert Uhrzeit, Signalstärke und Chip-Nummer.</p></li><li><span class="wo">Warteschlange</span><p>Das Paket geht in die Warteschlange zum Netz-Kern.</p></li><li><span class="wo">Netz</span><p>Der Netz-Kern schickt es per HTTPS an <code class="ort">/gw/up</code>, mit dem Token des Gateways und seinen Zählern.</p></li><li><span class="wo">Server</span><p>Die Antwort enthält Downlinks, jeder mit der Chip-Nummer, für die er gedacht ist.</p></li><li><span class="wo">Prüfen</span><p>Nur Downlinks mit der richtigen Kennung, 10 bis 64 Byte lang und höchstens acht pro Antwort kommen in die Warteschlange zum Funk.</p></li><li><span class="wo">Funk</span><p>Der Funk-Kern sendet einen Downlink nur, wenn sein Chip vor höchstens 1,4 s zu hören war. Sonst verwirft er ihn und zählt ihn als verspätet.</p></li></ol>
+      <div class="lesen"><h2 id="puffer">Ohne Netz</h2><p>Sind WLAN oder Server weg, puffert das Gateway bis zu 60 Pakete. Genau gleiche Pakete zählen dabei nur einmal. Ist der Puffer voll, fällt das älteste Paket der Chip-Nummer weg, die die meisten Plätze belegt. So kann ein einzelner Chip, der dauernd sendet, die anderen nicht verdrängen. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Kommen keine neuen Pakete, meldet sich das Gateway alle 10 s mit einer leeren Liste beim Server. Daran sieht der Server, dass es noch lebt.</p><p>Das Gateway kennt zwei WLANs und nimmt das, welches gerade erreichbar ist. Nach jedem Verbindungsaufbau stellt es seine Uhr über NTP, denn ohne richtige Zeit kann es das Zertifikat des Servers nicht prüfen.</p></div>
+      <div class="lesen"><h2 id="sendezeit">Sendezeit und Störsender</h2><p>Im Band darf ein Sender höchstens 10 % der Zeit senden, also 360 s pro Stunde. Das Gateway führt eine gleitende Stunde in Minuten-Schritten und hört schon bei 300 s auf. <svg class="mark" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest Danach verwirft es Downlinks, bis wieder Zeit frei ist.</p><p>Jede Sekunde misst es das Grundrauschen im Kanal und meldet Mittelwert und Minimum mit jedem Lebenszeichen. Steigt das Rauschen plötzlich, kann am Server ein Störsender auffallen.</p></div>
+      <div class="lesen"><h2 id="sicherheit">Schutz gegen Fehler und Angriffe</h2><p>Die Sicherheitsprüfung vom 22. November hat vier Funde zum Gateway ergeben, G1 bis G4. Das Gateway tut heute dies:</p></div>
+      <div class="tabelle"><table><thead><tr><th>Was</th><th>Wie</th></tr></thead><tbody><tr><td>Antworten mit Größengrenze (G1)</td><td>Antworten des Servers über 4 KB werden verworfen.</td></tr><tr><td>Richtige Zeit für Downlinks (G2)</td><td>Jeder Downlink nennt seinen Chip. Das Gateway nimmt dessen letzte Empfangszeit, nicht die eines anderen Pakets.</td></tr><tr><td>Konsole mit PIN (G3)</td><td>Ändern geht nur nach der PIN. Nach drei falschen Versuchen ist die Konsole 5 min gesperrt. Das Token wird nie ganz angezeigt.</td></tr><tr><td>Nur HTTPS</td><td>Ohne ausdrückliche Erlaubnis bleibt das Netz bei einer http-Adresse aus. Weiterleitungen folgt das Gateway nicht, das Token geht also nie an eine andere Adresse.</td></tr><tr><td>Nur gesicherte WLANs</td><td>Mindestens WPA2. Ein offenes WLAN mit gleichem Namen nimmt das Gateway nicht.</td></tr><tr><td>Keine offenen Türen</td><td>Kein Webserver, kein Update übers Netz. Das Gateway baut nur selbst Verbindungen auf.</td></tr><tr><td>Kein Störsender aus Versehen</td><td>Downlinks, die nicht wie SkiTag-Downlinks aussehen, sendet es nicht.</td></tr></tbody></table></div>
+      <div class="lesen"><p>Ein gestohlenes Token (G4) lässt sich nur am Server sperren. Token und WLAN-Passwort liegen unverschlüsselt im Flash. Bis zur Serie heißt das: Gateway abschließen und bei Verlust das Token sperren. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="wachhund">Watchdog und Bildschirm</h2><p>Hängt der Funk oder das Netz länger als 60 s, startet das Gateway neu. Ist das WLAN da, der Server aber 30 min lang nicht erreichbar, startet es ebenfalls neu. Der Bildschirm zeigt Name und Version, WLAN, den Zustand des Servers mit Antwortzeit oder Fehlercode, die Zähler, den Füllstand des Puffers und den zuletzt gehörten Chip. Bei falschem Token steht dort „TOKEN FALSCH“.</p></div>
+      <div class="lesen"><h2 id="konsole">Einstellen ohne neues Aufspielen</h2><p>Über die serielle Konsole mit 115200 Baud lassen sich Name, Adresse, Token und zwei WLANs ändern. Die Werte liegen im Flash und gelten vor denen aus der Datei beim Bauen. Ohne PIN zeigt die Konsole nur die Zähler.</p></div>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Entschieden:</strong>&nbsp;Funk und Netz auf getrennten Kernen, sofortige Weitergabe, Antwort nur bis 1,4 s, Puffer für 60 Pakete, höchstens 300 s Sendezeit pro Stunde, nur HTTPS.</p><p><strong>Fest:</strong>&nbsp;Die Grenze von 10 % Sendezeit im Band.</p><p><strong class="offen">Offen:</strong>&nbsp;Lauf auf echter Hardware, Verschlüsselung des Flash, eine Software für die gekauften Gateways im Betrieb, Notrufe beim Senden vorziehen.</p></div>
+      <div class="blaettern"><a href="kapitel-06.html">Zurück: Kapitel 6, Speicher, Schlüssel und Einrichten</a><a href="kapitel-08.html">Weiter: Kapitel 8, Aufbau des Servers</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

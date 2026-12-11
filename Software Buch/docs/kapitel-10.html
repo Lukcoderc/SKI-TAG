@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Datenbank und Spur · SkiTag Software-Buch</title>
+<meta name="description" content="Wie der SkiTag-Server seinen Zustand hält: Arbeitsspeicher und SQLite, Tabellen, Verlauf, die Spur der Chips, Löschfristen und was der Lasttest gemessen hat.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">10</p>
+        <h1>Datenbank und Spur</h1>
+        <p class="stand">Kapitel 10, Stand 11. Dezember 2026</p>
+        <p class="baut-auf">Baut auf: <a href="kapitel-08.html">Kapitel 8, Aufbau des Servers</a>, <a href="kapitel-09.html">Kapitel 9, Vom Paket zum Alarm</a></p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Der Server soll viele tausend Chips tragen und darf trotzdem keinen Notruf verlieren. Er hält darum seinen ganzen Zustand im Arbeitsspeicher und schreibt eine Kopie in eine SQLite-Datei. Nur die Spur der Chips liegt allein in der Datenbank, weil sie mit der Zeit zu groß für den Speicher wird.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Jede Anfrage liest aus dem Arbeitsspeicher. Geändertes kommt einmal pro Sekunde gebündelt in die Datenbank, vor einer Empfangsbestätigung sofort und mit fsync.</li><li>Jede Position eines ausgeliehenen Chips ist eine Zeile, sortiert nach Chip und Zeit. Die Spur eines Chips ist darum ein Griff in den Index.</li><li>Spuren und Funk-Protokolle werden nach 7 Tagen gelöscht.</li></ul><p class="frage"><strong>Offen:</strong> Wie lange Einsätze und der Verlauf von Skischulen aufbewahrt werden. Heute bleiben sie.</p></div></div>
+      <p class="pruefstand-titel">Prüfstand: Datenbank</p>
+<ol class="pruefstand" aria-label="Prüfstand: Datenbank"><li class="ja"><span class="stufe">Geschrieben</span>ja, Schema 3</li><li class="ja"><span class="stufe">Am PC geprüft</span>ja, Lasttest</li><li class="ja"><span class="stufe">Im Testgelände</span>ja, am NAS</li><li class="nein"><span class="stufe">Auf echter Hardware</span>noch nicht mit echten Chips</li></ol>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Welche Daten SkiTag überhaupt speichern darf und wer sie sehen darf, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-16.html">Kapitel 16 des Netzwerk-Buchs</a>.</p></div></div></div>
+      <div class="lesen"><h2 id="zwei-orte">Arbeitsspeicher und Datei</h2><p>Die Datenbank ist eine Datei, <code class="ort">daten/skitag.db</code>, geöffnet mit dem in Node eingebauten SQLite. Sie läuft im WAL-Modus: Lesen und Schreiben blockieren sich nicht, und nach einem Absturz ist immer ein vollständiger alter oder neuer Stand da. Geschrieben wird mit voller Synchronisierung. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p><p>Wer im Code etwas ändert, sagt dem Speicher, welchen Eintrag. <code class="ort">src/store.js</code> sammelt diese Einträge und schreibt sie einmal pro Sekunde in einer Transaktion. Vor einer Empfangsbestätigung schreibt er sofort (Kapitel 9). Alle 5 min schreibt er zur Sicherheit einmal alles.</p><p>Beim Start lädt der Server alles außer der Spur in den Speicher. Von den Einsätzen lädt er nur die offenen und die der letzten zwei Tage, höchstens 500. Die älteren bleiben als Protokoll in der Datei.</p></div>
+      <div class="lesen"><h2 id="tabellen">Die Tabellen</h2><p>Jede Sammlung hat einen Schlüssel, einige echte Spalten für Indizes und Abfragen von Hand und eine Spalte mit dem ganzen Eintrag als JSON. Ein neues Feld braucht so keinen Umbau der Tabelle.</p></div>
+      <div class="tabelle"><table><thead><tr><th>Tabelle</th><th>Inhalt</th></tr></thead><tbody><tr><td>chips</td><td>Zähler, letzter Stand und Besitzer jedes Chips</td></tr><tr><td>rentals</td><td>eine Zeile je ausgeliehenem Chip, mit App-Code und Ablaufzeit</td></tr><tr><td>groups</td><td>Gruppen der Gäste</td></tr><tr><td>alarms</td><td>Einsätze, bleiben als Protokoll</td></tr><tr><td>schools, teachers, courses, students</td><td>Skischulen, ihr Personal, Gruppen und Schüler</td></tr><tr><td>loans, stations</td><td>Leihen privater Skischulen und Ladestationen</td></tr><tr><td>sessions</td><td>Anmeldungen, nur mit dem Hash des Tokens</td></tr><tr><td>requests</td><td>Antworten an den Automaten, damit eine Wiederholung nichts doppelt tut</td></tr><tr><td>commands, events</td><td>Befehle an die Chips und Ereignisse für die Ausgabe-Seite</td></tr><tr><td>positions</td><td>die Spur</td></tr><tr><td>student_moves, chip_assign</td><td>Verlauf: welcher Schüler wann in welcher Gruppe war und wer wann welchen Chip hatte</td></tr></tbody></table></div>
+      <div class="lesen"><p>Der Verlauf wird nie überschrieben. Ein Wechsel schließt die alte Zeile mit einer End-Zeit und legt eine neue an. So lässt sich später sagen, wer einen Chip zu einer bestimmten Zeit getragen hat. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p></div>
+      <div class="lesen"><h2 id="spur">Die Spur</h2><p>Jede gültige Position eines ausgeliehenen Chips wird eine Zeile in <code class="ort">positions</code>: Chip, Zeit, Koordinaten, Höhe, Geschwindigkeit, Art (Piste, Lift, Gelände), Bezug und Akku. Der Primärschlüssel ist Chip und Zeit, und die Tabelle hat keine eigene Zeilennummer. Die Zeilen liegen dadurch nach Chip und Zeit sortiert in der Datei, und die Spur eines Chips ist ein zusammenhängendes Stück.</p><p>Neue Punkte sammelt <code class="ort">src/track.js</code> und schreibt sie mit dem nächsten Speichern. Kommt ein Paket aus dem Rückstau eines Gateways zu spät, sortiert die Datenbank es von selbst an die richtige Stelle. Einen zweiten Punkt zur selben Zeit nimmt sie nicht an.</p><p>Die App fragt die Spur mit Zeitraum ab. Gäste sehen sie ab der Ausgabe, Freunde ab ihrem Beitritt zur Gruppe, Skischulen ab der Zuteilung des Chips. Weiter als 14 Tage zurück gibt der Server nie etwas heraus.</p></div>
+      <div class="lesen"><h2 id="tag">Mein Tag</h2><p>Aus der Spur rechnet <code class="ort">src/day.js</code> die Werte für „Mein Tag“ in der App: Abfahrten, Kilometer nach Pistenfarbe, Höhenmeter, Lifte und Abzeichen. Der Code rechnet so wie die App von Tobias, damit beide dieselben Zahlen zeigen. Eine Abweichung ist gewollt: Unter 1 m/s zählt der Server keine Höhenmeter, weil die GPS-Höhe im Stand um einige Meter schwankt.</p></div>
+      <div class="lesen"><h2 id="loeschen" data-kurz="Löschen">Was wann gelöscht wird</h2><p>Einmal pro Stunde löscht der Server Spuren und Funk-Protokolle, die älter als 7 Tage sind. Die Frist steht in der Konfiguration. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Das Funk-Protokoll ist eine Textdatei je Tag mit einer Zeile je Paket. Es ist für die Fehlersuche da und liegt außerhalb der Datenbank.</p><p>Einsätze, Skischulen, Schüler und der Verlauf bleiben stehen. Wie lange, ist noch nicht festgelegt. <svg class="mark offen" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen</p></div>
+      <div class="lesen"><h2 id="menge" data-kurz="Lasttest">Wie viel er trägt</h2><p><code class="ort">server/tools/lasttest.js</code> schickt dem Server Pakete wie viele Gateways auf einmal. Auf einem Rechner mit vier Kernen in der Cloud schaffte er rund 3.500 Pakete pro Sekunde, im Mittel 26 ms je Anfrage. Sendet jeder Chip alle 20 s, sind das etwa 70.000 Chips. Eine Spur-Abfrage dauerte bei zwei Millionen Positionen unter 1 ms. <svg class="mark" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt</p><p>Eine Position braucht in der Datei etwa 143 Byte. 10.000 Chips, die einen Skitag lang senden, ergeben so rund 2 GB am Tag. Mit der Löschfrist von 7 Tagen bleibt das überschaubar. <svg class="mark" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt Gemessen ist das in der Cloud, nicht am NAS und nicht mit echten Gateways.</p></div>
+      <div class="lesen"><h2 id="grenze" data-kurz="255 Chips">Die Grenze bei 255 Chips</h2><p>Die Chip-Nummer im Funkpaket ist ein Byte. Ein Schlüssel reicht darum für höchstens 255 Chips, und mehr nimmt die Konfiguration nicht an. Für die Serie soll das Feld breiter werden, zusammen mit dem Wechsel der Verschlüsselung, damit sich das Paketformat nur einmal ändert. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Die Datenbank selbst hat diese Grenze nicht.</p></div>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Entschieden:</strong>&nbsp;Zustand im Speicher, SQLite im WAL-Modus als Kopie, Schreiben jede Sekunde und vor jeder Empfangsbestätigung mit fsync, Spur nach Chip und Zeit, Löschen nach 7 Tagen.</p><p><strong>Geschätzt:</strong>&nbsp;Rund 3.500 Pakete pro Sekunde und 2 GB Spur am Tag bei 10.000 Chips, gemessen in der Cloud.</p><p><strong class="offen">Offen:</strong>&nbsp;Aufbewahrung von Einsätzen und Skischul-Verlauf, breitere Chip-Nummer für die Serie.</p></div>
+      <div class="blaettern"><a href="kapitel-09.html">Zurück: Kapitel 9, Vom Paket zum Alarm</a><a href="kapitel-11.html">Weiter: Kapitel 11, Rollen und Schnittstellen</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Knopf, Notruf und Anzeige · SkiTag Software-Buch</title>
+<meta name="description" content="Wie die Chip-Firmware Knopfdrücke erkennt, einen Notruf auslöst und wiederholt, auf Antworten reagiert und mit LED und Vibration zeigt, was los ist.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">4</p>
+        <h1>Knopf, Notruf und Anzeige</h1>
+        <p class="stand">Kapitel 4, Stand 11. Dezember 2026</p>
+        <p class="baut-auf">Baut auf: <a href="kapitel-03.html">Kapitel 3, Aufbau der Firmware</a></p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">Der Chip hat einen Knopf, eine zweifarbige LED und einen Vibrationsmotor. Mehr Bedienung gibt es nicht. Die Firmware muss aus Drücken und Halten erkennen, ob jemand seine Gruppe rufen oder einen Notruf absetzen will, und dem Menschen am Chip zeigen, was daraus geworden ist.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Kurz drücken ruft die Gruppe. 3 s halten startet 5 s Abbruch-Zeit, danach geht der Notruf raus. Abbrechen geht nur mit einem weiteren Druck.</li><li>Ein Notruf wiederholt sich, bis eine Empfangsbestätigung mit seiner Nummer kommt, und gibt nie auf.</li><li>Kommt nach 90 s keine Empfangsbestätigung oder nach 180 s keine Übernahme-Meldung, warnt der Chip: Dann soll der Mensch selbst 140 rufen.</li></ul><p class="frage"><strong>Offen:</strong> Ob die Akku-Grenzen von 3,45 V und 3,30 V am echten Chip passen.</p></div></div>
+      <p class="pruefstand-titel">Prüfstand: Knopf und Anzeige</p>
+<ol class="pruefstand" aria-label="Prüfstand: Knopf und Anzeige"><li class="ja"><span class="stufe">Geschrieben</span>ja</li><li class="ja"><span class="stufe">Am PC geprüft</span>ja, Ablauf-Test mit nachgestellter Zeit</li><li class="ja"><span class="stufe">Im Testgelände</span>ja, Knopf über den Simulator</li><li class="nein"><span class="stufe">Auf echter Hardware</span>noch nicht</li></ol>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Warum der Notruf so abläuft, mit Abbruch-Zeit, Stufen und Warnung, ist in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-13.html">Kapitel 13 des Netzwerk-Buchs</a> begründet. Hier steht, wie die Firmware das umsetzt.</p></div></div></div>
+      <div class="lesen"><h2 id="knopf">Der Knopf als Zustandsmaschine</h2><p>Der Knopf hängt gegen Masse am Pin PA4. Die Firmware entprellt ihn 30 ms lang: Erst wenn er so lange in derselben Lage war, zählt ein Druck. Danach kennt sie drei Zustände: Ruhe, gedrückt und Abbruch-Zeit. Was ein Druck bewirkt, hängt nur davon ab, wie lange er dauert.</p><p>Losgelassen nach höchstens 1 s ist ein Gruppenruf. Der Chip legt ein Ruf-Ereignis an, leuchtet 3 s grün und brummt kurz. In der Ladebox gibt es keinen Gruppenruf. Wer 1 bis 3 s hält und loslässt, löst nichts aus. Damit er nicht glaubt, der Knopf sei kaputt, leuchtet die LED dann 0,4 s gelb und der Motor brummt einmal. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Diese Rückmeldung hat Maximilian am 10. Dezember vorgeschlagen.</p></div>
+      <ol class="ablauf" aria-label="Vom Halten zum Notruf"><li><span class="wo">Gedrückt</span><p>Jede Sekunde ein kurzes Brummen, damit man spürt, dass die Zeit läuft.</p></li><li><span class="wo">Nach 3 s</span><p>Abbruch-Zeit beginnt: rot blinkt schnell, jede Sekunde vibriert der Motor.</p></li><li><span class="wo">Abbrechen</span><p>Erst loslassen, dann noch einmal drücken. Der Chip leuchtet 1 s grün und sendet nichts. Nur loslassen bricht nicht ab.</p></li><li><span class="wo">Nach 5 s</span><p>Der Notruf wird angelegt und sofort gesendet, die LED bleibt rot.</p></li></ol>
+      <div class="lesen"><p>Läuft ein Notruf, nimmt die Firmware keinen neuen Druck mehr an, bis er beendet ist. Ein zweiter Notruf oder ein Gruppenruf mitten im ersten kann so nicht entstehen. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p></div>
+      <div class="lesen"><h2 id="ereignisse">Ereignisse und Wiederholung</h2><p>Gruppenruf, Notruf und Start sind Ereignisse. Jedes bekommt eine Nummer aus dem Flash, die über Neustarts weiterläuft (Kapitel 6), und belegt einen von vier Plätzen. Ein Ereignis wartet nicht auf das Zeitfenster der Positionsmeldung. Es geht sofort raus und wird wiederholt: zuerst alle 4 bis 8 s, nach sechs Versuchen alle 15 bis 25 s, jeweils mit zufälligem Abstand, damit zwei Chips nicht im Gleichtakt senden.</p><p>Gruppenruf und Start geben nach acht Versuchen auf. Ein Notruf gibt nie auf. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Sind alle vier Plätze belegt, verdrängt ein Notruf den ältesten Platz, der kein Notruf ist. Stehen mehrere Ereignisse an, geht der Notruf zuerst. Die Wiederholung endet, sobald eine Empfangsbestätigung mit genau dieser Nummer ankommt.</p><p>Kann der Chip einen Notruf mehr als dreimal hintereinander gar nicht senden, weil etwa der Funk nicht antwortet, warnt er sofort und wartet nicht die 90 s ab.</p></div>
+      <div class="lesen"><h2 id="antworten">Was Antworten am Chip bewirken</h2><p>Antworten des Servers kommen als Befehle im Rückkanal (Kapitel 5). Die Firmware wertet nur Befehle aus, die ihre eigene Chip-Nummer tragen.</p></div>
+      <div class="tabelle"><table><thead><tr><th>Antwort</th><th>Bedingung</th><th>Was der Chip tut</th></tr></thead><tbody><tr><td>Empfangsbestätigung (ACK)</td><td>Nummer passt zu einem offenen Ereignis</td><td>Wiederholung endet. Der Chip zeigt nichts an, denn der Server hat den Notruf, aber noch kein Mensch.</td></tr><tr><td>Übernahme-Meldung (HELP 1), Vor-Ort-Meldung (HELP 2)</td><td>Nur bei laufendem Notruf</td><td>Zweimal lang vibrieren, die LED blinkt rot statt dauernd rot, eine laufende Warnung geht aus.</td></tr><tr><td>Erledigt-Meldung (HELP 3)</td><td>Nur wenn genau dieser Notruf bestätigt wurde oder schon eine Übernahme-Meldung kam</td><td>Notruf endet, 3 s grün, dann wieder normal.</td></tr><tr><td>Ruf</td><td>Jemand aus der Gruppe ruft diesen Chip</td><td>Dreimal lang vibrieren, 5 s gelb.</td></tr></tbody></table></div>
+      <div class="lesen"><p>Die Bedingung bei der Erledigt-Meldung schließt den Fund C5 aus der Sicherheitsprüfung vom 22. November: Vorher hätte jede Erledigt-Meldung einen Notruf beenden können. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden</p></div>
+      <div class="lesen"><h2 id="warnung">Die Warnung</h2><p>Zwei Uhren laufen ab dem ersten Senden des Notrufs. Nach 90 s ohne Empfangsbestätigung und ohne Übernahme-Meldung warnt der Chip. Nach 180 s ohne Übernahme-Meldung warnt er ebenfalls, auch wenn eine Empfangsbestätigung kam. Warnen heißt: doppelt rot blinken und jede Minute dreimal kurz vibrieren. Der Mensch am Chip soll dann selbst die Bergrettung unter 140 rufen.</p><p>Die 180-s-Uhr und die Regel, dass eine Empfangsbestätigung die Warnung nicht beendet, sind im Netzwerk-Buch nur ein Vorschlag. In der Firmware sind beide eingeschaltet, weil der Chip im Zweifel früher warnen soll. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Beides lässt sich in <code class="ort">config.h</code> umstellen. Nur eine Übernahme-Meldung beendet die Warnung, denn nur sie zeigt, dass ein Mensch den Notruf angenommen hat.</p></div>
+      <div class="lesen"><h2 id="anzeige">LED und Vibration</h2><p><code class="ort">anzeige.h</code> trennt zwei Ebenen. Die Grundanzeige sagt, was der Chip gerade ist. Darüber liegt eine kurze Anzeige für ein paar Sekunden, etwa 3 s grün nach einem Gruppenruf. Der Motor spielt kurze Muster ab und bleibt in der Ladebox immer still. Rot und grün zusammen ergeben gelb.</p><p>Die Grundanzeige wählt die Firmware bei jedem Durchlauf in einer festen Reihenfolge. Ein nicht eingerichteter Chip zeigt immer rot. Ein laufender Notruf oder die Abbruch-Zeit gehen allem anderen vor. Danach kommen Ladebox, Akku und GPS.</p></div>
+      <div class="tabelle"><table><thead><tr><th>Grundanzeige</th><th>Bedeutung</th></tr></thead><tbody><tr><td>Alle 4 s kurz grün</td><td>Alles in Ordnung</td></tr><tr><td>Alle 4 s zweimal kurz grün</td><td>Läuft, sucht noch GPS</td></tr><tr><td>Alle 4 s kurz rot</td><td>Akku fast leer, unter 3,45 V</td></tr><tr><td>Alle 2 s kurz rot</td><td>Akku leer, unter 3,30 V. Nur eine Anzeige, der Chip schaltet nichts ab.</td></tr><tr><td>Rot an</td><td>Notruf gesendet, noch keine Übernahme</td></tr><tr><td>Rot blinkt</td><td>Ein Mensch hat den Notruf übernommen</td></tr><tr><td>Doppelt rot</td><td>Warnung: selbst 140 rufen</td></tr><tr><td>Rot blinkt schnell</td><td>Abbruch-Zeit, 5 s zum Abbrechen</td></tr><tr><td>Grün blinkt langsam, grün an, rot an</td><td>In der Ladebox: lädt, voll, Fehler beim Laden</td></tr></tbody></table></div>
+      <div class="lesen"><p>Die Grenzen 3,45 V und 3,30 V stammen aus dem Werkstattbuch und sind geschätzt. <svg class="mark" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt Ein Unterschied von 50 mV verhindert, dass die Anzeige an der Grenze hin und her springt.</p></div>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Entschieden:</strong>&nbsp;Kurz drücken ruft, 3 s halten plus 5 s Abbruch-Zeit ist der Notruf, Abbruch nur mit einem zweiten Druck. Notrufe wiederholen sich ohne Ende, Warnung nach 90 s und 180 s.</p><p><strong>Geschätzt:</strong>&nbsp;Akku-Grenzen und Muster der Vibration sind am echten Chip noch nicht erprobt.</p><p><strong class="offen">Offen:</strong>&nbsp;Ob die Motorspannung an der Platine zum Vibrationsmotor passt, klärt Maximilian.</p></div>
+      <div class="blaettern"><a href="kapitel-03.html">Zurück: Kapitel 3, Aufbau der Firmware</a><a href="kapitel-05.html">Weiter: Kapitel 5, Funk, GPS und Strecke</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

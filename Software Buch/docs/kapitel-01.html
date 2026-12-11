@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.thema=localStorage.getItem("thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dunkel":"hell")}catch(e){}</script>
+<title>Die Bausteine und wo sie laufen · SkiTag Software-Buch</title>
+<meta name="description" content="Welche Software es bei SkiTag gibt, auf welchem Gerät sie läuft, in welcher Sprache sie geschrieben ist und wie ein Notruf durch alle Teile geht.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/book.css?v=3">
+<script src="assets/book.js?v=3" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark-fest" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
+  <symbol id="mark-entschieden" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="mark-geschaetzt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3.2"/></symbol>
+  <symbol id="mark-offen" viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="seite">
+  <nav class="liftplan" aria-label="Kapitel">
+    <div class="liftplan-oben"><a class="marke" href="index.html">SkiTag <span>Software-Buch</span></a></div>
+    <details open>
+      <summary>Alle Kapitel</summary>
+      <ol class="linie"></ol>
+    </details>
+    <p class="liftplan-legende"><span><i></i>geschrieben</span><br><span><i class="gestrichelt"></i>geplant</span></p>
+  </nav>
+  <main>
+    <header class="kopf">
+        <p class="kapitel-nr" aria-hidden="true">1</p>
+        <h1>Die Bausteine und wo sie laufen</h1>
+        <p class="stand">Kapitel 1, Stand 11. Dezember 2026</p>
+        <nav class="auf-der-seite" aria-label="Auf dieser Seite"><ol></ol></nav>
+    </header>
+    <article>
+      <div class="lesen"><p class="einstieg">SkiTag besteht aus fünf Programmen auf fünf Arten von Geräten: der Firmware im Chip, der Firmware im Gateway, dem Server, der Software im Automaten und der App. Die App schreibt Tobias, alles andere Lukas. Dieses Kapitel ordnet die Teile, bevor die nächsten sie einzeln aufmachen.</p><div class="kurz"><p class="kurz-titel">Kurz gesagt</p><ul><li>Chip, Gateway, Server und Automat liegen in einem privaten Repository, „skitag-software“. Die App liegt in dem eigenen Repository von Tobias.</li><li>Chip und Gateway sind in C und C++ geschrieben, Server und Automat in JavaScript für Node, beide ohne Zusatzpakete.</li><li>Alle Teile laufen heute am PC und im Testgelände. Auf echter Hardware lief noch keiner.</li></ul><p class="frage"><strong>Offen:</strong> Wo der Server im Betrieb steht. Heute läuft er am NAS des Teams.</p></div></div>
+      <div class="lesen"><div class="umstieg"><div><p class="umstieg-titel">Umstieg ins Netzwerk-Buch</p><p>Wie das ganze System funktioniert, mit Bild von Chip bis App, steht in <a href="https://lukcoderc.github.io/SKI-TAG/kapitel-01.html#system">Kapitel 1 des Netzwerk-Buchs</a>. Dieses Buch setzt das voraus und zeigt die Software dahinter.</p></div></div></div>
+      <div class="lesen"><h2 id="teile">Die fünf Teile</h2></div>
+      <div class="tabelle"><table><thead><tr><th>Teil</th><th>Gerät</th><th>Sprache und Werkzeug</th><th>Umfang</th><th>Kapitel</th></tr></thead><tbody><tr><td>Chip-Firmware</td><td>RAK3172 mit STM32WLE5</td><td>C und C++, Arduino mit RUI3</td><td>etwa 1.900 Zeilen</td><td><a href="kapitel-03.html">3 bis 6</a></td></tr><tr><td>Gateway-Firmware</td><td>Heltec WiFi LoRa 32 V3 (ESP32-S3)</td><td>C++, PlatformIO</td><td>687 Zeilen</td><td><a href="kapitel-07.html">7</a></td></tr><tr><td>Server</td><td>Docker-Container am NAS</td><td>JavaScript, Node 22, SQLite</td><td>etwa 3.800 Zeilen</td><td><a href="kapitel-08.html">8 bis 11</a></td></tr><tr><td>Automat</td><td>Raspberry Pi mit Touchscreen</td><td>JavaScript, Node 22 und Browser</td><td>etwa 1.600 Zeilen</td><td><a href="kapitel-12.html">12</a></td></tr><tr><td>App</td><td>Handy der Gäste und Mitarbeiter</td><td>der Teil von Tobias</td><td></td><td><a href="kapitel-11.html">11</a> (nur die Schnittstelle)</td></tr></tbody></table></div>
+      <div class="lesen"><p>Gezählt sind die Zeilen des eigentlichen Programms, ohne Tests und Werkzeuge. <svg class="mark" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest Die Hardware des Chips baut Maximilian. Wo die Software auf seine Bauteile trifft, verweist dieses Buch auf sein Werkstattbuch.</p></div>
+      <div class="lesen"><h2 id="repository">Das Repository</h2><p>Der Code liegt im privaten Repository „skitag-software“. Es bleibt privat, und trotzdem stehen Schlüssel, Passwörter, Tokens und WLAN-Daten nie darin. Die Dateien dafür sind vom Hochladen ausgeschlossen. <svg class="mark" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden Dieses Buch ist öffentlich und beschreibt den Aufbau, ohne Code daraus zu zeigen.</p></div>
+      <ul class="bausteine"><li><code class="ort">chip/</code><p>Die Firmware des Chips mit ihren Tests.</p><span class="umfang">Kapitel 3 bis 6</span></li><li><code class="ort">gateway/</code><p>Die Firmware des Gateways.</p><span class="umfang">Kapitel 7</span></li><li><code class="ort">server/</code><p>Der Server, seine Seiten, Werkzeuge und der Selbsttest.</p><span class="umfang">Kapitel 8 bis 11</span></li><li><code class="ort">automat/</code><p>Dienst und Oberfläche des Automaten, Treiber, Einrichtung.</p><span class="umfang">Kapitel 12</span></li><li><code class="ort">echt/</code><p>Die echte Firmware als Linux-Programme mit nachgestellter Funkluft.</p><span class="umfang">Kapitel 14</span></li></ul>
+      <div class="lesen"><h2 id="notruf" data-kurz="Ein Notruf">Ein Notruf durch alle Teile</h2><p>Der Weg eines Notrufs zeigt, wie die Teile zusammenhängen. Jede Station hat ein eigenes Kapitel.</p></div>
+      <ol class="ablauf" aria-label="Ein Notruf durch die Software"><li><span class="wo">Chip</span><p>Der Gast hält den Knopf 3 s. Die Firmware wartet die Abbruch-Zeit ab, legt den Notruf im Flash an und sendet ihn, bis er bestätigt ist (Kapitel 4 und 5).</p></li><li><span class="wo">Gateway</span><p>Das Gateway hört das Paket und schickt es sofort per WLAN an den Server. Ohne Netz hebt es das Paket im Puffer auf (Kapitel 7).</p></li><li><span class="wo">Server</span><p>Der Server prüft und entschlüsselt das Paket, speichert den Notruf mit fsync und gibt dem Gateway die Empfangsbestätigung mit (Kapitel 9).</p></li><li><span class="wo">Gateway</span><p>Das Gateway sendet die Bestätigung im Fenster, in dem der Chip zuhört.</p></li><li><span class="wo">App</span><p>Der Server bietet den Einsatz dem nächsten freien Mitarbeiter an. Tippt er „Annehmen“, geht die Übernahme-Meldung auf demselben Weg zum Chip (Kapitel 9 und 11).</p></li><li><span class="wo">Chip</span><p>Die LED zeigt dem Gast, dass jemand kommt (Kapitel 4).</p></li></ol>
+      <div class="lesen"><h2 id="stand" data-kurz="Stand">Wie weit die Teile sind</h2><p>Jeder Teil hat einen Prüfstand mit vier Stufen: geschrieben, am PC geprüft, im Testgelände gelaufen, auf echter Hardware gelaufen. Die ersten drei haben alle Teile erreicht, die vierte noch keiner. Die Chip-Firmware ist außerdem noch nie mit dem echten RUI3 übersetzt worden, nur gegen einen Ersatz am PC. <svg class="mark" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest</p></div>
+      <p class="pruefstand-titel">Prüfstand: alle Teile</p>
+<ol class="pruefstand" aria-label="Prüfstand: alle Teile"><li class="ja"><span class="stufe">Geschrieben</span>ja</li><li class="ja"><span class="stufe">Am PC geprüft</span>ja, siehe Kapitel 13</li><li class="ja"><span class="stufe">Im Testgelände</span>ja, am NAS, Kapitel 14</li><li class="nein"><span class="stufe">Auf echter Hardware</span>noch keiner</li></ol>
+      <div class="lesen"><h2 id="ergebnis">Ergebnis</h2></div>
+      <div class="urteil"><p><strong>Fest:</strong>&nbsp;Fünf Teile, vier davon von Lukas in einem privaten Repository, die App von Tobias. Keiner lief bisher auf echter Hardware.</p><p><strong class="offen">Offen:</strong>&nbsp;Der Standort des Servers im Betrieb.</p></div>
+      <div class="blaettern"><a href="index.html">Zurück: Startseite</a><a href="kapitel-02.html">Weiter: Kapitel 2, Ein Protokoll, zwei Sprachen</a></div>
+    </article>
+  </main>
+</div>
+</body>
+</html>
