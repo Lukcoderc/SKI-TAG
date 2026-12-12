@@ -40,21 +40,28 @@
   --spalte: 66ch;
   --breit: 940px;
 }
-/* Flutlicht (dunkel): warmer Graphit, Liftlinie im Gelb der Pistenbeleuchtung */
+/* Raster (dunkel): Graphit mit feinem Raster wie Millimeterpapier, Liftlinie in hellem Kobalt */
 [data-thema="dunkel"] {
   color-scheme: dark;
-  --papier: #151412;
-  --blatt: #1e1c19;
-  --blatt-2: #2a2723;
-  --tinte: #efe9df;
-  --grau: #a9a093;
-  --linie: #38342e;
-  --liftlinie: #f2b84b;
-  --liftlinie-hell: #3a2d14;
-  --umstieg: #6fc7b4;
-  --notruf: #ff7466;
-  --auf-linie: #1a1408;
+  --papier: #1d1e21;
+  --blatt: #25272b;
+  --blatt-2: #2d2f34;
+  --tinte: #eeeeec;
+  --grau: #a4a6aa;
+  --linie: #383a40;
+  --liftlinie: #9aaaf0;
+  --liftlinie-hell: #2c3250;
+  --umstieg: #8fc6bb;
+  --notruf: #ef7d72;
+  --auf-linie: #1d1e21;
 }
+[data-thema="dunkel"] body {
+  background-color: var(--papier);
+  background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+[data-thema="dunkel"] .liftplan { background: #18191c; }
+@media print { [data-thema="dunkel"] body { background-image: none; } [data-thema="dunkel"] .liftplan { background: none; } }
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
