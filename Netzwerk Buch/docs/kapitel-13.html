@@ -48,7 +48,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Ein Notruf darf nicht untergehen, und ein Fehlalarm darf nicht so viel Aufwand auslösen wie ein echter. Dieses Kapitel zeigt, wie der Chip einen Notruf von einem einfachen Ruf unterscheidet, warum ihn danach fast nichts mehr aufhält, und wo das noch nicht erprobt ist.</p>
+        <p class="einstieg">Ein Notruf darf nicht untergehen, und ein Fehlalarm soll nicht so viel Aufwand machen wie ein echter. Hier steht, wie der Chip einen Notruf von einem einfachen Ruf unterscheidet, warum ihn danach fast nichts mehr aufhält und was davon noch nicht erprobt ist.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -59,10 +59,10 @@
           <p><strong>Offen:</strong> Was nach dem letzten Mitarbeiter geschieht und wie schnell ein Notruf ankommen muss.</p>
         </div>
         <p>Das beantwortet Frage 6 aus der Angabe, siehe <a href="kapitel-02.html#fragen">Kapitel 2</a>: Wie wird ein SOS vor Fehlalarmen geschützt und bevorzugt behandelt?</p>
-        <p>Funk, Gateway, Server und App sind jetzt bekannt. Hier kommen sie zusammen: Dieses Kapitel legt fest, was ein Notruf auf dem ganzen Weg bedeutet und was in welcher Frist geschieht.</p>
+        <p>Funk, Gateway, Server und App sind jetzt bekannt. Hier steht, was ein Notruf auf dem ganzen Weg bedeutet und was in welcher Frist geschieht.</p>
 
         <h2 id="zwei-ereignisse" data-kurz="Zwei Ereignisse, eine Geste entscheidet">Zwei Ereignisse, eine Geste entscheidet</h2>
-        <p>Derselbe Knopf löst zwei völlig verschiedene Dinge aus, je nachdem, wie er gedrückt wird. Das Funkprotokoll aus <a href="kapitel-04.html">Kapitel 4</a> kennt dafür zwei eigene Ereignisse, CALL und SOS, die der Server unterschiedlich behandelt.</p>
+        <p>Je nachdem, wie man ihn drückt, löst derselbe Knopf zwei ganz verschiedene Dinge aus. Das Funkprotokoll aus <a href="kapitel-04.html">Kapitel 4</a> hat dafür zwei eigene Ereignisse, CALL und SOS, die der Server unterschiedlich behandelt.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -75,15 +75,15 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Für den Server gibt es also nur drei Ereignisse, die er von einem Chip bekommen kann: CALL, SOS und BOOT beim Start. Welche Geste dahintersteckt, entscheidet allein der Chip, siehe <a href="kapitel-04.html">Kapitel 4</a>.</p>
+        <p class="nach-tabelle">Der Server bekommt von einem Chip also nur drei Ereignisse: CALL, SOS und BOOT beim Start. Welche Geste dahintersteckt, entscheidet allein der Chip, siehe <a href="kapitel-04.html">Kapitel 4</a>.</p>
 
         <h2 id="schutz-vor-fehlalarm" data-kurz="Schutz vor Fehlalarmen">Schutz vor Fehlalarmen</h2>
-        <p>Ein Notruf entsteht nicht durch einen einzigen Druck. Laut <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> braucht es 3 Sekunden Halten und danach eine 5-Sekunden-Abbruch-Zeit, bevor das Ereignis überhaupt gesendet wird. Das ist eine Festlegung in der Chip-Firmware, aber sie bestimmt, was im Netzwerk überhaupt ankommt, darum gehört sie in dieses Kapitel.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest. Die Pitch-Präsentation nennt den Grund ausdrücklich: Der Halten-Zwang verhindert Fehlalarme durch versehentliches Drücken, etwa in der Jackentasche oder beim Sturz selbst.</p>
-        <p>Zwei Folgen sind aus dem Protokoll ersichtlich. Erstens: Ein kurzer, versehentlicher Druck löst höchstens einen Gruppenruf aus, nie einen Notruf, denn CALL und SOS sind getrennte Gesten. Zweitens: Solange die 5 Sekunden Abbruch-Zeit laufen, ist noch nichts gesendet. Abgebrochen wird durch einen weiteren Druck auf den Knopf, Loslassen genügt nicht. Im Protokoll gibt es dafür kein Ereignis, über Funk geschieht also gar nichts.</p>
+        <p>Laut <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> braucht ein Notruf 3 Sekunden Halten und danach 5 Sekunden Abbruch-Zeit, bevor das Ereignis gesendet wird. Festgelegt ist das in der Chip-Firmware. Es steht hier, weil es bestimmt, was im Netzwerk ankommt.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest. Die Pitch-Präsentation nennt den Grund: Das Halten verhindert Fehlalarme durch versehentliches Drücken, etwa in der Jackentasche oder beim Sturz selbst.</p>
+        <p>Ein kurzer, versehentlicher Druck löst darum höchstens einen Gruppenruf aus, weil CALL und SOS getrennte Gesten sind. Während der 5 Sekunden Abbruch-Zeit ist noch nichts gesendet. Abbrechen lässt sich der Notruf mit einem weiteren Druck, Loslassen genügt nicht. Ein Ereignis dafür gibt es im Protokoll nicht, über Funk passiert also nichts.</p>
 
         <h2 id="vorrang-im-funk" data-kurz="Vorrang auf der Funkstrecke">Vorrang auf der Funkstrecke</h2>
-        <p>Ist das Ereignis einmal ausgelöst, bekommt es auf dem Funkweg Vorrang vor allem anderen. Eine Positionsmeldung wartet auf ihr eigenes 4-Sekunden-Fenster im 20-Sekunden-Takt, siehe <a href="kapitel-05.html">Kapitel 5</a>. Ein Ereignis wartet nicht: Es wird sofort gesendet, auch außerhalb des eigenen Fensters.</p>
+        <p>Ist das Ereignis ausgelöst, hat es auf dem Funkweg Vorrang. Eine Positionsmeldung wartet auf ihr 4-Sekunden-Fenster im 20-Sekunden-Takt, siehe <a href="kapitel-05.html">Kapitel 5</a>, ein Ereignis geht sofort raus, auch außerhalb des eigenen Fensters.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -96,14 +96,14 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Der Unterschied zu allem anderen ist der letzte Punkt: Ein normales Ereignis gibt nach 8 Versuchen auf, ein Notruf nicht. Der Chip wiederholt ihn, bis ein Gateway ihm eine Empfangsbestätigung bringt, siehe <a href="kapitel-06.html">Kapitel 6</a>.</p>
+        <p class="nach-tabelle">Ein normales Ereignis gibt nach 8 Versuchen auf, ein Notruf nie. Der Chip wiederholt ihn, bis ein Gateway ihm eine Empfangsbestätigung bringt, siehe <a href="kapitel-06.html">Kapitel 6</a>.</p>
 
         <h2 id="vorrang-im-server" data-kurz="Vorrang bei den Mitarbeitern">Vorrang bei den Mitarbeitern</h2>
-        <p>Beim Server geht der Vorrang weiter. Ein Notruf wird dem nächsten freien Mitarbeiter angeboten. Übernimmt er ihn nicht binnen 60 Sekunden, bietet der Server ihn dem nächsten an. Was nach dem letzten geschieht, regelt der Abschnitt <a href="#eskalation">Der Zeitablauf eines Notrufs</a>. In der App genügt ein Tipp auf „Annehmen“, danach sehen alle anderen, dass schon jemand unterwegs ist, statt dass mehrere gleichzeitig losfahren.</p>
+        <p>Auch im Server hat der Notruf Vorrang. Er bietet ihn dem nächsten freien Mitarbeiter an und nach 60 Sekunden ohne Übernahme dem nächsten. Was nach dem letzten geschieht, steht im Abschnitt <a href="#eskalation">Der Zeitablauf eines Notrufs</a>. In der App genügt ein Tipp auf „Annehmen“. Danach sehen alle anderen, dass jemand unterwegs ist, und fahren nicht zu mehreren los.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden. Übernahme, „vor Ort“ und „erledigt“ gehen als Übernahme-, Vor-Ort- und Erledigt-Meldung (HELP 1, 2, 3) an den Chip zurück, siehe <a href="#stufen">Die Stufen eines Notrufs</a>.</p>
 
         <h2 id="stufen" data-kurz="Die Stufen eines Notrufs">Die Stufen eines Notrufs</h2>
-        <p>Dieses Kapitel ist die verbindliche Quelle für die folgenden Begriffe, alle anderen Kapitel verwenden sie genauso. Wichtig ist: Jede Stufe sagt nur, was sie sagt. Keine davon beweist die nächste. Im Protokoll und im Code heißen die Meldungen ACK und HELP 1 bis 3, im Buch stehen die deutschen Namen.</p>
+        <p>Die folgenden Begriffe sind hier verbindlich festgelegt, und alle anderen Kapitel verwenden sie genauso. Jede Stufe sagt nur, was sie sagt, und beweist nicht die nächste. Im Protokoll und im Code heißen die Meldungen ACK und HELP 1 bis 3, im Buch stehen die deutschen Namen.</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Treppe mit fünf Stufen eines Notrufs: Empfangsbestätigung, Zustellung, Übernahme-, Vor-Ort- und Erledigt-Meldung. Die Stufe Zustellung gibt es noch nicht.">
@@ -124,11 +124,11 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Eine Lücke besteht. Die Stufe Zustellung gibt es heute nicht: Der Server sieht nur „angeboten“, nicht „angekommen“. Sie muss vor dem Testtag geklärt sein. Eine zweite Lücke ist geschlossen: Der Server speichert vor jeder Empfangsbestätigung, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Die Stufe Zustellung fehlt heute: Der Server sieht nur „angeboten“, nicht „angekommen“. Das muss vor dem Testtag geklärt sein. Eine zweite Lücke ist geschlossen, der Server speichert vor jeder Empfangsbestätigung, siehe <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
 
         <h2 id="eskalation" data-kurz="Der Zeitablauf">Der Zeitablauf eines Notrufs</h2>
-        <p>Für einen Notruf gilt genau dieser eine Ablauf, und alle Kapitel verwenden ihn. Es gibt zwei Uhren: Die <strong>Chip-Uhr</strong> beginnt beim ersten Senden, die <strong>Server-Uhr T0</strong> beim dauerhaften Speichern. T0 liegt also immer später. Das ist gewollt: Der Chip warnt im Zweifel früher.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Gebaut sind die 90 s in Z2 im Chip, in der neuen Chip-Software (Stand 4. Dezember 2026, bisher nur am PC getestet) auch die 180 s in Z7, und im Server die 60 s in Z5 und die 120 s in Z6: Danach gilt der Notruf für alle im Dienst. Ist niemand frei, gilt er sofort für alle. Die Übernahme-Meldung schickt der Server, bis der Chip sie quittiert, ohne Grenze. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Alles andere ist unser Vorschlag und nicht abgestimmt, auch die Zustellung. Das gilt ebenso für den <a href="kapitel-anhang.html#g-leitstand">Leitstand</a>, eine ständig besetzte Stelle der Bergbahn, die es bisher nur als Idee gibt. Wer im Leitstand handelt, muss die Bergbahn festlegen, nicht die Software.</p>
+        <p>Für einen Notruf gilt genau dieser Ablauf, in allen Kapiteln. Es gibt zwei Uhren: Die <strong>Chip-Uhr</strong> beginnt beim ersten Senden, die <strong>Server-Uhr T0</strong> beim dauerhaften Speichern. T0 liegt also immer später, und der Chip warnt im Zweifel früher. So ist es gewollt.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Gebaut sind im Chip die 90 s in Z2 und in der neuen Chip-Software (Stand 4. Dezember 2026, bisher nur am PC getestet) die 180 s in Z7. Im Server gebaut sind die 60 s in Z5 und die 120 s in Z6, danach gilt der Notruf für alle im Dienst. Ist niemand frei, gilt er sofort für alle. Die Übernahme-Meldung schickt der Server ohne Grenze, bis der Chip sie quittiert. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Alles andere, auch die Zustellung, ist unser Vorschlag und nicht abgestimmt. Das gilt auch für den <a href="kapitel-anhang.html#g-leitstand">Leitstand</a>, eine ständig besetzte Stelle der Bergbahn, die es bisher nur als Idee gibt. Wer dort handelt, legt die Bergbahn fest.</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Zeitleiste eines Notrufs von 0 bis 200 Sekunden mit den Spuren Chip, Server, App und Leitstand. Gebaut sind die Warnungen nach 90 und 180 Sekunden im Chip und die Weitergabe nach 60 Sekunden, alles andere ist ein Vorschlag.">
@@ -277,10 +277,10 @@
       </div>
 
       <div class="lesen">
-        <p class="nach-tabelle">Dieser Ablauf gilt für einen einzelnen Notruf. Fällt die Alarmierung selbst aus, etwa weil keine App verbunden ist, gilt zusätzlich die Regel für Störungen in <a href="kapitel-14.html#infrastruktur">Kapitel 14</a>: Sie wartet nicht auf einen Notruf.</p>
+        <p class="nach-tabelle">Dieser Ablauf gilt für einen einzelnen Notruf. Fällt die Alarmierung selbst aus, etwa weil keine App verbunden ist, gilt zusätzlich die Regel für Störungen in <a href="kapitel-14.html#infrastruktur">Kapitel 14</a>, die nicht auf einen Notruf wartet.</p>
 
         <h2 id="was-noch-offen-ist" data-kurz="Was noch offen ist">Was noch offen ist</h2>
-        <p>Diese Fragen sind mit dem jetzigen Stand noch nicht beantwortet:</p>
+        <p>Noch offen sind diese Fragen:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">

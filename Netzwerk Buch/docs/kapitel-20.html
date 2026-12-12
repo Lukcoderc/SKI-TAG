@@ -48,7 +48,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Laut <a href="kapitel-02.html">Kapitel 2</a> sollen Gäste den Chip nicht an einem Schalter holen, sondern rund um die Uhr an einem Automaten. Für das Netz ist der Automat eine weitere Gegenstelle des Servers, und zwar eine, an der Geld fließt und Fächer aufgehen. Dieses Kapitel zeigt, was der Automat tut, wie er mit dem Server spricht und was passiert, wenn das Netz dabei wegbricht.</p>
+        <p class="einstieg">Laut <a href="kapitel-02.html">Kapitel 2</a> holen Gäste den Chip rund um die Uhr an einem Automaten statt an einem Schalter. Für das Netz ist der Automat eine weitere Gegenstelle des Servers, bei der Geld fließt und Fächer aufgehen. Hier steht, was der Automat tut, wie er mit dem Server spricht und was passiert, wenn dabei das Netz wegbricht.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -58,13 +58,13 @@
           </ul>
           <p><strong>Offen:</strong> Wie der Automat erkennt, welcher Chip im Fach liegt, und welches Kartenterminal er bekommt.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Software schreibt Lukas, die Fächer mit Ladeplätzen gehören zur Hardware von Maximilian, die Zahlung klärt Tobias. Stand dieses Kapitels ist der 7. Dezember 2026. Die Software besteht ihre Selbsttests, läuft gegen den echten Server und im <a href="kapitel-17.html#testgelaende">Testgelände</a>. An echter Hardware lief sie noch nie.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Software schreibt Lukas, die Fächer mit Ladeplätzen gehören zur Hardware von Maximilian, die Zahlung klärt Tobias. Das Kapitel beschreibt den Stand vom 7. Dezember 2026. Die Software besteht ihre Selbsttests und läuft gegen den echten Server und im <a href="kapitel-17.html#testgelaende">Testgelände</a>, an echter Hardware noch nie.</p>
 
         <h2 id="teile" data-kurz="Aus welchen Teilen er besteht">Aus welchen Teilen er besteht</h2>
         <p>Im Automaten steckt ein kleiner Rechner, etwa ein Raspberry Pi mit Touchscreen. Darauf laufen zwei Programme:</p>
         <ul>
-          <li><strong>Der Dienst</strong> steuert Fächer, Belegdrucker und Kartenterminal und spricht mit dem Server. Er lauscht nur auf dem Gerät selbst, von außen ist er nicht erreichbar. Sein Zugangsschlüssel zum Server, das <a href="kapitel-anhang.html#g-token">Token</a>, verlässt das Gerät nie.</li>
-          <li><strong>Die Oberfläche</strong> läuft in einem Browser im Kiosk-Modus, auf Deutsch und Englisch, mit eigener Bildschirm-Tastatur und Knöpfen, die man mit Handschuhen trifft. Sie spricht nur mit dem Dienst, nie direkt mit dem Server.</li>
+          <li><strong>Der Dienst</strong> steuert Fächer, Belegdrucker und Kartenterminal und spricht mit dem Server. Er lauscht nur auf dem Gerät selbst und ist von außen nicht erreichbar. Sein <a href="kapitel-anhang.html#g-token">Token</a> für den Server verlässt das Gerät nie.</li>
+          <li><strong>Die Oberfläche</strong> läuft in einem Browser im Kiosk-Modus, auf Deutsch und Englisch, mit eigener Bildschirm-Tastatur und Knöpfen, die man auch mit Handschuhen trifft. Sie spricht nur mit dem Dienst und nie direkt mit dem Server.</li>
         </ul>
 
         <h2 id="ablaeufe" data-kurz="Was der Gast tut">Was der Gast am Automaten tut</h2>
@@ -99,8 +99,8 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Verlängern kostet wie ein einzelner Chip. Die Preise stehen am Server, nicht im Automaten. Der Server nimmt eine Miete nur an, wenn der bezahlte Betrag genau stimmt. Eine Versicherung gibt es nicht, und Belege werden immer gedruckt, denn auf ihnen steht der Code für die App.</p>
-        <p>Die Gruppe ist freiwillig. Bei mehreren Chips schlägt der Automat eine Gruppe aus genau diesen Chips vor, der Name ist freiwillig. Man kann stattdessen mit einem Freundes-Code einer bestehenden Gruppe beitreten oder „Keine Gruppe“ wählen, dann steht jeder Chip für sich. Was eine Gruppe in der App kann, steht in <a href="kapitel-12.html">Kapitel 12</a>.</p>
+        <p class="nach-tabelle">Verlängern kostet wie ein einzelner Chip. Die Preise stehen am Server, und der nimmt eine Miete nur an, wenn der bezahlte Betrag genau stimmt. Eine Versicherung gibt es nicht. Belege werden immer gedruckt, weil auf ihnen der Code für die App steht.</p>
+        <p>Die Gruppe ist freiwillig. Bei mehreren Chips schlägt der Automat eine Gruppe aus genau diesen Chips vor, ein Name ist nicht nötig. Man kann auch mit einem Freundes-Code einer bestehenden Gruppe beitreten oder „Keine Gruppe“ wählen, dann steht jeder Chip für sich. Was eine Gruppe in der App kann, steht in <a href="kapitel-12.html">Kapitel 12</a>.</p>
 
         <h2 id="schnittstelle" data-kurz="Wie er mit dem Server spricht">Wie er mit dem Server spricht</h2>
         <p>Jeder Automat hat am Server einen Namen und ein eigenes Token. Alle Wege liegen unter <code>/kiosk</code>, Fehler kommen als deutscher Text, den der Automat direkt anzeigt:</p>
@@ -119,10 +119,10 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Jede schreibende Anfrage trägt eine eigene Nummer, die <code>requestId</code>. Kommt dieselbe Nummer noch einmal, etwa weil die Antwort im Netz verloren ging und der Automat wiederholt, bekommt er die erste Antwort zurück, einen Tag lang. So entsteht aus einer Wiederholung nie eine zweite Miete. Schlägt am Server das Speichern fehl, antwortet er mit 503, und der Automat versucht es mit derselben Nummer erneut, nach der Regel aus <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
+        <p class="nach-tabelle">Jede schreibende Anfrage trägt eine eigene Nummer, die <code>requestId</code>. Kommt dieselbe Nummer noch einmal, etwa weil die Antwort im Netz verloren ging und der Automat wiederholt, bekommt er einen Tag lang die erste Antwort zurück. Eine Wiederholung erzeugt so nie eine zweite Miete. Schlägt am Server das Speichern fehl, antwortet er mit 503, und der Automat versucht es mit derselben Nummer erneut, nach der Regel aus <a href="kapitel-11.html#speichern">Kapitel 11</a>.</p>
 
         <h2 id="ohne-netz" data-kurz="Wenn das Netz wegbricht">Wenn das Netz wegbricht</h2>
-        <p>An einem Automaten treffen Geld, Fächer und ein Server über das Netz zusammen. Für jeden Fehler gibt es eine feste Regel:</p>
+        <p>Am Automaten kommen Geld, Fächer und ein Server über das Netz zusammen. Für jeden Fehler gibt es eine feste Regel:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -141,7 +141,7 @@
 
       <div class="lesen">
         <h2 id="hardware" data-kurz="Die Hardware dahinter">Die Hardware dahinter</h2>
-        <p>Die Software spricht mit der Hardware über einfache Wege, damit Maximilian die Fächer frei bauen kann. Ein Wechsel vom Simulator auf echte Hardware ist nur eine Einstellung, Ablauf, Oberfläche und Server bleiben gleich.</p>
+        <p>Die Software spricht mit der Hardware über einfache Wege, damit Maximilian die Fächer frei bauen kann. Vom Simulator auf echte Hardware wechselt man mit einer Einstellung, Ablauf, Oberfläche und Server bleiben gleich.</p>
         <ul>
           <li><strong>Fächer:</strong> Eine Steuerplatine hängt über USB-Seriell oder das Netz am Rechner und spricht in Textzeilen. Der Automat schickt <code>STAND</code> oder <code>AUF 3</code>, die Platine meldet etwa <code>FACH 3 AUF CHIP-0007 85</code>: Klappe offen, welcher Chip im Ladeplatz liegt, Akku in Prozent.</li>
           <li><strong>Belegdrucker:</strong> ein Bondrucker mit ESC/POS, über USB oder das Netz, für 58 oder 80 mm Papier, mit QR-Code.</li>

@@ -48,7 +48,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">SkiTag weiß, wo Menschen gerade sind, auch Kinder. Darum darf niemand Pakete mitlesen, fälschen oder einen Notruf vortäuschen. Dieses Kapitel zeigt, wie Funk, Gateways, Server und App geschützt sind. Für den Test reicht Einfaches, für den Betrieb nicht. Was mit den Daten passiert, steht in <a href="kapitel-16.html">Kapitel 16</a>.</p>
+        <p class="einstieg">SkiTag weiß, wo Menschen gerade sind, auch Kinder. Niemand darf deshalb Pakete mitlesen, fälschen oder einen Notruf vortäuschen können. Hier steht, wie Funk, Gateways, Server und App geschützt sind. Für den Test reicht Einfaches, für den Betrieb nicht. Was mit den Daten passiert, steht in <a href="kapitel-16.html">Kapitel 16</a>.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -60,7 +60,7 @@
         </div>
 
         <h2 id="gefahren" data-kurz="Wovor das Netz schützt">Wovor das Netz schützt</h2>
-        <p>Das Bild zeigt, wo Daten lesbar sind und wo nur verschlüsselte Bytes unterwegs sind.</p>
+        <p>Wo Daten lesbar sind und wo nur verschlüsselte Bytes unterwegs sind:</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Sicherheitsgrenzen: Lesbar sind die Daten nur im Chip, im Server und in der App. Auf Funkstrecke und Gateway sowie im Internet sind sie nur verschlüsselt unterwegs. Fast an jeder Stelle gibt es einen offenen Punkt.">
@@ -82,11 +82,11 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Die Tabelle zeigt den Stand nach dem Umbau vom 22. November 2026. Was die <a href="#pruefung">Sicherheitsprüfung</a> gefunden hat und was noch fehlt, steht weiter unten.</p>
+        <p class="nach-tabelle">Das ist der Stand nach dem Umbau vom 22. November 2026. Was die <a href="#pruefung">Sicherheitsprüfung</a> gefunden hat und was noch fehlt, steht weiter unten.</p>
         <h2 id="funk" data-kurz="Sicherheit im Funk">Sicherheit im Funk</h2>
-        <p>Der Prüfwert hat 32 Bit, also rund 4,3 Milliarden Möglichkeiten. <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a> nutzt ebenfalls 32 Bit. Bei 10 % Sendezeit und 226 ms sind rund 38 000 Versuche am Tag möglich, also rund 0,3 % Trefferchance im Jahr je Kanal. Das zeigt nur die Größenordnung und gilt nur, solange das Verfahren selbst hält. Größer sind zwei andere Probleme: das selbst gebaute Verfahren und der Schlüssel im Chip. Mietchips gehen durch viele Hände. Mit einem Schlüssel für alle gefährdet ein ausgelesener Chip alle, darum bekommt seit dem Umbau jeder Chip seinen eigenen, siehe <a href="#pruefung">Sicherheitsprüfung</a>.</p>
+        <p>Der Prüfwert hat 32 Bit, also rund 4,3 Milliarden Möglichkeiten, so viel wie bei <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>. Bei 10 % Sendezeit und 226 ms sind rund 38 000 Versuche am Tag möglich, also rund 0,3 % Trefferchance im Jahr je Kanal. Das ist nur eine Größenordnung und gilt nur, solange das Verfahren selbst hält. Schwerer wiegen das selbst gebaute Verfahren und der Schlüssel im Chip. Mietchips gehen durch viele Hände, und bei einem Schlüssel für alle würde ein ausgelesener Chip alle gefährden. Seit dem Umbau hat darum jeder Chip seinen eigenen, siehe <a href="#pruefung">Sicherheitsprüfung</a>.</p>
         <h2 id="garantien" data-kurz="Was heute wirklich gilt">Was heute wirklich gilt</h2>
-        <p>Die Tabelle trennt, was das heutige Paket verspricht, von dem, was es nicht leistet. Die Angaben sind mit dem Code vom Dezember 2026 abgeglichen, am echten Chip aber nicht geprüft.</p>
+        <p>Was das heutige Paket verspricht und was nicht, passt zum Code vom Dezember 2026, ist am echten Chip aber nicht geprüft.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -102,7 +102,7 @@
       </div>
       <div class="lesen">
         <h2 id="siphash" data-kurz="Was SipHash hier tut">Was SipHash hier tut</h2>
-        <p>SipHash ist keine Verschlüsselung. Seine Erfinder beschreiben es als Familie pseudozufälliger Funktionen für kurze Eingaben, gedacht für die Echtheitsprüfung und für Hash-Tabellen. Aus dem Ergebnis lässt sich die Eingabe nicht zurückrechnen, also kann SipHash nichts ent- oder verschlüsseln. Bei SkiTag hat es zwei Aufgaben:</p>
+        <p>SipHash ist keine Verschlüsselung. Seine Erfinder beschreiben es als Familie pseudozufälliger Funktionen für kurze Eingaben, gedacht für Echtheitsprüfung und Hash-Tabellen. Aus dem Ergebnis lässt sich die Eingabe nicht zurückrechnen, ent- oder verschlüsseln kann SipHash also nichts. Bei SkiTag hat es zwei Aufgaben:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -114,8 +114,8 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Das Muster ist nicht falsch: Der Zählermodus macht aus einer guten pseudozufälligen Funktion eine Stromchiffre. Er trägt aber nur, solange keine Eingabe je zweimal mit demselben Schlüssel vorkommt. Und ein bekanntes Muster macht unseren Aufbau nicht geprüft. Im Buch steht darum „selbst gebaute Stromchiffre“, nicht „sicher verschlüsselt“.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Diese Punkte stehen so in <code>proto.h</code> und <code>proto.js</code>, Stand Dezember 2026, und beide Seiten sind gegeneinander geprüft. Von außen geprüft hat sie niemand:</p>
+        <p class="nach-tabelle">Das Muster an sich ist bekannt: Der Zählermodus macht aus einer guten pseudozufälligen Funktion eine Stromchiffre. Das hält aber nur, solange keine Eingabe je zweimal mit demselben Schlüssel vorkommt, und geprüft ist unser Aufbau damit noch nicht. Im Buch steht darum „selbst gebaute Stromchiffre“ und nirgends „sicher verschlüsselt“.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>So steht es in <code>proto.h</code> und <code>proto.js</code>, Stand Dezember 2026, beide Seiten sind gegeneinander geprüft. Von außen geprüft hat niemand:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -130,19 +130,19 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg><strong>Dieses Verfahren ist nicht sicher belegt.</strong> Niemand hat die Stromchiffre unabhängig geprüft. Eine kurze Testdauer, wenige Chips und ein neuer Schlüssel sind kein Nachweis für Sicherheit. Dieses Buch gibt für das heutige Verfahren kein Sicherheitsversprechen, auch nicht für den Test.</p>
-        <p>Daraus folgen feste Grenzen. Das heutige Verfahren darf nur so eingesetzt werden:</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg><strong>Dieses Verfahren ist nicht sicher belegt.</strong> Niemand hat die Stromchiffre unabhängig geprüft, und eine kurze Testdauer mit wenigen Chips und neuem Schlüssel beweist keine Sicherheit. Für das heutige Verfahren gibt dieses Buch kein Sicherheitsversprechen, auch nicht für den Test.</p>
+        <p>Das heutige Verfahren darf deshalb nur so eingesetzt werden:</p>
         <ul>
           <li>Nur im Labor, im Schultest und am Testtag mit Prüf-Chips, nie im echten Betrieb.</li>
           <li>Nur mit Menschen ab 14, die selbst eingewilligt haben und wissen, dass der Funk nicht als sicher gilt. Keine Gesundheitsdaten.</li>
           <li>Nie für echte Notrufe oder als Ersatz für 140.</li>
           <li>Mit neuem Schlüssel, der den Test nicht überlebt und nie im Repo liegt.</li>
         </ul>
-        <p>Vor einem realen Einsatz müssen erfüllt sein: ein geprüftes Standardverfahren, die Anforderungen unten, die Prüfung des Codes und eine fachkundige Prüfung von außen.</p>
+        <p>Vor einem echten Einsatz braucht es ein geprüftes Standardverfahren, die Anforderungen unten, eine Prüfung des Codes und eine fachkundige Prüfung von außen.</p>
 
         <h2 id="serie-krypto" data-kurz="Was die Serie braucht">Was die Serie braucht</h2>
-        <p>„AES“ allein reicht als Vorgabe nicht, denn AES ist nur ein Baustein. Gebraucht wird ein authentifiziertes Verfahren (AEAD). <svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist <a href="kapitel-anhang.html#g-aes-ccm">AES-CCM</a> nach <a href="kapitel-anhang.html#g-nist">NIST</a> SP 800-38C. Es verschlüsselt und prüft in einem Schritt und ersetzt damit Stromchiffre und Prüfwert zusammen. Auf dem Server rechnet das fertige Modul <code>crypto</code> von Node, das AES-CCM schon kann. So bleibt kein selbst gebautes Verfahren übrig. Die Alternative wäre LoRaWAN, dort ist mit AES im Zählermodus und AES-CMAC schon ein Standard eingebaut. Das wäre aber ein großer Umbau.</p>
-        <p>Ein gutes Verfahren genügt aber nicht. So regeln wir die übrigen Punkte:</p>
+        <p>AES ist nur ein Baustein. Gebraucht wird ein authentifiziertes Verfahren (AEAD). <svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist <a href="kapitel-anhang.html#g-aes-ccm">AES-CCM</a> nach <a href="kapitel-anhang.html#g-nist">NIST</a> SP 800-38C. Es verschlüsselt und prüft in einem Schritt und ersetzt Stromchiffre und Prüfwert zusammen. Auf dem Server rechnet das Modul <code>crypto</code> von Node, das AES-CCM schon kann, ein selbst gebautes Verfahren bleibt also nicht übrig. Die Alternative wäre LoRaWAN mit AES im Zählermodus und AES-CMAC als eingebautem Standard, das wäre aber ein großer Umbau.</p>
+        <p>Für die übrigen Punkte gilt:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -162,20 +162,21 @@
       </div>
       <div class="lesen">
         <p class="nach-tabelle">Lukas hat diese Punkte am 3. November 2026 für das Netzwerk entschieden. Sie ändern das Protokoll, also <code>proto.h</code> und <code>proto.js</code>. Den Teil im Chip baut Lukas in der Firmware, sobald klar ist, ob RUI3 an den AES-Baustein herankommt.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Die Seite des Chips ist geprüft. Laut <a href="https://ma-xi.github.io/SKI-TAG-Hardware/kapitel-06.html#e-rak">Werkstattbuch</a> (Stand 4. Dezember 2026) hat der Chip das Funkmodul RAK3172, darin steckt der STM32WLE5CC mit Funk und Mikrocontroller in einem. Laut seinem <a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">Datenblatt</a> (DS13105, Abschnitt 3.23) hat er einen AES-Baustein mit Schlüsseln von 128 oder 256 Bit, der auch CCM beherrscht. Als Ausleseschutz hat er RDP mit drei Stufen: Stufe 0 ohne Schutz, Stufe 1 sperrt das Lesen des Speichers über den Programmier-Anschluss, Stufe 2 sperrt ihn ganz und lässt sich nicht mehr zurücknehmen. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen ist nur noch, ob die Chip-Software unter RUI3 den AES-Baustein direkt ansprechen kann. AES-CCM mit einem eigenen Schlüssel je Chip für den Verleih hat er schon ins Werkstattbuch übernommen. Die übrigen Punkte, etwa der Prüfwert mit 8 Byte und die Schlüssel-Generation, stehen dort noch nicht. Kann der Chip AES nicht selbst, geht CCM auch in Software mit einer geprüften Bibliothek. Wenn kein eigenes Verfahren mehr im Spiel ist, muss eine Fachperson nur noch Nonces, Schlüssel und Zähler prüfen, nicht mehr die Verschlüsselung selbst.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Die Seite des Chips ist geprüft. Laut <a href="https://ma-xi.github.io/SKI-TAG-Hardware/kapitel-06.html#e-rak">Werkstattbuch</a> (Stand 4. Dezember 2026) hat der Chip das Funkmodul RAK3172 mit dem STM32WLE5CC, der Funk und Mikrocontroller vereint. Laut <a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">Datenblatt</a> (DS13105, Abschnitt 3.23) hat er einen AES-Baustein für 128 oder 256 Bit, der auch CCM kann, und als Ausleseschutz RDP in drei Stufen: 0 schützt nicht, 1 sperrt das Lesen über den Programmier-Anschluss, 2 sperrt ganz und lässt sich nicht zurücknehmen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen ist nur, ob die Chip-Software unter RUI3 den AES-Baustein direkt ansprechen kann. Sonst geht CCM auch in Software mit einer geprüften Bibliothek. AES-CCM mit eigenem Schlüssel je Chip steht schon im Werkstattbuch, Prüfwert mit 8 Byte und Schlüssel-Generation noch nicht. Ohne eigenes Verfahren muss eine Fachperson am Ende nur noch Nonces, Schlüssel und Zähler prüfen.</p>
 
         <h2 id="zaehler" data-kurz="Wenn der Zähler zurückspringt">Wenn der Zähler zurückspringt</h2>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Bei dieser Stromchiffre hängt der Schlüsselstrom am Zähler. Beginnt ein neu bespielter Chip bei Zähler 0 mit demselben Schlüssel, wiederholt sich der Schlüsselstrom, und frühere Pakete werden angreifbar. Das Problem aus <a href="kapitel-04.html#grenzen">Kapitel 4</a> ist also nicht nur ein Betriebsfehler. Die einfache Regel: Neu spielen nur mit neuem Schlüssel oder ohne den Zähler zu löschen. Im Test achtet Lukas darauf. <svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>In der Serie löst das die Schlüssel-Generation: Das Werkzeug zum Aufspielen gibt jedem Chip einen neuen Schlüssel und eine höhere Generation, erst dann darf der Zähler bei 0 beginnen. Der Server sieht die neue Generation und hält die Pakete nicht für alt.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Bei dieser Stromchiffre hängt der Schlüsselstrom am Zähler. Beginnt ein neu bespielter Chip mit demselben Schlüssel wieder bei Zähler 0, wiederholt sich der Schlüsselstrom, und frühere Pakete werden angreifbar. Das Problem aus <a href="kapitel-04.html#grenzen">Kapitel 4</a> betrifft also auch die Sicherheit. Neu bespielt wird darum nur mit neuem Schlüssel oder ohne den Zähler zu löschen, im Test achtet Lukas darauf. <svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>In der Serie löst das die Schlüssel-Generation: Das Werkzeug zum Aufspielen gibt jedem Chip einen neuen Schlüssel und eine höhere Generation, erst dann darf der Zähler bei 0 beginnen. Der Server erkennt die neue Generation und hält die Pakete nicht für alt.</p>
 
         <h2 id="netz" data-kurz="Gateway und Störsender">Gateway und Störsender</h2>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Für die Gateways ist entschieden und im Server gebaut, auf echter Hardware aber noch nicht erprobt:</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Für die Gateways ist entschieden und im Server gebaut, aber auf echter Hardware nicht erprobt:</p>
         <ul>
-          <li>Jedes Gateway bekommt ein eigenes Token statt eines Passworts für alle. Der Server kann jedes Token einzeln sperren.</li>
+          <li>Jedes Gateway bekommt statt eines gemeinsamen Passworts ein eigenes Token, das der Server einzeln sperren kann.</li>
           <li>Das Gateway baut die Verbindung nur nach außen zum Server auf und hat keine offenen Anschlüsse. Es steht in einem abschließbaren Gehäuse.</li>
           <li>Der Server überwacht das Lebenszeichen jedes Gateways, siehe <a href="kapitel-14.html#infrastruktur">Kapitel 14</a>.</li>
         </ul>
-        <p>Wird ein Gateway trotzdem übernommen, bleibt der Schaden klein. Es sieht nur verschlüsselte Bytes, und alte Pakete erneut zu senden scheitert am Zähler. Es kann nur Pakete verwerfen, und das fällt am fehlenden Verkehr auf.</p>
-        <p>Einen Störsender kann kein Verfahren verhindern, nur erkennen. Ein Gateway meldet dem Server, wenn der Kanal laut ist, aber keine gültigen Pakete ankommen. Der Chip warnt schon heute nach 90 Sekunden ohne Empfangsbestätigung. Und alle erfahren: SkiTag ersetzt den Notruf 140 nicht.</p>
+        <p>Wird ein Gateway trotzdem übernommen, bleibt der Schaden klein. Es sieht nur verschlüsselte Bytes, und alte Pakete erneut zu senden scheitert am Zähler. Es kann Pakete nur verwerfen, und das fällt am fehlenden Verkehr auf.</p>
+        <p>Einen Störsender kann kein Verfahren verhindern, nur erkennen. Ein Gateway meldet dem Server, wenn der Kanal laut ist, aber keine gültigen Pakete ankommen, und der Chip warnt schon heute nach 90 Sekunden ohne Empfangsbestätigung. Außerdem erfahren alle, dass SkiTag den Notruf 140 nicht ersetzt.</p>
 
         <h2 id="app" data-kurz="Sicherheit der App">Sicherheit der App</h2>
         <p>Gäste und Mitarbeiter melden sich mit einem Code an. Der Server vergibt für Gäste 6 Zeichen aus 32 Buchstaben und Zahlen. Zum Vergleich steht hier auch ein Code aus 6 Ziffern:</p>
@@ -190,8 +191,8 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Die Rechnung nimmt eine einzelne IP-Adresse und höchstens 120 Versuche pro Stunde an. Seit dem Umbau prüft der Server Code und Name zusammen. Mitarbeiter-Zugänge bräuchten mehr als einen kurzen Code, denn sie sehen alle Chips. Die App verlangt aber genau 6 Zeichen, darum gelten für sie eigene Grenzen.</p>
-        <p>Eine Sperre nur je IP-Adresse wäre gefährlich: Im Mobilfunk teilen sich oft viele Handys eine Adresse. Rät dort jemand, träfe die Sperre alle anderen mit, auch einen Mitarbeiter bei einem Notruf, und sogar das Gateway auf <code>/gw/up</code>.</p>
+        <p class="nach-tabelle">Die Rechnung nimmt eine einzelne IP-Adresse und höchstens 120 Versuche pro Stunde an. Seit dem Umbau prüft der Server Code und Name zusammen. Mitarbeiter sehen alle Chips und bräuchten eigentlich mehr als einen kurzen Code. Die App verlangt aber genau 6 Zeichen, darum gelten für sie eigene Grenzen.</p>
+        <p>Eine Sperre nur je IP-Adresse wäre gefährlich, weil sich im Mobilfunk oft viele Handys eine Adresse teilen. Rät dort jemand, träfe die Sperre alle anderen mit, auch einen Mitarbeiter bei einem Notruf und sogar das Gateway auf <code>/gw/up</code>.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Darum ist der Server so gebaut:</p>
         <ul>
           <li><code>/gw/up</code> fällt unter keine Sperre. Jedes Gateway meldet sich mit seinem Namen und seinem eigenen Token an.</li>
@@ -202,7 +203,7 @@
         </ul>
 
         <h2 id="pruefung" data-kurz="Sicherheitsprüfung">Die Sicherheitsprüfung vom 22. November 2026</h2>
-        <p>Am 22. November 2026 haben wir Server, Gateway-Software und die Chip-Firmware aus dem ersten Test-Paket auf Lücken geprüft. Dafür haben wir den Code gelesen und eine Kopie des Servers am PC angegriffen. Gefunden wurde nichts, womit jemand ohne Schlüssel oder Passwort einen Notruf fälschen oder Daten lesen kann. Die Funde im Server sind behoben und im Selbsttest abgesichert. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Erprobt ist das nur am PC, nicht mit echten Chips. Die Funde in der Gateway-Software sind dort behoben, siehe <a href="kapitel-07.html">Kapitel 7</a> für das Gateway selbst.</p>
+        <p>Am 22. November 2026 haben wir Server, Gateway-Software und die Chip-Firmware aus dem ersten Test-Paket auf Lücken geprüft, indem wir den Code gelesen und eine Kopie des Servers am PC angegriffen haben. Wir fanden nichts, womit jemand ohne Schlüssel oder Passwort einen Notruf fälschen oder Daten lesen kann. Die Funde im Server sind behoben und im Selbsttest abgesichert. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Erprobt ist das nur am PC, nicht mit echten Chips. Die Funde in der Gateway-Software sind dort behoben, zum Gateway selbst siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -222,7 +223,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Was nur im Chip geht, steckt seit Dezember 2026 in der Chip-Firmware von Lukas: eigener Schlüssel je Chip, Ausleseschutz beim Einrichten, Ereignis-Nummern, die nach einem Neustart weiterlaufen, ein Zähler im Flash an zwei Speicherplätzen mit Prüfsumme, der nach jedem Schreiben zurückgelesen wird, keine Ausgaben für die Fehlersuche im Feld, und eine Erledigt-Meldung, die nur den bestätigten Notruf beendet. Ein aufgezeichneter Downlink wirkt auch nach einem Neustart nicht noch einmal. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen bleibt die Quittung mit 2 bis 4 Byte, sie ändert das Protokoll aus <a href="kapitel-04.html">Kapitel 4</a>. Und alles davon ist nur am PC und im Testgelände geprüft, nicht auf dem echten Chip.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Was nur im Chip geht, steckt seit Dezember 2026 in der Chip-Firmware von Lukas: eigener Schlüssel je Chip, Ausleseschutz beim Einrichten, Ereignis-Nummern, die nach einem Neustart weiterlaufen, ein Zähler im Flash an zwei Speicherplätzen mit Prüfsumme, der nach jedem Schreiben zurückgelesen wird, keine Ausgaben für die Fehlersuche im Feld und eine Erledigt-Meldung, die nur den bestätigten Notruf beendet. Ein aufgezeichneter Downlink wirkt auch nach einem Neustart nicht noch einmal. <svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Offen bleibt die Quittung mit 2 bis 4 Byte, die das Protokoll aus <a href="kapitel-04.html">Kapitel 4</a> ändert. Geprüft ist das alles nur am PC und im Testgelände, nicht auf dem echten Chip.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Live-Streams öffnet die App mit einem kurzlebigen Ticket statt mit dem Anmelde-Token in der Adresse, siehe <a href="kapitel-12.html#technik">Kapitel 12</a>.</p>
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>

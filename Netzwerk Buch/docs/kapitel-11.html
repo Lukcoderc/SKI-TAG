@@ -48,7 +48,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Der Server ist die Zentrale von SkiTag. Chips und Gateways liefern nur Daten, entschieden wird hier. Dieses Kapitel erklärt, was er tut, wie er speichert, wie viel er schafft und warum er bei KitzSki steht und trotzdem aus dem Internet erreichbar sein muss.</p>
+        <p class="einstieg">Chips und Gateways liefern nur Daten, entschieden wird im Server. Hier steht, was er tut, wie er speichert, wie viel er schafft und warum er bei KitzSki steht und trotzdem aus dem Internet erreichbar sein muss.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -58,8 +58,8 @@
           </ul>
           <p><strong>Offen:</strong> Freigabe durch die IT, eigene Domain, Betreuung und Backup im Betrieb.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist ein eigener Server vor Ort in der IT-Abteilung von KitzSki, kein gemieteter in der Cloud. Für die Tests läuft derselbe Server auf einem NAS des Teams, siehe <a href="kapitel-17.html#nas">Kapitel 17</a>.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Lukas schreibt den Server selbst. Der Code liegt in einem privaten Repository, nicht in diesem Buch, weil dort Einstellungen für echte Geräte stehen. Stand dieses Kapitels ist die Fassung 3 vom 4. Dezember 2026. Sie besteht ihren Selbsttest und einen Lasttest und läuft seit dem 5. Dezember im Testgelände am NAS. Mit echten Chips und Gateways lief sie noch nie, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden ist ein eigener Server vor Ort in der IT-Abteilung von KitzSki statt eines gemieteten in der Cloud. Für die Tests läuft derselbe Server auf einem NAS des Teams, siehe <a href="kapitel-17.html#nas">Kapitel 17</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Lukas schreibt den Server selbst. Der Code liegt in einem privaten Repository, weil dort Einstellungen für echte Geräte stehen. Dieses Kapitel beschreibt die Fassung 3 vom 4. Dezember 2026. Sie besteht ihren Selbsttest und einen Lasttest und läuft seit dem 5. Dezember im Testgelände am NAS, mit echten Chips und Gateways aber noch nie, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
 
         <h2 id="aufgaben" data-kurz="Was er tut">Was er tut</h2>
       </div>
@@ -82,23 +82,23 @@
 
       <div class="lesen">
         <h2 id="aufbau" data-kurz="Wie er aufgebaut ist">Wie er aufgebaut ist</h2>
-        <p>Der Server ist in Node.js 22 geschrieben und braucht kein einziges Zusatzpaket aus npm. Auch die Datenbank ist eingebaut: SQLite über <code>node:sqlite</code>, eine einzige Datei <code>skitag.db</code>. Er läuft in Docker, ohne Administratorrechte und mit schreibgeschütztem Dateisystem. Nur der Ordner <code>daten/</code> mit Datenbank und Funk-Protokoll liegt außerhalb des Containers, damit ein Update ihn nicht löscht. Die Einstellungen stehen in <code>config.json</code>, die der Container nur lesen darf.</p>
+        <p>Der Server ist in Node.js 22 geschrieben und braucht kein Zusatzpaket aus npm. Auch die Datenbank ist eingebaut: SQLite über <code>node:sqlite</code>, eine einzige Datei <code>skitag.db</code>. Er läuft in Docker, ohne Administratorrechte und mit schreibgeschütztem Dateisystem. Nur der Ordner <code>daten/</code> mit Datenbank und Funk-Protokoll liegt außerhalb des Containers, damit ein Update ihn nicht löscht. Die Einstellungen stehen in <code>config.json</code>, die der Container nur lesen darf.</p>
         <p>In der Datenbank liegen der laufende Zustand (Chips, Mieten, Gruppen, Notrufe, Befehle an die Chips), die Spur in einer eigenen Tabelle <code>positions</code> mit Chip und Zeit als Schlüssel, und ein Verlauf, wer welchen Chip wann hatte. Das Funk-Protokoll landet weiter pro Tag in einer eigenen Textdatei. Spuren und Protokolle löscht der Server nach 7 Tagen selbst, siehe <a href="kapitel-16.html#fristen">Kapitel 16</a>.</p>
 
         <h2 id="speichern" data-kurz="Erst speichern, dann bestätigen">Erst speichern, dann bestätigen</h2>
-        <p>Stürzt der Server ab, nachdem er eine <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) gesendet hat, aber bevor er gespeichert hat, ist der Notruf weg. Der Chip wiederholt ihn dann nicht mehr und warnt auch nicht. Darum gilt eine feste Reihenfolge:</p>
+        <p>Stürzt der Server ab, nachdem er eine <a href="kapitel-anhang.html#g-empfangsbestaetigung">Empfangsbestätigung</a> (ACK) gesendet, aber noch nicht gespeichert hat, ist der Notruf weg. Der Chip wiederholt ihn dann nicht mehr und warnt auch nicht. Deshalb gilt eine feste Reihenfolge:</p>
         <ol>
           <li>Paket prüfen und entschlüsseln.</li>
           <li>Den laufenden Zustand hält der Server im Arbeitsspeicher. Geänderte Einträge schreibt er jede Sekunde gebündelt in einer Transaktion in die Datenbank.</li>
           <li>Steckt in der Antwort an ein Gateway eine Empfangsbestätigung, schreibt er vorher sofort, mit <code>fsync</code> bis auf den Datenträger. Klappt das nicht, antwortet er mit einem Fehler und schickt keine Empfangsbestätigung.</li>
           <li>Beim Start liest er die Datenbank und führt alle offenen Notrufe weiter, samt Zählern und dem Zeitpunkt des Speicherns. Im Buch heißt er <a href="kapitel-anhang.html#g-t0">T0</a>, der Zeitablauf dazu steht in <a href="kapitel-13.html#eskalation">Kapitel 13</a>.</li>
         </ol>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Datenbank läuft im WAL-Modus: Lesen und Schreiben blockieren sich nicht, und ein Absturz verliert höchstens die letzte, noch nicht bestätigte Transaktion. Das muss schnell gehen, denn das Gateway sendet eine Antwort nur bis 1,4 Sekunden nach dem Empfang. Ein NAS oder Server mit Schreibcache braucht einen Datenträger, der <code>fsync</code> wirklich einhält, sonst ist die Zusage wertlos.</p>
-        <p>Eine zweite Sicherung kommt vom Chip: Er meldet in jedem Paket das Status-Bit „Notruf läuft“, auch nach der Empfangsbestätigung. Sieht der Server dieses Bit und kennt keinen offenen Notruf, legt er ihn neu an. Das klappt nur, solange der Chip ein Gateway erreicht, und der ursprüngliche Zeitpunkt T0 geht dabei verloren.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Datenbank läuft im WAL-Modus. Lesen und Schreiben blockieren sich nicht, und ein Absturz verliert höchstens die letzte, noch nicht bestätigte Transaktion. Schnell muss das sein, weil das Gateway eine Antwort nur bis 1,4 Sekunden nach dem Empfang sendet. Ein NAS oder Server mit Schreibcache braucht einen Datenträger, der <code>fsync</code> wirklich einhält, sonst ist die Zusage wertlos.</p>
+        <p>Zusätzlich meldet der Chip in jedem Paket das Status-Bit „Notruf läuft“, auch nach der Empfangsbestätigung. Sieht der Server dieses Bit und kennt keinen offenen Notruf, legt er ihn neu an. Das klappt nur, solange der Chip ein Gateway erreicht, und der ursprüngliche Zeitpunkt T0 geht dabei verloren.</p>
 
         <h2 id="nummern" data-kurz="Wie die Nummern zusammenhängen">Wie die Nummern zusammenhängen</h2>
-        <p>Der Server vergibt viele Nummern: für Ausleihen, Gruppen, Skischulen, Schüler, Codes und Anmeldungen. In der Mitte steht immer der Chip. Er hat eine feste Nummer und gehört zu jedem Zeitpunkt höchstens einer Stelle: einem Gast, einer Skischule oder einem Privatlehrer, der ihn geliehen hat. Alles andere hängt sich an diese Nummer.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Im Funkpaket ist die Chip-Nummer 1 Byte groß, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>. Der Server nimmt deshalb je Schlüssel nur die Chips 1 bis 255 an. Derselbe Chip heißt in der App <code>CHIP-0007</code> und auf dem <a href="kapitel-anhang.html#g-mietbeleg">Mietbeleg</a> „Chip 07“. Gemeint ist immer dieselbe Zahl.</p>
+        <p>Der Server vergibt Nummern für Ausleihen, Gruppen, Skischulen, Schüler, Codes und Anmeldungen, und alle hängen am Chip. Der hat eine feste Nummer und gehört zu jedem Zeitpunkt höchstens einer Stelle: einem Gast, einer Skischule oder einem Privatlehrer, der ihn geliehen hat.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Im Funkpaket hat die Chip-Nummer 1 Byte, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>, darum nimmt der Server je Schlüssel nur die Chips 1 bis 255 an. Derselbe Chip heißt in der App <code>CHIP-0007</code> und auf dem <a href="kapitel-anhang.html#g-mietbeleg">Mietbeleg</a> „Chip 07“.</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Nummern im Server: Links die Gäste mit Ausleihe, Gruppe und den Codes je Chip, rechts die Skischulen mit Lehrern, Gruppen, Schülern und Leihen. Beide zeigen auf den Chip in der Mitte. Darunter der Verlauf, wer den Chip wann hatte, und die Spur.">
@@ -107,7 +107,7 @@
         <figcaption>Jeder Pfeil zeigt auf den Chip, den die Stelle gerade hat. Der Server lässt nie zwei Stellen zugleich zu. Wer einen Chip wann hatte, bleibt im Verlauf stehen, auch nach der Rückgabe.<span class="schema-hinweis"> Zum Ansehen seitlich wischen.</span></figcaption>
       </figure>
       <div class="lesen">
-        <p class="nach-tabelle">Die meisten Nummern sind ein kurzes Kürzel und sechs zufällige Zeichen. Der Server prüft vor dem Vergeben, ob es die Nummer schon gibt. Was es gibt und wo es entsteht:</p>
+        <p class="nach-tabelle">Die meisten Nummern bestehen aus einem kurzen Kürzel und sechs zufälligen Zeichen, und der Server prüft vor dem Vergeben, ob es sie schon gibt:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -125,12 +125,12 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alles, was ein Mensch eintippt, ist ein Code aus 6 Zeichen und dazu ein Vorname: der Code vom Mietbeleg und die Codes von Büro, Lehrern, Privatlehrern und Mitarbeitern. Schüler und ihre Eltern bekommen keinen Code und keinen Zugang zur App. Die Codes nutzen nur Zeichen, die man nicht verwechselt, also kein I, O, 0 oder 1. Der Server prüft einen neuen Code gegen alle anderen Arten, so ist er beim Anmelden immer eindeutig. Danach zählt nur noch ein zufälliges Token. Bei Gästen gilt es bis Mitternacht am letzten Miettag, bei allen anderen bis Mitternacht desselben Tages. Die Regeln gegen das Raten stehen in <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Eine eigene Tabelle hält fest, wer einen Chip wann hatte: ein Gast, eine Skischule, ein Schüler, ein Lehrer oder eine Leihe, jeweils von wann bis wann. Diese Zeilen werden nie überschrieben. Nach einem Einsatz lässt sich so auch Tage später sagen, wer den Chip zu einer Uhrzeit trug.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Für mehr als 255 Chips je Schlüssel braucht das Funkpaket mehr Platz für die Nummer. Das kommt zusammen mit der stärkeren Verschlüsselung für die Serie, als eine einzige Änderung am Paketformat, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>. Server und App sind schon vorbereitet: Die Datenbank speichert die Nummer als ganze Zahl, und die Schnittstelle zur App nimmt Chip-Nummern mit bis zu 6 Ziffern an.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Wer etwas eintippt, gibt einen Code aus 6 Zeichen und einen Vornamen ein: den Code vom Mietbeleg oder die Codes von Büro, Lehrern, Privatlehrern und Mitarbeitern. Schüler und ihre Eltern bekommen keinen Code und keinen Zugang zur App. Die Codes enthalten kein I, O, 0 oder 1, damit man nichts verwechselt. Ein neuer Code wird gegen alle anderen Arten geprüft und ist beim Anmelden darum immer eindeutig. Danach zählt nur noch ein zufälliges Token, bei Gästen bis Mitternacht am letzten Miettag, bei allen anderen bis Mitternacht desselben Tages. Die Regeln gegen das Raten stehen in <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Eine eigene Tabelle hält fest, wer einen Chip von wann bis wann hatte: ein Gast, eine Skischule, ein Schüler, ein Lehrer oder eine Leihe. Diese Zeilen werden nie überschrieben. Auch Tage nach einem Einsatz lässt sich so sagen, wer den Chip zu einer Uhrzeit trug.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Für mehr als 255 Chips je Schlüssel braucht die Nummer im Funkpaket mehr Platz. Das kommt zusammen mit der stärkeren Verschlüsselung für die Serie, in einer einzigen Änderung am Paketformat, siehe <a href="kapitel-04.html#grenzen">Kapitel 4</a>. Server und App sind darauf vorbereitet: Die Datenbank speichert die Nummer als ganze Zahl, und die Schnittstelle zur App nimmt Chip-Nummern mit bis zu 6 Ziffern an.</p>
 
         <h2 id="standort" data-kurz="Warum vor Ort, warum Internet">Warum vor Ort und trotzdem im Internet</h2>
-        <p>Vor Ort heißt: eigene Kontrolle und keine laufende Miete. Es heißt nicht: unabhängig vom Internet. Die App läuft über Mobilfunk, sie erreicht den Server also von außen. Vier Gegenstellen brauchen ihn:</p>
+        <p>Vor Ort bedeutet eigene Kontrolle und keine laufende Miete, aber nicht Unabhängigkeit vom Internet. Die App läuft über Mobilfunk und erreicht den Server also von außen. Vier Gegenstellen brauchen ihn:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -155,13 +155,13 @@
       <div class="lesen">
         <h2 id="erreichbar" data-kurz="Wie er erreichbar wird">Wie er erreichbar wird</h2>
         <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Im Test macht Tailscale Funnel den Server auf dem NAS erreichbar: eine öffentliche Adresse mit Let's-Encrypt-Zertifikat, ohne offene Ports am Router. Gateway und App erreichen ihn so von überall. Die Ausgabe-Seite liegt auf einem eigenen Port, den nur Geräte im internen Netz des Teams sehen. Mehr dazu in <a href="kapitel-17.html#nas">Kapitel 17</a>.</p>
-        <p>Für den Betrieb bei KitzSki braucht die Domain ebenfalls ein gültiges Zertifikat, denn das Gateway prüft es. Wir empfehlen eine eigene Domain und diesen Aufbau:</p>
+        <p>Für den Betrieb bei KitzSki braucht die Domain ebenfalls ein gültiges Zertifikat, weil das Gateway es prüft. Wir empfehlen eine eigene Domain und diesen Aufbau:</p>
         <ol>
           <li>KitzSki gibt Port 443 für den Server frei, am besten in einem abgetrennten Netzbereich.</li>
           <li>Caddy steht vor dem Server, übernimmt HTTPS und holt das Zertifikat über Port 80 oder über einen DNS-Eintrag. Die Docker-Einstellungen dafür sind schon vorbereitet.</li>
           <li>Im Netz der Bergbahn zeigt die Domain direkt auf die interne Adresse. Gateways und Automaten erreichen den Server dann auch, wenn das Internet ausfällt.</li>
         </ol>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Ob die IT das so erlaubt, ist nicht geklärt. Das ist nur ein Vorschlag.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Ob die IT das erlaubt, ist nicht geklärt.</p>
         <p>Docker startet den Dienst nach einem Absturz von selbst neu. <code>/health</code> antwortet nur, wenn der Takt des Servers wirklich läuft, sonst startet Docker ihn neu. Die Ausgabe-Seite ist nur im internen Netz des Teams erreichbar, siehe <a href="kapitel-15.html">Kapitel 15</a>.</p>
 
         <h2 id="groesse" data-kurz="Wie viel er schafft">Wie viel er schafft</h2>
@@ -179,7 +179,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das ist gemessen, aber nicht am NAS und nicht bei KitzSki. Wie viel ein Server dort schafft, hängt von seinem Datenträger ab. Daraus und aus rund 200 Byte je Zeile im Funk-Protokoll ergibt sich für 8 Stunden Betrieb:</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Gemessen ist das weder am NAS noch bei KitzSki, und wie viel ein Server dort schafft, hängt von seinem Datenträger ab. Mit rund 200 Byte je Zeile im Funk-Protokoll ergibt sich für 8 Stunden Betrieb:</p>
       </div>
       <div class="tabelle">
         <table>
@@ -192,7 +192,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Der Server ist also nicht der Engpass. Die Grenzen liegen woanders:</p>
+        <p class="nach-tabelle">Der Server ist also nicht der Engpass. Die Grenzen liegen hier:</p>
         <ul>
           <li><strong>Der Funkkanal.</strong> 25 Pakete pro Sekunde erreicht ein einzelner Kanal gar nicht, siehe <a href="kapitel-07.html#puffer">Kapitel 7</a>.</li>
           <li><strong>Die Chip-Nummer im Funkpaket.</strong> Sie hat nur 1 Byte, also höchstens 255 Chips je Schlüssel-Bereich. <svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden am 4. Dezember 2026: Die Nummer wird für die Serie zusammen mit AES-CCM breiter, in einer einzigen Änderung am Paketformat, siehe <a href="kapitel-15.html">Kapitel 15</a>. Bis dahin gelten 255 Chips je Schlüssel.</li>
@@ -200,7 +200,7 @@
         </ul>
 
         <h2 id="betrieb" data-kurz="Was noch offen ist">Was noch offen ist</h2>
-        <p>Ein Server für Notrufe braucht jemanden, der ihn betreut. Das ist noch nicht geregelt:</p>
+        <p>Ein Server für Notrufe braucht jemanden, der ihn betreut, und das ist noch nicht geregelt:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">

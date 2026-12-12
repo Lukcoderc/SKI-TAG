@@ -48,7 +48,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Die App weiß nichts von Funk. Sie spricht nur mit dem Server. Dieses Kapitel zeigt, welche Sprache die beiden sprechen, wie aus 27 Byte ein Punkt auf der Karte wird, und welche Punkte Tobias und Lukas gemeinsam lösen müssen.</p>
+        <p class="einstieg">Die App weiß nichts von Funk, sie spricht nur mit dem Server. Hier steht, wie die beiden miteinander reden, wie aus 27 Byte ein Punkt auf der Karte wird und welche Punkte Tobias und Lukas gemeinsam lösen müssen.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -58,13 +58,13 @@
           </ul>
           <p><strong>Offen:</strong> Wie erreicht ein Alarm einen Menschen, wenn das Handy gesperrt ist?</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Grundlage ist die Datei <code>js/services/api.js</code> aus dem App-Repo von Tobias. Seit Dezember 2026 gibt es eine gemischte Fassung für das Testgelände: Die Test-Codes aus der Vorführung zeigen weiter Beispieldaten, jeder andere Code meldet sich am echten Server am NAS an. Dort läuft die App gegen den Server, mit nachgestelltem Funk, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Mit echten Chips lief sie noch nie.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Grundlage ist die Datei <code>js/services/api.js</code> aus dem App-Repo von Tobias. Seit Dezember 2026 gibt es eine gemischte Fassung für das Testgelände: Die Test-Codes aus der Vorführung zeigen weiter Beispieldaten, jeder andere Code meldet sich am echten Server am NAS an, mit nachgestelltem Funk, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Mit echten Chips lief die App noch nie.</p>
 
         <h2 id="regel" data-kurz="api.js verbindet App und Server"><code>api.js</code> verbindet App und Server</h2>
-        <p>In der App kennt nur <code>api.js</code> den Server. Ändert sich etwas an der Schnittstelle, wird nur diese Datei angepasst. Der Server muss dazu passen, nicht umgekehrt. Das steht so auch in der <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a>.</p>
+        <p>In der App kennt nur <code>api.js</code> den Server. Ändert sich die Schnittstelle, wird nur diese Datei angepasst, und der Server richtet sich nach der App. So steht es auch in der <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a>.</p>
 
         <h2 id="gebaut" data-kurz="Was gebaut ist">Was gebaut ist und was nicht</h2>
-        <p>Die App sieht fertig aus. Was davon echt läuft und was nur Vorführung ist, zeigt diese Tabelle:</p>
+        <p>Die App sieht fertig aus. Was davon echt läuft und was nur Vorführung ist:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -82,7 +82,7 @@
       </div>
       <div class="lesen">
         <h2 id="endpunkte" data-kurz="Die Endpunkte">Die Endpunkte</h2>
-        <p>Diese Wege erwartet die App. Die letzte Spalte sagt, ob der Server sie kennt.</p>
+        <p>Diese Wege erwartet die App, die letzte Spalte sagt, ob der Server sie kennt.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -147,9 +147,9 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Ein Notruf kann aus zwei Quellen kommen: vom Knopf am Chip oder aus der Gäste-App über <code>POST /sos</code>. Über die App lässt er sich auch zurücknehmen („Mir geht's gut“). Am Chip gibt es dafür nur die 5 Sekunden Abbruch-Zeit vor dem Senden.</p>
+        <p class="nach-tabelle">Ein Notruf kommt entweder vom Knopf am Chip oder aus der Gäste-App über <code>POST /sos</code>. In der App lässt er sich auch zurücknehmen („Mir geht's gut“), am Chip nur in den 5 Sekunden vor dem Senden.</p>
 
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Notrufe kommen bei den Mitarbeitern über einen Live-Stream an, und der läuft nur, solange die App offen ist. Ob ein Alarm auch bei gesperrtem Handy einen Menschen erreicht und welche Bausteine dafür fehlen, steht gesammelt in <a href="kapitel-14.html#alarm">Kapitel 14</a>.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Notrufe kommen bei den Mitarbeitern über einen Live-Stream an, der nur läuft, solange die App offen ist. Ob ein Alarm auch bei gesperrtem Handy einen Menschen erreicht und was dafür fehlt, steht in <a href="kapitel-14.html#alarm">Kapitel 14</a>.</p>
 
         <h2 id="technik" data-kurz="Was noch offen ist">Was noch offen ist</h2>
       </div>
@@ -169,7 +169,7 @@
 
       <div class="lesen">
         <h2 id="api-sicherheit" data-kurz="Sicherheit der Schnittstelle">Sicherheit der Schnittstelle</h2>
-        <p>Jeder Endpunkt ist aus dem Internet erreichbar. Darum muss der Server jede Anfrage selbst prüfen und darf der App nichts glauben. Besonders heikel sind diese Punkte. Seit der Sicherheitsprüfung vom 22. November 2026 löst der Server sie so:</p>
+        <p>Jeder Endpunkt ist aus dem Internet erreichbar, der Server muss also jede Anfrage selbst prüfen und darf der App nichts glauben. So löst er seit der Sicherheitsprüfung vom 22. November 2026 die heikelsten Punkte:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -184,14 +184,14 @@
       </div>
       <div class="lesen">
         <h2 id="radius" data-kurz="Der Reichweiten-Alarm">Der Reichweiten-Alarm</h2>
-        <p>Verlässt ein Kind den eingestellten Radius, soll nur die Person vibrieren, die aufpasst. Heute ruft die App dafür die Gruppe mit dem eigenen Chip. Der Server lässt genau den Chip vibrieren, den die App nennt, also den eigenen. Gerechnet wird aber weiter nur bei offener App.</p>
-        <p>Unser Vorschlag: Der Server prüft den Abstand selbst und ruft nur den Chip der aufpassenden Person. Das geht ohne neuen Funkbefehl, denn es vibriert wie ein normaler Gruppenruf. Die App muss dem Server nur Radius und Aufpasser mitteilen, dafür fehlt noch ein Endpunkt. Wie Eltern den Radius eingeben, bleibt Sache von Tobias.</p>
+        <p>Verlässt ein Kind den eingestellten Radius, soll nur die Person vibrieren, die aufpasst. Heute ruft die App dafür die Gruppe mit dem eigenen Chip, und der Server lässt genau diesen Chip vibrieren. Gerechnet wird aber nur bei offener App.</p>
+        <p>Wir schlagen vor, dass der Server den Abstand selbst prüft und nur den Chip der aufpassenden Person ruft. Dafür braucht es keinen neuen Funkbefehl, es vibriert wie ein normaler Gruppenruf. Es fehlt nur ein Endpunkt, über den die App dem Server Radius und Aufpasser mitteilt. Wie Eltern den Radius eingeben, entscheidet Tobias.</p>
 
         <h2 id="regeln" data-kurz="Regeln fürs Team">Regeln fürs Team</h2>
         <ul>
           <li>Der Server richtet sich nach <code>api.js</code>. Änderungen daran sprechen Tobias und Lukas ab.</li>
           <li>Das Datenformat der App gilt als Vertrag. Neue Felder dürfen dazukommen, vorhandene ändern sich nur gemeinsam.</li>
-          <li>Vor dem Test wird die App einmal komplett gegen den echten Server geprüft, nicht nur gegen Beispieldaten.</li>
+          <li>Vor dem Test wird die App einmal komplett gegen den echten Server geprüft, nicht nur mit Beispieldaten.</li>
         </ul>
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>

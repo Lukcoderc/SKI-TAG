@@ -59,12 +59,12 @@
           </ul>
           <p><strong>Offen:</strong> Muss die Notruf-Kette auch bei einem Internetausfall funktionieren?</p>
         </div>
-        <p>SkiTag ist ein Mietchip für das Skigebiet. Er schickt Notrufe mit Standort an die Bergbahn und kann die eigene Gruppe rufen, ohne Handy und ohne Handynetz. Damit das klappt, braucht es ein eigenes kleines Netzwerk am Berg. Um dieses Netzwerk geht es hier.</p>
+        <p>SkiTag ist ein Mietchip für das Skigebiet. Er schickt Notrufe mit Standort an die Bergbahn und ruft die eigene Gruppe, ohne Handy und ohne Handynetz. Dafür braucht es ein eigenes kleines Netzwerk am Berg, und um das geht es in diesem Buch.</p>
       </div>
 
       <div class="lesen">
         <h2 id="system" data-kurz="Das ganze System">Das ganze System</h2>
-        <p>Bevor es um den einzelnen Notruf geht, zeigt dieses Bild alle Teile und wo sie stehen.</p>
+        <p>Alle Teile auf einen Blick, und wo sie stehen:</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Gesamtbild von SkiTag im geplanten Betrieb: Der Chip funkt per LoRa zum Gateway am Berg. Nur auf diesem Stück wird gefunkt. Das Gateway ist über Kabel mit dem Server bei KitzSki verbunden, der Server erreicht die Apps über Internet und Mobilfunk. Der Weg eines Notrufs ist hervorgehoben.">
@@ -75,7 +75,7 @@
 
       <h2 id="signalweg" data-kurz="Der Weg eines Notrufs">Der Weg eines Notrufs</h2>
       <div class="lesen">
-        <p>Ein Notruf läuft in sechs Schritten. Drück auf Start und geh Schritt für Schritt durch, oder sieh dir den ganzen Ablauf am Stück an. Bei jedem Schritt kannst du dir ansehen, was passiert, wenn dort etwas schiefgeht.</p>
+        <p>Ein Notruf läuft in sechs Schritten. Mit Start gehst du sie einzeln durch oder siehst den Ablauf am Stück. Zu jedem Schritt steht, was passiert, wenn dort etwas schiefgeht.</p>
       </div>
 
       <section class="signalweg" aria-label="Notruf Schritt für Schritt">
@@ -177,11 +177,11 @@
             <div class="schritt-inhalt">
               <div class="normal">
                 <h3>Knopf drücken</h3>
-                <p>Die verletzte Person hält den Knopf an ihrem Chip drei Sekunden lang. Ein kurzer Druck würde nur die eigene Gruppe rufen, erst das Halten löst den Notruf aus. Das geht auch für andere: Wer an einer Unfallstelle vorbeikommt, kann den eigenen Chip halten.</p>
+                <p>Die verletzte Person hält den Knopf an ihrem Chip drei Sekunden lang. Ein kurzer Druck ruft nur die eigene Gruppe. Wer an einer Unfallstelle vorbeikommt, kann auch den eigenen Chip halten.</p>
               </div>
               <div class="ausfall hinweis">
                 <h4>Wenn es ein Versehen war</h4>
-                <p>Nach dem Halten bleiben fünf Sekunden, um den Notruf abzubrechen: Ein weiterer Druck auf den Knopf genügt. So kommt ein versehentlich ausgelöster Notruf gar nicht erst bei der Bergbahn an.</p>
+                <p>Danach bleiben fünf Sekunden, um mit einem weiteren Druck abzubrechen. Ein versehentlicher Notruf kommt so gar nicht erst bei der Bergbahn an.</p>
               </div>
             </div>
           </article>
@@ -204,12 +204,12 @@
               <div class="normal">
                 <h3>Gateway leitet weiter</h3>
                 <p>An den Stationen der Bergbahn stehen die Gateways. Eines hört das Paket und schickt es über Kabel an den Server. Im Test läuft dieser Abschnitt noch über WLAN.</p>
-                <p>Lesen kann es das Paket nicht, denn es ist verschlüsselt. Es gibt nur Bytes weiter. Hören zwei Gateways dasselbe Paket, sortiert der Server das doppelte aus.</p>
+                <p>Lesen kann es das Paket nicht, es ist verschlüsselt, das Gateway gibt nur Bytes weiter. Hören zwei Gateways dasselbe Paket, sortiert der Server das doppelte aus.</p>
               </div>
               <div class="ausfall">
                 <h4>Wenn das Gateway ausfällt</h4>
                 <p>Ist das WLAN nur kurz weg, hebt das Gateway bis zu 60 Pakete auf und schickt sie nach.</p>
-                <p>Fällt es ganz aus, zeigt die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> es nach 30 Sekunden als „weg“. Das ist die Webseite des Servers für den Verleih: Dort geben Mitarbeiter den Gästen einen Chip und nehmen ihn am Abend wieder zurück. Mehr passiert bisher nicht.</p>
+                <p>Fällt es ganz aus, zeigt die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> es nach 30 Sekunden als „weg“. Das ist die Webseite des Servers für den Verleih, auf der Mitarbeiter Chips ausgeben und abends zurücknehmen. Mehr passiert bisher nicht.</p>
                 <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Ob ein anderes Gateway einspringen kann, hängt davon ab, wie weit sich ihre Reichweiten überlappen. Das ist noch nicht gemessen.</p>
               </div>
             </div>
@@ -219,7 +219,7 @@
               <div class="normal">
                 <h3>Server entscheidet</h3>
                 <p>Der Server ist die Zentrale. Er entschlüsselt und prüft das Paket und ordnet die Position einer Piste oder einem Lift zu.</p>
-                <p>Dann legt er den Notruf an und wählt den nächsten freien Mitarbeiter. Über das Internet und das Mobilfunknetz geht der Notruf an dessen App. Gateway und App führen nur aus, was der Server vorgibt.</p>
+                <p>Dann legt er den Notruf an, wählt den nächsten freien Mitarbeiter und schickt den Notruf über Internet und Mobilfunk an dessen App. Gateway und App führen nur aus, was der Server vorgibt.</p>
               </div>
               <div class="ausfall">
                 <h4>Wenn Server oder Netzverbindung ausfallen</h4>
@@ -261,7 +261,7 @@
 
       <div class="lesen">
         <h2 id="was-laeuft" data-kurz="Was über das Netz läuft">Was über das Netz läuft</h2>
-        <p>Der Notruf ist der wichtigste Fall, aber nicht der einzige. Am Chip gibt es nur einen Knopf. Das Netz muss drei Dinge transportieren:</p>
+        <p>Am Chip gibt es nur einen Knopf, und neben dem Notruf muss das Netz noch mehr transportieren, insgesamt drei Dinge:</p>
       </div>
       <div class="tabelle">
         <table>
@@ -292,7 +292,7 @@
         <p class="nach-tabelle">Seit Dezember 2026 schreibt Lukas auch die Firmware des Chips, Maximilian baut die Hardware dazu. An zwei Stellen arbeiten die Bereiche eng zusammen: bei Pins, Akku und Funkmodul des Chips mit Maximilian und bei der Schnittstelle zur App mit Tobias. Die Schnittstelle bekommt ein eigenes Kapitel.</p>
 
         <h2 id="stand" data-kurz="Was feststeht und was nicht">Was feststeht und was nicht</h2>
-        <p>Am Berg wurde noch nichts gemessen, und Gateways und Server liefen noch nie auf echter Hardware. Darum trennt dieses Buch genau, wie sicher eine Aussage ist.</p>
+        <p>Am Berg wurde noch nichts gemessen, Gateways und Server liefen noch nie auf echter Hardware. Darum steht bei jeder Aussage, wie sicher sie ist.</p>
       </div>
       <div class="status">
           <div>
@@ -346,10 +346,10 @@
           <li><strong>Test-Bauplan:</strong> die Anleitung des Teams für den Aufbau des Tests. Sie liegt diesem Buch nicht vor.</li>
           <li><strong>Pitch-Präsentation:</strong> die interne Vorstellung des Projekts mit 21 Folien.</li>
         </ul>
-        <p>Dazu kommt der Code selbst. Er liegt in einem privaten Repository des Teams, weil dort Einstellungen für echte Geräte stehen. Dieses Buch beschreibt ihn, zeigt ihn aber nicht. Das erste Test-Paket vom Oktober 2026 ist überholt.</p>
+        <p>Dazu kommt der Code selbst. Er liegt in einem privaten Repository des Teams, weil dort Einstellungen für echte Geräte stehen, und wird hier nur beschrieben. Das erste Test-Paket vom Oktober 2026 ist überholt.</p>
 
         <h2 id="aufbau" data-kurz="Wie das Buch aufgebaut ist">Wie das Buch aufgebaut ist</h2>
-        <p>Das Buch folgt dem Weg des Signals. Jedes Kapitel setzt nur voraus, was davor steht, und nennt am Anfang, worauf es aufbaut. Verweise nach vorn zeigen nur, wo ein Thema später vertieft wird. Zum Verstehen braucht man sie nicht.</p>
+        <p>Das Buch folgt dem Weg des Signals. Jedes Kapitel setzt nur voraus, was davor steht, und nennt oben, worauf es aufbaut. Verweise nach vorn zeigen nur, wo ein Thema vertieft wird.</p>
         <ul>
           <li><strong>Grundlagen:</strong> Worum es geht und was das Netz können muss.</li>
           <li><strong>Funk:</strong> Wie Chip und Gateway miteinander sprechen, in beide Richtungen.</li>

@@ -49,7 +49,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Bis hier ist vieles Plan und Rechnung. Geprüft wird der ganze Weg in zwei Schritten: Zuerst im Testgelände am NAS, wo die echte Software von Chip, Gateway, Server, Automat und App zusammenläuft und nur der Funk nachgestellt ist. Danach in der Schule, mit echtem Chip, echtem Gateway und echtem Funk. Dieses Kapitel sagt, was dafür steht, was es kostet und wie der Test abläuft.</p>
+        <p class="einstieg">Bis hier ist vieles Plan und Rechnung. Geprüft wird der ganze Weg in zwei Schritten: zuerst im Testgelände am NAS, wo die echte Software von Chip, Gateway, Server, Automat und App zusammenläuft und nur der Funk nachgestellt ist, danach in der Schule mit echtem Chip, echtem Gateway und echtem Funk. Hier steht, was dafür steht, was es kostet und wie der Test abläuft.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -59,7 +59,7 @@
           </ul>
           <p><strong>Offen:</strong> Kein Teil lief bisher auf echter Hardware oder über echten Funk.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Software für Chip, Gateway, Server und Automat schreibt Lukas, die App Tobias, die Hardware des Chips baut Maximilian. Der Code liegt in privaten Repositorys, Schlüssel und Passwörter nie in einem Repository. Diese Anleitung beschreibt den Stand vom 9. Dezember 2026.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Die Software für Chip, Gateway, Server und Automat schreibt Lukas, die App Tobias, die Hardware des Chips baut Maximilian. Der Code liegt in privaten Repositorys, Schlüssel und Passwörter in keinem. Die Anleitung beschreibt den Stand vom 9. Dezember 2026.</p>
 
         <h2 id="aufbau" data-kurz="Der Aufbau">Der Aufbau</h2>
         <p>Beim Schultest stehen alle Geräte im selben Raum oder im selben Gebäude:</p>
@@ -78,7 +78,7 @@
       </figure>
       <div class="lesen">
         <h2 id="testgelaende" data-kurz="Das Testgelände">Das Testgelände am NAS</h2>
-        <p>Bevor es echte Chips gibt, läuft der ganze Weg schon am NAS. Eine Startseite mit Passwort führt zu vier Teilen, alle an einer Adresse:</p>
+        <p>Schon bevor es echte Chips gibt, läuft der ganze Weg am NAS. Eine Startseite mit Passwort führt zu vier Teilen, alle unter einer Adresse:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -92,14 +92,14 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Die echte Firmware ist der wichtigste Teil. Für den Chip gibt es keinen Emulator: Das Funkmodul RAK3172 läuft mit dem geschlossenen Paket RUI3, und QEMU kann den Funkchip nicht nachbilden. Darum werden dieselben Quelltexte für Linux übersetzt, und nur die Hardware wird ersetzt. Knopf, LED und Motor werden zu Zeilen auf einem Kanal, der Flash zu einer Datei, GPS zu echten NMEA-Sätzen aus der Position auf der Karte. Notruf-Ablauf, Abbruch-Zeit, Zähler, Verschlüsselung, Wiederholungen, Puffer und Watchdog sind der Code, der später auf die Geräte kommt.</p>
-        <p>Den Funk dazwischen spielt ein Programm namens Funkluft. Es rechnet die Sendezeit nach der Semtech-Formel aus <a href="kapitel-05.html">Kapitel 5</a>, die Signalstärke aus der Entfernung zum Gateway (−40 dBm minus 20 × log₁₀ der Entfernung in Metern), lässt Pakete unter −129 dBm verschwinden und zwei gleichzeitige Pakete kollidieren, wenn sie weniger als 6 dB auseinanderliegen.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das ist ein Modell, keine Messung. Das Testgelände zeigt, dass Chip, Gateway, Server, Automat und App dieselbe Sprache sprechen und dass die Abläufe stimmen. Es zeigt nicht, dass die Firmware mit dem echten RUI3 übersetzt, dass Funk, GPS und Akku am Gerät so reagieren und dass die Zeiten auf dem echten Chip gleich sind. Dafür braucht es den Schultest.</p>
-        <p>Die App von Tobias läuft außerdem auf GitHub Pages in einer gemischten Form: Die Test-Codes aus der Vorführung zeigen Beispieldaten, jeder andere Code meldet sich am Server im Testgelände an.</p>
+        <p class="nach-tabelle">Am wichtigsten ist die echte Firmware. Einen Emulator für den Chip gibt es nicht, weil das Funkmodul RAK3172 mit dem geschlossenen Paket RUI3 läuft und QEMU den Funkchip nicht nachbilden kann. Darum werden dieselben Quelltexte für Linux übersetzt, und nur die Hardware wird ersetzt: Knopf, LED und Motor werden zu Zeilen auf einem Kanal, der Flash zu einer Datei, GPS zu echten NMEA-Sätzen aus der Position auf der Karte. Notruf-Ablauf, Abbruch-Zeit, Zähler, Verschlüsselung, Wiederholungen, Puffer und Watchdog sind derselbe Code, der später auf die Geräte kommt.</p>
+        <p>Den Funk dazwischen spielt ein Programm namens Funkluft. Es rechnet die Sendezeit nach der Semtech-Formel aus <a href="kapitel-05.html">Kapitel 5</a> und die Signalstärke aus der Entfernung zum Gateway (−40 dBm minus 20 × log₁₀ der Entfernung in Metern). Pakete unter −129 dBm verschwinden, und zwei gleichzeitige Pakete kollidieren, wenn sie weniger als 6 dB auseinanderliegen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das ist ein Modell. Das Testgelände zeigt, dass Chip, Gateway, Server, Automat und App dieselbe Sprache sprechen und die Abläufe stimmen. Ob die Firmware mit dem echten RUI3 übersetzt, wie Funk, GPS und Akku am Gerät reagieren und ob die Zeiten auf dem echten Chip gleich sind, zeigt erst der Schultest.</p>
+        <p>Die App von Tobias läuft außerdem auf GitHub Pages in gemischter Form: Die Test-Codes aus der Vorführung zeigen Beispieldaten, jeder andere Code meldet sich am Server im Testgelände an.</p>
 
         <h2 id="gateway" data-kurz="Welches Gateway">Welches Gateway wir brauchen</h2>
-        <p><strong>Wir brauchen einen Heltec WiFi LoRa 32 V3 für 868 MHz, mit der beigelegten Antenne.</strong> Das ist das Gateway aus <a href="kapitel-07.html">Kapitel 7</a>. Die Gateway-Software ist genau für dieses Board geschrieben, nicht für V4. Eines reicht. Beim Test am Berg stehen dann zwei davon, für den Betrieb kommen gekaufte Geräte.</p>
-        <p>Ohne Gateway geht es nicht: Leuchtdiode und Vibrieren zeigen nur, dass die Software des Chips läuft. Ob er wirklich funkt, zeigt nur ein Gerät, das sein Paket empfängt.</p>
+        <p><strong>Wir brauchen einen Heltec WiFi LoRa 32 V3 für 868 MHz mit der beigelegten Antenne.</strong> Das ist das Gateway aus <a href="kapitel-07.html">Kapitel 7</a>, und die Gateway-Software ist genau für dieses Board geschrieben, nicht für V4. Eines reicht. Beim Test am Berg stehen zwei davon, für den Betrieb kommen gekaufte Geräte.</p>
+        <p>Ohne Gateway geht es nicht. Leuchtdiode und Vibrieren zeigen nur, dass die Software des Chips läuft. Ob er wirklich funkt, sieht man erst an einem Gerät, das sein Paket empfängt.</p>
         <p>Günstigere Alternativen lohnen sich nicht:</p>
       </div>
       <div class="tabelle">
@@ -113,9 +113,9 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Der Heltec reicht für den Test, weil alle Chips auf einer Frequenz mit <a href="kapitel-anhang.html#g-sf9">SF9</a> senden. Sein Funkchip hört nur einen Kanal. Ob für hunderte Chips gekaufte Gateways nötig sind, ist offen, siehe <a href="kapitel-19.html#lorawan">Kapitel 19</a>.</p>
+        <p class="nach-tabelle">Für den Test reicht der Heltec, weil alle Chips auf einer Frequenz mit <a href="kapitel-anhang.html#g-sf9">SF9</a> senden und sein Funkchip nur einen Kanal hört. Ob für hunderte Chips gekaufte Gateways nötig sind, ist offen, siehe <a href="kapitel-19.html#lorawan">Kapitel 19</a>.</p>
         <h2 id="material" data-kurz="Was es kostet">Was es kostet</h2>
-        <p>Für den Schultest kostet nur der Heltec Geld, rund 21 €. NAS, Laptop, Kabel und Software sind vorhanden. Die ganze Liste steht in <a href="kapitel-22.html#schultest">Kapitel 22</a>.</p>
+        <p>Für den Schultest kostet nur der Heltec Geld, rund 21 €. NAS, Laptop, Kabel und Software sind da. Die ganze Liste steht in <a href="kapitel-22.html#schultest">Kapitel 22</a>.</p>
 
         <h2 id="nas" data-kurz="Das NAS als Server">Das NAS als Server</h2>
         <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Für alle Tests läuft der Server auf einem NAS des Teams, in Docker. Am Berg bleibt es beim eigenen Server bei der KitzSki-IT. So ist das NAS aufgestellt:</p>
@@ -125,7 +125,7 @@
           <li><strong>Nur HTTPS:</strong> Der Server nimmt kein unverschlüsseltes HTTP an, auch nicht im eigenen Netz. Das Gateway verlangt ohnehin ein gültiges Zertifikat.</li>
           <li><strong>Update mit Sicherung:</strong> Ein Skript bringt eine neue Fassung aufs NAS. Es hält den Server an, sichert Einstellungen und Daten, kopiert Server, Automat, App und Firmware, baut neu und wartet, bis der Server gesund ist. Ein zweiter Aufruf holt die Sicherung zurück.</li>
         </ul>
-        <p>Funnel erlaubt nur die Ports 443, 8443 und 10000, und alle drei sind am NAS belegt. Auf 10000 liegt eine Testkopie der Website. Ein weiterer öffentlicher Dienst braucht also einen Weg über einen der vorhandenen Ports. Im eigenen Netz löst ein Pi-hole am NAS den Namen <code>skitag.at</code> auf die Testkopie der Website auf. Das Feedback-Formular der Website läuft nicht über das NAS, sondern über einen eigenen kleinen Dienst bei Cloudflare.</p>
+        <p>Funnel erlaubt nur die Ports 443, 8443 und 10000, und alle drei sind am NAS belegt, auf 10000 liegt eine Testkopie der Website. Ein weiterer öffentlicher Dienst muss also über einen der vorhandenen Ports laufen. Im eigenen Netz löst ein Pi-hole am NAS den Namen <code>skitag.at</code> auf diese Testkopie auf. Das Feedback-Formular der Website läuft über einen eigenen kleinen Dienst bei Cloudflare und braucht das NAS nicht.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Mit echtem Gateway ist der Weg über Funnel noch nicht ausprobiert. Die Zertifikatskette hat Lukas am PC geprüft, am Heltec noch nicht.</p>
 
         <h2 id="ablauf" data-kurz="So läuft der Test">So läuft der Schultest</h2>
@@ -138,7 +138,7 @@
         <pre class="befehl"><code>cd server
 node tools/test.js
 bash tools/aufs-nas.sh</code></pre>
-        <p>Der Selbsttest braucht nichts außer Node.js 22. Danach zeigt die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> alle Chips mit Akku und Funk. Das Testgelände wird für den Schultest nicht abgeschaltet, echte und nachgespielte Chips haben aber getrennte Nummern.</p>
+        <p>Der Selbsttest braucht nur Node.js 22. Danach zeigt die <a href="kapitel-anhang.html#g-ausgabe-seite">Ausgabe-Seite</a> alle Chips mit Akku und Funk. Das Testgelände läuft während des Schultests weiter, echte und nachgespielte Chips haben getrennte Nummern.</p>
 
         <h3>3. Gateway einrichten</h3>
         <ol>
@@ -157,7 +157,7 @@ bash tools/aufs-nas.sh</code></pre>
         </ol>
 
         <h3>5. App verbinden</h3>
-        <p>Der Chip wird auf der Ausgabe-Seite oder am Automaten im Testgelände ausgegeben. Mit dem Code vom Beleg meldet man sich in der App an. Halte die App offen und das Display an, denn von selbst alarmiert sie nicht, siehe <a href="kapitel-14.html#alarm">Kapitel 14</a>.</p>
+        <p>Der Chip wird auf der Ausgabe-Seite oder am Automaten im Testgelände ausgegeben, mit dem Code vom Beleg meldet man sich in der App an. Halte die App offen und das Display an, weil sie von selbst nicht alarmiert, siehe <a href="kapitel-14.html#alarm">Kapitel 14</a>.</p>
 
         <h3>6. Chip einschalten und testen</h3>
         <p>Leg den Muster-Chip ans Fenster, damit er GPS bekommt, und prüfe dann der Reihe nach. Im Testgelände laufen dieselben Schritte schon mit nachgestelltem Funk:</p>
@@ -180,7 +180,7 @@ bash tools/aufs-nas.sh</code></pre>
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><strong>Das ist ein Prüf-Notruf.</strong> Er geht nur an eingeweihte Personen, nie an die Rettung. Ein Schulgebäude ist außerdem kein Berg: Der Test zeigt, ob alles zusammenspielt, aber wenig über die Reichweite im Gelände, siehe <a href="kapitel-08.html">Kapitel 8</a>. Den Test am Berg beschreibt <a href="kapitel-18.html">Kapitel 18</a>.</p>
+        <p class="nach-tabelle"><strong>Das ist ein Prüf-Notruf.</strong> Er geht nur an eingeweihte Personen, nie an die Rettung. Ein Schulgebäude ist kein Berg: Der Test zeigt, ob alles zusammenspielt, sagt aber wenig über die Reichweite im Gelände, siehe <a href="kapitel-08.html">Kapitel 8</a>. Den Test am Berg beschreibt <a href="kapitel-18.html">Kapitel 18</a>.</p>
         <h2 id="stolpersteine" data-kurz="Stolpersteine">Stolpersteine</h2>
       </div>
       <div class="tabelle">
@@ -236,7 +236,7 @@ bash tools/aufs-nas.sh</code></pre>
       </section>
 
       <div class="lesen">
-        <p class="nach-tabelle">Der Server speichert Positionen und ein Funk-Protokoll. Löscht beides nach dem Test, und holt euch das Einverständnis aller, die einen Chip tragen. Mitmachen darf nur, wer mindestens 14 ist und selbst einwilligt. Die Verschlüsselung gilt nicht als sicher, siehe die Grenzen in <a href="kapitel-15.html#siphash">Kapitel 15</a>.</p>
+        <p class="nach-tabelle">Der Server speichert Positionen und ein Funk-Protokoll. Löscht beides nach dem Test und holt euch das Einverständnis aller, die einen Chip tragen. Mitmachen darf nur, wer mindestens 14 ist und selbst einwilligt. Die Verschlüsselung gilt nicht als sicher, siehe die Grenzen in <a href="kapitel-15.html#siphash">Kapitel 15</a>.</p>
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
