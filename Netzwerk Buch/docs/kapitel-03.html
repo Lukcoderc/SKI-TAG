@@ -50,7 +50,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Der Chip hat kein Handynetz, nur einen kleinen Akku, und das nächste Gateway kann Kilometer entfernt sein. LoRa ist für genau so eine Lage gebaut: wenige Daten, sehr weit, mit wenig Strom. Dieses Kapitel erklärt, wie das geht, wo die Grenzen liegen und was die Alternativen wären.</p>
+        <p class="einstieg">Der Chip hat kein Handynetz und nur einen kleinen Akku, das nächste Gateway kann Kilometer entfernt sein. Für so eine Lage ist LoRa gebaut: wenige Daten, sehr weit, mit wenig Strom. Hier steht, wie das funktioniert, wo die Grenzen liegen und welche Alternativen es gäbe.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -60,17 +60,17 @@
           </ul>
           <p><strong>Offen:</strong> Bleibt es am Berg beim eigenen Protokoll, oder kommt LoRaWAN?</p>
         </div>
-        <p>Dass SkiTag LoRa nutzt, steht fest. Die Prüfung hier zeigt, warum das sinnvoll ist. Offen ist noch, wie das Funknetz für den echten Betrieb aussehen soll.</p>
+        <p>Dass SkiTag LoRa nutzt, steht fest, und die Prüfung hier zeigt, warum. Offen ist, wie das Funknetz im echten Betrieb aussieht.</p>
       </div>
 
       <div class="lesen">
         <h2 id="was-ist-lora" data-kurz="Was LoRa macht">Was LoRa macht</h2>
-        <p>LoRa steht für Long Range und ist eine Funktechnik der Firma Semtech. Sie sendet keine festen Töne, sondern <a href="kapitel-anhang.html#g-chirp">Chirps</a>: Die Frequenz läuft innerhalb des Kanals gleichmäßig von unten nach oben, wie ein Pfeifton, der ansteigt. Die Daten stecken darin, an welcher Stelle ein Chirp beginnt.</p>
+        <p>LoRa steht für Long Range und ist eine Funktechnik der Firma Semtech. Sie sendet <a href="kapitel-anhang.html#g-chirp">Chirps</a>: Die Frequenz läuft innerhalb des Kanals gleichmäßig von unten nach oben, wie ein ansteigender Pfeifton. Die Daten stecken darin, an welcher Stelle ein Chirp beginnt.</p>
         <p>Der Empfänger kennt dieses Muster und rechnet es aus dem Rauschen heraus. Darum versteht er ein Signal, das schwächer ist als das Rauschen selbst. Bei der Einstellung von SkiTag darf es laut Datenblatt rund 12,5 dB darunter liegen, also etwa 18-mal schwächer.</p>
-        <p>Der Preis dafür ist die Geschwindigkeit. LoRa überträgt nur wenige Byte, und das auch noch langsam. Ein Paket von SkiTag ist 27 Byte groß. Für Position, Akkustand und Notruf reicht das, für ein Foto oder ein Gespräch nicht.</p>
+        <p>Dafür ist LoRa langsam und überträgt nur wenige Byte. Ein Paket von SkiTag hat 27 Byte. Für Position, Akkustand und Notruf reicht das, für ein Foto oder ein Gespräch nicht.</p>
 
         <h2 id="sf" data-kurz="Spreading Factor: Reichweite gegen Sendezeit">Spreading Factor: Reichweite gegen Sendezeit</h2>
-        <p>Der Spreading Factor (SF) legt fest, wie lang ein Chirp dauert. Ein Schritt nach oben verdoppelt die Sendezeit und holt dafür rund 2,5 dB mehr Reichweite heraus. SkiTag nutzt <a href="kapitel-anhang.html#g-sf9">SF9</a>. Schieb den Regler, um zu sehen, was andere Werte bedeuten würden.</p>
+        <p>Der Spreading Factor (SF) legt fest, wie lang ein Chirp dauert. Jede Stufe höher verdoppelt die Sendezeit und bringt rund 2,5 dB mehr Reichweite. SkiTag nutzt <a href="kapitel-anhang.html#g-sf9">SF9</a>. Mit dem Regler siehst du, was andere Werte bedeuten würden.</p>
       </div>
 
       <section class="rechner" aria-label="Rechner für den Spreading Factor">
@@ -116,7 +116,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Das steht im EU-Beschluss 2022/180 (Zeile 54), in der europäischen Empfehlung ERC/REC 70-03 in der Fassung vom Oktober 2026 und in <a href="kapitel-anhang.html#g-etsi">ETSI</a> EN 300 220-2. Österreich setzt den Eintrag laut deren Länderliste um, und die österreichische Frequenznutzungsverordnung führt das Band für Short Range Devices. Das Band ist für Funkgeräte mit kurzer Reichweite freigegeben und gehört niemandem allein, alle Nutzer teilen es sich. Statt der 10 % Sendezeit erlaubt die Regel auch ein Verfahren, das vor dem Senden den Kanal prüft. Der Bezugszeitraum der Sendezeit steht in ETSI EN 300 220-1, die wir nicht einsehen konnten. Die Übergabe rechnet je Stunde.</p>
+        <p class="nach-tabelle">Grundlage sind der EU-Beschluss 2022/180 (Zeile 54), die europäische Empfehlung ERC/REC 70-03 in der Fassung vom Oktober 2026 und <a href="kapitel-anhang.html#g-etsi">ETSI</a> EN 300 220-2. Österreich setzt den Eintrag laut deren Länderliste um, die österreichische Frequenznutzungsverordnung führt das Band für Short Range Devices. Es gehört niemandem allein, alle Nutzer teilen es sich. Statt der 10 % Sendezeit erlaubt die Regel auch ein Verfahren, das vor dem Senden den Kanal prüft. Der Bezugszeitraum der Sendezeit steht in ETSI EN 300 220-1, die wir nicht einsehen konnten. Die Übergabe rechnet je Stunde.</p>
         <p>ERP ist die abgestrahlte Leistung, bezogen auf einen Dipol: Senderleistung plus Antennengewinn in dBi, minus 2,15 dB, minus Kabelverlust. 500 mW ERP sind 27 dBm ERP, das entspricht rund 29,15 dBm EIRP. SkiTag bleibt klar unter den Grenzen des Bandes:</p>
       </div>
       <div class="tabelle">
@@ -129,13 +129,13 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Chip und Gateway senden mit 20 dBm. Jedes Kabel senkt die Leistung, auch für den Empfang. Den Gewinn der Chip-Antenne kennen wir nicht, die Grenze von 500 mW ist damit aber nicht in Reichweite. Der schnellste Notruf wird alle 4 Sekunden wiederholt.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>SkiTag nutzt diese Frequenz mit einem eigenen Protokoll, und das ist zulässig. Ein Risiko bleibt: 869,525 MHz ist in LoRaWAN-Netzen in Europa die Standardfrequenz für Antworten an Geräte. Gibt es im Gebiet ein solches Netz, teilen wir uns den Kanal. Das zeigt erst eine Messung vor Ort, mehr dazu in <a href="kapitel-19.html#lorawan">Kapitel 19</a>.</p>
+        <p class="nach-tabelle">Chip und Gateway senden mit 20 dBm, und jedes Kabel senkt die Leistung, auch beim Empfang. Den Gewinn der Chip-Antenne kennen wir nicht, an die Grenze von 500 mW kommt SkiTag damit aber nicht heran. Der schnellste Notruf wird alle 4 Sekunden wiederholt.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Ein eigenes Protokoll auf dieser Frequenz ist zulässig. Allerdings ist 869,525 MHz in europäischen LoRaWAN-Netzen die Standardfrequenz für Antworten an Geräte. Gibt es im Gebiet so ein Netz, teilen wir uns den Kanal. Das zeigt erst eine Messung vor Ort, mehr in <a href="kapitel-19.html#lorawan">Kapitel 19</a>.</p>
 
         <h2 id="reichweite" data-kurz="Wie weit LoRa kommt">Wie weit LoRa kommt</h2>
         <p>Für SkiTag sind 5 bis 15 km bei freier Sicht geschätzt. Rechnerisch passt das: Bei 20 dBm Sendeleistung und rund −129 dBm Empfindlichkeit darf das Signal auf dem Weg 149 dB verlieren. Im freien Raum gehen über 15 km nur rund 115 dB verloren.</p>
-        <p>Der Berg ist aber kein freier Raum. Eine Forschungsgruppe hat LoRa bei 868 MHz in der Bletterbach-Schlucht in Südtirol getestet, mit dem Sender am Körper. Dort kamen nach 300 Metern nur noch die Hälfte der Pakete an, bei rund 135 dB Dämpfung. Das ist weit weniger als die üblichen Kilometer, aber immer noch etwa sechsmal so weit wie ein Lawinen-Suchgerät im selben Versuch, das auf 51 Meter kam.</p>
-        <p>Die Bedingungen waren andere als bei SkiTag: eine enge Schlucht, weniger Sendeleistung und SF7. Für uns folgt daraus trotzdem etwas Wichtiges: Entscheidend ist nicht der Abstand, sondern das, was zwischen Chip und Gateway liegt. Grate, Mulden und der eigene Körper zählen mehr als jeder Kilometer. <a href="kapitel-08.html">Kapitel 8</a> geht dem nach.</p>
+        <p>Am Berg sieht das anders aus. Eine Forschungsgruppe hat LoRa bei 868 MHz in der Bletterbach-Schlucht in Südtirol getestet, mit dem Sender am Körper. Nach 300 Metern kam nur noch die Hälfte der Pakete an, bei rund 135 dB Dämpfung. Ein Lawinen-Suchgerät kam im selben Versuch auf 51 Meter, also etwa ein Sechstel davon.</p>
+        <p>Die Schlucht war eng, die Sendeleistung kleiner und der SF war 7, die Lage also anders als bei SkiTag. Trotzdem zeigt der Versuch, dass vor allem zählt, was zwischen Chip und Gateway liegt: Grate, Mulden und der eigene Körper. <a href="kapitel-08.html">Kapitel 8</a> geht dem nach.</p>
 
         <h2 id="alternativen" data-kurz="Welche Alternativen es gibt">Welche Alternativen es gibt</h2>
         <p>Geprüft wird jede Technik an den Anforderungen aus <a href="kapitel-02.html#muss">Kapitel 2</a>: kein Handy, keine SIM-Karte, Rückmeldung an den Chip und Betrieb im eigenen Gebiet.</p>
@@ -156,15 +156,15 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Lawinen-Suchgeräte und RECCO-Reflektoren fehlen in der Tabelle bewusst. Sie helfen, jemanden aus der Nähe zu finden, senden aber keinen Notruf an die Bergbahn. Sie sind eine Ergänzung und kein Ersatz.</p>
-        <p>NB-IoT und LTE-M sind die naheliegendste Frage, denn die App läuft ja auch über Mobilfunk. Der Unterschied: Die App braucht Mobilfunk nur auf dem Handy des Mitarbeiters. Der Chip muss auch dort funktionieren, wo die Person am Chip kein Netz hat, und soll ohne SIM auskommen.</p>
+        <p class="nach-tabelle">Lawinen-Suchgeräte und RECCO-Reflektoren fehlen in der Tabelle. Sie helfen, jemanden aus der Nähe zu finden, senden aber keinen Notruf an die Bergbahn, und können SkiTag darum nur ergänzen.</p>
+        <p>Bei NB-IoT und LTE-M liegt die Frage nahe, weil die App ja auch über Mobilfunk läuft. Die App braucht Mobilfunk aber nur auf dem Handy des Mitarbeiters. Der Chip muss auch dort funktionieren, wo die Person kein Netz hat, und soll ohne SIM auskommen.</p>
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">
-          <p><strong>Für den Schultest bleibt es bei LoRa direkt.</strong> Die Software ist dafür gebaut, 5 Chips brauchen kein großes Netz, und es entstehen keine laufenden Kosten. Auch beim Test am Berg arbeiten zwei Heltec V3 mit LoRa direkt. Ob im Betrieb unser eigenes Protokoll bleibt oder LoRaWAN zum Einsatz kommt, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
-          <p><strong>Für den Betrieb ist LoRaWAN der erste Kandidat, aber nicht entschieden.</strong> Es löst das Problem mit vielen Chips und Kanälen. Dafür müsste geklärt werden, ob Notrufe in einem Netz ohne feste Zeitfenster schnell und sicher genug ankommen.</p>
+          <p>Für den Schultest bleibt es bei LoRa direkt. Die Software ist dafür gebaut, 5 Chips brauchen kein großes Netz, und es entstehen keine laufenden Kosten. Auch beim Test am Berg arbeiten zwei Heltec V3 mit LoRa direkt. Ob im Betrieb unser eigenes Protokoll bleibt oder LoRaWAN kommt, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
+          <p>Für den Betrieb ist LoRaWAN der erste Kandidat, entschieden ist das nicht. Es löst das Problem mit vielen Chips und Kanälen. Zu klären wäre, ob Notrufe in einem Netz ohne feste Zeitfenster schnell und sicher genug ankommen.</p>
         </div>
-        <p class="nach-tabelle">Beides sind Empfehlungen dieses Kapitels. Was das für die Kapazität bedeutet, rechnet <a href="kapitel-05.html#lorawan-preis">Kapitel 5</a> durch. Die Entscheidung für den Betrieb fällt in Kapitel 19, wenn die Messungen vorliegen.</p>
+        <p class="nach-tabelle">Beides sind Empfehlungen. Was das für die Kapazität bedeutet, rechnet <a href="kapitel-05.html#lorawan-preis">Kapitel 5</a> durch. Entschieden wird in Kapitel 19, wenn die Messungen vorliegen.</p>
 
         <h2 id="quellen" data-kurz="Quellen">Quellen</h2>
         <ul class="quellen">

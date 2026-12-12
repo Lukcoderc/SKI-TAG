@@ -49,7 +49,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Damit Chip und Server sich verstehen, müssen beide dieselbe Sprache sprechen: wie ein Paket aufgebaut ist, wann gesendet werden darf und wie man erkennt, dass eine Nachricht echt ist. Diese Sprache heißt Funkprotokoll.</p>
+        <p class="einstieg">Chip und Server müssen sich einig sein, wie ein Paket aufgebaut ist, wann gesendet werden darf und woran man eine echte Nachricht erkennt. Diese Regeln heißen Funkprotokoll.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -59,8 +59,8 @@
           </ul>
           <p><strong>Offen:</strong> Für 5 Chips reicht das Protokoll, für hunderte Chips nicht.</p>
         </div>
-        <p>SkiTag nutzt heute LoRa direkt und kein <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>. Das Protokoll ist also selbst gebaut. Seit Dezember 2026 schreibt Lukas beide Seiten, die Firmware des Chips und den Server. Die Regel dazu ist einfach: Es gibt nur eine Wahrheit, nämlich <code>proto.h</code> im Chip und <code>proto.js</code> im Server. Ändert jemand etwas daran, ändern beide gleichzeitig. Das gilt für den Schultest und den Test am Berg, beide mit dem Heltec. Ob das Protokoll im Betrieb mit gekauften Gateways läuft, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
-        <p>Grundlage war die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober. Heute gilt der Code: Ein Abgleich-Test lässt Chip und Server dieselben Pakete bauen und vergleicht sie Byte für Byte, zuletzt mit 76 von 76 Treffern. Im Testgelände spricht die echte Chip-Firmware mit dem echten Server, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Über echten Funk lief das Protokoll noch nie.</p>
+        <p>SkiTag nutzt heute LoRa direkt und kein <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a>, das Protokoll ist also selbst gebaut. Lukas schreibt seit Dezember 2026 beide Seiten, die Firmware des Chips und den Server. Maßgeblich sind nur <code>proto.h</code> im Chip und <code>proto.js</code> im Server, und eine Änderung geht immer in beide gleichzeitig. Das gilt für den Schultest und den Test am Berg, beide mit dem Heltec. Ob das Protokoll im Betrieb mit gekauften Gateways läuft, ist offen, siehe <a href="kapitel-07.html">Kapitel 7</a>.</p>
+        <p>Ausgangspunkt war die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> vom 29. Oktober, heute gilt der Code. Ein Abgleich-Test lässt Chip und Server dieselben Pakete bauen und vergleicht sie Byte für Byte, zuletzt mit 76 von 76 Treffern. Im Testgelände spricht die echte Chip-Firmware mit dem echten Server, siehe <a href="kapitel-17.html#testgelaende">Kapitel 17</a>. Über echten Funk lief das Protokoll noch nie.</p>
 
         <h2 id="einstellungen" data-kurz="Die Funkeinstellungen">Die Funkeinstellungen</h2>
         <p>Chip und Gateway müssen exakt gleich eingestellt sein, sonst hören sie einander nicht. Warum diese Werte gewählt sind, steht in <a href="kapitel-03.html#sf">Kapitel 3</a>.</p>
@@ -82,7 +82,7 @@
         <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg><code>proto.h</code> im Chip und <code>proto.js</code> im Server passen zu diesem Kapitel und sind gegeneinander geprüft, am PC, nicht über Funk, siehe <a href="kapitel-anhang.html#nachweis">Was geprüft ist</a>.</p>
 
         <h2 id="pakete" data-kurz="Wie ein Paket aussieht">Wie ein Paket aussieht</h2>
-        <p>Es gibt drei Arten von Paketen. Der Uplink geht vom Chip zum Server und ist 27 Byte groß. Fährt der Chip, schickt er seine Positionsmeldung als Uplink mit Strecke, 45 Byte groß. Der <a href="kapitel-anhang.html#g-downlink">Downlink</a> geht vom Server zu den Chips und ist höchstens 34 Byte groß. Klick auf ein Feld, um zu sehen, was darin steht.</p>
+        <p>Es gibt drei Arten von Paketen. Der Uplink geht vom Chip zum Server und hat 27 Byte. Fährt der Chip, schickt er seine Positionsmeldung als Uplink mit Strecke, mit 45 Byte. Der <a href="kapitel-anhang.html#g-downlink">Downlink</a> geht vom Server zu den Chips und hat höchstens 34 Byte. Ein Klick auf ein Feld zeigt, was darin steht.</p>
       </div>
 
       <section class="bauplan" aria-label="Bauplan der Funkpakete">
@@ -113,13 +113,14 @@
       <div class="lesen">
         <p class="nach-tabelle">Das Gateway kann den Inhalt nicht lesen. Es prüft nur Kennung und Länge und reicht das Paket als Bytes weiter. Entschlüsselt wird erst im Server.</p>
         <h3 id="strecke">Uplink mit Strecke</h3>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Alle 20 Sekunden eine Position heißt bei 30 bis 60 km/h 170 bis 330 Meter zwischen zwei Punkten. Im Tagesbericht der App werden Kurven so zu geraden Strichen. Darum merkt sich der Chip seit dem 10. Dezember 2026 jede GPS-Position der letzten 24 Sekunden und schickt mit der Positionsmeldung 9 Zwischenpunkte mit: P1 liegt 2 Sekunden vor der Position im Paket, P9 18 Sekunden davor. Das GPS ist ohnehin dauernd an, das Sammeln kostet keinen Strom. Der Vorschlag kam von Maximilian.</p>
-        <p>Jeder Zwischenpunkt ist 2 Byte groß: der Schritt nach Norden und nach Osten in Hunderttausendstel Grad, rund 1,1 Meter nach Norden und 0,75 Meter nach Osten. Ein Schritt reicht bis ±127, also rund 140 Meter in 2 Sekunden. Der Chip rechnet jeden Schritt vom schon gerundeten vorigen Punkt aus, genau so, wie der Server zurückrechnet. So summieren sich Rundungsfehler nicht auf, jeder Punkt liegt höchstens einen halben Schritt daneben. Fehlt ein Punkt oder ist ein Sprung größer, steht dort −128, und der nächste Punkt rechnet vom letzten vorhandenen aus. Die Höhe kommt nur mit der Position im Paket, also alle 20 Sekunden. Der Server legt jeden Punkt mit der Empfangszeit minus 2 Sekunden mal seiner Nummer in die Spur.</p>
-        <p>Das kurze Paket bleibt, wenn der Chip steht (Liftschlange, Hütte), keinen GPS-Fix hat oder in der Ladebox ist, und für alle Ereignisse: Gruppenruf, Notruf und Start bleiben 27 Byte groß. Ein kürzeres Paket kommt eher durch, und ein Notruf soll nicht wegen der Strecke länger werden.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Bei einer Position alle 20 Sekunden liegen bei 30 bis 60 km/h 170 bis 330 Meter zwischen zwei Punkten, und im Tagesbericht der App werden Kurven zu geraden Strichen. Seit dem 10. Dezember 2026 merkt sich der Chip darum jede GPS-Position der letzten 24 Sekunden und schickt mit der Positionsmeldung 9 Zwischenpunkte mit: P1 liegt 2 Sekunden vor der Position im Paket, P9 18 Sekunden davor. Das GPS ist sowieso dauernd an, das Sammeln kostet keinen Strom. Die Idee kam von Maximilian.</p>
+        <p>Jeder Zwischenpunkt hat 2 Byte: den Schritt nach Norden und nach Osten in Hunderttausendstel Grad, rund 1,1 Meter nach Norden und 0,75 Meter nach Osten. Ein Schritt reicht bis ±127, also rund 140 Meter in 2 Sekunden. Fehlt ein Punkt oder ist ein Sprung größer, steht dort −128, und der nächste Punkt rechnet vom letzten vorhandenen aus.</p>
+        <p>Der Chip rechnet jeden Schritt vom schon gerundeten vorigen Punkt aus, so wie der Server zurückrechnet. Rundungsfehler summieren sich deshalb nicht, jeder Punkt liegt höchstens einen halben Schritt daneben. Die Höhe kommt nur mit der Position im Paket, also alle 20 Sekunden. Der Server legt jeden Punkt mit der Empfangszeit minus 2 Sekunden mal seiner Nummer in die Spur.</p>
+        <p>Das kurze Paket bleibt, wenn der Chip steht (Liftschlange, Hütte), keinen GPS-Fix hat oder in der Ladebox liegt, und für alle Ereignisse: Gruppenruf, Notruf und Start haben weiter 27 Byte. Kürzere Pakete kommen eher durch, und ein Notruf soll wegen der Strecke nicht länger werden.</p>
         <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Das kostet Funkzeit: 308 statt 226 Millisekunden je Positionsmeldung in Fahrt. Die Sendezeit des Chips steigt von rund 1,1 auf rund 1,5 %, erlaubt sind 10 %, siehe <a href="kapitel-03.html#frequenz">Kapitel 3</a>. Der Akku hält rund 10 Minuten weniger. In einen Takt von 20 Sekunden passen ideal statt 88 nur noch 64 Pakete, im Stand werden die Pakete wieder kurz. Was das für viele Chips heißt, rechnet <a href="kapitel-05.html#fenster">Kapitel 5</a>.</p>
 
         <h2 id="zeitfenster" data-kurz="Wann gesendet wird">Wann gesendet wird</h2>
-        <p>Alle Chips teilen sich einen Kanal. Sendeten zwei gleichzeitig, wäre oft keines der Pakete lesbar. Darum hat jeder Chip sein eigenes Zeitfenster von 4 Sekunden in einem Takt von 20 Sekunden. Die Uhrzeit dafür kommt vom GPS.</p>
+        <p>Alle Chips teilen sich einen Kanal. Senden zwei gleichzeitig, ist oft keines der Pakete lesbar. Jeder Chip hat deshalb sein eigenes Zeitfenster von 4 Sekunden in einem Takt von 20 Sekunden, die Uhrzeit dafür kommt vom GPS.</p>
       </div>
       <figure class="zeit-bild">
         <svg viewBox="0 0 640 214" role="img" aria-label="Takt von 20 Sekunden mit fünf Zeitfenstern von je 4 Sekunden. Im Fenster von Chip 3 sendet der Chip 226 Millisekunden lang, die Antwort kommt innerhalb von 1,4 Sekunden.">
@@ -139,7 +140,7 @@
       </figure>
       <div class="lesen">
         <p class="nach-tabelle">Ohne GPS-Zeit sendet der Chip alle 20 Sekunden plus 0 bis 3 Sekunden Zufall, in der <a href="kapitel-anhang.html#g-ladebox">Ladebox</a> nur alle 60 Sekunden. Ereignisse warten nicht auf ihr Fenster: Ein Notruf geht sofort raus und wird wiederholt, bis der Server bestätigt.</p>
-        <p>Der Server schickt einem Chip nur direkt nach einem Paket genau dieses Chips etwas zurück. Das Paket darf dabei höchstens 1 Sekunde alt sein, und das Gateway sendet die Antwort nur, wenn seit dem Empfang höchstens 1,4 Sekunden vergangen sind. So landet die Antwort noch im Fenster des Chips. Die Folge: Ein Gruppenruf kann bis zu 20 Sekunden brauchen.</p>
+        <p>Der Server antwortet einem Chip nur direkt nach einem Paket genau dieses Chips. Das Paket darf höchstens 1 Sekunde alt sein, und das Gateway sendet die Antwort nur, wenn seit dem Empfang höchstens 1,4 Sekunden vergangen sind. So landet sie noch im Fenster des Chips. Ein Gruppenruf kann deshalb bis zu 20 Sekunden brauchen.</p>
 
         <h2 id="wortschatz" data-kurz="Ereignisse und Befehle">Ereignisse und Befehle</h2>
         <p>Der Wortschatz ist klein. Neue Einträge kommen nur in <code>proto.h</code> und <code>proto.js</code> zugleich dazu, die Nummern 2, 4 und 5 bei den Ereignissen und 3 und 4 bei den Befehlen sind noch frei.</p>
@@ -164,9 +165,9 @@
         <p>Der Server versucht einen Gruppenruf bis zu sechsmal, Meldungen zum Notruf so lange, bis der Chip sie quittiert. Ob ein Befehl ankam, sieht er am letzten Byte im Uplink: Dort meldet der Chip den Zähler seines letzten Downlinks. Hören zwei Gateways dasselbe Paket, verwirft der Server das Duplikat an seinem Zähler. Was Empfangsbestätigung (ACK) und die Meldungen an den Chip (HELP) genau bedeuten, legt <a href="kapitel-13.html#stufen">Kapitel 13</a> fest.</p>
 
         <h2 id="schutz" data-kurz="Wie Pakete geschützt sind">Wie Pakete geschützt sind</h2>
-        <p>Der Inhalt jedes Pakets ist verschlüsselt, und jedes Paket trägt einen Prüfwert, beides mit einem Schlüssel von 128 Bit. Seit dem 22. November 2026 hat jeder Chip seinen eigenen, abgeleitet aus einem Hauptschlüssel, den nur der Server kennt. Grundlage ist SipHash-2-4. SipHash selbst verschlüsselt aber nichts: Es ist eine Hash-Funktion mit Schlüssel, gedacht für Prüfwerte. Für die Verschlüsselung erzeugt es einen Schlüsselstrom, der per XOR mit dem Inhalt verknüpft wird. Das ist eine selbst gebaute <a href="kapitel-anhang.html#g-stromchiffre">Stromchiffre</a>.</p>
+        <p>Der Inhalt jedes Pakets ist verschlüsselt, und jedes Paket trägt einen Prüfwert, beides mit einem Schlüssel von 128 Bit. Seit dem 22. November 2026 hat jeder Chip seinen eigenen, abgeleitet aus einem Hauptschlüssel, den nur der Server kennt. Grundlage ist SipHash-2-4, eine Hash-Funktion mit Schlüssel, die für Prüfwerte gedacht ist und selbst nichts verschlüsselt. Für die Verschlüsselung erzeugt SipHash einen Schlüsselstrom, der per XOR mit dem Inhalt verknüpft wird. Das ergibt eine selbst gebaute <a href="kapitel-anhang.html#g-stromchiffre">Stromchiffre</a>.</p>
         <p>Ohne den Schlüssel sollen Positionen nicht lesbar sein, und ein gefälschtes Paket soll am Prüfwert scheitern. Geprüft hat diesen Aufbau bisher niemand, siehe <a href="kapitel-15.html#siphash">Kapitel 15</a>.</p>
-        <p>Der Zähler schützt gegen alte Pakete: Wer ein aufgezeichnetes Paket später noch einmal sendet, kommt nicht durch, weil der Server jeden Zähler verwirft, der nicht größer ist als der letzte. Der Chip reserviert seinen Zähler dafür im Flash-Speicher in 1000er-Schritten, damit er nach einem Neustart nie zurückspringt.</p>
+        <p>Der Zähler schützt gegen alte Pakete. Der Server verwirft jeden Zähler, der nicht größer ist als der letzte, ein aufgezeichnetes und später wieder gesendetes Paket kommt also nicht durch. Der Chip reserviert seinen Zähler im Flash-Speicher in 1000er-Schritten, damit er nach einem Neustart nie zurückspringt.</p>
         <p>Der Schlüssel eines Chips kommt nur über Kabel in den Chip, in den ersten 2 Minuten nach einem Neustart. Er steht nie in diesem Buch oder im Repo. Der Beispiel-Schlüssel aus dem ersten Test-Paket ist bekannt und gilt nicht mehr, siehe <a href="kapitel-15.html#pruefung">Kapitel 15</a>.</p>
 
         <h2 id="grenzen" data-kurz="Was noch offen ist">Was noch offen ist</h2>

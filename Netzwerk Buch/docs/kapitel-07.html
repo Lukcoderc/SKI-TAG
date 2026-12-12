@@ -48,7 +48,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Zwischen Chip und Server steht das Gateway: ein Gerät, das Notrufe hört und an den Server weiterreicht. Dieses Kapitel zeigt, welche Hardware für die Tests in Frage kommt, wie die Software aufgebaut ist und was bei der Aufstellung zählt.</p>
+        <p class="einstieg">Zwischen Chip und Server steht das Gateway, ein Gerät, das Notrufe hört und an den Server weiterreicht. Hier geht es um die Hardware für die Tests, um den Aufbau der Software und darum, worauf es beim Aufstellen ankommt.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -58,10 +58,10 @@
           </ul>
           <p><strong>Offen:</strong> Welche Geräte kommen im Betrieb an den Berg, und nehmen sie unser Protokoll an?</p>
         </div>
-        <p>Wie viele Gateways ein ganzes Skigebiet braucht und wo genau sie stehen sollen, klären erst Kapitel 8 bis 10. Hier geht es nur um das einzelne Gerät.</p>
+        <p>Wie viele Gateways ein ganzes Skigebiet braucht und wo sie stehen, klären Kapitel 8 bis 10. Hier geht es um das einzelne Gerät.</p>
 
         <h2 id="hardware" data-kurz="Die Hardware im Test">Die Hardware im Test</h2>
-        <p>Im Schultest ist das Gateway ein kleines Funkboard, der Heltec V3. Auch beim Test am Berg stehen zwei Heltec V3, an einer Gondelstation. Sie sind nur für den Test, im Betrieb kommen gekaufte Außen-Gateways. Ein Gateway auf Heltec-Basis braucht drei Teile, zusammen rund 51 €, die Preise stehen in <a href="kapitel-22.html#test-berg">Kapitel 22</a>:</p>
+        <p>Im Schultest ist das Gateway ein kleines Funkboard, der Heltec V3, und auch beim Test am Berg stehen zwei Heltec V3 an einer Gondelstation. Im Betrieb kommen gekaufte Außen-Gateways. Ein Gateway auf Heltec-Basis braucht drei Teile für zusammen rund 51 €, die Preise stehen in <a href="kapitel-22.html#test-berg">Kapitel 22</a>:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -74,10 +74,10 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest. Es ist ausdrücklich die Version V3, <strong>nicht V4</strong>: Die Gateway-Software ist für den V3-Chipsatz gebaut.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Fest. Es muss die Version V3 sein, weil die Gateway-Software für den V3-Chipsatz gebaut ist. Ein V4 passt nicht.</p>
 
         <h2 id="software" data-kurz="Wie die Software aufgebaut ist">Wie die Software aufgebaut ist</h2>
-        <p>Die Gateway-Software schreibt Lukas, Stand dieses Abschnitts ist die Fassung 2.1.0 vom 22. November 2026. Sie liegt im privaten Repository des Teams, nicht in diesem Buch. Gebaut wird sie mit PlatformIO für das Board „Heltec WiFi LoRa 32(V3)“, mit den Bibliotheken RadioLib, ArduinoJson und U8g2. Eingestellt wird sie über eine eigene Datei, die nie ins Repository geht, oder später über die serielle Konsole: ein Name (E1, E2), bis zu drei WLANs (etwa ein Hütten-WLAN und ein Handy-Hotspot als Rückfall), die Server-Adresse und ein eigenes <a href="kapitel-anhang.html#g-token">Token</a>. Die Funkeinstellungen stehen fest im Code und passen exakt zu denen des Chips.</p>
+        <p>Die Gateway-Software schreibt Lukas, dieser Abschnitt beschreibt die Fassung 2.1.0 vom 22. November 2026. Sie liegt im privaten Repository des Teams. Gebaut wird sie mit PlatformIO für das Board „Heltec WiFi LoRa 32(V3)“, mit den Bibliotheken RadioLib, ArduinoJson und U8g2. Eingestellt wird sie über eine eigene Datei, die nie ins Repository geht, oder später über die serielle Konsole: ein Name (E1, E2), bis zu drei WLANs (etwa ein Hütten-WLAN und ein Handy-Hotspot als Rückfall), die Server-Adresse und ein eigenes <a href="kapitel-anhang.html#g-token">Token</a>. Die Funkeinstellungen stehen fest im Code und passen genau zu denen des Chips.</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Aufbau der Gateway-Software: Der Funk läuft auf Kern 1 und gibt Pakete über eine Warteschlange an das Netz auf Kern 0. Das Netz schickt sie an den Server und puffert bis zu 60 Pakete.">
@@ -101,11 +101,11 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Die Verbindung zum Server ist verschlüsselt (<a href="kapitel-anhang.html#g-tls">TLS</a>). Damit das Gateway sicher ist, mit dem echten Server zu sprechen, prüft es dessen Zertifikat von Let's Encrypt und stellt dafür nach jedem WLAN-Aufbau seine Uhr. Es spricht nur <code>https://</code>, folgt keiner Weiterleitung und geht nie in ein offenes WLAN. Selbst nimmt es keine Verbindungen an: kein Webserver, kein Update über das Netz. Die Konsole ändert nichts ohne PIN. Hängt das Gateway 60 Sekunden lang, startet eine eingebaute Überwachung es neu, der <a href="kapitel-anhang.html#g-watchdog">Watchdog</a>.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden und geschrieben. Die Software übersetzt ohne Fehler und läuft im <a href="kapitel-17.html#testgelaende">Testgelände</a> als Linux-Programm mit nachgestelltem Funk und WLAN. Auf dem Heltec selbst lief sie noch nie. Erst der Schultest zeigt, ob sie auf dem Board so läuft wie geplant.</p>
+        <p class="nach-tabelle">Die Verbindung zum Server ist verschlüsselt (<a href="kapitel-anhang.html#g-tls">TLS</a>). Das Gateway prüft das Zertifikat des Servers von Let's Encrypt und stellt dafür nach jedem WLAN-Aufbau seine Uhr. Es spricht nur <code>https://</code>, folgt keiner Weiterleitung und geht nie in ein offenes WLAN. Selbst nimmt es keine Verbindungen an, es hat also weder Webserver noch Update über das Netz. Die Konsole ändert nichts ohne PIN. Hängt das Gateway 60 Sekunden lang, startet der eingebaute <a href="kapitel-anhang.html#g-watchdog">Watchdog</a> es neu.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Entschieden"><use href="#mark-entschieden"/></svg>Entschieden und geschrieben. Die Software übersetzt ohne Fehler und läuft im <a href="kapitel-17.html#testgelaende">Testgelände</a> als Linux-Programm mit nachgestelltem Funk und WLAN. Auf dem Heltec lief sie noch nie, das zeigt erst der Schultest.</p>
 
         <h2 id="puffer" data-kurz="Puffer und Vorrang">Puffer und Vorrang</h2>
-        <p>Ist das WLAN weg, hält das Gateway bis zu 60 Pakete zurück, je Paket 27 Byte plus RSSI, SNR und Alter. Genau gleiche Pakete zählen nur einmal. Bei vollem Puffer fällt das älteste Paket der Chip-Nummer weg, die die meisten Plätze belegt. So verdrängt eine Flut unter einer Nummer die anderen Chips nicht. Wie schnell er voll ist, hängt davon ab, wie viele Pakete ein Gateway überhaupt dekodieren kann:</p>
+        <p>Ist das WLAN weg, hält das Gateway bis zu 60 Pakete zurück, je Paket 27 Byte plus RSSI, SNR und Alter. Gleiche Pakete zählen nur einmal. Ist der Puffer voll, fällt das älteste Paket der Chip-Nummer weg, die die meisten Plätze belegt, damit eine Flut unter einer Nummer die anderen Chips nicht verdrängt. Wie schnell er voll ist, hängt davon ab, wie viele Pakete ein Gateway überhaupt dekodieren kann:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -120,8 +120,8 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Gerechnet, nicht gemessen. Die 25 Pakete sind nur eine Obergrenze: Auf einem Kanal mit 226 ms pro Paket passen höchstens 4,4 Pakete pro Sekunde. Bei 500 Chips ist also schon der Kanal das Problem, siehe <a href="kapitel-05.html">Kapitel 5</a>. Für 5 Chips reichen 60 Pakete, für hunderte Chips nicht, egal wie viele Kanäle es gibt.</p>
-        <p>Für den Betrieb schlagen wir deshalb einen Puffer in drei Klassen vor, den das Gateway ohne Schlüssel führen kann:</p>
+        <p class="nach-tabelle">Gerechnet, nicht gemessen. Die 25 Pakete sind eine Obergrenze, denn auf einem Kanal mit 226 ms pro Paket passen höchstens 4,4 Pakete pro Sekunde. Bei 500 Chips ist also schon der Kanal das Problem, siehe <a href="kapitel-05.html">Kapitel 5</a>. Für 5 Chips reichen 60 Pakete, für hunderte Chips nicht, egal wie viele Kanäle es gibt.</p>
+        <p>Für den Betrieb schlagen wir einen Puffer in drei Klassen vor, den das Gateway ohne Schlüssel führen kann:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -134,22 +134,22 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Gesendet wird in dieser Reihenfolge. Bei 500 Chips und rund 40 Byte je Eintrag braucht Klasse 3 rund 20 KB Speicher. Das ist nur eine Überschlagsrechnung, nicht auf dem Board geprüft.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Damit das geht, braucht das Paket eine lesbare Kennung für die Klasse, denn das Ereignis selbst ist verschlüsselt. Diese Kennung wird vom Prüfwert mit abgedeckt, den nur der Server prüfen kann. Das Gateway hat keinen Schlüssel und soll auch keinen bekommen, weil es zugänglich steht. Es behandelt die Kennung also nur als Hinweis:</p>
+        <p class="nach-tabelle">Gesendet wird in dieser Reihenfolge. Bei 500 Chips und rund 40 Byte je Eintrag braucht Klasse 3 rund 20 KB Speicher, grob überschlagen und nicht auf dem Board geprüft.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Weil das Ereignis verschlüsselt ist, braucht das Paket dafür eine lesbare Kennung für die Klasse. Der Prüfwert deckt sie mit ab, prüfen kann ihn aber nur der Server. Das Gateway steht zugänglich und bekommt keinen Schlüssel, es nimmt die Kennung darum nur als Hinweis:</p>
         <ul>
           <li>Ein gefälschtes Notruf-Paket löst keinen Alarm aus, denn der Server verwirft es am Prüfwert.</li>
           <li>Eine Flut gefälschter Pakete kann höchstens Klasse 1 füllen. Die feste Platzzahl je Chip und Klasse begrenzt das, Klasse 2 und 3 bleiben unberührt.</li>
           <li>Echte Notrufe überstehen das, weil der Chip bis zur Empfangsbestätigung wiederholt. Gegen Störsender hilft das nicht.</li>
           <li>Die Kennung verrät Mithörenden, dass ein Notruf läuft. Inhalt und Position bleiben verschlüsselt.</li>
         </ul>
-        <p>Bei Stromausfall ist der Puffer weg. Das verliert keinen bestätigten Notruf, denn das Gateway gibt nie eine Empfangsbestätigung. Ein Notruf im Puffer ist also unbestätigt, und der Chip wiederholt ihn. Dauerhaft gespeichert wird deshalb nur am Server, im Gateway nicht. Der Flash-Speicher würde das auch nicht lange aushalten.</p>
+        <p>Bei Stromausfall ist der Puffer weg. Ein bestätigter Notruf geht dabei nicht verloren, weil das Gateway nie eine Empfangsbestätigung gibt: Ein Notruf im Puffer ist unbestätigt, und der Chip wiederholt ihn. Dauerhaft speichert deshalb nur der Server. Der Flash-Speicher im Gateway würde das auch nicht lange aushalten.</p>
 
         <h2 id="aufstellung-test" data-kurz="Aufstellung im Test">Aufstellung im Test</h2>
-        <p>Beim Test am Berg stehen die Gateways an einer Gondelstation. Welche das ist und wo genau dort, ist noch offen. Die Übergabe plant je ein Gateway innen an einem Fenster, möglichst hoch, mit senkrechter Antenne und Blick auf die Pisten. Strom und WLAN liefert die Station selbst, vorher muss geklärt sein, ob das dort genutzt werden darf.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt. Diese Aufstellung ist ein erster Plan, nicht gemessen: Wärmeschutzglas kann Funk stark dämpfen, eine Antenne außerhalb des Fensters wäre besser. Ob das an den Bergstationen so möglich ist, klärt Kapitel 10.</p>
+        <p>Beim Test am Berg stehen die Gateways an einer Gondelstation, welche und wo genau, ist offen. Die Übergabe plant je ein Gateway innen an einem Fenster, möglichst hoch, mit senkrechter Antenne und Blick auf die Pisten. Strom und WLAN kommen von der Station, vorher muss geklärt sein, ob wir die nutzen dürfen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt. Das ist ein erster Plan: Wärmeschutzglas kann Funk stark dämpfen, eine Antenne außerhalb des Fensters wäre besser. Ob das an den Bergstationen geht, klärt Kapitel 10.</p>
 
         <h2 id="mehrere-gateways" data-kurz="Wenn mehrere Gateways gleichzeitig hören">Wenn mehrere Gateways gleichzeitig hören</h2>
-        <p>Hören mehrere Gateways denselben Chip, verwirft der Server das doppelte Paket über den Zähler, siehe <a href="kapitel-04.html">Kapitel 4</a>. Für Befehle an den Chip nimmt der Server das Gateway, dessen Meldung des neuesten Pakets zuerst ankommt, und schickt den <a href="kapitel-anhang.html#g-downlink">Downlink</a> nur über dieses. Das zweite Gateway sendet nichts, so stoßen die Antworten nicht zusammen. Früher galt das Gateway mit dem besten Empfang der letzten 15 Minuten. Das konnte eine Empfangsbestätigung bis zu 60 Sekunden aufhalten, wenn der Chip inzwischen nur noch ein anderes Gateway erreichte.</p>
+        <p>Hören mehrere Gateways denselben Chip, verwirft der Server das doppelte Paket über den Zähler, siehe <a href="kapitel-04.html">Kapitel 4</a>. Befehle an den Chip schickt er nur über das Gateway, dessen Meldung des neuesten Pakets zuerst ankommt. Das zweite Gateway sendet keinen <a href="kapitel-anhang.html#g-downlink">Downlink</a>, so stoßen die Antworten nicht zusammen. Früher nahm der Server das Gateway mit dem besten Empfang der letzten 15 Minuten. Erreichte der Chip inzwischen nur noch ein anderes, konnte das eine Empfangsbestätigung bis zu 60 Sekunden aufhalten.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">

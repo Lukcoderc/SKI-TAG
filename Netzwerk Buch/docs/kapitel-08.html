@@ -50,7 +50,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Wie weit kommt ein Chip am Berg? Eine einzelne Zahl gibt es dafür nicht. Über freie Täler reicht das Signal viele Kilometer, hinter einem Grat manchmal nur wenige hundert Meter. Dieses Kapitel erklärt, was die Reichweite bestimmt, und wie wir sie messen.</p>
+        <p class="einstieg">Wie weit kommt ein Chip am Berg? Über freie Täler reicht das Signal viele Kilometer, hinter einem Grat manchmal nur wenige hundert Meter, eine einzelne Zahl gibt es also nicht. Hier steht, was die Reichweite bestimmt und wie wir sie messen.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -63,13 +63,13 @@
         <p><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Gemessen ist bei KitzSki noch nichts. Alle Zahlen hier sind Rechnungen oder Schätzungen, bis der Reichweiten-Test sie bestätigt.</p>
 
         <h2 id="db" data-kurz="Was dB und dBm bedeuten">Was dB und dBm bedeuten</h2>
-        <p>Ein Funksignal wird auf dem Weg zum Gateway unvorstellbar schwach. Damit man mit so kleinen Zahlen rechnen kann, misst man es in einer eigenen Einheit:</p>
+        <p>Auf dem Weg zum Gateway wird ein Funksignal extrem schwach. Um mit so kleinen Werten rechnen zu können, gibt es eigene Einheiten:</p>
         <ul>
           <li><strong>dBm</strong> ist eine Leistung. 0 dBm ist 1 Milliwatt. Jede 10 dBm mehr heißen zehnmal so viel, jede 10 dBm weniger ein Zehntel. Chip und Gateway senden mit 20 dBm, also mit 100 Milliwatt.</li>
           <li><strong>dB</strong> ist ein Verhältnis, etwa wie viel unterwegs verloren geht. 3 dB heißen halb so viel, 10 dB ein Zehntel, 20 dB ein Hundertstel.</li>
-          <li>Der Vorteil: Statt zu multiplizieren, zieht man ab. Sendeleistung in dBm minus alle Verluste in dB ergibt, was beim Gateway ankommt.</li>
+          <li>Statt zu multiplizieren, zieht man dann nur ab: Sendeleistung in dBm minus alle Verluste in dB ergibt, was beim Gateway ankommt.</li>
         </ul>
-        <p>Darum stehen am Empfänger negative Zahlen. Sie zeigen, wie winzig der Rest der Sendeleistung ist:</p>
+        <p>Deshalb stehen am Empfänger negative Zahlen. Sie zeigen, wie wenig von der Sendeleistung übrig ist:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -84,11 +84,11 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Zwei Faustregeln helfen beim Lesen der folgenden Abschnitte. Bei freier Sicht kostet die doppelte Entfernung nur rund 6 dB. Ein einzelner Grat kostet dagegen leicht 20 dB und mehr. Und die Grenze „gut“ liegt 14 dB über dem, was das Gateway gerade noch versteht. Diese Reserve ist rund das 25-Fache und fängt Körper, Schnee und Schwankungen ab.</p>
+        <p class="nach-tabelle">Für die folgenden Abschnitte helfen zwei Faustregeln. Bei freier Sicht kostet die doppelte Entfernung nur rund 6 dB, ein einzelner Grat leicht 20 dB und mehr. Die Grenze „gut“ liegt 14 dB über dem, was das Gateway gerade noch versteht. Diese Reserve ist rund das 25-Fache und fängt Körper, Schnee und Schwankungen ab.</p>
 
         <h2 id="budget" data-kurz="Was das Signal verlieren darf">Was das Signal verlieren darf</h2>
-        <p>Der Chip sendet mit 20 <a href="kapitel-anhang.html#g-db">dBm</a>, das Gateway versteht bei <a href="kapitel-anhang.html#g-sf9">SF9</a> noch rund −129 dBm. Das sind die 149 dB aus <a href="kapitel-03.html#reichweite">Kapitel 3</a>, mit den 3 dBi der Gateway-Antenne rund 152 dB. Davon lebt die Reichweite: Jedes Hindernis nimmt sich einen Teil davon.</p>
-        <p>Die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> setzt dafür zwei Schwellen: Ab −115 dBm gilt der Empfang als gut, ab −125 dBm als knapp. Für einen Notruf zählt „gut“, denn etwas Reserve braucht es immer.</p>
+        <p>Der Chip sendet mit 20 <a href="kapitel-anhang.html#g-db">dBm</a>, das Gateway versteht bei <a href="kapitel-anhang.html#g-sf9">SF9</a> noch rund −129 dBm. Das sind die 149 dB aus <a href="kapitel-03.html#reichweite">Kapitel 3</a>, mit den 3 dBi der Gateway-Antenne rund 152 dB. Jedes Hindernis nimmt sich einen Teil davon.</p>
+        <p>Die <a href="kapitel-anhang.html#g-uebergabe">Übergabe</a> setzt zwei Schwellen: Ab −115 dBm gilt der Empfang als gut, ab −125 dBm als knapp. Für einen Notruf zählt „gut“, weil immer etwas Reserve nötig ist.</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Balken der Dämpfung: Das Signal darf 149 Dezibel verlieren. Beispiel: 105 Dezibel für 5 Kilometer, rund 23 Dezibel für einen Grat und rund 13 Dezibel für 100 Meter Wald. Es bleiben rund 8 Dezibel, Körper und Schnee sind nicht bekannt.">
@@ -111,14 +111,14 @@
       </div>
 
       <div class="lesen">
-        <p class="nach-tabelle">Die Strecke selbst ist also fast harmlos. Zwischen 5 und 15 km liegen nur 10 dB, ein einzelner Grat kostet mehr als doppelt so viel. Darum entscheidet das Gelände, nicht der Abstand.</p>
+        <p class="nach-tabelle">Zwischen 5 und 15 km liegen nur 10 dB, ein einzelner Grat kostet mehr als doppelt so viel. Wie weit der Chip kommt, hängt also vor allem am Gelände.</p>
 
         <h2 id="fresnel" data-kurz="Warum freie Sicht nicht reicht">Warum freie Sicht nicht reicht</h2>
-        <p>Funk läuft nicht auf einer dünnen Linie. Rund um die Sichtlinie braucht das Signal Platz, die sogenannte <a href="kapitel-anhang.html#g-fresnel-zone">Fresnel-Zone</a>. Bei 869 MHz und 10 km Strecke reicht sie in der Mitte rund 29 Meter um die Sichtlinie herum, ist also rund 59 Meter dick. Rund 18 Meter um die Linie sollten frei bleiben. Ein Chip, der knapp über eine Kuppe sieht, verliert also schon, obwohl man das Gateway sehen könnte.</p>
-        <p>Das gilt auch umgekehrt: Hinter einem Grat ist nicht sofort Schluss. Ein Teil des Signals biegt sich über die Kante. Das zeigte auch die Studie aus <a href="kapitel-03.html#reichweite">Kapitel 3</a>: In einer Schlucht kamen am Körper getragene Sender noch 300 Meter weit, weit weniger als im Flachen, aber nicht null.</p>
+        <p>Funk braucht rund um die Sichtlinie Platz, die sogenannte <a href="kapitel-anhang.html#g-fresnel-zone">Fresnel-Zone</a>. Bei 869 MHz und 10 km Strecke reicht sie in der Mitte rund 29 Meter um die Sichtlinie herum, ist also rund 59 Meter dick. Rund 18 Meter um die Linie sollten frei bleiben. Ein Chip, der knapp über eine Kuppe sieht, verliert also schon Signal, obwohl man das Gateway sehen könnte.</p>
+        <p>Umgekehrt ist hinter einem Grat nicht sofort Schluss, weil sich ein Teil des Signals über die Kante biegt. In der Schlucht aus <a href="kapitel-03.html#reichweite">Kapitel 3</a> kamen am Körper getragene Sender noch 300 Meter weit, viel weniger als im Flachen, aber mehr als null.</p>
 
         <h2 id="rechner" data-kurz="Eine Strecke selbst rechnen">Eine Strecke selbst rechnen</h2>
-        <p>Probiere aus, was einzelne Hindernisse ausmachen. Der Zuschlag steht für alles, was wir nicht kennen: Körper, Schnee, schlechte Lage der Antenne.</p>
+        <p>Hier kannst du ausprobieren, was einzelne Hindernisse ausmachen. Der Zuschlag steht für alles, was wir nicht kennen: Körper, Schnee, schlechte Lage der Antenne.</p>
       </div>
 
       <section class="rechner" aria-label="Rechner für eine Funkstrecke">
@@ -159,7 +159,7 @@
 
       <div class="lesen">
         <h2 id="messen" data-kurz="Wie wir messen">Wie wir messen</h2>
-        <p>Rechnen ersetzt das Messen nicht, es sagt nur, wo man genau hinschauen sollte. Der Reichweiten-Test läuft so:</p>
+        <p>Die Rechnung zeigt nur, wo man genau hinschauen sollte, messen muss man trotzdem. Der Reichweiten-Test läuft so:</p>
         <ol>
           <li>Die Gateways stehen an ihren Plätzen, das Funk-Protokoll zeichnet jedes Paket mit <a href="kapitel-anhang.html#g-rssi">RSSI</a> auf.</li>
           <li>Jemand fährt mit dem Chip in der Jacke einen Tag lang die Teststrecke ab. Das ganze Gebiet lässt sich so nicht messen, dafür braucht es später mehr Gateways und mehrere Personen.</li>
@@ -167,7 +167,7 @@
           <li>Pisten unter −115 dBm und Lücken ohne Pakete werden markiert.</li>
           <li>Für den Ausfall-Test werden Gateway und WLAN abgeschaltet, und es wird geprüft, was der Chip anzeigt.</li>
         </ol>
-        <p>Dabei sollte auch ein liegender Chip geprüft werden, denn die wichtigste Lage ist die nach einem Sturz. Das Ergebnis fließt in die Standortplanung in <a href="kapitel-09.html">Kapitel 9</a> ein.</p>
+        <p>Dabei sollte auch ein liegender Chip geprüft werden, denn nach einem Sturz liegt die Person. Das Ergebnis fließt in die Standortplanung in <a href="kapitel-09.html">Kapitel 9</a> ein.</p>
 
         <h2 id="ergebnis" data-kurz="Das Ergebnis">Das Ergebnis</h2>
         <div class="urteil">

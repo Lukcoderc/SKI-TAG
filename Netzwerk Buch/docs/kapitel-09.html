@@ -54,7 +54,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Wie viele Gateways braucht ein Skigebiet wie KitzSki, und wo stehen sie? Dafür wurde das Gelände von KitzSki mit einem Modell durchgerechnet. Das Ergebnis ist kein Plan, sondern eine erste Größenordnung und eine Liste von Stationen, die man sich ansehen sollte.</p>
+        <p class="einstieg">Wie viele Gateways braucht ein Skigebiet wie KitzSki, und wo stehen sie? Wir haben das Gelände von KitzSki mit einem Modell durchgerechnet. Heraus kommt eine erste Größenordnung und eine Liste von Stationen, die man sich ansehen sollte, noch kein Plan.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -68,17 +68,17 @@
 
         <h2 id="modell" data-kurz="Wie gerechnet wurde">Wie gerechnet wurde</h2>
         <ul>
-          <li><strong>Pisten und Lifte:</strong> aus OpenStreetMap, 173 km Piste und 48 Lifte. Die Region nennt 233 Abfahrtskilometer, davon 196 präpariert, und 58 Bahnen und Lifte. OpenStreetMap ist also nicht vollständig. Das Gebiet wurde von Hand abgegrenzt, Nachbarn wie Westendorf und Wildkogel sind nicht dabei.</li>
+          <li><strong>Pisten und Lifte:</strong> aus OpenStreetMap, 173 km Piste und 48 Lifte. Die Region nennt 233 Abfahrtskilometer, davon 196 präpariert, und 58 Bahnen und Lifte, OpenStreetMap ist also unvollständig. Das Gebiet ist von Hand abgegrenzt, Nachbarn wie Westendorf und Wildkogel fehlen.</li>
           <li><strong>Gelände:</strong> ein Höhenmodell mit rund 26 m Raster.</li>
           <li><strong>Punkte:</strong> alle 120 m ein Punkt auf der Piste, zusammen 1 220, mit dem Chip 1,2 m über dem Boden.</li>
-          <li><strong>Mögliche Standorte:</strong> 59 Liftstationen, 20 <a href="kapitel-anhang.html#g-db">dBm</a> und 3 dBi. Angenommen ist eine Antenne außen, 8 m über dem Boden. Beim Test stehen die Gateways dagegen an einer Gondelstation, genauer Platz offen.</li>
+          <li><strong>Mögliche Standorte:</strong> 59 Liftstationen, 20 <a href="kapitel-anhang.html#g-db">dBm</a> und 3 dBi, mit einer Antenne außen, 8 m über dem Boden. Beim Test stehen die Gateways an einer Gondelstation, der genaue Platz ist offen.</li>
           <li><strong>Funk:</strong> Freiraum plus Beugung an den Graten nach ITU-R P.526.</li>
-          <li><strong>Zuschlag:</strong> pauschal 10 dB für Körper und Chip-Antenne. Das ist geschätzt, weil diese Werte noch fehlen.</li>
+          <li><strong>Zuschlag:</strong> pauschal 10 dB für Körper und Chip-Antenne, geschätzt, weil diese Werte noch fehlen.</li>
         </ul>
-        <p>Dann wurde schrittweise jene Station gewählt, die am meisten noch unversorgte Pistenpunkte dazugewinnt, bis mindestens 95 % erreicht sind. Dieses gierige Verfahren ist einfach und nachvollziehbar, findet aber nicht sicher die kleinste mögliche Zahl. Für jede Kombination aus Zuschlag und Ziel wählt es eigene Stationen aus allen 59 Standorten. Das Modell prüft nur, ob ein Paket ein Gateway erreicht. Wie viele Chips das Netz gleichzeitig trägt, ist eine andere Frage, siehe <a href="kapitel-05.html">Kapitel 5</a>.</p>
+        <p>Das Modell nimmt Schritt für Schritt die Station dazu, die am meisten noch unversorgte Pistenpunkte gewinnt, bis mindestens 95 % erreicht sind. Dieses gierige Verfahren ist einfach nachzuvollziehen, findet aber nicht sicher die kleinste mögliche Zahl. Für jede Kombination aus Zuschlag und Ziel wählt es neu aus allen 59 Standorten. Geprüft wird nur, ob ein Paket ein Gateway erreicht. Wie viele Chips das Netz gleichzeitig trägt, steht in <a href="kapitel-05.html">Kapitel 5</a>.</p>
 
         <h2 id="wieviele" data-kurz="Wie viele Gateways">Wie viele Gateways</h2>
-        <p>So viele Gateways braucht das Modell, um mindestens 95 % der 1220 Pistenpunkte zu erreichen, dahinter steht der erreichte Anteil. Die Tabelle wird mit <code>tools/abdeckung-tabelle.mjs</code> aus den Daten der Karte erzeugt.</p>
+        <p>So viele Gateways braucht das Modell für mindestens 95 % der 1220 Pistenpunkte, dahinter steht der erreichte Anteil. <code>tools/abdeckung-tabelle.mjs</code> erzeugt die Tabelle aus den Daten der Karte.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -93,7 +93,7 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Die Zahl für einfache Abdeckung bleibt erstaunlich klein, weil Stationen hoch liegen und weit über die Täler sehen. Liegt der Chip zusätzlich im Wald, rechnet ITU-R P.833 mit bis zu 26,5 dB. Zusammen mit den 10 dB ergibt das die Zeile mit 36,5 dB, und dort reicht das Modell nicht mehr aus. Die rechte Spalte ist die wichtigere: Soll bei einem Ausfall ein zweites Gateway einspringen, oder soll ein Chip hinter einem Hindernis noch gehört werden, steigt die Zahl stark.</p>
+        <p class="nach-tabelle">Für einfache Abdeckung reichen wenige Gateways, weil Stationen hoch liegen und weit über die Täler sehen. Liegt der Chip zusätzlich im Wald, rechnet ITU-R P.833 mit bis zu 26,5 dB. Zusammen mit den 10 dB ergibt das die Zeile mit 36,5 dB, und dort reicht das Modell nicht mehr aus. Wichtiger ist die rechte Spalte: Soll bei einem Ausfall ein zweites Gateway einspringen oder ein Chip hinter einem Hindernis noch gehört werden, steigt die Zahl stark.</p>
 
         <h2 id="reihenfolge" data-kurz="Welche Stationen zuerst">Welche Stationen zuerst</h2>
         <p>Bei 10 dB Zuschlag und der Schwelle „gut“ wählt das Modell diese Reihenfolge:</p>
@@ -110,10 +110,10 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle">Das erste Gateway allein erreicht schon fast zwei Drittel der Punkte. Das zeigt die Stärke hoher Standorte, heißt aber nicht, dass genau diese Stationen die richtigen sind. Ob dort Strom, Netz und ein Platz für die Antenne vorhanden sind, weiß das Modell nicht. Die Namen stammen aus OpenStreetMap und bezeichnen das obere oder untere Ende eines Lifts.</p>
+        <p class="nach-tabelle">Das erste Gateway allein erreicht fast zwei Drittel der Punkte, so viel bringen hohe Standorte. Ob genau diese Stationen die richtigen sind, sagt das nicht, denn ob es dort Strom, Netz und Platz für die Antenne gibt, weiß das Modell nicht. Die Namen stammen aus OpenStreetMap und bezeichnen das obere oder untere Ende eines Lifts.</p>
 
         <h2 id="radien" data-kurz="Zum Vergleich: Kreise">Zum Vergleich: Reichweite als Kreise</h2>
-        <p>Die Tabellen oben rechnen mit dem Gelände. Einfacher, aber gröber ist ein Kreis: Jedes Gateway erreicht alles in einem festen Umkreis. Das zeigt schnell, wie viele Gateways es je nach Reichweite bräuchte.</p>
+        <p>Die Tabellen oben rechnen mit dem Gelände. Gröber ist ein Kreis: Jedes Gateway erreicht alles in einem festen Umkreis. Damit sieht man schnell, wie viele Gateways es je nach Reichweite bräuchte.</p>
         <p>Welcher Radius stimmt, ist nicht gemessen. Diese Werte geben den Rahmen:</p>
         <ul>
           <li><strong>5 bis 15 km</strong> bei freier Sicht, die Schätzung aus <a href="kapitel-03.html#reichweite">Kapitel 3</a> und <a href="kapitel-08.html">Kapitel 8</a>.</li>
@@ -138,18 +138,18 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Kreise kennen kein Gelände. Bei großen Radien sind sie zu optimistisch, weil Grate die Kreise zerschneiden. Bei kleinen Radien reichen die Stationen an den Liften nicht: Mit 0,3 oder 1 km erreichen auch alle 59 zusammen keine 95 %. Dass Kreise von 2 bis 3 km auf 6 bis 11 Gateways kommen, ähnlich den rund 12 aus dem Geländemodell mit Reserve, ist ein Hinweis, mehr nicht. Erst der Reichweiten-Test zeigt, welcher Radius im Gebiet gilt.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Kreise kennen kein Gelände. Bei großen Radien sind sie zu optimistisch, weil Grate sie zerschneiden. Bei kleinen Radien reichen die Stationen an den Liften nicht, mit 0,3 oder 1 km erreichen auch alle 59 zusammen keine 95 %. Kreise von 2 bis 3 km kommen auf 6 bis 11 Gateways, ähnlich den rund 12 aus dem Geländemodell mit Reserve. Welcher Radius im Gebiet gilt, zeigt erst der Reichweiten-Test.</p>
 
         <h2 id="karte" data-kurz="Wo das Signal hinkommt">Wo das Signal hinkommt</h2>
-        <p>Die Karte zeigt KitzSki von oben, Norden ist oben. Das Licht fällt von Nordwesten: Helle Flächen sind Hänge, die dorthin zeigen, dunkle liegen im Schatten. So sieht man Grate und Täler. Feine Linien sind Pisten, gestrichelte Lifte, Rauten die 59 Liftstationen.</p>
+        <p>Die Karte zeigt KitzSki von oben, Norden ist oben. Das Licht fällt von Nordwesten, helle Flächen sind Hänge, die dorthin zeigen, dunkle liegen im Schatten. Feine Linien sind Pisten, gestrichelte Lifte, Rauten die 59 Liftstationen.</p>
         <p>Wähle, wie gerechnet wird:</p>
         <ul>
           <li><strong>Mit Gelände:</strong> die genauere Rechnung aus den Tabellen oben. Du wählst, ob jeder Punkt ein oder zwei Gateways gut hören soll, und den Zuschlag.</li>
           <li><strong>Als Kreis:</strong> der einfache Vergleich von eben. Du wählst die Reichweite.</li>
         </ul>
-        <p>Die Karte sucht dann selbst die wenigsten Stationen für mindestens 95 % der Pisten, die ausgefüllten Rauten sind gewählt. Blaugrüne Punkte haben gutes Signal, kleinere ohne Farbe nur knappes oder nur von einem Gateway, rote sind Funklöcher.</p>
-        <p><strong>Warum ein Funkloch entsteht:</strong> Tippe auf einen Pistenpunkt. Neben der Karte steht dann, von welchem Gateway sein Signal kommt und was Strecke, Gelände und Zuschlag davon wegnehmen. Ein Schnitt durchs Gelände zeigt, ob ein Grat oder Hang zwischen Gateway und Piste in die Sichtlinie ragt. Am Anfang ist das schlimmste Funkloch gewählt.</p>
-        <p><strong>Was der Zuschlag bewirkt:</strong> Er steht für alles, was das Modell nicht kennt, etwa Körper, Chip-Antenne, Schnee und Wald. Jedes Dezibel Zuschlag macht das Signal an allen Punkten schwächer. Die Karte nimmt dann mehr Stationen dazu, bis wieder 95 % erreicht sind. Bei sehr viel Zuschlag geht das nicht mehr: Manche Pisten liegen so tief hinter Graten, dass von keiner Liftstation genug ankommt. Dann bleibt der Anteil unter 95 %, und dort helfen nur Gateways an anderen Orten als an Liften.</p>
+        <p>Die Karte sucht dann die wenigsten Stationen für mindestens 95 % der Pisten, ausgefüllte Rauten sind gewählt. Blaugrüne Punkte haben gutes Signal, kleinere ohne Farbe nur knappes oder nur von einem Gateway, rote sind Funklöcher.</p>
+        <p><strong>Warum ein Funkloch entsteht:</strong> Tippe auf einen Pistenpunkt. Neben der Karte steht, von welchem Gateway sein Signal kommt und was Strecke, Gelände und Zuschlag davon wegnehmen. Ein Schnitt durchs Gelände zeigt, ob ein Grat oder Hang zwischen Gateway und Piste in die Sichtlinie ragt. Am Anfang ist das schlimmste Funkloch gewählt.</p>
+        <p><strong>Was der Zuschlag bewirkt:</strong> Er steht für alles, was das Modell nicht kennt, etwa Körper, Chip-Antenne, Schnee und Wald, und macht das Signal an allen Punkten schwächer. Die Karte nimmt dann Stationen dazu, bis wieder 95 % erreicht sind. Bei sehr viel Zuschlag klappt das nicht mehr, weil manche Pisten so tief hinter Graten liegen, dass von keiner Liftstation genug ankommt. Dort helfen nur Gateways an anderen Orten als an Liften.</p>
       </div>
 
       <section class="abdeckung" aria-label="Karte der Abdeckung bei KitzSki">
@@ -203,7 +203,7 @@
         <p class="nach-tabelle">Karte: Relief aus Terrain Tiles on AWS, Pisten und Lifte © OpenStreetMap-Mitwirkende, ODbL.</p>
 
         <h2 id="test" data-kurz="Für den Testtag">Für den Testtag</h2>
-        <p>Beim Testtag im Februar oder März laufen 5 Chips, die Gateways stehen an einer Gondelstation. Es sind zwei Heltec V3, welche Station das wird, ist noch offen. Die Station sollte nicht nach dem ganzen Gebiet gewählt werden, sondern nach der Teststrecke. Mit mehr als einem Gateway sollten alle sie hören, damit auch das Überlappen geprüft werden kann. Welche Strecke das wird, ist noch offen.</p>
+        <p>Am Testtag im Februar oder März laufen 5 Chips, und zwei Heltec V3 stehen an einer Gondelstation. Welche Station und welche Strecke, ist offen. Die Station sollte zur Teststrecke passen, nicht zum ganzen Gebiet. Bei mehr als einem Gateway sollten alle die Strecke hören, damit sich auch das Überlappen prüfen lässt.</p>
 
         <h2 id="offen" data-kurz="Was noch offen ist">Was noch offen ist</h2>
       </div>
@@ -225,7 +225,7 @@
         <div class="urteil">
           <p><strong>Geschätzt:</strong> KitzSki kommt nach dem Modell mit 4 Gateways aus, wenn jeder Punkt nur eines hören muss. Das ist eine Untergrenze.</p>
           <p><strong>Geschätzt:</strong> Als Kreis gerechnet braucht das Gebiet bei 2 km Reichweite 11 Gateways, bei 5 km nur 3. Das Gelände macht daraus mehr.</p>
-          <p><strong>Geschätzt:</strong> Für die Planung ist es besser, mit rund 12 Gateways zu rechnen, damit zwei einander ersetzen können. Für Kosten und Strom ist das die ehrlichere Zahl.</p>
+          <p><strong>Geschätzt:</strong> Für die Planung sollte man mit rund 12 Gateways rechnen, damit zwei einander ersetzen können. Für Kosten und Strom ist das die ehrlichere Zahl.</p>
           <p><strong>Offen:</strong> Die Standorte selbst. Sie stehen erst fest, wenn Reichweiten-Test und KitzSki bestätigt haben.</p>
         </div>
 

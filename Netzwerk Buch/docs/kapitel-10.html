@@ -48,7 +48,7 @@
     </details>
     <article>
       <div class="lesen">
-        <p class="einstieg">Ein Gateway braucht an jedem Standort drei Dinge: Strom, einen Weg zum Server und einen guten Platz für die Antenne. Einem kleinen Gerät im Test genügen Steckdose, WLAN und Fenster. Dieses Kapitel zeigt, wo das reicht, wo nicht, und was wir mit KitzSki klären müssen.</p>
+        <p class="einstieg">Ein Gateway braucht an jedem Standort Strom, einen Weg zum Server und einen guten Platz für die Antenne. Einem kleinen Gerät im Test genügen Steckdose, WLAN und Fenster. Hier steht, wo das reicht, wo nicht, und was wir mit KitzSki klären müssen.</p>
         <div class="kurz">
           <p class="kurz-titel">Kurz gesagt</p>
           <ul>
@@ -58,10 +58,10 @@
           </ul>
           <p><strong>Offen:</strong> Strom, Netz und Montage an den Stationen klärt KitzSki.</p>
         </div>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Mit KitzSki ist dazu noch nichts geklärt. Alles zum Betrieb sind Möglichkeiten, keine Entscheidungen.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Mit KitzSki ist dazu noch nichts geklärt. Alles zum Betrieb sind Möglichkeiten.</p>
 
         <h2 id="test" data-kurz="Was im Test reicht">Was im Test reicht</h2>
-        <p>Als Beispiel für ein kleines Gerät: Der Heltec V3 bekommt seinen Strom über USB-C, laut Datenblatt mit 5 V und mindestens 500 mA. Ein kleines Netzteil genügt. Er arbeitet von −20 bis 70 °C, gehört aber ohne Gehäuse nach innen. Sein WLAN läuft nur auf 2,4 GHz, und in <code>config.h</code> stehen bis zu drei Netze.</p>
+        <p>Der Heltec V3 zum Beispiel bekommt seinen Strom über USB-C, laut Datenblatt mit 5 V und mindestens 500 mA, ein kleines Netzteil genügt. Er arbeitet von −20 bis 70 °C, gehört ohne Gehäuse aber nach innen. Sein WLAN läuft nur auf 2,4 GHz, und in <code>config.h</code> stehen bis zu drei Netze.</p>
         <p>Vor dem Aufstellen fragen wir an jeder Station:</p>
         <ul>
           <li>Dürfen wir Steckdose und WLAN nutzen?</li>
@@ -71,7 +71,7 @@
         </ul>
 
         <h2 id="fenster" data-kurz="Das Fenster als Hindernis">Das Fenster als Hindernis</h2>
-        <p>Moderne Fenster tragen oft eine dünne Metallschicht für den Wärmeschutz. Für Funk ist das fast eine Wand: Eine Studie nennt für WLAN und Mobilfunk 40 bis 50 dB Dämpfung. Für 868 MHz haben wir keine Messung. Was 40 dB bedeuten würden, zeigt diese Rechnung mit 10 dB Zuschlag wie in <a href="kapitel-09.html">Kapitel 9</a>:</p>
+        <p>Moderne Fenster tragen oft eine dünne Metallschicht für den Wärmeschutz, und die hält Funk fast so gut ab wie eine Wand. Eine Studie nennt für WLAN und Mobilfunk 40 bis 50 dB Dämpfung, für 868 MHz haben wir keine Messung. Was 40 dB bedeuten würden, zeigt diese Rechnung mit 10 dB Zuschlag wie in <a href="kapitel-09.html">Kapitel 9</a>:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -83,11 +83,11 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt. Der Glaswert ist von anderen Frequenzen übernommen, und nicht jedes Fenster ist beschichtet. Trotzdem ist das die größte einzelne Unsicherheit im Test: Hinter dem falschen Fenster schrumpft die Reichweite von Kilometern auf wenige hundert Meter.</p>
-        <p>Darum messen wir beim Aufstellen beide Fälle: einmal mit geschlossenem Fenster, einmal mit Antenne im Freien oder offenem Fenster, jeweils mit dem Chip am selben Ort. Der Unterschied im <a href="kapitel-anhang.html#g-rssi">RSSI</a> zeigt die echte Dämpfung. Ist sie groß, muss die Antenne über ein kurzes Kabel nach außen.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Geschätzt. Der Glaswert stammt von anderen Frequenzen, und nicht jedes Fenster ist beschichtet. Trotzdem ist das die größte einzelne Unsicherheit im Test: Hinter dem falschen Fenster schrumpft die Reichweite von Kilometern auf wenige hundert Meter.</p>
+        <p>Beim Aufstellen messen wir deshalb beide Fälle, mit geschlossenem Fenster und mit Antenne im Freien oder offenem Fenster, jeweils mit dem Chip am selben Ort. Der Unterschied im <a href="kapitel-anhang.html#g-rssi">RSSI</a> zeigt die echte Dämpfung. Ist sie groß, muss die Antenne über ein kurzes Kabel nach außen.</p>
 
         <h2 id="antenne" data-kurz="Wo die Antenne hin muss">Wo die Antenne hin muss, damit sie rundum strahlt</h2>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Die Antenne des Gateways ist ein <a href="kapitel-anhang.html#g-rundstrahler">Rundstrahler</a>: ein senkrechter Stab, der wie ein liegender Ring strahlt. Waagrecht geht das Signal in alle Richtungen gleich weit, direkt nach oben und unten kaum. Die 3 dBi der Antenne kommen daher, dass der Ring etwas flacher ist als bei einem einfachen Stab. Rundum wirkt das aber nur, wenn rundum nichts im Weg ist. Das Bild zeigt die Bergstation einer Sesselbahn auf einem Gipfel, so wie die meisten Stationen, die das Modell in <a href="kapitel-09.html#reihenfolge">Kapitel 9</a> zuerst wählt, und vier Plätze für die Antenne:</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Fest"><use href="#mark-fest"/></svg>Die Antenne des Gateways ist ein <a href="kapitel-anhang.html#g-rundstrahler">Rundstrahler</a>, ein senkrechter Stab, der wie ein liegender Ring strahlt. Waagrecht geht das Signal in alle Richtungen gleich weit, direkt nach oben und unten kaum. Die 3 dBi kommen daher, dass der Ring etwas flacher ist als bei einem einfachen Stab. Das wirkt aber nur, wenn rundum nichts im Weg ist. Das Bild zeigt die Bergstation einer Sesselbahn auf einem Gipfel, wie die meisten Stationen, die das Modell in <a href="kapitel-09.html#reihenfolge">Kapitel 9</a> zuerst wählt, mit vier Plätzen für die Antenne:</p>
       </div>
       <figure class="schema">
         <div class="schema-rahmen" tabindex="0" role="group" aria-label="Bergstation einer Sesselbahn auf einem Gipfel, von der Seite. Vier Plätze für die Antenne: 1 in der Bedienerkabine, dort verdecken Glas und Station eine Seite. 2 am Stahlbau der Station, dort lenken Metall und Seil ab. 3 ein eigener Mast am höchsten Punkt, einige Meter weg von Stahl und Seil, dort strahlt sie rundum, das ist unser Vorschlag. 4 auf dem Dach des Bergrestaurants, möglich, wenn es frei und höher als die Station steht.">
@@ -96,18 +96,18 @@
         <figcaption>Schematisch, nicht maßstäblich. Die Fläche um den Mast zeigt, wohin die Antenne strahlt: rundum, auch schräg nach unten zu den Pisten. Welcher Platz an welcher Station geht, klärt KitzSki.<span class="schema-hinweis"> Zum Ansehen seitlich wischen.</span></figcaption>
       </figure>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Diese Regeln stammen aus allgemeinem Antennenwissen, gemessen ist an den Stationen noch nichts:</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Geschätzt"><use href="#mark-geschaetzt"/></svg>Die Regeln stammen aus allgemeinem Antennenwissen, an den Stationen ist noch nichts gemessen:</p>
         <ul>
           <li><strong>Eigener Mast am höchsten Punkt:</strong> höher als Station, Dächer und Bäume in der Nähe, damit rundum freie Sicht ist. Ein Bergrestaurant daneben geht auch, wenn es frei und höher steht.</li>
           <li><strong>Senkrecht, Spitze nach oben:</strong> Steht der Stab schräg, kippt der Ring, und eine Seite wird schwächer. Die Testantenne hat ein Knickgelenk, darauf beim Aufstellen achten.</li>
-          <li><strong>Abstand zu Metall:</strong> Stahlbau, Seil, Stützen, Blechdach und andere Antennen lenken das Signal ab. Am Seil und an bewegten Teilen hat eine Antenne ohnehin nichts verloren. Mindestens eine Wellenlänge Abstand, bei 868 MHz rund 35 cm, besser 1 m.</li>
-          <li><strong>Gerät nah an die Antenne:</strong> Jeder Meter Antennenkabel kostet Signal. Ein langes Netzwerkkabel mit <a href="kapitel-anhang.html#g-poe">PoE</a> kostet keins, darum sitzt das Gateway am Mast. Das Kabel führt zur Station oder zum Restaurant, wo Strom und Netz sind.</li>
+          <li><strong>Abstand zu Metall:</strong> Stahlbau, Seil, Stützen, Blechdach und andere Antennen lenken das Signal ab, und an Seil und bewegten Teilen hat eine Antenne sowieso nichts verloren. Mindestens eine Wellenlänge Abstand, bei 868 MHz rund 35 cm, besser 1 m.</li>
+          <li><strong>Gerät nah an die Antenne:</strong> Jeder Meter Antennenkabel kostet Signal, ein langes Netzwerkkabel mit <a href="kapitel-anhang.html#g-poe">PoE</a> dagegen keins. Das Gateway sitzt deshalb am Mast, und das Kabel führt zur Station oder zum Restaurant, wo Strom und Netz sind.</li>
           <li><strong>Blitzschutz und Erdung</strong> wie <a href="#blitz">unten</a> beschrieben, denn der Mast ist der höchste Punkt.</li>
         </ul>
-        <p>Im Test hängt das Gateway nach Plan innen an einem Fenster, also ähnlich wie Platz 1. Das reicht, um Funk und Server zu prüfen, aber nicht, um die Reichweite rundum zu messen. Rundum ist auch nicht an jeder Station nötig: Steht sie am Hang, verdeckt der Berg dahinter ohnehin eine Seite. Dort zählt die Seite mit den Pisten, siehe den Geländeschnitt in <a href="kapitel-09.html#karte">Kapitel 9</a>.</p>
+        <p>Im Test hängt das Gateway nach Plan innen an einem Fenster, ähnlich wie Platz 1. Damit lassen sich Funk und Server prüfen, die Reichweite rundum aber nicht. Rundum ist auch nicht an jeder Station nötig: Steht sie am Hang, verdeckt der Berg dahinter eine Seite, und es zählt die Seite mit den Pisten, siehe den Geländeschnitt in <a href="kapitel-09.html#karte">Kapitel 9</a>.</p>
 
         <h2 id="stationen" data-kurz="Die Stationen bei KitzSki">Die Stationen, die das Modell zuerst wählt</h2>
-        <p>Was über diese vier Stationen öffentlich zu lesen ist, steht in der Tabelle. Die Angaben stammen aus einer Seilbahn-Datenbank und von der Tirol Werbung, nicht von KitzSki selbst. Besichtigt hat sie niemand von uns.</p>
+        <p>Die Tabelle sammelt, was über diese vier Stationen öffentlich zu lesen ist, aus einer Seilbahn-Datenbank und von der Tirol Werbung. Von KitzSki selbst stammt nichts davon, und besichtigt hat sie niemand von uns.</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -124,7 +124,7 @@
         <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Ob und wo an diesen Stationen ein Mast stehen darf, entscheidet KitzSki. An Seilbahnanlagen gelten vermutlich eigene Regeln, und Strom und Netz müssen in der Nähe sein, siehe die offenen Punkte unten. Die Höhen im Modell weichen um ein paar Meter von diesen Angaben ab, weil es mit dem Geländemodell rechnet.</p>
 
         <h2 id="betrieb" data-kurz="Strom und Netz im Betrieb">Strom und Netz im Betrieb</h2>
-        <p>Im Betrieb soll das Gateway außen an der Station hängen, am besten mit einem einzigen Kabel. Das erlaubt Power over Ethernet (<a href="kapitel-anhang.html#g-poe">PoE</a>): Strom und Daten laufen über dasselbe Netzwerkkabel. Entschieden ist: Im Betrieb hängen die Gateways am Kabel. Offen ist, ob es das Netz der Bergbahn ist und welcher Weg als Reserve dient:</p>
+        <p>Im Betrieb soll das Gateway außen an der Station hängen, am besten mit einem einzigen Kabel. Mit Power over Ethernet (<a href="kapitel-anhang.html#g-poe">PoE</a>) laufen Strom und Daten über dasselbe Netzwerkkabel. Entschieden ist, dass die Gateways im Betrieb am Kabel hängen. Offen ist, ob es das Netz der Bergbahn wird und welcher Weg als Reserve dient:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -141,7 +141,7 @@
         <p class="nach-tabelle">Wir empfehlen das Netz der Bergbahn als Hauptweg und Mobilfunk als Reserve, falls KitzSki das erlaubt. So hängt der Weg zum Server nicht am öffentlichen Internet, siehe <a href="kapitel-14.html#ohne-internet">Kapitel 14</a>.</p>
 
         <h2 id="geraete" data-kurz="Was für Geräte das sind">Was für Geräte das wären</h2>
-        <p>Für außen kommen fertige Geräte in Frage. Diese zwei stehen für den Preisbereich, sie sind keine Auswahl:</p>
+        <p>Für außen gibt es fertige Geräte. Diese zwei zeigen den Preisbereich und sind noch keine Auswahl:</p>
       </div>
       <div class="tabelle">
         <table class="stapel">
@@ -153,11 +153,11 @@
         </table>
       </div>
       <div class="lesen">
-        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Diese Geräte sind für <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a> gebaut. Ob sie unser eigenes Protokoll annehmen, ist nicht geprüft. Dazu kommen Antenne, Montage und Blitzschutz. Das hängt an der Entscheidung für die Serie in <a href="kapitel-19.html">Kapitel 19</a>.</p>
+        <p class="nach-tabelle"><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Beide sind für <a href="kapitel-anhang.html#g-lorawan">LoRaWAN</a> gebaut, ob sie unser eigenes Protokoll annehmen, ist nicht geprüft. Dazu kommen Antenne, Montage und Blitzschutz. Das hängt an der Entscheidung für die Serie in <a href="kapitel-19.html">Kapitel 19</a>.</p>
 
         <h2 id="blitz" data-kurz="Blitzschutz">Blitzschutz</h2>
-        <p>Eine Antenne auf einer Bergstation ist ein bevorzugtes Ziel für Blitze. Die Hersteller raten zu drei Dingen: einem Ableiter direkt am Antennenanschluss, einer Erdung von Mast und Gerät und einem Überspannungsschutz, wo das Netzwerkkabel ins Gebäude führt. Ohne Erdung nützt der Ableiter nichts.</p>
-        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Die Anleitungen gelten nicht speziell für das Hochgebirge. Das Erdungskonzept muss eine Elektrofachkraft an der Station planen, das können wir nicht selbst festlegen.</p>
+        <p>Eine Antenne auf einer Bergstation zieht Blitze an. Die Hersteller raten zu einem Ableiter direkt am Antennenanschluss, einer Erdung von Mast und Gerät und einem Überspannungsschutz dort, wo das Netzwerkkabel ins Gebäude führt. Ohne Erdung nützt der Ableiter nichts.</p>
+        <p><svg class="mark mark-im-text" role="img" aria-label="Offen"><use href="#mark-offen"/></svg>Die Anleitungen sind nicht für das Hochgebirge geschrieben. Das Erdungskonzept muss eine Elektrofachkraft an der Station planen.</p>
 
         <h2 id="offen" data-kurz="Was noch offen ist">Was noch offen ist</h2>
       </div>
