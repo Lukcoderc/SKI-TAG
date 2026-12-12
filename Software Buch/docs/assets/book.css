@@ -40,20 +40,20 @@
   --spalte: 66ch;
   --breit: 940px;
 }
-/* Nachtpiste (dunkel) */
+/* Flutlicht (dunkel): warmer Graphit, Liftlinie im Gelb der Pistenbeleuchtung */
 [data-thema="dunkel"] {
   color-scheme: dark;
-  --papier: #0c141d;
-  --blatt: #132030;
-  --blatt-2: #1b2b3d;
-  --tinte: #e9eef3;
-  --grau: #9caab7;
-  --linie: #24364a;
-  --liftlinie: #84a2ff;
-  --liftlinie-hell: #1c2c58;
-  --umstieg: #45d0c0;
-  --notruf: #ff6f7c;
-  --auf-linie: #0c141d;
+  --papier: #151412;
+  --blatt: #1e1c19;
+  --blatt-2: #2a2723;
+  --tinte: #efe9df;
+  --grau: #a9a093;
+  --linie: #38342e;
+  --liftlinie: #f2b84b;
+  --liftlinie-hell: #3a2d14;
+  --umstieg: #6fc7b4;
+  --notruf: #ff7466;
+  --auf-linie: #1a1408;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -196,8 +196,7 @@ td { padding: 12px 16px 12px 0; vertical-align: top; border-bottom: 1px solid va
 .urteil p + p { margin-top: 10px; }
 
 /* ===== Startseite ===== */
-.start .seite { display: block; }
-.start main { padding-top: 0; }
+.start main { padding-top: 26px; }
 .start-kopf { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0; }
 .start-kopf .thema { margin: 0; }
 .titelblatt { padding: 48px 0 0; max-width: 1180px; }
@@ -255,7 +254,7 @@ td { padding: 12px 16px 12px 0; vertical-align: top; border-bottom: 1px solid va
 .blaettern a:hover { color: var(--liftlinie); }
 
 /* ===== Schmale Bildschirme ===== */
-@media (max-width: 1100px) {
+@media (max-width: 1500px) {
   .linienplan { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 34px; }
   .linienplan > li:nth-child(4n)::before { right: auto; width: 26px; }
 }
